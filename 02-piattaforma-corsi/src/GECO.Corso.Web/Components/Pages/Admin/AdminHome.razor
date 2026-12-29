@@ -1,0 +1,38 @@
+@page "/admin"
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = "Admin")]
+@layout AdminLayout
+@inject AdminService Admin
+
+<PageTitle>Admin · Italian AI Specialist</PageTitle>
+<h1>Panoramica</h1>
+
+@if (_k is null)
+{
+    <p class="muted">Caricamento…</p>
+}
+else
+{
+    <div class="kpis">
+        <div class="kpi"><div class="label-geco">Studenti Base</div><div class="v">@_k.AttiviBase</div></div>
+        <div class="kpi"><div class="label-geco">Studenti Avanzato</div><div class="v">@_k.AttiviAvanzato</div></div>
+        <div class="kpi"><div class="label-geco">Studenti Pro</div><div class="v">@_k.AttiviPro</div></div>
+        <div class="kpi"><div class="label-geco">Inviti non accettati</div><div class="v">@_k.InvitiPendenti</div></div>
+        <div class="kpi"><div class="label-geco">Fermi da 7+ giorni</div><div class="v">@_k.Fermi7Giorni</div></div>
+        <div class="kpi"><div class="label-geco">Sospesi</div><div class="v">@_k.Sospesi</div></div>
+        <div class="kpi"><div class="label-geco">Pagamenti da rivedere</div><div class="v">@_k.PagamentiDaRivedere</div></div>
+        <div class="kpi"><div class="label-geco">Lezioni pubblicate</div><div class="v">@_k.LezioniPubblicate / @_k.LezioniTotali</div></div>
+    </div>
+    <div class="row-actions">
+        <a class="btn" href="/admin/studenti" data-enhance-nav="false">Studenti</a>
+        <a class="btn secondary" href="/admin/pagamenti" data-enhance-nav="false">Pagamenti</a>
+        <a class="btn secondary" href="/admin/contenuti" data-enhance-nav="false">Contenuti</a>
+        <a class="btn secondary" href="/admin/importa" data-enhance-nav="false">Importa lezioni</a>
+        <a class="btn secondary" href="/admin/attivita" data-enhance-nav="false">Attività</a>
+    </div>
+}
+
+@code {
+    private KpiVista? _k;
+    protected override async Task OnInitializedAsync() => _k = await Admin.KpiAsync();
+}

@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+
+    <PackageId>GECO.Omni.Mcp.Server</PackageId>
+    <Authors>Alessandro Piacentini, Alessio Greco</Authors>
+    <Company>GECO</Company>
+    <Description>MCP server runtime for GECO.Omni: handshake, tool dispatcher, policy + audit middleware. Transport-agnostic — wire it to any IMcpTransport (stdio, http-sse, in-memory).</Description>
+    <PackageTags>geco;omni;mcp;server;runtime</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Mcp.Server-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Mcp.Abstractions\GECO.Omni.Mcp.Abstractions.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Mcp.Core\GECO.Omni.Mcp.Core.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Mcp.Server.Security\GECO.Omni.Mcp.Server.Security.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Options" />
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+</Project>

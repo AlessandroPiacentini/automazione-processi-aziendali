@@ -1,0 +1,203 @@
+@page "/pipeline"
+@rendermode InteractiveServer
+@implements IDisposable
+@inject IContactRepository ContactRepository
+@inject IReminderRepository ReminderRepository
+@inject IUnitOfWork UnitOfWork
+@inject ToastService Toast
+@inject NavigationManager Nav
+@inject VerticalContext VerticalContext
+
+<PageTitle>Pipeline — GECO.CRM</PageTitle>
+
+<div class="geco-page-header">
+    <h1 class="text-h1">Pipeline</h1>
+</div>
+
+<div class="geco-filters-row geco-detail-spaced">
+    <input class="geco-input geco-filters-search" placeholder="Cerca contatto o azienda…" @bind="_search" @bind:event="oninput"
+           @onkeyup="@(async e => { if (e.Key == "Enter") { await LoadAsync(); } })" />
+    <select class="geco-select" @bind="_segmentFilter" @bind:after="LoadAsync">
+        <option value="">Segmento — tutti</option>
+        <option value="vertici">Vertici</option>
+        <option value="operations">Operations</option>
+    </select>
+    <select class="geco-select" @bind="_sourceFilter" @bind:after="LoadAsync">
+        <option value="">Fonte — tutte</option>
+        @foreach (var source in Enum.GetValues<ContactSource>())
+        {
+            <option value="@source">@source</option>
+        }
+    </select>
+    <label class="geco-check">
+        <input type="checkbox" @bind="_showNonInTarget" />
+        Mostra Non in target
+    </label>
+</div>
+
+@if (_loading)
+{
+    <div class="geco-kanban-board geco-detail-spaced">
+        @for (var i = 0; i < 6; i++)
+        {
+            <Skeleton Height="400px" Width="280px" />
+        }
+    </div>
+}
+else
+{
+    <div class="geco-kanban-board geco-detail-spaced">
+        @foreach (var stage in KanbanStages)
+        {
+            var items = ContactsFor(stage);
+            <div class="geco-kanban-column">
+                <div class="geco-kanban-column-header" style="border-top-color:@StageColorVar(stage)">
+                    <span class="text-h3">@StatusMaps.ForStage(stage).Label</span>
+                    <span class="geco-reminder-count">@items.Count</span>
+                </div>
+                <div class="geco-kanban-column-body" @ondragover:preventDefault="true" @ondragover="() => {}" @ondrop="() => DropAsync(stage)">
+                    @foreach (var contact in items)
+                    {
+                        <div class="geco-kanban-card" draggable="true" @ondragstart="() => _draggedId = contact.Id" @onclick='() => Nav.NavigateTo($"/contacts/{contact.Id}")'>
+                            <div class="geco-dt-name">@contact.FullName</div>
+                            <div class="text-xs text-muted-geco">@contact.Company</div>
+                            <div class="geco-kanban-card-row">
+                                <StatusChip Spec="StatusMaps.ForSegmento(contact.Segment)" />
+                                @if (_contactsWithOpenReminder.Contains(contact.Id))
+                                {
+                                    <Icon Name="bell" Size="12" />
+                                }
+                            </div>
+                            <div class="geco-kanban-card-row">
+                                <StatusChip Spec="StatusMaps.ForEmailStatus(contact.EmailStatus)" AsDot="true" />
+                                <StatusChip Spec="StatusMaps.ForLinkedInStatus(contact.LinkedInStatus)" AsDot="true" />
+                                <span class="text-xs text-muted-geco" title="@RelativeTime.Absolute(contact.UpdatedAt)">@RelativeTime.Format(contact.UpdatedAt)</span>
+                            </div>
+                        </div>
+                    }
+                    @if (items.Count == 0)
+                    {
+                        <div class="geco-kanban-empty">Nessun contatto</div>
+                    }
+                </div>
+            </div>
+        }
+
+        @if (_showNonInTarget)
+        {
+            var nonInTarget = ContactsFor(Stage.NonInTarget);
+            <div class="geco-kanban-column">
+                <div class="geco-kanban-column-header" style="border-top-color:@StageColorVar(Stage.NonInTarget)">
+                    <span class="text-h3">Non in target</span>
+                    <span class="geco-reminder-count">@nonInTarget.Count</span>
+                </div>
+                <div class="geco-kanban-column-body" @ondragover:preventDefault="true" @ondragover="() => {}" @ondrop="() => DropAsync(Stage.NonInTarget)">
+                    @foreach (var contact in nonInTarget)
+                    {
+                        <div class="geco-kanban-card" draggable="true" @ondragstart="() => _draggedId = contact.Id" @onclick='() => Nav.NavigateTo($"/contacts/{contact.Id}")'>
+                            <div class="geco-dt-name">@contact.FullName</div>
+                            <div class="text-xs text-muted-geco">@contact.Company</div>
+                        </div>
+                    }
+                    @if (nonInTarget.Count == 0)
+                    {
+                        <div class="geco-kanban-empty">Nessun contatto</div>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    private static readonly Stage[] KanbanStages =
+    [
+        Stage.Nuovo, Stage.Contattato, Stage.Accettato, Stage.Risposto, Stage.CallFissata, Stage.Vinto, Stage.Perso
+    ];
+
+    private List<Contact> _contacts = [];
+    private HashSet<Guid> _contactsWithOpenReminder = [];
+    private bool _loading = true;
+    private bool _showNonInTarget;
+    private string _search = string.Empty;
+    private string _segmentFilter = string.Empty;
+    private string _sourceFilter = string.Empty;
+    private Guid? _draggedId;
+
+    protected override async Task OnInitializedAsync()
+    {
+        VerticalContext.Changed += OnVerticalChanged;
+        await LoadAsync();
+    }
+
+    private async void OnVerticalChanged() => await InvokeAsync(async () =>
+    {
+        await LoadAsync();
+        StateHasChanged();
+    });
+
+    public void Dispose() => VerticalContext.Changed -= OnVerticalChanged;
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        StateHasChanged();
+
+        ContactSource? source = Enum.TryParse<ContactSource>(_sourceFilter, out var src) ? src : null;
+        var query = new ContactSearchQuery(
+            Segment: string.IsNullOrWhiteSpace(_segmentFilter) ? null : _segmentFilter,
+            SearchText: string.IsNullOrWhiteSpace(_search) ? null : _search,
+            PageSize: 1000,
+            Source: source,
+            VerticalId: VerticalContext.SelectedVerticalId);
+
+        var result = await ContactRepository.SearchAsync(query);
+        _contacts = result.Items.ToList();
+
+        var openReminders = await ReminderRepository.GetOpenAsync();
+        _contactsWithOpenReminder = openReminders.Select(r => r.ContactId).ToHashSet();
+
+        _loading = false;
+    }
+
+    private List<Contact> ContactsFor(Stage stage) => _contacts.Where(c => c.Stage == stage).OrderByDescending(c => c.UpdatedAt).ToList();
+
+    private static string StageColorVar(Stage stage) => StatusMaps.ForStage(stage).Variant switch
+    {
+        "info" => "var(--info)",
+        "accent" => "var(--accent)",
+        "success" or "success-solid" => "var(--success)",
+        "brand-solid" => "var(--brand)",
+        "danger" => "var(--danger)",
+        _ => "var(--border)"
+    };
+
+    private async Task DropAsync(Stage targetStage)
+    {
+        if (_draggedId is null)
+        {
+            return;
+        }
+
+        var contact = _contacts.FirstOrDefault(c => c.Id == _draggedId);
+        _draggedId = null;
+        if (contact is null || contact.Stage == targetStage)
+        {
+            return;
+        }
+
+        var previousStage = contact.Stage;
+        contact.SetStage(targetStage); // ottimistico: sposta subito in UI (stesso entity tracciato da EF)
+
+        try
+        {
+            await UnitOfWork.SaveChangesAsync();
+            Toast.Success($"{contact.FullName} → {StatusMaps.ForStage(targetStage).Label}");
+        }
+        catch (Exception)
+        {
+            contact.SetStage(previousStage);
+            Toast.Error("Non è stato possibile aggiornare lo stage. Riprova.");
+        }
+    }
+}

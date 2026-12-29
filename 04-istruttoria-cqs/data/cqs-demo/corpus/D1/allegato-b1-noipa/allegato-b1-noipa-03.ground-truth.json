@@ -1,0 +1,20 @@
+{
+  "TipoDocumento": "AllegatoB1Noipa",
+  "Variante": "allegato-b1-noipa-03",
+  "NomeFile": "allegato-b1-noipa-03.pdf",
+  "Layout": "compact",
+  "Persona": "Sara Conti",
+  "CampiAttesi": {
+    "RagioneSocialeFinanziaria": "Cedibilia Group SpA",
+    "ImportoFinanziamento": "9000.00",
+    "DurataMesi": "48",
+    "ImportoRata": "210.00",
+    "CodiceFiscale": "CNTSRA82D50G273N",
+    "StatoGiuridico": "Ruolo",
+    "Anzianita": "5 anni",
+    "Inquadramento": "Area Terza F2",
+    "CessioniODelegheInCorso": "0.00",
+    "QuotaCedibileAttestata": "215.00",
+    "ValiditaGiorni": "60"
+  }
+}

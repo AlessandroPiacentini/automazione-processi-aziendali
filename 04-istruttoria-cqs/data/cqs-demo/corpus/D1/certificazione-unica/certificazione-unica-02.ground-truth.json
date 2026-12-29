@@ -1,0 +1,21 @@
+{
+  "TipoDocumento": "CertificazioneUnica",
+  "Variante": "certificazione-unica-02",
+  "NomeFile": "certificazione-unica-02.pdf",
+  "Layout": "table",
+  "Persona": "Luca Moretti",
+  "CampiAttesi": {
+    "CodiceFiscaleSostituto": "RSSDDD85E15H501K",
+    "CodiceFiscale": "MRTLCU75B15F205O",
+    "RedditoLavoroDipendenteIndeterminato": "24500.00",
+    "RedditoLavoroDipendenteDeterminato": null,
+    "GiorniDetrazioni": "365",
+    "RitenuteIrpef": "3980.00",
+    "Addizionali": "210.00",
+    "ImponibilePrevidenziale": "24500.00",
+    "ContributiPrevidenziali": "2350.00",
+    "TfrAltreIndennita": "1900.00",
+    "CategoriaPensione": null,
+    "RedditoPensione": null
+  }
+}

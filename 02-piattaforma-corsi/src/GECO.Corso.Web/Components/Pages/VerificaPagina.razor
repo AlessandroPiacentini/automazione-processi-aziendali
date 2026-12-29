@@ -1,0 +1,29 @@
+@page "/verifica/{Codice}"
+@attribute [Microsoft.AspNetCore.Authorization.AllowAnonymous]
+@layout ServiceLayout
+@inject AttestatoService Attestati
+
+<PageTitle>Verifica attestato · Italian AI Specialist</PageTitle>
+
+<div class="narrow">
+    @if (_a is null)
+    {
+        <h1>Attestato non trovato</h1>
+        <p>Nessun attestato corrisponde a questo codice. Controlla di averlo copiato per intero.</p>
+    }
+    else
+    {
+        <h1>Attestato valido</h1>
+        <div class="card" data-verifica>
+            <p style="margin:0"><strong>@_a.Nome</strong> ha completato il corso Italian AI Specialist, percorso @_a.Piano, di GE.CO. Group Sagl. Emesso il @Fmt.Giorno(_a.EmessoIl), codice @_a.Codice.</p>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public string Codice { get; set; } = "";
+    private Attestato? _a;
+
+    // Niente 404 per un codice sconosciuto: la pagina "non trovata" generica richiede il login.
+    protected override async Task OnInitializedAsync() => _a = await Attestati.PerCodiceAsync(Codice);
+}

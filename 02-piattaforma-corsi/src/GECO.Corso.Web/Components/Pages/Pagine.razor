@@ -1,0 +1,79 @@
+@page "/accesso-negato"
+@page "/not-found"
+@page "/Error"
+@page "/privacy"
+@page "/termini"
+@page "/pagamento/ricevuto"
+@page "/pagamento/annullato"
+@attribute [AllowAnonymous]
+@layout ServiceLayout
+@inject NavigationManager Nav
+
+<PageTitle>@_titolo · Italian AI Specialist</PageTitle>
+<div class="@(_privacy || _termini ? "legal" : null)">
+<h1>@_titolo</h1>
+<p class="@(_privacy || _termini ? "legal-lead" : null)">@_testo</p>
+@if (_privacy)
+{
+    <p>
+        Il sito usa solo cookie tecnici necessari all'accesso. Raccogliamo email e nome per creare il tuo account e
+        registriamo l'avanzamento nelle lezioni. Per migliorare le lezioni registriamo anche come guardi i video
+        (quali parti, salti, pause, eventuali blocchi del video) e quali pagine visiti. Questi dati restano nel nostro
+        sistema, non usano servizi di tracciamento esterni e non vengono venduti. Titolare: GE.CO. Group Sagl. Per richieste sui dati scrivi all'indirizzo
+        indicato nell'email di invito.
+    </p>
+}
+@if (_termini)
+{
+    <div data-termini>
+        <h2>Chi vende</h2>
+        <p>GE.CO. Group Sagl, Chiasso (Svizzera). Contatti: <a href="mailto:info@example.com">info@example.com</a>.</p>
+        <h2>Cosa compri</h2>
+        <p><strong>Il corso Italian AI Specialist</strong>: lezioni registrate, appunti e allegati del piano scelto (Base, Avanzato o Pro), con accesso senza scadenza. Pagamento una tantum. Le lezioni possono essere aggiornate o ampliate nel tempo.</p>
+        <p><strong>Le consulenze con Alessandro Piacentini</strong>: ore di consulenza individuale a distanza, pagate in anticipo. La data si concorda insieme dopo il pagamento.</p>
+        <h2>Pagamento</h2>
+        <p>Il pagamento avviene su Stripe: i dati della carta non passano da noi. Dopo il pagamento ricevi per email la conferma dell'ordine, che non è una fattura.</p>
+        <h2>Recesso per i consumatori</h2>
+        <p>Se acquisti come consumatore nell'Unione Europea hai 14 giorni per recedere da un contratto a distanza, senza dover spiegare il motivo, scrivendo a <a href="mailto:info@example.com">info@example.com</a>.</p>
+        <p><strong>Corso registrato.</strong> Il corso ti dà accesso subito a contenuti digitali. Al momento del pagamento ti chiediamo di confermare che vuoi l'accesso immediato e che, una volta attivato, perdi il diritto di recesso. Senza questa conferma non si può completare l'acquisto.</p>
+        <p><strong>Consulenze.</strong> Il recesso è possibile entro 14 giorni dall'acquisto. Se chiedi di iniziare prima della fine di questo periodo e poi recedi, paghi la parte di consulenza già svolta; il resto ti viene rimborsato.</p>
+        <h2>Pagamento a rate</h2>
+        <p>Se scegli di pagare a rate, la prima rata si paga subito e le altre vengono addebitate ogni mese in automatico, per il numero di mesi indicato nel link che ricevi. Dopo l'ultima rata l'abbonamento termina da solo. Se una rata non viene pagata, l'accesso al corso viene sospeso e si riattiva da solo appena la rata è pagata. Puoi saldare in anticipo, in una sola volta, le rate che mancano: da quel momento non vengono più addebitate altre rate e tutto il corso è aperto. Il link può prevedere un anticipo da pagare subito con la prima rata e lo sblocco graduale delle lezioni: in quel caso le lezioni si aprono man mano che le rate vengono pagate.</p>
+        <h2>Rimborso entro 6 mesi</h2>
+        <p>Oltre al recesso di legge, per il corso offriamo un rimborso: se <strong>entro 6 mesi dall'acquisto</strong> hai applicato le competenze apprese nel corso (seguendo le lezioni e mettendo in pratica il metodo, per esempio contattando potenziali clienti) e nonostante questo non hai trovato clienti, hai diritto alla restituzione del prezzo pagato per il corso. Per chiederlo scrivi a <a href="mailto:info@example.com">info@example.com</a> entro i 6 mesi, raccontando cosa hai fatto: ti rispondiamo rapidamente. Il rimborso riguarda il corso e non le ore di consulenza già svolte.</p>
+        <h2>Account</h2>
+        <p>L'accesso al corso è personale: non va condiviso. Possiamo sospenderlo in caso di uso improprio, come la condivisione delle credenziali o la diffusione dei contenuti.</p>
+        <h2>Altro</h2>
+        <p>Sul trattamento dei dati vedi la <a href="/privacy">privacy</a>. Per qualsiasi problema con un acquisto scrivi a <a href="mailto:info@example.com">info@example.com</a>.</p>
+    </div>
+}
+<p><a class="btn" href="/" data-enhance-nav="false">Torna al corso</a></p>
+</div>
+
+@code {
+    [CascadingParameter] private HttpContext? Http { get; set; }
+    [SupplyParameterFromQuery(Name = "tipo")] private string? Tipo { get; set; }
+    private string _titolo = "";
+    private string _testo = "";
+    private bool _privacy, _termini;
+
+    protected override void OnInitialized()
+    {
+        var path = new Uri(Nav.Uri).AbsolutePath.ToLowerInvariant();
+        (_titolo, _testo) = path switch
+        {
+            "/accesso-negato" => ("Accesso negato", "Il tuo piano non comprende questa pagina."),
+            "/privacy" => ("Privacy", "Come trattiamo i tuoi dati."),
+            "/termini" => ("Termini e recesso", "Le condizioni di acquisto del corso e delle consulenze."),
+            "/pagamento/ricevuto" when Tipo == "consulenza" => ("Pagamento ricevuto", "Grazie! Ti abbiamo mandato la conferma dell'ordine per email. Ti scriviamo a breve per fissare insieme l'appuntamento."),
+            "/pagamento/ricevuto" when Tipo == "rate" => ("Prima rata pagata", "Grazie! Ti abbiamo mandato la conferma dell'ordine per email. Se è il tuo primo acquisto, ti arriva anche l'invito per scegliere la password: se non lo trovi entro qualche minuto, guarda nello spam. Le altre rate vengono addebitate ogni mese in automatico, fino all'ultima."),
+            "/pagamento/ricevuto" when Tipo == "misto" => ("Pagamento ricevuto", "Grazie! Ti abbiamo mandato la conferma dell'ordine per email. Per il corso, se è il tuo primo acquisto, ti arriva anche l'invito per scegliere la password: se non lo trovi entro qualche minuto, guarda nello spam. Per la consulenza ti scriviamo a breve per fissare insieme l'appuntamento."),
+            "/pagamento/ricevuto" => ("Pagamento ricevuto", "Grazie! Ti abbiamo mandato la conferma dell'ordine per email. Se è il tuo primo acquisto, ti arriva anche l'invito per scegliere la password: se non lo trovi entro qualche minuto, guarda nello spam. Se avevi già un account, il nuovo piano è attivo: accedi e ricarica il corso."),
+            "/pagamento/annullato" => ("Pagamento annullato", "Non è stato addebitato nulla. Se vuoi riprovare, torna alla pagina dei piani o scrivici a info@example.com."),
+            "/error" => ("Qualcosa è andato storto", "Riprova tra poco. Se il problema continua, scrivici."),
+            _ => ("Pagina non trovata", "L'indirizzo non esiste o non è più disponibile."),
+        };
+        _privacy = path == "/privacy";
+        _termini = path == "/termini";
+    }
+}

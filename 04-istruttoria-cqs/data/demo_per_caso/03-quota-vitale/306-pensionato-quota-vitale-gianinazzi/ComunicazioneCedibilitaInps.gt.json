@@ -1,0 +1,17 @@
+{
+  "CodiceFiscale": "GNNFNN51M68F839J",
+  "NumeroPensione": "57610043",
+  "CategoriaPensione": "VO - Pensione di vecchiaia",
+  "Decorrenza": "2011-12-01",
+  "ImportoLordoMensile": 728.0,
+  "NettoMensile": 633.46,
+  "Tredicesima": null,
+  "RitenuteIrpef": null,
+  "Addizionali": null,
+  "Detrazioni": null,
+  "QuotaCedibile": 126.69,
+  "QuotaPignorabile": null,
+  "CessioniODelegheInCorso": 0.0,
+  "DataEmissioneComunicazione": "2026-10-01",
+  "ValiditaGiorniComunicazione": 60
+}

@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Generali Italia S.p.A.",
+  "Contraente": "Compass Banca S.p.A.",
+  "Assicurato": "Cerquiglini Augusto (CRQGST56C16B354X)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 23405.95,
+  "DurataCoperturaMesi": 120,
+  "Premio": 936.24,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Compass Banca S.p.A."
+}

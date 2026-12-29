@@ -1,0 +1,1133 @@
+# Catalogo condiviso di documenti — docs/plans/istruttoria-libreria-prodotti-spec.md §2.
+#
+# Ogni documento dichiarato una volta sola, riusato dalle definizioni prodotto (data/definizioni/prodotti/)
+# tramite `usa:` (spec §3). Nato estraendo (non riscrivendo) i 16 documenti di `cqs.yaml` e i 6 di
+# `prestito-personale.yaml`, Fase A di `istruttoria-libreria-prodotti-spec.md` — 5 documenti erano
+# condivisi per `id`, `richiesta-prestito` resta esclusivo di prestito-personale.
+#
+# REGOLA D'ORO (spec §2.1): un `nome` logico significa la stessa grandezza ovunque compaia — è ciò che
+# rende possibile il riscontro incrociato (V24 la protegge).
+#
+# Politica per i 3 documenti dove cqs.yaml e prestito-personale.yaml NON dichiaravano esattamente gli
+# stessi campi (non duplicati puliti, scoperto durante l'estrazione):
+#
+# - `busta-paga`, `cedolino-pensione`, `estratto-conto`: il catalogo dichiara l'UNIONE dei campi delle
+#   due fonti. Ogni prodotto seleziona esplicitamente il proprio sottoinsieme con `solo_campi` (mai per
+#   omissione implicita) — garantisce zero deriva comportamentale rispetto alla versione pre-catalogo:
+#   `prodotti/cqs.yaml` userà `solo_campi` per restare sui campi che aveva sempre avuto,
+#   `prodotti/prestito-personale.yaml` idem sui propri.
+# - Dove le due fonti avevano una `descrizione` diversa per lo stesso campo (es. `NettoMensile` su
+#   `busta-paga`: un avviso "NON l'imponibile previdenziale" da un lato, testo generico dall'altro), il
+#   catalogo tiene la versione PIÙ INFORMATIVA — quella che prevviene un errore di estrazione reale
+#   (spec §2.2), mai la più corta se la più lunga porta un avviso di sicurezza.
+# - `sovrascrivi` (spec §3.2) copre solo `{nome, icona}`, non `riconoscimento` — dove `indizi_contenuto`
+#   divergeva, questo file scrive una versione unica che generalizza correttamente entrambi i casi
+#   d'origine, invece di estendere la grammatica.
+# - `estratto-conto`: il `nome` canonico resta "Estratto conto" (cqs, la fonte più vecchia);
+#   `prestito-personale.yaml` lo sovrascrive in "Estratto conto bancario" con `sovrascrivi.nome`.
+#
+# NettoMensile è il caso più delicato: compare su busta-paga/cedolino-pensione (reddito DICHIARATO) e su
+# estratto-conto (accredito MENSILE REALMENTE RICEVUTO, nome scelto apposta da prestito-personale.yaml
+# per far scattare il join per nome esatto di ConfrontoEngine) — mai rinominare questo campo su
+# estratto-conto, romperebbe il confronto `reddito-coerente`.
+
+schema: 1
+tipo: catalogo
+
+documenti:
+  - id: documento-identita
+    nome: "Documento d'identità"
+    icona: id
+    famiglia: identita
+    riconoscimento:
+      alias_nome_file: [documentoidentita]
+      indizi_contenuto: "Documento d'identità (carta d'identità o equivalente): foto, dati anagrafici, numero e date di rilascio/scadenza."
+    campi:
+      - {id: nome, nome: Nome, tipo: string, obbligatorio: true}
+      - {id: cognome, nome: Cognome, tipo: string, obbligatorio: true}
+      - {id: luogo-nascita, nome: LuogoNascita, tipo: string, obbligatorio: true}
+      - {id: data-nascita, nome: DataNascita, tipo: date, obbligatorio: true}
+      - {id: sesso, nome: Sesso, tipo: string, obbligatorio: false}
+      - {id: cittadinanza, nome: Cittadinanza, tipo: string, obbligatorio: false}
+      - {id: numero-documento, nome: NumeroDocumento, tipo: string, obbligatorio: true}
+      - {id: data-rilascio, nome: DataRilascio, tipo: date, obbligatorio: false}
+      - {id: data-scadenza, nome: DataScadenza, tipo: date, obbligatorio: false}
+      - {id: ente-rilascio, nome: EnteRilascio, tipo: string, obbligatorio: false}
+      - {id: codice-fiscale, nome: CodiceFiscale, tipo: string, obbligatorio: true, periodo: puntuale}
+
+  - id: codice-fiscale
+    nome: "Tessera sanitaria / codice fiscale"
+    icona: id
+    famiglia: identita
+    riconoscimento:
+      alias_nome_file: [codicefiscale]
+      indizi_contenuto: "Tessera sanitaria / codice fiscale: mostra soprattutto il codice fiscale della persona, pochi altri dati."
+    campi:
+      - {id: nome, nome: Nome, tipo: string, obbligatorio: true}
+      - {id: cognome, nome: Cognome, tipo: string, obbligatorio: true}
+      - {id: codice-fiscale, nome: CodiceFiscale, tipo: string, obbligatorio: true, periodo: puntuale}
+      - {id: data-nascita, nome: DataNascita, tipo: date, obbligatorio: false}
+      - {id: luogo-nascita, nome: LuogoNascita, tipo: string, obbligatorio: false}
+      - {id: numero-tessera-sanitaria, nome: NumeroTesseraSanitaria, tipo: string, obbligatorio: false}
+
+  # Unione cqs.yaml (17 campi) ∪ prestito-personale.yaml (4 campi, tutti già presenti per nome).
+  - id: busta-paga
+    nome: "Busta paga"
+    icona: receipt
+    famiglia: reddito
+    riconoscimento:
+      alias_nome_file: [bustapaga, cedolino, busta_paga]
+      indizi_contenuto: "Busta paga / cedolino stipendio di un lavoratore dipendente (privato o pubblico): intestata al datore di lavoro, con retribuzione lorda, netto mensile, trattenute, periodo di competenza."
+    campi:
+      - {id: ragione-sociale-datore, nome: RagioneSocialeDatore, tipo: string, obbligatorio: true}
+      - {id: partita-iva-datore, nome: PartitaIvaDatore, tipo: string, obbligatorio: false}
+      - {id: matricola-inps, nome: MatricolaInps, tipo: string, obbligatorio: false}
+      - {id: codice-fiscale, nome: CodiceFiscale, tipo: string, obbligatorio: true, periodo: puntuale}
+      - {id: matricola-lavoratore, nome: MatricolaLavoratore, tipo: string, obbligatorio: false}
+      - {id: data-assunzione, nome: DataAssunzione, tipo: date, obbligatorio: false}
+      - {id: qualifica, nome: Qualifica, tipo: string, obbligatorio: false}
+      - {id: livello, nome: Livello, tipo: string, obbligatorio: false}
+      - {id: ccnl, nome: Ccnl, tipo: string, obbligatorio: false}
+      - {id: tipo-contratto, nome: TipoContratto, tipo: string, obbligatorio: false}
+      - {id: periodo-competenza, nome: PeriodoCompetenza, tipo: string, obbligatorio: true}
+      - id: retribuzione-lorda
+        nome: RetribuzioneLorda
+        tipo: decimal
+        obbligatorio: true
+        periodo: mensile
+        descrizione: "Retribuzione lorda TOTALE del periodo — NON l'imponibile previdenziale."
+      - id: netto-mensile
+        nome: NettoMensile
+        tipo: decimal
+        obbligatorio: true
+        critico: true
+        periodo: mensile
+        # F3.8: verificato su 17 fascicoli reali,
+        # identità esatta — NettoMensileCertificato − questo campo = CessioniODelegheInCorso.
+        descrizione: "Netto in busta / netto a pagare questo mese — NON l'imponibile previdenziale né l'imponibile IRPEF. GIÀ AL NETTO delle cessioni/deleghe già in corso (per la base di calcolo AL LORDO vedi NettoMensileCertificato su certificato-stipendio-quota-cedibile)."
+      - {id: trattenute-inps, nome: TrattenuteInps, tipo: decimal, obbligatorio: false, periodo: mensile}
+      - {id: trattenute-irpef, nome: TrattenuteIrpef, tipo: decimal, obbligatorio: false, periodo: mensile}
+      - id: cessioni-o-deleghe-in-corso
+        nome: CessioniODelegheInCorso
+        tipo: decimal
+        obbligatorio: false
+        critico: true
+        periodo: mensile
+        descrizione: "Totale delle cessioni/deleghe del quinto GIÀ in corso, trattenute in busta — NON il netto a pagare e NON il TFR maturato."
+      - id: tfr-maturato
+        nome: TfrMaturato
+        tipo: decimal
+        obbligatorio: true
+        periodo: puntuale
+        descrizione: "TFR maturato COMPLESSIVO ad oggi — NON il rateo del solo mese corrente."
+
+  - id: certificato-stipendio-quota-cedibile
+    nome: "Certificato di stipendio e quota cedibile"
+    icona: receipt
+    famiglia: reddito
+    riconoscimento:
+      alias_nome_file: [certificatostipendioquotacedibile]
+      indizi_contenuto: "Certificato di stipendio e quota cedibile emesso dal datore di lavoro PRIVATO ai fini della cessione del quinto: riporta esplicitamente quota cedibile disponibile e già impegnata."
+    campi:
+      - {id: ragione-sociale-datore, nome: RagioneSocialeDatore, tipo: string, obbligatorio: true}
+      - {id: partita-iva-datore, nome: PartitaIvaDatore, tipo: string, obbligatorio: false}
+      - {id: forma-giuridica, nome: FormaGiuridica, tipo: string, obbligatorio: false}
+      - {id: numero-dipendenti, nome: NumeroDipendenti, tipo: decimal, obbligatorio: false}
+      - {id: anzianita-azienda, nome: AnzianitaAzienda, tipo: string, obbligatorio: false}
+      - {id: matricola-lavoratore, nome: MatricolaLavoratore, tipo: string, obbligatorio: false}
+      - {id: data-assunzione, nome: DataAssunzione, tipo: date, obbligatorio: true}
+      - {id: tipo-contratto, nome: TipoContratto, tipo: string, obbligatorio: true}
+      - {id: qualifica, nome: Qualifica, tipo: string, obbligatorio: false}
+      - {id: ccnl, nome: Ccnl, tipo: string, obbligatorio: false}
+      - id: netto-mensile-certificato
+        nome: NettoMensileCertificato
+        tipo: decimal
+        obbligatorio: true
+        critico: true
+        periodo: mensile
+        # Tappa 2, Decisione 1: rinominato da NettoMensile.
+        # Verificato su 17 fascicoli reali (identità esatta, 17/17): NettoMensile(qui) −
+        # NettoMensile(BustaPaga) = CessioniODelegheInCorso — non è la stessa grandezza del netto in
+        # busta, è AL LORDO delle cessioni/deleghe già in corso (il datore le calcola su questo valore,
+        # non sul netto già decurtato — la seconda identità verificata lo conferma:
+        # QuotaCedibileDisponibile = 0,20 × questo campo − QuotaGiaImpegnata). Un confronto a tolleranza
+        # contro BustaPaga.NettoMensile era lo strumento sbagliato in radice (falso negativo quando la
+        # cessione è piccola, falso positivo quando è grande — 12-nato-estero) — rinominato apposta per
+        # uscire dal confronto automatico per nome esatto di ConfrontoEngine (REGOLA D'ORO,
+        # `data/definizioni/comune/documenti.yaml` riga 8: un nome logico è la stessa grandezza ovunque
+        # compaia — questo campo non lo era). Sostituito da una quadratura deterministica
+        # (`prodotti/cqs.yaml`, confronto `netto-certificato-quadra`).
+        descrizione: "Base di calcolo del quinto riportata dal datore — è il netto AL LORDO delle cessioni/deleghe già in corso, NON il netto effettivamente in busta (per quello vedi NettoMensile su BustaPaga: la differenza fra i due è esattamente CessioniODelegheInCorso)."
+      - {id: numero-mensilita, nome: NumeroMensilita, tipo: decimal, obbligatorio: false}
+      - {id: retribuzione-lorda-annua, nome: RetribuzioneLordaAnnua, tipo: decimal, obbligatorio: false, periodo: annuo}
+      - id: quota-cedibile-disponibile
+        nome: QuotaCedibileDisponibile
+        tipo: decimal
+        obbligatorio: true
+        critico: true
+        periodo: puntuale
+        descrizione: "Quota massima cedibile ancora disponibile — NON la quota già impegnata (vedi QuotaGiaImpegnata)."
+      - id: quota-gia-impegnata
+        nome: QuotaGiaImpegnata
+        tipo: decimal
+        obbligatorio: true
+        periodo: puntuale
+        descrizione: "Quota già impegnata da cessioni o deleghe precedenti — NON la quota disponibile (vedi QuotaCedibileDisponibile)."
+      - id: cessioni-o-deleghe-in-corso
+        nome: CessioniODelegheInCorso
+        tipo: decimal
+        obbligatorio: false
+        critico: true
+        periodo: mensile
+        descrizione: "Totale delle cessioni/deleghe già in corso — NON la quota cedibile disponibile e NON la quota già impegnata (sono tre importi distinti)."
+      - id: tfr-maturato
+        nome: TfrMaturato
+        tipo: decimal
+        obbligatorio: true
+        periodo: puntuale
+        descrizione: "TFR maturato COMPLESSIVO ad oggi — NON il rateo del solo mese corrente."
+      - {id: impegno-datore-trattenute, nome: ImpegnoDatoreTrattenute, tipo: string, obbligatorio: false}
+
+  - id: certificazione-unica
+    nome: "Certificazione Unica"
+    icona: doc
+    famiglia: reddito
+    riconoscimento:
+      alias_nome_file: [certificazioneunica, cu]
+      indizi_contenuto: "Certificazione Unica (CU), modello fiscale annuale dell'Agenzia delle Entrate: riepiloga i redditi dell'intero anno e le ritenute IRPEF — non è un cedolino mensile."
+    campi:
+      - {id: codice-fiscale-sostituto, nome: CodiceFiscaleSostituto, tipo: string, obbligatorio: false}
+      - {id: codice-fiscale, nome: CodiceFiscale, tipo: string, obbligatorio: true, periodo: puntuale}
+      - id: reddito-lavoro-dipendente-indeterminato
+        nome: RedditoLavoroDipendenteIndeterminato
+        tipo: decimal
+        obbligatorio: false
+        periodo: annuo
+        descrizione: "Reddito da lavoro dipendente a TEMPO INDETERMINATO — solo se il rapporto è a tempo indeterminato."
+      - id: reddito-lavoro-dipendente-determinato
+        nome: RedditoLavoroDipendenteDeterminato
+        tipo: decimal
+        obbligatorio: false
+        periodo: annuo
+        descrizione: "Reddito da lavoro dipendente a TEMPO DETERMINATO — solo se il rapporto è a tempo determinato."
+      - {id: giorni-detrazioni, nome: GiorniDetrazioni, tipo: decimal, obbligatorio: false}
+      - {id: ritenute-irpef, nome: RitenuteIrpef, tipo: decimal, obbligatorio: true, periodo: annuo}
+      - {id: addizionali, nome: Addizionali, tipo: decimal, obbligatorio: false, periodo: annuo}
+      - id: imponibile-previdenziale
+        nome: ImponibilePrevidenziale
+        tipo: decimal
+        obbligatorio: false
+        periodo: annuo
+        descrizione: "Base imponibile ai fini contributivi — concetto diverso dal reddito da lavoro dipendente."
+      - {id: contributi-previdenziali, nome: ContributiPrevidenziali, tipo: decimal, obbligatorio: false, periodo: annuo}
+      - {id: tfr-altre-indennita, nome: TfrAltreIndennita, tipo: decimal, obbligatorio: false, periodo: puntuale}
+      - {id: categoria-pensione, nome: CategoriaPensione, tipo: string, obbligatorio: false}
+      - {id: reddito-pensione, nome: RedditoPensione, tipo: decimal, obbligatorio: false, periodo: annuo}
+
+  - id: obis-m
+    nome: "OBIS/M"
+    icona: receipt
+    famiglia: reddito
+    riconoscimento:
+      alias_nome_file: [obism]
+      indizi_contenuto: "Modello OBIS/M INPS: il cedolino pensione mensile standard INPS, intestato esplicitamente \"OBIS/M\" o \"OBIS M\", con importo lordo/netto mensile e quota cedibile."
+    campi: &campi-pensione
+      - {id: codice-fiscale, nome: CodiceFiscale, tipo: string, obbligatorio: true, periodo: puntuale}
+      - {id: numero-pensione, nome: NumeroPensione, tipo: string, obbligatorio: false}
+      - {id: categoria-pensione, nome: CategoriaPensione, tipo: string, obbligatorio: false}
+      - {id: decorrenza, nome: Decorrenza, tipo: date, obbligatorio: false}
+      - id: importo-lordo-mensile
+        nome: ImportoLordoMensile
+        tipo: decimal
+        obbligatorio: true
+        periodo: mensile
+        descrizione: "Importo lordo mensile della pensione — NON il netto mensile erogato."
+      - id: netto-mensile
+        nome: NettoMensile
+        tipo: decimal
+        obbligatorio: true
+        critico: true
+        periodo: mensile
+        descrizione: "Pensione netta mensile effettivamente erogata — NON l'importo lordo mensile. GIÀ AL LORDO delle cessioni/deleghe già in corso (verificato sui dati reali, F3.8/difetto D8: 0,20 × questo campo = quota cedibile attestata, su ogni fascicolo del corpus con una cessione già in corso) — NON il netto che la persona vede accreditarsi dopo la trattenuta."
+      - {id: tredicesima, nome: Tredicesima, tipo: decimal, obbligatorio: false, periodo: puntuale}
+      - {id: ritenute-irpef, nome: RitenuteIrpef, tipo: decimal, obbligatorio: false, periodo: mensile}
+      - {id: addizionali, nome: Addizionali, tipo: decimal, obbligatorio: false, periodo: mensile}
+      - {id: detrazioni, nome: Detrazioni, tipo: decimal, obbligatorio: false, periodo: mensile}
+      - id: quota-cedibile
+        nome: QuotaCedibile
+        tipo: decimal
+        obbligatorio: true
+        critico: true
+        periodo: mensile
+        descrizione: "Quota massima cedibile per cessione del quinto — concetto diverso dalla quota pignorabile."
+      - {id: quota-pignorabile, nome: QuotaPignorabile, tipo: decimal, obbligatorio: false, periodo: mensile}
+      - id: cessioni-o-deleghe-in-corso
+        nome: CessioniODelegheInCorso
+        tipo: decimal
+        obbligatorio: false
+        critico: true
+        periodo: mensile
+        descrizione: "Totale delle cessioni/deleghe GIÀ in corso trattenute sul trattamento — NON la quota cedibile teorica e NON la quota residua ancora disponibile."
+      - id: quota-cedibile-residua-attestata
+        nome: QuotaCedibileResiduaAttestata
+        tipo: decimal
+        obbligatorio: false
+        periodo: mensile
+        descrizione: "Quota cedibile ancora disponibile dopo le cessioni/deleghe già in corso — NON la quota cedibile teorica (vedi QuotaCedibile) e NON le cessioni già in corso (vedi CessioniODelegheInCorso)."
+
+  # Unione cqs.yaml (13 campi, la stessa base di obis-m) ∪ prestito-personale.yaml (EnteErogatore,
+  # PeriodoCompetenza — nuovi; NettoMensile già in comune). Non riusa l'ancora &campi-pensione: ha 2
+  # campi in più, non è lo stesso elenco.
+  - id: cedolino-pensione
+    nome: "Cedolino pensione"
+    icona: receipt
+    famiglia: reddito
+    riconoscimento:
+      alias_nome_file: [cedolinopensione, cedolino_pensione]
+      indizi_contenuto: "Cedolino pensione (INPS o altro ente previdenziale) che NON è intestato \"OBIS/M\": importo netto mensile, periodo di competenza — stessa funzione dell'OBIS/M ma senza quell'intestazione specifica."
+    campi:
+      - {id: ente-erogatore, nome: EnteErogatore, tipo: string, obbligatorio: true}
+      - {id: periodo-competenza, nome: PeriodoCompetenza, tipo: string, obbligatorio: true}
+      - {id: codice-fiscale, nome: CodiceFiscale, tipo: string, obbligatorio: true, periodo: puntuale}
+      - {id: numero-pensione, nome: NumeroPensione, tipo: string, obbligatorio: false}
+      - {id: categoria-pensione, nome: CategoriaPensione, tipo: string, obbligatorio: false}
+      - {id: decorrenza, nome: Decorrenza, tipo: date, obbligatorio: false}
+      - id: importo-lordo-mensile
+        nome: ImportoLordoMensile
+        tipo: decimal
+        obbligatorio: true
+        periodo: mensile
+        descrizione: "Importo lordo mensile della pensione — NON il netto mensile erogato."
+      - id: netto-mensile
+        nome: NettoMensile
+        tipo: decimal
+        obbligatorio: true
+        critico: true
+        periodo: mensile
+        descrizione: "Pensione netta mensile effettivamente erogata — NON l'importo lordo mensile. GIÀ AL LORDO delle cessioni/deleghe già in corso (verificato sui dati reali, F3.8/difetto D8: 0,20 × questo campo = quota cedibile attestata, su ogni fascicolo del corpus con una cessione già in corso) — NON il netto che la persona vede accreditarsi dopo la trattenuta."
+      - {id: tredicesima, nome: Tredicesima, tipo: decimal, obbligatorio: false, periodo: puntuale}
+      - {id: ritenute-irpef, nome: RitenuteIrpef, tipo: decimal, obbligatorio: false, periodo: mensile}
+      - {id: addizionali, nome: Addizionali, tipo: decimal, obbligatorio: false, periodo: mensile}
+      - {id: detrazioni, nome: Detrazioni, tipo: decimal, obbligatorio: false, periodo: mensile}
+      - id: quota-cedibile
+        nome: QuotaCedibile
+        tipo: decimal
+        obbligatorio: true
+        critico: true
+        periodo: mensile
+        descrizione: "Quota massima cedibile per cessione del quinto — concetto diverso dalla quota pignorabile."
+      - {id: quota-pignorabile, nome: QuotaPignorabile, tipo: decimal, obbligatorio: false, periodo: mensile}
+      - id: cessioni-o-deleghe-in-corso
+        nome: CessioniODelegheInCorso
+        tipo: decimal
+        obbligatorio: false
+        critico: true
+        periodo: mensile
+        descrizione: "Totale delle cessioni/deleghe GIÀ in corso trattenute sul trattamento — NON la quota cedibile teorica e NON la quota residua ancora disponibile."
+
+  - id: comunicazione-cedibilita-inps
+    nome: "Comunicazione di cedibilità INPS"
+    icona: doc
+    famiglia: reddito
+    riconoscimento:
+      alias_nome_file: [comunicazionecedibilitainps]
+      indizi_contenuto: "Comunicazione di cedibilità INPS (modulo AP107): un modulo/lettera ufficiale che attesta la quota cedibile calcolata da INPS — non è il cedolino pensione stesso."
+    # Punto 2: non riusa più l'ancora &campi-pensione
+    # (obis-m/comunicazione-cedibilita-inps) — questo documento ha 2 campi in più che OBIS/M (il
+    # cedolino mensile) non ha e non deve avere: DataEmissione/ValiditaGiorni sono un concetto di
+    # QUESTO documento (una comunicazione datata, con una validità dichiarata), non del cedolino
+    # mensile. Verificato sul PDF reale (non solo sullo schema): ogni comunicazione del corpus riporta
+    # la data accanto al protocollo nell'intestazione ("Prot. 24862807/CED" / "01/12/2026") e il testo
+    # "La presente comunicazione ha validità 60 giorni." — entrambi estraibili, nessuno dei due un dato
+    # mancante.
+    campi:
+      - {id: codice-fiscale, nome: CodiceFiscale, tipo: string, obbligatorio: true, periodo: puntuale}
+      - {id: numero-pensione, nome: NumeroPensione, tipo: string, obbligatorio: false}
+      - {id: categoria-pensione, nome: CategoriaPensione, tipo: string, obbligatorio: false}
+      - {id: decorrenza, nome: Decorrenza, tipo: date, obbligatorio: false}
+      - id: importo-lordo-mensile
+        nome: ImportoLordoMensile
+        tipo: decimal
+        obbligatorio: true
+        periodo: mensile
+        descrizione: "Importo lordo mensile della pensione — NON il netto mensile erogato."
+      - id: netto-mensile
+        nome: NettoMensile
+        tipo: decimal
+        obbligatorio: true
+        critico: true
+        periodo: mensile
+        descrizione: "Pensione netta mensile effettivamente erogata — NON l'importo lordo mensile. GIÀ AL LORDO delle cessioni/deleghe già in corso (verificato sui dati reali, F3.8/difetto D8: 0,20 × questo campo = quota cedibile attestata, su ogni fascicolo del corpus con una cessione già in corso) — NON il netto che la persona vede accreditarsi dopo la trattenuta."
+      - {id: tredicesima, nome: Tredicesima, tipo: decimal, obbligatorio: false, periodo: puntuale}
+      - {id: ritenute-irpef, nome: RitenuteIrpef, tipo: decimal, obbligatorio: false, periodo: mensile}
+      - {id: addizionali, nome: Addizionali, tipo: decimal, obbligatorio: false, periodo: mensile}
+      - {id: detrazioni, nome: Detrazioni, tipo: decimal, obbligatorio: false, periodo: mensile}
+      - id: quota-cedibile
+        nome: QuotaCedibile
+        tipo: decimal
+        obbligatorio: true
+        critico: true
+        periodo: mensile
+        descrizione: "Quota massima cedibile per cessione del quinto — concetto diverso dalla quota pignorabile."
+      - {id: quota-pignorabile, nome: QuotaPignorabile, tipo: decimal, obbligatorio: false, periodo: mensile}
+      - id: cessioni-o-deleghe-in-corso
+        nome: CessioniODelegheInCorso
+        tipo: decimal
+        obbligatorio: false
+        critico: true
+        periodo: mensile
+        descrizione: "Totale delle cessioni/deleghe GIÀ in corso trattenute sul trattamento — NON la quota cedibile teorica e NON la quota residua ancora disponibile."
+      - id: quota-cedibile-residua-attestata
+        nome: QuotaCedibileResiduaAttestata
+        tipo: decimal
+        obbligatorio: false
+        periodo: mensile
+        descrizione: "Quota cedibile ancora disponibile dopo le cessioni/deleghe già in corso — NON la quota cedibile teorica (vedi QuotaCedibile) e NON le cessioni già in corso (vedi CessioniODelegheInCorso)."
+      # Rinominati DataEmissione/ValiditaGiorni → DataEmissioneComunicazione/ValiditaGiorniComunicazione
+      # (31 agosto 2026) — stesso nome condiviso per errore con AllegatoB1Noipa, vedi la nota lì per la
+      # verifica dal vivo che ha confermato il difetto (un confronto bloccava nominando il documento
+      # sbagliato). REGOLA D'ORO: un nome logico è la stessa grandezza ovunque compaia.
+      - id: data-emissione-comunicazione
+        nome: DataEmissioneComunicazione
+        tipo: date
+        obbligatorio: false
+        descrizione: "Data di emissione della comunicazione (accanto al protocollo, in intestazione) — insieme a ValiditaGiorniComunicazione determina la scadenza della cedibilità attestata, NON la Decorrenza della pensione. Rinominato da DataEmissione (nome condiviso per errore con AllegatoB1Noipa)."
+      - id: validita-giorni-comunicazione
+        nome: ValiditaGiorniComunicazione
+        tipo: decimal
+        obbligatorio: false
+        descrizione: "Giorni di validità dichiarati dal documento stesso ('la presente comunicazione ha validità N giorni') — mai un valore cablato: se INPS cambia la prassi, questo campo cambia da solo. Rinominato da ValiditaGiorni (nome condiviso per errore con AllegatoB1Noipa)."
+
+  - id: allegato-b1-noipa
+    nome: "Allegato B1 NoiPA"
+    icona: doc
+    famiglia: reddito
+    riconoscimento:
+      alias_nome_file: [allegatob1noipa]
+      indizi_contenuto: "Allegato B1 RGS/NoiPA: attestazione telematica della quota cedibile per i dipendenti PUBBLICI via NoiPA, validità 60 giorni."
+    campi:
+      - {id: ragione-sociale-finanziaria, nome: RagioneSocialeFinanziaria, tipo: string, obbligatorio: true}
+      - {id: importo-finanziamento, nome: ImportoFinanziamento, tipo: decimal, obbligatorio: true, periodo: puntuale}
+      - {id: durata-mesi, nome: DurataMesi, tipo: decimal, obbligatorio: true}
+      - {id: importo-rata, nome: ImportoRata, tipo: decimal, obbligatorio: true, periodo: mensile}
+      - {id: codice-fiscale, nome: CodiceFiscale, tipo: string, obbligatorio: true, periodo: puntuale}
+      - {id: stato-giuridico, nome: StatoGiuridico, tipo: string, obbligatorio: false}
+      - {id: anzianita, nome: Anzianita, tipo: string, obbligatorio: false}
+      - {id: inquadramento, nome: Inquadramento, tipo: string, obbligatorio: false}
+      - id: cessioni-o-deleghe-in-corso
+        nome: CessioniODelegheInCorso
+        tipo: decimal
+        obbligatorio: false
+        critico: true
+        periodo: mensile
+        descrizione: "Totale delle cessioni/deleghe già in corso — NON la quota cedibile attestata dall'amministrazione (vedi QuotaCedibileAttestata)."
+      - id: quota-cedibile-attestata
+        nome: QuotaCedibileAttestata
+        tipo: decimal
+        obbligatorio: true
+        critico: true
+        periodo: mensile
+        descrizione: "Quota massima cedibile attestata dall'amministrazione — NON l'importo delle cessioni/deleghe già in corso."
+      # Punto 2: ValiditaGiorni esisteva già, ma senza
+      # una data da cui contarla non è mai stata utilizzabile per una scadenza — non un dato mancante
+      # (il PDF reale la riporta in intestazione accanto all'amministrazione, es. "01/07/2026": verifica
+      # diretta sul documento, non sullo schema), solo un campo mai dichiarato prima d'ora.
+      #
+      # Rinominati DataEmissione/ValiditaGiorni → DataEmissioneAllegatoB1/ValiditaGiorniAllegatoB1 (31
+      # agosto 2026) — TROVATO VERIFICANDO DAL VIVO, non teorico: lo stesso nome era condiviso con
+      # ComunicazioneCedibilitaInps (sotto), e su una pratica dipendente-pubblico senza nessuna
+      # ComunicazioneCedibilitaInps, il confronto "comunicazione-cedibilita-scaduta" risultava comunque
+      # `violato` usando i valori di QUESTO documento — un blocco reale che nomina il documento sbagliato
+      # (verificato con ConfrontoEngine su un fascicolo reale, 288-cabrini: entrambi i confronti
+      # `violato` sulla stessa coppia di valori). Stessa classe della lezione NettoMensile (Tappa 2) —
+      # REGOLA D'ORO: un nome logico è la stessa grandezza ovunque compaia, questi due non lo erano.
+      - id: data-emissione-allegato-b1
+        nome: DataEmissioneAllegatoB1
+        tipo: date
+        obbligatorio: false
+        descrizione: "Data di emissione dell'allegato (in intestazione) — insieme a ValiditaGiorniAllegatoB1 ('validità comunicazione N giorni', già in tabella nel documento) determina la scadenza della cedibilità attestata. Rinominato da DataEmissione (nome condiviso per errore con ComunicazioneCedibilitaInps, un documento diverso)."
+      - {id: validita-giorni-allegato-b1, nome: ValiditaGiorniAllegatoB1, tipo: decimal, obbligatorio: false}
+
+  - id: atto-cessione-benestare
+    nome: "Atto di cessione e benestare"
+    icona: doc
+    famiglia: contrattuali
+    riconoscimento:
+      alias_nome_file: [attocessionebenestare]
+      indizi_contenuto: "Atto di cessione del quinto con notifica e benestare del terzo ceduto (ATC): documento contrattuale che formalizza la cessione, spesso con firme e riferimento alle rate."
+    campi:
+      - {id: identita-cedente, nome: IdentitaCedente, tipo: string, obbligatorio: true}
+      - {id: identita-atc, nome: IdentitaAtc, tipo: string, obbligatorio: true}
+      - {id: riferimento-contratto, nome: RiferimentoContratto, tipo: string, obbligatorio: false}
+      - {id: importo-rata-ceduta, nome: ImportoRataCeduta, tipo: decimal, obbligatorio: true, periodo: mensile}
+      - {id: numero-rate, nome: NumeroRate, tipo: decimal, obbligatorio: true}
+      - {id: decorrenza, nome: Decorrenza, tipo: date, obbligatorio: false}
+      - {id: iban, nome: Iban, tipo: string, obbligatorio: false}
+      - {id: protocollo, nome: Protocollo, tipo: string, obbligatorio: false}
+      - {id: data-firma, nome: DataFirma, tipo: date, obbligatorio: false}
+
+  - id: polizza-vita-impiego
+    nome: "Polizza vita e impiego"
+    icona: shield
+    famiglia: garanzie
+    riconoscimento:
+      alias_nome_file: [polizzavitaimpiego]
+      indizi_contenuto: "Polizza assicurativa obbligatoria vita (e impiego): copertura assicurativa legata alla cessione, con compagnia, assicurato, capitale assicurato."
+    campi:
+      - {id: compagnia, nome: Compagnia, tipo: string, obbligatorio: true}
+      - {id: contraente, nome: Contraente, tipo: string, obbligatorio: false}
+      - {id: assicurato, nome: Assicurato, tipo: string, obbligatorio: true}
+      - {id: coperture, nome: Coperture, tipo: string, obbligatorio: true}
+      # Punto 3 — obbligo assicurativo art. 54:
+      # promossi a obbligatorio — determinano un obbligo di legge, un documento presente con questi
+      # due campi non letti non deve produrre zero segnale come oggi. `obbligatorio: true` basta a
+      # questo: un campo obbligatorio mancante è già una voce nella checklist di completezza
+      # (DefinizioneCompletenessChecker), prima ancora di qualunque confronto.
+      #
+      # `critico: true` è stato proposto e poi SCARTATO dopo verifica diretta (non ipotesi) — richiesta
+      # esplicita: "cosa ti compra critico:true su questi due campi, che vivono su un solo documento?".
+      # Letto CampiCriticiSenzaCorroborazione (ConsolidamentoPratica.cs): un campo critico finisce in
+      # quella lista quando ha ESATTAMENTE 1 valore nella pratica — cioè quando è dichiarato su un solo
+      # documento, sempre e comunque, indipendentemente da qualunque disaccordo. CapitaleAssicurato e
+      # DurataCoperturaMesi vivono SOLO su PolizzaVitaImpiego (nessun altro documento del catalogo li
+      # dichiara) — quindi con critico:true finirebbero in quella lista su OGNI fascicolo con una
+      # polizza, sempre, per costruzione. Letto anche il consumo (LiveTranslatorGenerico.cs:648-649):
+      # ogni campo fonte-unica diventa una riga fissa "Campo senza corroborazione: <nome>" in
+      # Informazioni — due righe costanti, senza informazione, su ogni singola pratica. Esattamente la
+      # classe di rumore appena rimossa dalle date (Punto 2) — non va reintrodotta qui. Punto 0 (il
+      # meccanismo per cui critico:true avrebbe reale valore — disaccordo cross-documento su un campo
+      # critico) non può MAI scattare su questi due campi per lo stesso motivo: un solo documento li
+      # dichiara, non c'è un secondo valore con cui essere in disaccordo. `critico: true` qui comprava
+      # zero segnale utile e un rumore costante — lasciati solo obbligatori.
+      #
+      # DurataMesi (nome originale) non era nemmeno unico nel catalogo — lo stesso nome compariva anche
+      # su Secci/ContrattoPianoAmmortamento/AllegatoB1Noipa per un concetto DIVERSO (la durata del
+      # finanziamento, non della copertura assicurativa) — rinominato in DurataCoperturaMesi PRIMA di
+      # questa decisione, per la stessa ragione che varrebbe comunque se si tornasse su critico in
+      # futuro: mai promuovere un nome condiviso senza aver verificato prima che indichi la stessa
+      # grandezza ovunque compaia (REGOLA D'ORO di questo file, vedi nota su NettoMensile sopra).
+      # Punto 1, passo B: gravita:bloccante esplicito —
+      # sono i due campi che portano l'obbligo di legge art. 54 DPR 180/1950 (sopra), la stessa ragione
+      # per cui sono obbligatorio:true. Prima di CampiObbligatoriMancanti/InstradamentoEsito questo
+      # avrebbe scelto il default (attenzione) in silenzio: qui la scelta è esplicita, non un'omissione.
+      - id: capitale-assicurato
+        nome: CapitaleAssicurato
+        tipo: decimal
+        obbligatorio: true
+        periodo: puntuale
+        gravita: bloccante
+        descrizione: "Capitale che la polizza vita obbligatoria (art. 54 DPR 180/1950) copre in caso di decesso del cedente — deve capire l'importo finanziato, non il premio pagato."
+      - id: durata-copertura-mesi
+        nome: DurataCoperturaMesi
+        tipo: decimal
+        obbligatorio: true
+        gravita: bloccante
+        descrizione: "Durata della copertura assicurativa in mesi — deve coprire l'intera durata del piano di ammortamento. NON la durata del finanziamento stesso (vedi DurataMesi su Secci/ContrattoPianoAmmortamento/AllegatoB1Noipa): stesso nome di prima, rinominato apposta per non confondere i due concetti."
+      # Punto 3 — obbligo assicurativo art. 54, sfumatura di platea (ORDINE-LAVORO-PRODOTTO-CQS.md,
+      # 31 agosto 2026): due booleani, non un vocabolario su prosa (`Coperture` sopra resta invariato,
+      # zero regressione — questi due sono additivi). Rischio impiego presuppone un rapporto di lavoro:
+      # obbligatorio per un dipendente, non ha senso per un pensionato — la platea decide quale copertura
+      # la norma richiede (Dominio, art. 54); quali coperture una specifica compagnia accetta resta
+      # Policy, non affrontato qui. `obbligatorio: true` (un documento presente con questi campi non
+      # letti non deve produrre zero segnale) ma NON `critico: true` — stessa verifica fatta sopra per
+      # CapitaleAssicurato/DurataCoperturaMesi: vivono su un solo documento, `critico` comprerebbe solo
+      # rumore costante "fonte unica" (vedi nota sopra), mai segnale reale.
+      - id: copertura-vita
+        nome: CoperturaVita
+        tipo: bool
+        obbligatorio: true
+        descrizione: "Vero se la polizza copre il rischio di premorienza (decesso) del cedente — la copertura richiesta dall'art. 54 DPR 180/1950 per ogni platea, spesso indicata come 'Premorienza' nel documento."
+      - id: copertura-impiego
+        nome: CoperturaImpiego
+        tipo: bool
+        obbligatorio: true
+        descrizione: "Vero se la polizza copre anche il rischio di perdita d'impiego (licenziamento/cessazione del rapporto di lavoro) — richiesta solo per chi ha un rapporto di lavoro (dipendente privato/pubblico), non per un pensionato, spesso indicata come 'Rischio impiego' nel documento."
+      - {id: premio, nome: Premio, tipo: decimal, obbligatorio: false}
+      - {id: ripartizione-premio, nome: RipartizionePremio, tipo: string, obbligatorio: false}
+      - {id: beneficiario, nome: Beneficiario, tipo: string, obbligatorio: false}
+
+  # Unione cqs.yaml (Intestatario, CodiceFiscale, Iban, Saldo, AccreditoRicorrente, AddebitiAltreRate)
+  # ∪ prestito-personale.yaml (NettoMensile, SaldoDisponibile — Iban già in comune). NettoMensile qui è
+  # l'accredito mensile REALE ricevuto (non il reddito dichiarato) — nome scelto apposta da
+  # prestito-personale.yaml per il join per nome esatto con busta-paga/cedolino-pensione: non
+  # rinominare, romperebbe 'reddito-coerente'.
+  - id: estratto-conto
+    nome: "Estratto conto"
+    icona: doc
+    famiglia: bancari
+    riconoscimento:
+      alias_nome_file: [estrattoconto]
+      indizi_contenuto: "Estratto conto bancario: intestatario, IBAN, saldo/saldo disponibile, movimenti/accrediti mensili — usato per verificare l'accredito di stipendio/pensione."
+    campi:
+      - {id: intestatario, nome: Intestatario, tipo: string, obbligatorio: true}
+      - {id: codice-fiscale, nome: CodiceFiscale, tipo: string, obbligatorio: false, periodo: puntuale}
+      - {id: iban, nome: Iban, tipo: string, obbligatorio: true}
+      - {id: saldo, nome: Saldo, tipo: decimal, obbligatorio: false, periodo: puntuale}
+      # Blocco B: promosso a obbligatorio — è l'unica
+      # fonte di reddito netto mensile per la platea statale (concetto canonico
+      # netto-mensile-lordo-cessioni, sopra in questo file) da quando il calcolo di dominio si rifiuta
+      # esplicitamente di procedere senza invece di assumerlo zero in
+      # silenzio. Non bloccante: per privato/pensionato esistono fonti ridondanti
+      # (NettoMensileCertificato/NettoMensile), un'estrazione mancata qui non è fatale per loro come lo
+      # è per lo statale.
+      - id: accredito-ricorrente
+        nome: AccreditoRicorrente
+        tipo: decimal
+        obbligatorio: true
+        periodo: mensile
+        descrizione: "Accredito ricorrente sul conto — stipendio o pensione netti, SEMPRE al lordo di qualunque cessione/delega già in corso (che esce come voce di addebito separata, vedi AddebitiAltreRate — mai una trattenuta alla fonte sull'accredito stesso)."
+      - {id: addebiti-altre-rate, nome: AddebitiAltreRate, tipo: decimal, obbligatorio: false, periodo: mensile}
+      - id: netto-mensile
+        nome: NettoMensile
+        tipo: decimal
+        obbligatorio: true
+        critico: true
+        periodo: mensile
+        descrizione: "Accredito mensile realmente ricevuto sul conto (stipendio/pensione) — confrontato col reddito dichiarato."
+      - {id: saldo-disponibile, nome: SaldoDisponibile, tipo: decimal, obbligatorio: false, periodo: puntuale}
+
+  - id: secci
+    nome: "SECCI"
+    icona: doc
+    famiglia: contrattuali
+    riconoscimento:
+      alias_nome_file: [secci]
+      indizi_contenuto: "SECCI, modello europeo di informativa PRECONTRATTUALE standardizzata sul credito ai consumatori: intestato esplicitamente \"SECCI\", mostra TAN/TAEG prima della firma."
+    campi: &campi-finanziamento
+      - {id: finanziatore, nome: Finanziatore, tipo: string, obbligatorio: true}
+      - {id: intermediario, nome: Intermediario, tipo: string, obbligatorio: false}
+      - {id: numero-iscrizione-oam, nome: NumeroIscrizioneOam, tipo: string, obbligatorio: false}
+      - id: importo-totale-credito
+        nome: ImportoTotaleCredito
+        tipo: decimal
+        obbligatorio: true
+        periodo: puntuale
+        descrizione: "Capitale erogato/finanziato — NON l'importo totale da restituire (vedi ImportoTotaleDovuto)."
+      - id: importo-totale-dovuto
+        nome: ImportoTotaleDovuto
+        tipo: decimal
+        obbligatorio: false
+        periodo: puntuale
+        descrizione: "Importo TOTALE da restituire (capitale + interessi + spese) — superiore al credito erogato."
+      - {id: tan, nome: Tan, tipo: decimal, obbligatorio: true}
+      - {id: taeg-isc, nome: TaegIsc, tipo: decimal, obbligatorio: true}
+      - {id: numero-rate, nome: NumeroRate, tipo: decimal, obbligatorio: true}
+      - {id: importo-rata, nome: ImportoRata, tipo: decimal, obbligatorio: true, periodo: mensile}
+      - {id: durata-mesi, nome: DurataMesi, tipo: decimal, obbligatorio: true}
+      - {id: decorrenza, nome: Decorrenza, tipo: date, obbligatorio: false}
+      - {id: scadenza, nome: Scadenza, tipo: date, obbligatorio: false}
+      - {id: spese, nome: Spese, tipo: decimal, obbligatorio: false}
+      - {id: condizioni-estinzione-anticipata, nome: CondizioniEstinzioneAnticipata, tipo: string, obbligatorio: false}
+      - {id: iban-erogazione, nome: IbanErogazione, tipo: string, obbligatorio: false}
+
+  - id: contratto-piano-ammortamento
+    nome: "Contratto e piano di ammortamento"
+    icona: doc
+    famiglia: contrattuali
+    riconoscimento:
+      alias_nome_file: [contrattopianoammortamento]
+      indizi_contenuto: "Contratto di finanziamento GIÀ FIRMATO con piano di ammortamento (tabella delle rate): il contratto vero e proprio, non l'informativa precontrattuale SECCI."
+    campi: *campi-finanziamento
+
+  - id: visura-sic-crif
+    nome: "Visura SIC/CRIF"
+    icona: doc
+    famiglia: specifici
+    riconoscimento:
+      alias_nome_file: [visurasiccrif]
+      indizi_contenuto: "Visura presso i Sistemi di Informazioni Creditizie (SIC/CRIF): report sui rapporti di credito esistenti, tipicamente intestato \"CRIF\" o \"Centrale Rischi\"."
+    campi: &campi-estinzione
+      - {id: elenco-rapporti, nome: ElencoRapporti, tipo: string, obbligatorio: false}
+      - id: debito-residuo
+        nome: DebitoResiduo
+        tipo: decimal
+        obbligatorio: true
+        periodo: puntuale
+        descrizione: "Debito residuo attuale — NON l'importo totale per l'estinzione anticipata (vedi ImportoTotaleEstinzione)."
+      - {id: quote-non-maturate-rimborsabili, nome: QuoteNonMaturateRimborsabili, tipo: decimal, obbligatorio: false, periodo: puntuale}
+      - id: importo-totale-estinzione
+        nome: ImportoTotaleEstinzione
+        tipo: decimal
+        obbligatorio: true
+        periodo: puntuale
+        descrizione: "Importo TOTALE per l'estinzione anticipata (debito residuo + eventuali oneri) — NON il solo debito residuo."
+      - {id: validita-giorni, nome: ValiditaGiorni, tipo: decimal, obbligatorio: false}
+      - {id: iban-finanziatore-uscente, nome: IbanFinanziatoreUscente, tipo: string, obbligatorio: false}
+
+  - id: conteggio-estintivo
+    nome: "Conteggio estintivo"
+    icona: doc
+    famiglia: specifici
+    riconoscimento:
+      alias_nome_file: [conteggioestintivo]
+      indizi_contenuto: "Conteggio estintivo: quantifica il debito residuo di un finanziamento precedente da estinguere per un rinnovo/consolidamento — un conteggio con un importo di estinzione, non una visura."
+    campi: *campi-estinzione
+
+  - id: richiesta-prestito
+    nome: "Modulo di richiesta prestito"
+    icona: doc
+    famiglia: contrattuali
+    riconoscimento:
+      alias_nome_file: [richiestaprestito, modulorichiesta]
+      indizi_contenuto: "Modulo di richiesta del prestito personale: importo richiesto, durata, finalità."
+    campi:
+      - {id: importo-richiesto, nome: ImportoRichiesto, tipo: decimal, obbligatorio: true, periodo: puntuale}
+      - {id: durata-mesi-richiesta, nome: DurataMesiRichiesta, tipo: int, obbligatorio: true}
+      - {id: finalita, nome: Finalita, tipo: string, obbligatorio: false}
+
+  # --- Fase D (istruttoria-libreria-prodotti-spec.md §4.1): documenti nuovi emersi componendo i 10
+  # prodotti della libreria — proposti da 10 agenti di ricerca indipendenti (uno per prodotto, con
+  # ricerca web reale su fonti pubbliche italiane), poi consolidati qui a mano per rispettare la regola
+  # d'oro del catalogo (stesso nome campo = stesso tipo ovunque, V24). Dove due prodotti avevano
+  # proposto lo stesso documento con nomi-campo leggermente diversi per lo stesso concetto (es.
+  # "venditore" vs "concessionario"), qui è stato scelto UN nome canonico — mai due campi diversi per la
+  # stessa grandezza. I campi qui sono un sottoinsieme ragionato delle proposte di ricerca (che erano
+  # spesso più dettagliate) — sufficienti a dimostrare checklist/confronti/attendibilità per ogni
+  # prodotto, non un'esaustione di ogni campo possibile.
+
+  - id: preventivo-veicolo
+    nome: "Preventivo/ordine veicolo"
+    icona: doc
+    famiglia: veicolo
+    riconoscimento:
+      alias_nome_file: [preventivoveicolo, ordineauto, proformaveicolo, preventivoauto, preventivomoto]
+      indizi_contenuto: "Preventivo/ordine/proforma di un veicolo (auto o moto) emesso dal venditore/concessionario prima dell'erogazione: dati del veicolo, prezzo, dati del venditore."
+    campi:
+      - {id: ragione-sociale-venditore, nome: RagioneSocialeVenditore, tipo: string, obbligatorio: true, critico: true}
+      - {id: partita-iva-venditore, nome: PartitaIvaVenditore, tipo: string, obbligatorio: true}
+      - {id: marca-veicolo, nome: MarcaVeicolo, tipo: string, obbligatorio: true}
+      - {id: modello-veicolo, nome: ModelloVeicolo, tipo: string, obbligatorio: true}
+      - {id: targa, nome: Targa, tipo: string, obbligatorio: false, critico: true, periodo: puntuale}
+      - {id: numero-telaio, nome: NumeroTelaio, tipo: string, obbligatorio: false, critico: true, periodo: puntuale}
+      - id: prezzo-vendita
+        nome: PrezzoVendita
+        tipo: decimal
+        obbligatorio: true
+        critico: true
+        periodo: puntuale
+        descrizione: "Prezzo finale concordato del veicolo — base sia per un acquisto diretto (prestito finalizzato) sia per il calcolo del canone (leasing)."
+      - {id: acconto, nome: Acconto, tipo: decimal, obbligatorio: false, periodo: puntuale}
+      - {id: importo-da-finanziare, nome: ImportoDaFinanziare, tipo: decimal, obbligatorio: true, critico: true, periodo: puntuale}
+      - {id: data-preventivo, nome: DataPreventivo, tipo: date, obbligatorio: true}
+
+  - id: libretto-circolazione
+    nome: "Libretto di circolazione / Documento Unico"
+    icona: doc
+    famiglia: veicolo
+    riconoscimento:
+      alias_nome_file: [librettocircolazione, cartadicircolazione, documentounicocircolazioneproprieta]
+      indizi_contenuto: "Documento amministrativo del veicolo (Motorizzazione/PRA): targa, telaio, intestatario, dati tecnici, data di prima immatricolazione."
+    campi:
+      - {id: targa, nome: Targa, tipo: string, obbligatorio: true, critico: true, periodo: puntuale}
+      - {id: numero-telaio, nome: NumeroTelaio, tipo: string, obbligatorio: true, critico: true, periodo: puntuale}
+      - {id: marca, nome: Marca, tipo: string, obbligatorio: true}
+      - {id: modello, nome: Modello, tipo: string, obbligatorio: true}
+      - {id: intestatario-proprietario, nome: IntestatarioProprietario, tipo: string, obbligatorio: true, critico: true}
+      - {id: data-prima-immatricolazione, nome: DataPrimaImmatricolazione, tipo: date, obbligatorio: true}
+
+  - id: visura-camerale
+    nome: "Visura camerale"
+    icona: doc
+    famiglia: aziendali
+    riconoscimento:
+      alias_nome_file: [visuracamerale, visuracciaa, cameradicommercio, registroimprese]
+      indizi_contenuto: "Visura camerale (Registro Imprese/CCIAA): ragione sociale, partita IVA, forma giuridica, sede legale, stato attività, legale rappresentante."
+    campi:
+      - {id: ragione-sociale, nome: RagioneSociale, tipo: string, obbligatorio: true, critico: true}
+      - {id: partita-iva, nome: PartitaIva, tipo: string, obbligatorio: true, critico: true, periodo: puntuale}
+      - {id: forma-giuridica, nome: FormaGiuridica, tipo: string, obbligatorio: true}
+      - id: stato-attivita
+        nome: StatoAttivita
+        tipo: string
+        obbligatorio: true
+        critico: true
+        descrizione: "Deve risultare 'attiva' — non in liquidazione né in procedura concorsuale."
+      - {id: legale-rappresentante, nome: LegaleRappresentante, tipo: string, obbligatorio: true, critico: true}
+      - {id: codice-fiscale-legale-rappresentante, nome: CodiceFiscaleLegaleRappresentante, tipo: string, obbligatorio: false}
+
+  - id: preventivo-bene-servizio
+    nome: "Preventivo/ordine bene o servizio"
+    icona: doc
+    famiglia: contrattuali
+    riconoscimento:
+      alias_nome_file: [preventivo, ordineacquisto, fatturaproforma, preventivobene, preventivoservizio]
+      indizi_contenuto: "Preventivo/ordine/fattura proforma emesso dal venditore/fornitore per un bene di consumo o un servizio, allegato alla pratica di finanziamento finalizzato."
+    campi:
+      - {id: ragione-sociale-venditore, nome: RagioneSocialeVenditore, tipo: string, obbligatorio: true, critico: true}
+      - {id: partita-iva-venditore, nome: PartitaIvaVenditore, tipo: string, obbligatorio: true}
+      - {id: descrizione-bene-servizio, nome: DescrizioneBeneServizio, tipo: string, obbligatorio: true, critico: true}
+      - {id: importo-bene-servizio, nome: ImportoBeneServizio, tipo: decimal, obbligatorio: true, critico: true, periodo: puntuale}
+      - {id: acconto-versato, nome: AccontoVersato, tipo: decimal, obbligatorio: false, periodo: puntuale}
+      - {id: data-preventivo, nome: DataPreventivo, tipo: date, obbligatorio: true}
+
+  - id: atto-delega-benestare
+    nome: "Atto di delega di pagamento e accettazione del datore"
+    icona: doc
+    famiglia: contrattuali
+    riconoscimento:
+      alias_nome_file: [attodelega, delegazionepagamento, accettazionedatorelavoro, benestaredelega]
+      indizi_contenuto: "Atto trilaterale (dipendente-finanziatore-datore) che formalizza la delegazione di pagamento (art. 1268-1269 c.c.): accettazione esplicita del datore di lavoro a trattenere la seconda rata."
+    campi:
+      - {id: identita-delegante, nome: IdentitaDelegante, tipo: string, obbligatorio: true, critico: true}
+      - {id: ragione-sociale-delegato, nome: RagioneSocialeDelegato, tipo: string, obbligatorio: true, critico: true}
+      - id: importo-rata-delegata
+        nome: ImportoRataDelegata
+        tipo: decimal
+        obbligatorio: true
+        critico: true
+        periodo: mensile
+        descrizione: "Rata della sola delega (secondo quinto) — NON il totale con la cessione già in corso."
+      - {id: numero-rate, nome: NumeroRate, tipo: decimal, obbligatorio: true}
+      - {id: decorrenza, nome: Decorrenza, tipo: date, obbligatorio: true}
+      - {id: cessione-quinto-gia-in-corso, nome: CessioneQuintoGiaInCorso, tipo: bool, obbligatorio: true, critico: true}
+      - {id: quota-cedibile-residua-attestata, nome: QuotaCedibileResiduaAttestata, tipo: decimal, obbligatorio: true, critico: true, periodo: puntuale}
+      - {id: accettazione-espressa-datore-lavoro, nome: AccettazioneEspressaDatoreLavoro, tipo: bool, obbligatorio: true, critico: true}
+      - {id: iban, nome: Iban, tipo: string, obbligatorio: true}
+      - {id: data-firma, nome: DataFirma, tipo: date, obbligatorio: true}
+
+  - id: disposizione-pagamento-creditori
+    nome: "Disposizione di pagamento diretto ai creditori uscenti"
+    icona: doc
+    famiglia: contrattuali
+    riconoscimento:
+      alias_nome_file: [disposizionepagamento, mandatopagamentodiretto, letteraincaricopagamento]
+      indizi_contenuto: "Mandato/disposizione con cui il nuovo finanziatore è autorizzato a pagare direttamente i creditori uscenti nel consolidamento debiti — beneficiario, IBAN, importo, irrevocabilità."
+    campi:
+      - {id: beneficiario, nome: Beneficiario, tipo: string, obbligatorio: true, critico: true}
+      - {id: iban-beneficiario, nome: IbanBeneficiario, tipo: string, obbligatorio: true, critico: true}
+      - {id: importo-disposizione, nome: ImportoDisposizione, tipo: decimal, obbligatorio: true, critico: true, periodo: puntuale}
+      - {id: riferimento-contratto-estinto, nome: RiferimentoContrattoEstinto, tipo: string, obbligatorio: false}
+      - {id: irrevocabile, nome: Irrevocabile, tipo: bool, obbligatorio: true, critico: true}
+      - {id: data-disposizione, nome: DataDisposizione, tipo: date, obbligatorio: true}
+
+  - id: dichiarazione-redditi-pf
+    nome: "Dichiarazione dei redditi (persona fisica)"
+    icona: doc
+    famiglia: reddito
+    riconoscimento:
+      alias_nome_file: [modelloredditipf, unicopf, dichiarazioneredditi, 730]
+      indizi_contenuto: "Modello Redditi Persona Fisica (o 730): reddito complessivo annuo dichiarato — usato per lavoratori autonomi/partita IVA, che non hanno busta paga né CU da lavoro dipendente."
+    campi:
+      - {id: codice-fiscale, nome: CodiceFiscale, tipo: string, obbligatorio: true, periodo: puntuale}
+      - {id: anno-imposta, nome: AnnoImposta, tipo: int, obbligatorio: true}
+      - {id: reddito-complessivo, nome: RedditoComplessivo, tipo: decimal, obbligatorio: true, critico: true, periodo: annuo}
+      - {id: imposta-netta-dovuta, nome: ImpostaNettaDovuta, tipo: decimal, obbligatorio: false, periodo: annuo}
+
+  - id: richiesta-attivazione-carta-revolving
+    nome: "Richiesta di attivazione fido revolving"
+    icona: doc
+    famiglia: contrattuali
+    riconoscimento:
+      alias_nome_file: [richiestaattivazione, moduloriciestacarta, consensoattivazionerevolving]
+      indizi_contenuto: "Richiesta esplicita e firmata di attivazione del fido revolving — requisito indicato dagli Orientamenti di Vigilanza Banca d'Italia 2023 contro l'attivazione automatica non richiesta."
+    campi:
+      - {id: codice-fiscale, nome: CodiceFiscale, tipo: string, obbligatorio: true, periodo: puntuale}
+      - {id: data-richiesta, nome: DataRichiesta, tipo: date, obbligatorio: true}
+      - {id: importo-fido-richiesto, nome: ImportoFidoRichiesto, tipo: decimal, obbligatorio: true, critico: true, periodo: puntuale}
+      - {id: modalita-rimborso, nome: ModalitaRimborso, tipo: string, obbligatorio: false, descrizione: "'rata fissa' oppure 'quota minima percentuale'."}
+      - id: dichiarazione-presa-visione-secci
+        nome: DichiarazionePresaVisioneSecci
+        tipo: bool
+        obbligatorio: true
+        critico: true
+        descrizione: "Attesta la consegna/lettura del SECCI prima della sottoscrizione."
+
+  - id: attestazione-tfs-tfr
+    nome: "Attestazione TFS/TFR maturato"
+    icona: doc
+    famiglia: reddito
+    riconoscimento:
+      alias_nome_file: [attestazionetfs, attestazionetfr, pianoliquidazionetfs, comunicazionetfrmaturato]
+      indizi_contenuto: "Attestazione ufficiale (INPS per il TFS pubblico, datore di lavoro per il TFR privato) dell'importo maturato e della data di erogazione prevista."
+    campi:
+      - {id: tipo-trattamento, nome: TipoTrattamento, tipo: string, obbligatorio: true, critico: true, descrizione: "Valori attesi: 'TFS' o 'TFR'."}
+      - {id: ente-o-datore-certificante, nome: EnteODatoreCertificante, tipo: string, obbligatorio: true, critico: true}
+      - {id: codice-fiscale, nome: CodiceFiscale, tipo: string, obbligatorio: true, periodo: puntuale}
+      - {id: importo-maturato-lordo, nome: ImportoMaturatoLordo, tipo: decimal, obbligatorio: true, critico: true, periodo: puntuale}
+      - {id: data-rilascio-attestazione, nome: DataRilascioAttestazione, tipo: date, obbligatorio: true}
+      - {id: data-prevista-erogazione, nome: DataPrevistaErogazione, tipo: date, obbligatorio: false}
+
+  - id: bilancio-dichiarazione-redditi-impresa
+    nome: "Bilancio o dichiarazione dei redditi d'impresa"
+    icona: doc
+    famiglia: aziendali
+    riconoscimento:
+      alias_nome_file: [bilancio, notaintegrativa, modelloredditisc, modelloredditisp, dichiarazioneredditiimpresa]
+      indizi_contenuto: "Bilancio d'esercizio o dichiarazione dei redditi d'impresa: fatturato, utile/perdita d'esercizio dell'ultimo anno."
+    campi:
+      - {id: ragione-sociale, nome: RagioneSociale, tipo: string, obbligatorio: true, critico: true}
+      - {id: partita-iva, nome: PartitaIva, tipo: string, obbligatorio: true, critico: true, periodo: puntuale}
+      - {id: esercizio-riferimento, nome: EsercizioRiferimento, tipo: int, obbligatorio: true}
+      - {id: fatturato-ricavi-vendite, nome: FatturatoRicaviVendite, tipo: decimal, obbligatorio: true, critico: true, periodo: annuo}
+      - {id: utile-perdita-esercizio, nome: UtilePerditaEsercizio, tipo: decimal, obbligatorio: false, periodo: annuo}
+
+  - id: estratto-conto-aziendale
+    nome: "Estratto conto aziendale"
+    icona: doc
+    famiglia: bancari
+    riconoscimento:
+      alias_nome_file: [estrattocontoaziendale, estrattocontobusiness, ecimpresa]
+      indizi_contenuto: "Estratto conto corrente business: ragione sociale intestataria, IBAN, saldo, eventuale fido accordato."
+    campi:
+      - {id: ragione-sociale-intestataria, nome: RagioneSocialeIntestataria, tipo: string, obbligatorio: true, critico: true}
+      - {id: iban, nome: Iban, tipo: string, obbligatorio: true, critico: true}
+      - {id: saldo-contabile, nome: SaldoContabile, tipo: decimal, obbligatorio: false, periodo: puntuale}
+      - {id: saldo-disponibile, nome: SaldoDisponibile, tipo: decimal, obbligatorio: false, periodo: puntuale}
+      - {id: fido-accordato, nome: FidoAccordato, tipo: decimal, obbligatorio: false, periodo: puntuale}
+
+  - id: documento-sintesi-leasing
+    nome: "Documento di sintesi leasing"
+    icona: doc
+    famiglia: contrattuali
+    riconoscimento:
+      alias_nome_file: [documentodisintesi, foglioinformativoleasing, propostacontrattualeleasing]
+      indizi_contenuto: "Documento di sintesi/foglio informativo del leasing (trasparenza bancaria art. 117 TUB, non il SECCI): canone, maxicanone, valore di riscatto."
+    campi:
+      - {id: locatore, nome: Locatore, tipo: string, obbligatorio: true, critico: true}
+      - {id: locatario, nome: Locatario, tipo: string, obbligatorio: true, critico: true}
+      - {id: descrizione-bene-locato, nome: DescrizioneBeneLocato, tipo: string, obbligatorio: true}
+      - {id: maxicanone, nome: Maxicanone, tipo: decimal, obbligatorio: false, periodo: puntuale}
+      - {id: importo-canone-periodico, nome: ImportoCanonePeriodico, tipo: decimal, obbligatorio: true, critico: true, periodo: mensile}
+      - {id: valore-opzione-riscatto, nome: ValoreOpzioneRiscatto, tipo: decimal, obbligatorio: false, periodo: puntuale}
+      - {id: numero-rate, nome: NumeroRate, tipo: decimal, obbligatorio: true}
+      - {id: durata-mesi, nome: DurataMesi, tipo: decimal, obbligatorio: true}
+      - {id: iban, nome: Iban, tipo: string, obbligatorio: true}
+
+  - id: dichiarazione-titolare-effettivo
+    nome: "Dichiarazione titolare effettivo"
+    icona: doc
+    famiglia: compliance
+    riconoscimento:
+      alias_nome_file: [autocertificazionetitolareeffettivo, dichiarazioneantiriciclaggio, moduloamlimpresa]
+      indizi_contenuto: "Autocertificazione del titolare effettivo ex D.Lgs. 231/2007: identità, percentuale di partecipazione, eventuale status PEP."
+    campi:
+      - {id: nome-cognome-titolare-effettivo, nome: NomeCognomeTitolareEffettivo, tipo: string, obbligatorio: true, critico: true}
+      - {id: codice-fiscale-titolare-effettivo, nome: CodiceFiscaleTitolareEffettivo, tipo: string, obbligatorio: true, critico: true, periodo: puntuale}
+      - {id: percentuale-partecipazione, nome: PercentualePartecipazione, tipo: decimal, obbligatorio: false, periodo: puntuale}
+      - {id: dichiarazione-pep, nome: DichiarazionePep, tipo: bool, obbligatorio: true, critico: true}
+      - {id: data-dichiarazione, nome: DataDichiarazione, tipo: date, obbligatorio: true}
+
+  - id: fideiussione-garanzia-personale
+    nome: "Fideiussione / garanzia personale"
+    icona: doc
+    famiglia: garanzie
+    riconoscimento:
+      alias_nome_file: [fideiussione, garanziapersonale, letteradipatronage, attodigaranzia]
+      indizi_contenuto: "Fideiussione/garanzia personale a supporto della pratica: nominativo del garante, importo massimo garantito."
+    campi:
+      - {id: nome-cognome-garante, nome: NomeCognomeGarante, tipo: string, obbligatorio: true, critico: true}
+      - {id: codice-fiscale-garante, nome: CodiceFiscaleGarante, tipo: string, obbligatorio: true, critico: true, periodo: puntuale}
+      - {id: importo-massimo-garantito, nome: ImportoMassimoGarantito, tipo: decimal, obbligatorio: true, critico: true, periodo: puntuale}
+      - {id: data-sottoscrizione, nome: DataSottoscrizione, tipo: date, obbligatorio: true}
+
+  - id: piano-impresa
+    nome: "Piano d'impresa / business plan"
+    icona: doc
+    famiglia: progettuale
+    riconoscimento:
+      alias_nome_file: [businessplan, pianodiimpresa, progettoimprenditoriale]
+      indizi_contenuto: "Piano d'impresa/business plan: descrizione dell'attività, fabbisogno finanziario, apporto di mezzi propri."
+    campi:
+      - {id: descrizione-attivita, nome: DescrizioneAttivita, tipo: string, obbligatorio: true, critico: true}
+      - {id: fabbisogno-finanziario, nome: FabbisognoFinanziario, tipo: decimal, obbligatorio: true, critico: true, periodo: puntuale}
+      - {id: apporto-mezzi-propri, nome: ApportoMezziPropri, tipo: decimal, obbligatorio: false, periodo: puntuale}
+
+  - id: attestazione-isee
+    nome: "Attestazione ISEE"
+    icona: doc
+    famiglia: reddito
+    riconoscimento:
+      alias_nome_file: [isee, dsu, attestazioneisee, dichiarazionesostitutivaunica]
+      indizi_contenuto: "Attestazione ISEE (Indicatore della Situazione Economica Equivalente): valore ISEE, componenti del nucleo familiare, anno di riferimento."
+    campi:
+      - {id: codice-fiscale, nome: CodiceFiscale, tipo: string, obbligatorio: true, periodo: puntuale}
+      - {id: valore-isee, nome: ValoreIsee, tipo: decimal, obbligatorio: true, critico: true, periodo: annuo}
+      - {id: numero-componenti-nucleo, nome: NumeroComponentiNucleo, tipo: int, obbligatorio: false}
+      - {id: anno-riferimento, nome: AnnoRiferimento, tipo: int, obbligatorio: true}
+
+  - id: scheda-tutoraggio-microcredito
+    nome: "Scheda di tutoraggio e servizi ausiliari"
+    icona: doc
+    famiglia: progettuale
+    riconoscimento:
+      alias_nome_file: [schedatutoraggio, attestazionetutor, pianomonitoraggiomicrocredito]
+      indizi_contenuto: "Scheda dei servizi ausiliari di tutoraggio obbligatori nel microcredito (DM 176/2014): tutor incaricato, ente erogatore, data di avvio."
+    campi:
+      - {id: nominativo-tutor, nome: NominativoTutor, tipo: string, obbligatorio: true, critico: true}
+      - {id: ente-erogatore-servizio, nome: EnteErogatoreServizio, tipo: string, obbligatorio: false}
+      - {id: data-avvio-tutoraggio, nome: DataAvvioTutoraggio, tipo: date, obbligatorio: true}
+
+  - id: atto-provenienza-immobile
+    nome: "Atto di provenienza / rogito"
+    icona: doc
+    famiglia: immobiliari
+    riconoscimento:
+      alias_nome_file: [rogito, attonotarile, attocompravendita, attodiprovenienza]
+      indizi_contenuto: "Atto notarile di provenienza dell'immobile (compravendita, successione o donazione): notaio, data, parti, dati catastali, prezzo dichiarato."
+    campi:
+      - {id: notaio-rogante, nome: NotaioRogante, tipo: string, obbligatorio: true, critico: true}
+      - {id: data-atto, nome: DataAtto, tipo: date, obbligatorio: true}
+      - {id: acquirente, nome: Acquirente, tipo: string, obbligatorio: true, critico: true}
+      - {id: indirizzo-immobile, nome: IndirizzoImmobile, tipo: string, obbligatorio: true, critico: true}
+      - {id: foglio, nome: Foglio, tipo: string, obbligatorio: true, critico: true}
+      - {id: particella, nome: Particella, tipo: string, obbligatorio: true, critico: true}
+      - {id: prezzo-dichiarato, nome: PrezzoDichiarato, tipo: decimal, obbligatorio: true, critico: true, periodo: puntuale}
+
+  - id: visura-catastale
+    nome: "Visura catastale"
+    icona: doc
+    famiglia: immobiliari
+    riconoscimento:
+      alias_nome_file: [visuracatastale, catasto, visuraimmobile]
+      indizi_contenuto: "Visura catastale (Agenzia delle Entrate): foglio, particella, categoria catastale, intestatari."
+    campi:
+      - {id: foglio, nome: Foglio, tipo: string, obbligatorio: true, critico: true}
+      - {id: particella, nome: Particella, tipo: string, obbligatorio: true, critico: true}
+      - {id: categoria-catastale, nome: CategoriaCatastale, tipo: string, obbligatorio: false}
+      - {id: rendita-catastale, nome: RenditaCatastale, tipo: decimal, obbligatorio: false, periodo: puntuale}
+      - {id: intestatari, nome: Intestatari, tipo: string, obbligatorio: true, critico: true}
+
+  - id: perizia-immobiliare
+    nome: "Perizia immobiliare"
+    icona: doc
+    famiglia: specifici
+    riconoscimento:
+      alias_nome_file: [perizia, periziaimmobile, valutazioneimmobiliare]
+      indizi_contenuto: "Perizia di valutazione dell'immobile: valore di mercato, valore cauzionale, dati del perito."
+    campi:
+      - {id: perito-incaricato, nome: PeritoIncaricato, tipo: string, obbligatorio: true}
+      - {id: indirizzo-immobile, nome: IndirizzoImmobile, tipo: string, obbligatorio: true, critico: true}
+      - id: valore-mercato
+        nome: ValoreMercato
+        tipo: decimal
+        obbligatorio: true
+        critico: true
+        periodo: puntuale
+        descrizione: "Valore di mercato stimato — NON il valore cauzionale (vedi ValoreCauzionale), tipicamente più basso."
+      - id: valore-cauzionale
+        nome: ValoreCauzionale
+        tipo: decimal
+        obbligatorio: true
+        critico: true
+        periodo: puntuale
+        descrizione: "Valore prudenziale ai fini della garanzia — NON il valore di mercato (vedi ValoreMercato)."
+      - {id: data-perizia, nome: DataPerizia, tipo: date, obbligatorio: true}
+
+  - id: attestato-prestazione-energetica
+    nome: "Attestato di Prestazione Energetica (APE)"
+    icona: doc
+    famiglia: immobiliari
+    riconoscimento:
+      alias_nome_file: [ape, attestatoenergetico, certificazioneenergetica]
+      indizi_contenuto: "Attestato di Prestazione Energetica (APE): classe energetica dell'immobile."
+    campi:
+      - {id: classe-energetica, nome: ClasseEnergetica, tipo: string, obbligatorio: true}
+      - {id: data-emissione, nome: DataEmissione, tipo: date, obbligatorio: true}
+      - {id: data-scadenza, nome: DataScadenza, tipo: date, obbligatorio: false}
+
+  - id: pies-mutuo
+    nome: "PIES — Prospetto Informativo Europeo Standardizzato"
+    icona: doc
+    famiglia: contrattuali
+    riconoscimento:
+      alias_nome_file: [pies, prospettoinformativoeuropeostandardizzato, esis]
+      indizi_contenuto: "PIES, informativa PRECONTRATTUALE standardizzata sul credito immobiliare (sostituisce il SECCI per i mutui dal 2016, DLgs 72/2016): intestato esplicitamente \"PIES\", mostra TAN/TAEG."
+    campi:
+      - {id: finanziatore, nome: Finanziatore, tipo: string, obbligatorio: true, critico: true}
+      - {id: importo-totale-credito, nome: ImportoTotaleCredito, tipo: decimal, obbligatorio: true, critico: true, periodo: puntuale}
+      - {id: tan, nome: Tan, tipo: decimal, obbligatorio: true}
+      - {id: taeg-isc, nome: TaegIsc, tipo: decimal, obbligatorio: true}
+      - {id: numero-rate, nome: NumeroRate, tipo: decimal, obbligatorio: true}
+      - {id: importo-rata, nome: ImportoRata, tipo: decimal, obbligatorio: true, critico: true, periodo: mensile}
+      - {id: durata-mesi, nome: DurataMesi, tipo: decimal, obbligatorio: true}
+      - {id: decorrenza, nome: Decorrenza, tipo: date, obbligatorio: false}
+
+# Punto 3 — concetti canonici: lo stesso fatto reale,
+# nomi di campo diversi su documenti diversi (ogni documento parla la propria lingua — i nomi restano
+# fedeli al documento, servono all'estrazione e all'audit). Terza occorrenza della stessa forma in
+# questo prodotto (dopo NettoMensileCertificato e DataEmissione, risolte rinominando/aggiungendo un
+# campo): un pattern, non più un caso — un concetto dichiarato qui una volta, risolto da
+# ConsolidamentoPratica in un campo di contesto in più, mai un campo di documento rinominato.
+#
+# montante-finanziamento: sul SECCI esistono sia ImportoTotaleCredito (il capitale finanziato) sia
+# ImportoTotaleDovuto (capitale + interessi — un numero più alto, un concetto diverso). Verificato sui
+# dati (288-cabrini/304-treccani, gli unici due fascicoli con sia Secci/ContrattoPianoAmmortamento sia
+# AllegatoB1Noipa): ImportoTotaleCredito == AllegatoB1Noipa.ImportoFinanziamento, esatto — è il
+# capitale, non il dovuto, il concetto giusto per "importo finanziato"/capienza assicurativa.
+concetti_canonici:
+  - id: montante-finanziamento
+    nome: MontanteFinanziamento
+    da:
+      - {documento: secci, campo: ImportoTotaleCredito}
+      - {documento: contratto-piano-ammortamento, campo: ImportoTotaleCredito}
+      - {documento: allegato-b1-noipa, campo: ImportoFinanziamento}
+
+  # Blocco B: il reddito netto mensile ALLA BASE del
+  # 20%/40% di legge — per costruzione GIÀ AL LORDO di qualunque cessione/delega in corso (mai il netto
+  # che il dipendente vede in tasca dopo la trattenuta). NON include BustaPaga.NettoMensile, che è
+  # l'UNICO campo di questo gruppo dimostrato essere l'opposto (GIÀ decurtato — Tappa 2 Decisione 1,
+  # 2026-08-28, verificato su 17 fascicoli reali): mescolarlo qui riprodurrebbe esattamente l'errore
+  # "sottrae la stessa cessione due volte" che quella decisione ha risolto. Nome deliberatamente
+  # diverso da "NettoMensile" (il nome di campo reale su BustaPaga/ObisM/ComunicazioneCedibilitaInps):
+  # un concetto canonico con lo STESSO nome di un campo reale si fonderebbe nello stesso bucket di
+  # ValoriPerCampo/RilevaDisaccordi — per privato produrrebbe un disaccordo NUOVO e falso fra
+  # BustaPaga.NettoMensile (già decurtato) e NettoMensileCertificato (lordo), mai confrontati oggi per
+  # lo stesso motivo.
+  #
+  # EstrattoConto.AccreditoRicorrente (statale) — verificato sui dati, non assunto, sui 4 fascicoli
+  # statale del corpus (288-cabrini, 304-treccani, 286-morellato, 287-cicilia): 1/5 di AccreditoRicorrente
+  # coincide AL CENTESIMO con CessioniODelegheInCorso/QuotaCedibileAttestata (AllegatoB1Noipa) in tutti
+  # e 4 i casi — prova che l'accredito è la base piena (mai decurtata: la rata di una cessione in corso
+  # esce come voce di addebito separata, AddebitiAltreRate, non come trattenuta alla fonte sull'accredito).
+  #
+  # F3.8 (difetto D8, 24/09/2026): ObisM/ComunicazioneCedibilitaInps.NettoMensile (pensionato) erano
+  # dichiarati "AL LORDO" qui sopra ma MAI verificati sui dati per questi due documenti specificamente
+  # (solo per l'estratto conto statale, sopra). Verificato ora sui fascicoli pensionato con una
+  # cessione già in corso (81-vattimo, 85-iacovelli, 290-tomasini): 0,20 × NettoMensile = QuotaCedibile
+  # attestata, esatto in tutti e tre — nessun doppio conteggio per il pensionato, confermato non assunto.
+  - id: netto-mensile-lordo-cessioni
+    nome: NettoMensileLordoCessioni
+    da:
+      - {documento: certificato-stipendio-quota-cedibile, campo: NettoMensileCertificato}
+      - {documento: obis-m, campo: NettoMensile}
+      - {documento: comunicazione-cedibilita-inps, campo: NettoMensile}
+      - {documento: estratto-conto, campo: AccreditoRicorrente}
+
+# Punto Policy Cliente — Tappa A: il meccanismo, valori
+# identici a oggi. Manopole COMUNI (usate da più prodotti, stessa relazione di concetti_canonici sopra
+# con questo file): una manopola dichiarata qui una volta, mai riscritta identica in ogni
+# prodotti/*.yaml. `tolleranza_confronto_relativa` è la prima e per ora unica — sostituisce il
+# `tolleranza_relativa: 0.05` prima cablato letteralmente su 5 confronti di cqs.yaml (netto-coerente,
+# tfr-coerente, cessioni-in-corso-coerenti, ritenute-irpef-coerenti, addizionali-coerenti). Il valore
+# effettivo (0.05) vive ora SOLO in data/policy/cqs.yaml — mai qui: questo file dichiara la manopola,
+# non il suo valore per un prodotto specifico.
+policy_cliente_comune:
+  - nome: tolleranza_confronto_relativa
+    obbligatoria: false
+    default: 0.05
+    intervallo_min: 0
+    intervallo_max: 1
+    descrizione: "Tolleranza relativa (frazione, non percentuale — 0.05 = 5%) per i confronti di tipo 'tolleranza' fra documenti che dichiarano lo stesso importo. PRASSI (stesso trattamento di QuotaCedibileOptions): non ancora validata con un istituto reale."
+  # Punto 1, passo B: 'stima_manuale.minuti_per_pratica'
+  # era un letterale nostro su ogni prodotto — decisione dell'utente: "il tempo medio a pratica lo
+  # dichiara chi lo conosce, non noi". Manopola comune (il concetto — quanto tempo un umano impiegherebbe
+  # a mano — non è specifico a un prodotto), non obbligatoria: un prodotto che non la referenzia resta
+  # con un letterale diretto (entrambe le forme restano ammesse, V44) finché il cliente reale non la
+  # valorizza.
+  - nome: minuti_per_pratica_stima
+    obbligatoria: false
+    default: 30
+    intervallo_min: 1
+    intervallo_max: 480
+    descrizione: "Minuti stimati che un umano impiegherebbe a istruire questa pratica a mano — dichiarati dal cliente, mai misurati da noi. Usato solo per il pannello ROI della demo, nessun effetto sul comportamento del motore."
+  # F2.7 (07-roadmap-work-package.md, 22/09): soglia sotto la quale un campo ESTRATTO (nessun
+  # validatore fallito — quella degradazione è più specifica e non si somma a questa) diventa
+  # 'da_verificare' invece di 'presente'. Default 0 = disattivata: nessun esito cambia finché la
+  # misura del POC (06-misurazione-poc.md) non indica un valore reale — stesso principio "valori
+  # identici finché non decisi" di ogni altra manopola nuova di questo prodotto.
+  - nome: soglia_confidenza_minima
+    obbligatoria: false
+    default: 0
+    intervallo_min: 0
+    intervallo_max: 1
+    descrizione: "Soglia di confidenza (0-1) sotto la quale un campo estratto con successo (non già degradato da un validatore) diventa 'da verificare' invece di 'presente'. 0 = disattivata. La confidenza è autodichiarata dal modello, non è una probabilità calibrata (04-architettura-prodotto.md §5) — la soglia va scelta dopo una misura reale, non a occhio."

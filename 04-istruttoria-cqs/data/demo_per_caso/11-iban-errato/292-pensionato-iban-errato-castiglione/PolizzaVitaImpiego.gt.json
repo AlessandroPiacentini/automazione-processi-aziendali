@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Generali Italia S.p.A.",
+  "Contraente": "Pitagora S.p.A.",
+  "Assicurato": "Castiglione Piero (CSTPRI60S05G224A)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 28206.1,
+  "DurataCoperturaMesi": 120,
+  "Premio": 1128.24,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Pitagora S.p.A."
+}

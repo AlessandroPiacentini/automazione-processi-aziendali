@@ -1,0 +1,17 @@
+{
+  "CodiceFiscale": "VRSLRZ51E55H501O",
+  "NumeroPensione": "84416889",
+  "CategoriaPensione": "IN - Assegno ordinario di invalidità",
+  "Decorrenza": "2018-02-01",
+  "ImportoLordoMensile": 1192.0,
+  "NettoMensile": 1025.27,
+  "Tredicesima": null,
+  "RitenuteIrpef": null,
+  "Addizionali": null,
+  "Detrazioni": null,
+  "QuotaCedibile": 205.05,
+  "QuotaPignorabile": null,
+  "CessioniODelegheInCorso": 0.0,
+  "DataEmissioneComunicazione": "2026-10-01",
+  "ValiditaGiorniComunicazione": 60
+}

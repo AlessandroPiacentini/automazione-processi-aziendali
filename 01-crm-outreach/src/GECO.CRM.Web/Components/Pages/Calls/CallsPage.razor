@@ -1,0 +1,183 @@
+@page "/calls"
+@rendermode InteractiveServer
+@using GECO.CRM.Domain.Entities
+@using GECO.CRM.Domain.Enums
+@using GECO.CRM.Domain.Repositories
+@inject IContactRepository ContactRepository
+@inject IUnitOfWork UnitOfWork
+
+<PageTitle>Call — GECO.CRM</PageTitle>
+
+<h1>Call</h1>
+
+<div class="card mb-4">
+    <div class="card-header">Da richiamare</div>
+    <div class="card-body">
+        @if (_toCall.Count == 0)
+        {
+            <p class="text-muted mb-0">Nessuna call fissata al momento.</p>
+        }
+        else
+        {
+            <table class="table align-middle">
+                <thead>
+                    <tr><th>Contatto</th><th>Segmento</th><th>Fissata il</th><th>Esito</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var contact in _toCall)
+                    {
+                        <tr>
+                            <td><a href="@($"/contacts/{contact.Id}")">@contact.FullName</a> — @contact.Company</td>
+                            <td>@contact.Segment</td>
+                            <td>@contact.UpdatedAt.ToLocalTime().ToString("g")</td>
+                            <td>
+                                @if (_outcomeContactId == contact.Id)
+                                {
+                                    <div class="d-flex gap-2 align-items-start">
+                                        <select class="form-select form-select-sm" style="width: 110px;" @bind="_outcomeValue">
+                                            <option value="Vinto">Vinto</option>
+                                            <option value="Perso">Perso</option>
+                                        </select>
+                                        <input class="form-control form-control-sm" placeholder="Nota (obbligatoria)…" @bind="_outcomeNote" style="width: 260px;" />
+                                        <button class="btn btn-sm btn-primary" @onclick="() => SubmitOutcomeAsync(contact.Id)">Salva</button>
+                                        <button class="btn btn-sm btn-outline-secondary" @onclick="CancelOutcome">Annulla</button>
+                                    </div>
+                                }
+                                else
+                                {
+                                    <button class="btn btn-sm btn-outline-primary" @onclick="() => StartOutcome(contact.Id)">Registra esito</button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+            @if (!string.IsNullOrEmpty(_outcomeError))
+            {
+                <div class="alert alert-danger mb-0">@_outcomeError</div>
+            }
+        }
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+        <span>Storico esiti</span>
+        <select class="form-select form-select-sm" style="width: 160px;" @bind="_historyFilter" @bind:after="LoadHistoryAsync">
+            <option value="Tutti">Tutti</option>
+            <option value="Vinto">Vinto</option>
+            <option value="Perso">Perso</option>
+        </select>
+    </div>
+    <div class="card-body">
+        @if (_history.Count == 0)
+        {
+            <p class="text-muted mb-0">Nessun esito registrato ancora.</p>
+        }
+        else
+        {
+            <table class="table align-middle">
+                <thead>
+                    <tr><th>Contatto</th><th>Esito</th><th>Nota</th><th>Quando</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var entry in _history)
+                    {
+                        <tr>
+                            <td><a href="@($"/contacts/{entry.Contact.Id}")">@entry.Contact.FullName</a> — @entry.Contact.Company</td>
+                            <td><span class="badge @(entry.Contact.Stage == Stage.Vinto ? "bg-success" : "bg-danger")">@entry.Contact.Stage</span></td>
+                            <td>@entry.Note</td>
+                            <td>@entry.When?.ToLocalTime().ToString("g")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+    </div>
+</div>
+
+@code {
+    private IReadOnlyList<Contact> _toCall = [];
+    private IReadOnlyList<(Contact Contact, string? Note, DateTime? When)> _history = [];
+    private string _historyFilter = "Tutti";
+
+    private Guid? _outcomeContactId;
+    private string _outcomeValue = "Vinto";
+    private string _outcomeNote = string.Empty;
+    private string? _outcomeError;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadToCallAsync();
+        await LoadHistoryAsync();
+    }
+
+    private async Task LoadToCallAsync()
+    {
+        var result = await ContactRepository.SearchAsync(new ContactSearchQuery(Stage: Stage.CallFissata, PageSize: 100));
+        _toCall = result.Items;
+    }
+
+    private async Task LoadHistoryAsync()
+    {
+        var stagesToLoad = _historyFilter switch
+        {
+            "Vinto" => new[] { Stage.Vinto },
+            "Perso" => new[] { Stage.Perso },
+            _ => [Stage.Vinto, Stage.Perso]
+        };
+
+        var entries = new List<(Contact, string?, DateTime?)>();
+        foreach (var stage in stagesToLoad)
+        {
+            var result = await ContactRepository.SearchAsync(new ContactSearchQuery(Stage: stage, PageSize: 200));
+            foreach (var summary in result.Items)
+            {
+                var full = await ContactRepository.GetByIdAsync(summary.Id, includeActivities: true);
+                var outcome = full?.Activities.Where(a => a.Type == ActivityType.EsitoCall).OrderByDescending(a => a.Timestamp).FirstOrDefault();
+                entries.Add((summary, outcome?.Text, outcome?.Timestamp));
+            }
+        }
+
+        _history = entries.OrderByDescending(e => e.Item3).ToList();
+    }
+
+    private void StartOutcome(Guid contactId)
+    {
+        _outcomeContactId = contactId;
+        _outcomeValue = "Vinto";
+        _outcomeNote = string.Empty;
+        _outcomeError = null;
+    }
+
+    private void CancelOutcome()
+    {
+        _outcomeContactId = null;
+        _outcomeError = null;
+    }
+
+    private async Task SubmitOutcomeAsync(Guid contactId)
+    {
+        if (string.IsNullOrWhiteSpace(_outcomeNote))
+        {
+            _outcomeError = "La nota è obbligatoria.";
+            return;
+        }
+
+        var contact = await ContactRepository.GetByIdAsync(contactId, includeActivities: true);
+        if (contact is null)
+        {
+            _outcomeError = "Contatto non trovato.";
+            return;
+        }
+
+        var outcome = _outcomeValue == "Perso" ? Stage.Perso : Stage.Vinto;
+        contact.RecordCallOutcome(outcome, _outcomeNote);
+        await UnitOfWork.SaveChangesAsync();
+
+        _outcomeContactId = null;
+        _outcomeError = null;
+        await LoadToCallAsync();
+        await LoadHistoryAsync();
+    }
+}

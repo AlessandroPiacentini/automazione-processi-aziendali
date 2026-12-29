@@ -1,0 +1,52 @@
+# Policy Cliente — CQS.
+#
+# Questo file è del CLIENTE, non nostro: "queste sono le vostre regole, questo è il nostro motore"
+# (vincolo 1 del disegno). data/definizioni/prodotti/cqs.yaml dichiara COSA è configurabile
+# (le manopole, con il loro intervallo ammesso); questo file dice QUANTO vale OGGI, per QUESTO cliente.
+#
+# Tappa A: valori IDENTICI a quelli prima cablati in prodotti/cqs.yaml — pura attivazione del
+# meccanismo, zero cambiamento di comportamento. La Tappa B sposterà altri valori qui, in gruppi, col
+# gate ririgirato fra un gruppo e l'altro (vedi PolicyClienteRisolta/PolicyClienteLoader per il perché
+# due tappe separate).
+#
+# `versione` è l'etichetta leggibile che un revisore riconosce (vincolo 2 del disegno): l'hash che
+# PolicyClienteLoader calcola sul contenuto prova che questa versione non è stata alterata, ma non la
+# sostituisce — un contenzioso si legge dall'etichetta, si verifica con l'hash.
+schema: 1
+prodotto: cqs
+versione: "2026-08-31 rev.6 — Punto 1 passo B: stima_manuale.minuti_per_pratica passa a policy (minuti_per_pratica_stima), valore invariato"
+
+valori:
+  # Sostituisce il tolleranza_relativa: 0.05 prima letterale su 5 confronti (netto-coerente,
+  # tfr-coerente, cessioni-in-corso-coerenti, ritenute-irpef-coerenti, addizionali-coerenti) —
+  # vedi comune/documenti.yaml per la dichiarazione della manopola e il suo intervallo ammesso.
+  tolleranza_confronto_relativa: 0.05
+
+  # Tappa B, gruppo 1 (31 agosto 2026): sostituisce lo 0.40m prima cablato in QuotaCedibileCalculator
+  # (Cqs.Core) accanto al vero tetto di legge del 20% — vedi prodotti/cqs.yaml per la dichiarazione
+  # della manopola, il suo intervallo ammesso e la fonte (art. 70 DPR 180/1950, 40% prassi diffusa).
+  limite_cumulo_relativo: 0.40
+
+  # Tappa B, gruppo 2 (31 agosto 2026): QuotaCedibileOptions esisteva già (SogliaTfrMinimo/
+  # QuotaMinimaVitalePensionato) ma non era mai collegata a nulla — ogni run finora ha sempre usato
+  # questi stessi due default C#, senza che fosse possibile cambiarli. Stessi valori, ora risolti da
+  # qui invece che dal costruttore di QuotaCedibileOptions — vedi prodotti/cqs.yaml per le manopole.
+  soglia_tfr_minimo: 2500
+  quota_minima_vitale_pensionato: 550
+
+  # Tappa B, gruppo 4 (31 agosto 2026): sostituisce le due const C# prima in
+  # ConsolidamentoPratica.AggiungiCampiDerivati (Istruttoria.Tools) — stessi valori di sempre.
+  numero_mensilita_assunte_fallback: 13
+  margine_sicurezza_giorni_scadenza: 0
+
+  # Tappa B, gruppo 3 (31 agosto 2026): sostituisce i due letterali 0.15/3.0 prima cablati dentro le
+  # stringhe espressione: di coerenza-reddito-pensione/tfr-plausibile (prodotti/cqs.yaml) — stessi
+  # valori calibrati sul corpus reale, mai sostituzione testuale: entrano nel contesto come simbolo
+  # tipizzato (SogliaCoerenzaRedditoPensione/FattoreTfrPlausibile), stesso canale del gruppo 4.
+  soglia_coerenza_reddito_pensione: 0.15
+  fattore_tfr_plausibile: 3.0
+
+  # Punto 1, passo B (31 agosto 2026): sostituisce il minuti_per_pratica: 35 prima letterale in
+  # prodotti/cqs.yaml (stima_manuale) — stesso valore di sempre, ora dichiarato dal cliente invece che
+  # da noi. Vedi comune/documenti.yaml per la manopola comune (default generico 30, qui sovrascritto).
+  minuti_per_pratica_stima: 35

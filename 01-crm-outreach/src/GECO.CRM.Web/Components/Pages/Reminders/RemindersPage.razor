@@ -1,0 +1,279 @@
+@page "/promemoria"
+@rendermode InteractiveServer
+@implements IDisposable
+@using GECO.CRM.Web.Components.Pages.Contacts
+@inject IReminderRepository ReminderRepository
+@inject IContactRepository ContactRepository
+@inject IUnitOfWork UnitOfWork
+@inject ToastService Toast
+@inject VerticalContext VerticalContext
+
+<PageTitle>Promemoria — GECO.CRM</PageTitle>
+
+<ContactQuickActionsDrawer @ref="_quickActions" OnCompleted="LoadAsync" />
+
+<h1 class="text-h1 geco-page-title">Promemoria &amp; Agenda</h1>
+
+@if (_loading)
+{
+    <div class="geco-promemoria-grid">
+        <Skeleton Height="320px" />
+        <Skeleton Height="320px" />
+    </div>
+}
+else
+{
+<div class="geco-promemoria-grid">
+    <div class="geco-promemoria-col">
+        <div class="geco-page-header">
+            <h2 class="text-h3">Promemoria</h2>
+            <Button Variant="secondary" Size="sm" IconName="plus" OnClick="ToggleCreateForm">Nuovo promemoria</Button>
+        </div>
+
+        @if (_showCreateForm)
+        {
+            <div class="geco-card geco-detail-spaced">
+                <div class="geco-card-body">
+                    <div class="geco-field">
+                        <label class="geco-label">Contatto</label>
+                        <input class="geco-input" placeholder="Cerca per nome o azienda…" @bind="_contactSearchText" @bind:event="oninput"
+                               @onkeyup="@(async e => { if (e.Key == "Enter") { await SearchContactsAsync(); } })" />
+                        @if (_contactResults.Count > 0)
+                        {
+                            <div class="geco-autocomplete-list">
+                                @foreach (var c in _contactResults)
+                                {
+                                    <button type="button" class="geco-menu-item-btn" @onclick="() => SelectContactForReminder(c)">
+                                        <strong>@c.FullName</strong> — @c.Company
+                                    </button>
+                                }
+                            </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+
+        @foreach (var section in Sections)
+        {
+            var items = BucketFor(section.Key);
+            <div class="geco-reminder-section">
+                <div class="geco-reminder-section-header @(section.Key == "Scaduti" ? "is-danger" : "")">
+                    <span>@section.Label</span>
+                    <span class="geco-reminder-count">@items.Count</span>
+                </div>
+                @if (items.Count == 0)
+                {
+                    <p class="text-small text-muted-geco">Nessun promemoria.</p>
+                }
+                else
+                {
+                    @foreach (var reminder in items)
+                    {
+                        <div class="geco-reminder-item">
+                            <div>
+                                <a href="@($"/contacts/{reminder.ContactId}")" class="geco-inline-link">@ResolveContactLabel(reminder.ContactId)</a>
+                                <div class="text-small">@reminder.Text</div>
+                                <div class="text-xs text-muted-geco">@reminder.DueDate.ToLocalTime().ToString("d")</div>
+                            </div>
+                            <div class="geco-bulk-inline">
+                                @if (_reschedulingId == reminder.Id)
+                                {
+                                    <input type="date" class="geco-input" @bind="_rescheduleDate" @bind:format="yyyy-MM-dd" />
+                                    <Button Variant="primary" Size="sm" OnClick="() => ConfirmRescheduleAsync(reminder.Id)">Salva</Button>
+                                }
+                                else
+                                {
+                                    <Button Variant="ghost" Size="sm" IconName="check" IconOnly="true" Title="Completa" OnClick="() => CompleteReminderAsync(reminder.Id)" />
+                                    <Button Variant="ghost" Size="sm" IconName="pencil" IconOnly="true" Title="Posticipa" OnClick="() => StartReschedule(reminder)" />
+                                }
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        }
+    </div>
+
+    <div class="geco-promemoria-col">
+        <h2 class="text-h3 geco-page-title">Call in agenda</h2>
+        @if (_upcomingCalls.Count == 0)
+        {
+            <EmptyState IconName="calendar-clock" Title="Nessuna call fissata" Description="Le call fissate dai contatti compariranno qui in ordine cronologico." />
+        }
+        else
+        {
+            @foreach (var call in _upcomingCalls)
+            {
+                <div class="geco-card geco-detail-spaced">
+                    <div class="geco-card-body geco-call-row">
+                        <div>
+                            <a href="@($"/contacts/{call.Contact.Id}")" class="geco-inline-link">@call.Contact.FullName</a>
+                            <div class="text-xs text-muted-geco">@call.Contact.Company</div>
+                            <div class="text-small geco-detail-spaced">
+                                @(call.ScheduledAt is not null ? call.ScheduledAt.Value.ToLocalTime().ToString("dd/MM/yyyy HH:mm") : "—")
+                            </div>
+                        </div>
+                        <Button Variant="secondary" Size="sm" OnClick="() => _quickActions?.Open(QuickActionMode.RecordCallOutcome, call.Contact)">Registra esito</Button>
+                    </div>
+                </div>
+            }
+        }
+    </div>
+</div>
+}
+
+@code {
+    private sealed record UpcomingCall(Contact Contact, DateTime? ScheduledAt);
+
+    private static readonly (string Key, string Label)[] Sections =
+    [
+        ("Scaduti", "Scaduti"), ("Oggi", "Oggi"), ("Prossimi7", "Prossimi 7 giorni"), ("PiuAvanti", "Più avanti")
+    ];
+
+    private ContactQuickActionsDrawer? _quickActions;
+
+    private bool _loading = true;
+    private IReadOnlyList<Reminder> _reminders = [];
+    private Dictionary<Guid, string> _contactLabels = [];
+    private readonly Dictionary<Guid, Guid?> _contactVerticalIds = [];
+    private List<UpcomingCall> _upcomingCalls = [];
+
+    private bool _showCreateForm;
+    private string _contactSearchText = string.Empty;
+    private IReadOnlyList<Contact> _contactResults = [];
+
+    private Guid? _reschedulingId;
+    private DateTime _rescheduleDate = DateTime.Today;
+
+    protected override async Task OnInitializedAsync()
+    {
+        VerticalContext.Changed += OnVerticalChanged;
+        await LoadAsync();
+    }
+
+    private async void OnVerticalChanged() => await InvokeAsync(async () =>
+    {
+        await LoadAsync();
+        StateHasChanged();
+    });
+
+    public void Dispose() => VerticalContext.Changed -= OnVerticalChanged;
+
+    private async Task LoadAsync()
+    {
+        await LoadRemindersAsync();
+        await LoadCallsAsync();
+        _loading = false;
+    }
+
+    private async Task LoadRemindersAsync()
+    {
+        var allOpen = await ReminderRepository.GetOpenAsync();
+
+        _contactLabels = [];
+        var filtered = new List<Reminder>();
+        foreach (var reminder in allOpen)
+        {
+            if (!_contactLabels.ContainsKey(reminder.ContactId))
+            {
+                var contact = await ContactRepository.GetByIdAsync(reminder.ContactId);
+                _contactLabels[reminder.ContactId] = contact is null ? "(contatto eliminato)" : $"{contact.FullName} — {contact.Company}";
+                _contactVerticalIds[reminder.ContactId] = contact?.VerticalId;
+            }
+
+            if (VerticalContext.SelectedVerticalId is null || _contactVerticalIds.GetValueOrDefault(reminder.ContactId) == VerticalContext.SelectedVerticalId)
+            {
+                filtered.Add(reminder);
+            }
+        }
+        _reminders = filtered;
+    }
+
+    private async Task LoadCallsAsync()
+    {
+        var result = await ContactRepository.SearchAsync(new ContactSearchQuery(Stage: Stage.CallFissata, PageSize: 100, VerticalId: VerticalContext.SelectedVerticalId));
+
+        var list = new List<UpcomingCall>();
+        foreach (var summary in result.Items)
+        {
+            var full = await ContactRepository.GetByIdAsync(summary.Id, includeActivities: true);
+            var lastCall = full?.Activities.Where(a => a.Type == ActivityType.CallFissata).MaxBy(a => a.Timestamp);
+            list.Add(new UpcomingCall(summary, lastCall?.ScheduledAt));
+        }
+
+        _upcomingCalls = list.OrderBy(x => x.ScheduledAt ?? DateTime.MaxValue).ToList();
+    }
+
+    private List<Reminder> BucketFor(string key)
+    {
+        var today = DateTime.UtcNow.Date;
+        return key switch
+        {
+            "Scaduti" => _reminders.Where(r => r.DueDate.Date < today).OrderBy(r => r.DueDate).ToList(),
+            "Oggi" => _reminders.Where(r => r.DueDate.Date == today).OrderBy(r => r.DueDate).ToList(),
+            "Prossimi7" => _reminders.Where(r => r.DueDate.Date > today && r.DueDate.Date <= today.AddDays(7)).OrderBy(r => r.DueDate).ToList(),
+            _ => _reminders.Where(r => r.DueDate.Date > today.AddDays(7)).OrderBy(r => r.DueDate).ToList()
+        };
+    }
+
+    private string ResolveContactLabel(Guid contactId) => _contactLabels.GetValueOrDefault(contactId, contactId.ToString());
+
+    private void ToggleCreateForm() => _showCreateForm = !_showCreateForm;
+
+    private async Task SearchContactsAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_contactSearchText))
+        {
+            _contactResults = [];
+            return;
+        }
+
+        var result = await ContactRepository.SearchAsync(new ContactSearchQuery(SearchText: _contactSearchText, PageSize: 10));
+        _contactResults = result.Items;
+    }
+
+    private void SelectContactForReminder(Contact contact)
+    {
+        _showCreateForm = false;
+        _contactResults = [];
+        _contactSearchText = string.Empty;
+        _quickActions?.Open(QuickActionMode.NewReminder, contact);
+    }
+
+    private void StartReschedule(Reminder reminder)
+    {
+        _reschedulingId = reminder.Id;
+        _rescheduleDate = reminder.DueDate.ToLocalTime().Date;
+    }
+
+    private async Task ConfirmRescheduleAsync(Guid reminderId)
+    {
+        var reminder = await ReminderRepository.GetByIdAsync(reminderId);
+        if (reminder is null)
+        {
+            return;
+        }
+
+        reminder.Reschedule(DateTime.SpecifyKind(_rescheduleDate, DateTimeKind.Utc), null);
+        await UnitOfWork.SaveChangesAsync();
+
+        _reschedulingId = null;
+        Toast.Success("Promemoria posticipato.");
+        await LoadRemindersAsync();
+    }
+
+    private async Task CompleteReminderAsync(Guid reminderId)
+    {
+        var reminder = await ReminderRepository.GetByIdAsync(reminderId);
+        if (reminder is null)
+        {
+            return;
+        }
+
+        reminder.Close(ReminderStatus.Fatto);
+        await UnitOfWork.SaveChangesAsync();
+        Toast.Success("Promemoria completato.");
+        await LoadRemindersAsync();
+    }
+}

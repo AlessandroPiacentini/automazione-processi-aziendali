@@ -1,0 +1,17 @@
+{
+  "CodiceFiscale": "PLTMRZ60S09G224N",
+  "NumeroPensione": "30946221",
+  "CategoriaPensione": "VA - Pensione anticipata",
+  "Decorrenza": "2013-02-01",
+  "ImportoLordoMensile": 1667.0,
+  "NettoMensile": 1485.48,
+  "Tredicesima": null,
+  "RitenuteIrpef": null,
+  "Addizionali": null,
+  "Detrazioni": null,
+  "QuotaCedibile": 297.1,
+  "QuotaPignorabile": null,
+  "CessioniODelegheInCorso": 0.0,
+  "DataEmissioneComunicazione": "2026-05-01",
+  "ValiditaGiorniComunicazione": 60
+}

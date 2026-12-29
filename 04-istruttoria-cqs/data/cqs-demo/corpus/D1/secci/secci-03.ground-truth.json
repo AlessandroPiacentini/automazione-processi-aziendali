@@ -1,0 +1,24 @@
+{
+  "TipoDocumento": "Secci",
+  "Variante": "secci-03",
+  "NomeFile": "secci-03.pdf",
+  "Layout": "compact",
+  "Persona": "Sara Conti",
+  "CampiAttesi": {
+    "Finanziatore": "Cedibilia Group SpA",
+    "Intermediario": "Rete Broker Italia Srl",
+    "NumeroIscrizioneOam": "C34567",
+    "ImportoTotaleCredito": "9000.00",
+    "ImportoTotaleDovuto": "10080.00",
+    "Tan": "6.90",
+    "TaegIsc": "7.60",
+    "NumeroRate": "48",
+    "ImportoRata": "210.00",
+    "DurataMesi": "48",
+    "Decorrenza": "2026-10-01",
+    "Scadenza": "2030-09-30",
+    "Spese": "90.00",
+    "CondizioniEstinzioneAnticipata": "Nessuna penale",
+    "IbanErogazione": "IT96C0200812345000012345678"
+  }
+}

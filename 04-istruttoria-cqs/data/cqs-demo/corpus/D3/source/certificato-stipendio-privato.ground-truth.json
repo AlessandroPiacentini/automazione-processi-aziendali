@@ -1,0 +1,27 @@
+{
+  "TipoDocumento": "CertificatoStipendioQuotaCedibile",
+  "Variante": "certificato-stipendio-privato",
+  "NomeFile": "certificato-stipendio-privato.pdf",
+  "Layout": "letter",
+  "Persona": "Mario Rossi",
+  "CampiAttesi": {
+    "RagioneSocialeDatore": "ACME SRL",
+    "PartitaIvaDatore": "01234567890",
+    "FormaGiuridica": "S.r.l.",
+    "NumeroDipendenti": "42",
+    "AnzianitaAzienda": "15 anni",
+    "MatricolaLavoratore": "M-4521",
+    "DataAssunzione": "2015-06-01",
+    "TipoContratto": "Tempo indeterminato",
+    "Qualifica": "Impiegato",
+    "Ccnl": "Commercio",
+    "NettoMensile": "1650.00",
+    "NumeroMensilita": "13",
+    "RetribuzioneLordaAnnua": "28600.00",
+    "QuotaCedibileDisponibile": "330.00",
+    "QuotaGiaImpegnata": "0.00",
+    "CessioniODelegheInCorso": "0.00",
+    "TfrMaturato": "4800.00",
+    "ImpegnoDatoreTrattenute": "S\u00EC, sottoscritto dal titolare"
+  }
+}

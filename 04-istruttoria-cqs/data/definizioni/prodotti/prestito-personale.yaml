@@ -1,0 +1,122 @@
+# Definizione di fascicolo — Prestito personale
+#
+# Seconda definizione della spec: la prova che il
+# motore generico gira su un dominio diverso da CQS senza toccare una riga di C#. Dominio più semplice
+# di cqs.yaml apposta (6 documenti, 2 varianti), la genericità si dimostra con il minimo indispensabile,
+# non aggiungendo complessità per il gusto di somigliare a CQS.
+#
+# Decisioni prese in fase di autoring:
+# - `aml.attivo: false` e `giudice.attivo: false`: nessun nodo di pipeline con quelle due capacità è
+#   dichiarato (regola V18 lo richiederebbe altrimenti come errore) — a differenza di cqs.yaml, questa
+#   definizione non ha nodi di pipeline "morti": è l'esempio pulito di come si scrive una definizione
+#   oggi, con solo le capacità realmente coperte dai tool generici.
+# - Riscontro reddituale (`confronti[0]`): `NettoMensile` è lo stesso nome di campo su `busta-paga`/
+#   `cedolino-pensione` (reddito dichiarato) e su `estratto-conto` (accredito mensile realmente
+#   ricevuto) — il join di `ConfrontoEngine` è per nome esatto di campo, stesso principio di cqs.yaml.
+# - Calcolo di dominio via motore `espressione`:
+#   `rata-massima-sostenibile = NettoMensile * 0.2` — regola generica (20% del reddito netto), zero
+#   righe di C# per dichiararla.
+#
+# Fase A: riscritta in forma composta, 5 dei 6
+# documenti vengono da ../comune/documenti.yaml via 'usa:' con `solo_campi` (restano sui campi che
+# questa definizione aveva sempre avuto, il catalogo dichiara l'unione con cqs.yaml per gli stessi id) —
+# `richiesta-prestito` resta l'unico documento esclusivo di questo prodotto, il catalogo lo ha comunque
+# perché non è mai stato ridichiarato altrove.
+
+schema: 1
+id: prestito-personale
+nome: "Prestito personale"
+descrizione: "Istruttoria documentale per la richiesta di un prestito personale non finalizzato."
+icona: coins
+
+# Fase B (istruttoria-libreria-prodotti-spec.md §4.2): 'bozza' — checklist documentale plausibile per
+# dominio (identità + reddito + estratto conto + modulo di richiesta) ma senza una fonte pubblica
+# citata (nessun SECCI/set informativo di un ente specifico consultato per questo prodotto). Il calcolo
+# 'rata-massima-sostenibile' (20% del reddito netto) è una regola generica di prudenza, non normativa —
+# va dichiarata per quello che è, non presentata come un vincolo di legge.
+attendibilita:
+  livello: bozza
+  fonti: []
+  note: "Checklist minima plausibile per il dominio, non confermata da una fonte pubblica specifica. La soglia del 20% in 'rata-massima-sostenibile' è una regola di prudenza generica, non normativa — da verificare/adattare con i dati reali di un ente prima di una call."
+
+varianti:
+  - {id: dipendente, nome: "Lavoratore dipendente", predefinita: true}
+  - {id: pensionato, nome: "Pensionato"}
+
+documenti:
+  - usa: documento-identita
+    solo_campi: [Nome, Cognome, DataNascita, NumeroDocumento, DataScadenza, CodiceFiscale]
+
+  - usa: codice-fiscale
+    solo_campi: [Nome, Cognome, CodiceFiscale]
+
+  - usa: busta-paga
+    solo_campi: [RagioneSocialeDatore, DataAssunzione, PeriodoCompetenza, NettoMensile]
+
+  - usa: cedolino-pensione
+    solo_campi: [EnteErogatore, PeriodoCompetenza, NettoMensile]
+
+  - usa: estratto-conto
+    solo_campi: [Iban, NettoMensile, SaldoDisponibile]
+    sovrascrivi: {nome: "Estratto conto bancario"}
+
+  - usa: richiesta-prestito
+
+checklist:
+  comuni: [documento-identita, codice-fiscale, estratto-conto, richiesta-prestito]
+  per_variante:
+    dipendente: [busta-paga]
+    pensionato: [cedolino-pensione]
+
+deduzione_variante:
+  regole:
+    - {se_presente: cedolino-pensione, allora: pensionato}
+  predefinita: dipendente
+
+validatori:
+  - {campo: CodiceFiscale, tipo: codice-fiscale-it, gravita: bloccante}
+  - {campo: Iban, tipo: iban, gravita: bloccante}
+
+confronti:
+  - id: reddito-coerente
+    nome: "Coerenza reddito dichiarato vs. accredito in conto"
+    tipo: tolleranza
+    campo: NettoMensile
+    tolleranza_relativa: 0.15
+    gravita: bloccante
+
+  - id: richiesta-presente
+    nome: "Richiesta di prestito presente"
+    tipo: presenza
+    richiedi_documento: richiesta-prestito
+    gravita: bloccante
+
+esclusi_da_confronto_automatico: []
+
+aml: {attivo: false}
+
+calcoli:
+  # P2: motore 'espressione' — zero C# per questo
+  # calcolo, solo la formula dichiarata qui. Regola generica (non specifica al prodotto): la rata
+  # sostenibile non supera il 20% del reddito netto mensile dichiarato.
+  - id: rata-massima-sostenibile
+    nome: "Rata massima sostenibile (20% del reddito netto)"
+    motore: espressione
+    espressione: "NettoMensile * 0.2"
+    input: [NettoMensile]
+    parametri: {}
+    mostra_passaggi: true
+
+fermate: []
+
+pipeline:
+  - {id: ingresso, nome: "Ingresso & qualità", capacita: ingresso, nota: "normalizza e controlla i documenti"}
+  - {id: lettura, nome: "Lettura documenti", capacita: estrazione, nota: "estrazione dei campi con confidenza"}
+  - {id: formali, nome: "Controlli formali", capacita: validatori, nota: "checksum codice fiscale e IBAN"}
+  - {id: crossdoc, nome: "Riscontro cross-documento", capacita: confronti, nota: "reddito dichiarato vs. accredito in conto"}
+  - {id: calcoli, nome: "Rata sostenibile e completezza", capacita: calcoli-completezza, nota: "documenti obbligatori per la variante + rata massima sostenibile"}
+  - {id: esito, nome: "Esito → umano", capacita: decisione, nota: "la persona approva"}
+
+giudice: {attivo: false}
+
+stima_manuale: {minuti_per_pratica: 20, fonte: "stima interna, non misurata"}

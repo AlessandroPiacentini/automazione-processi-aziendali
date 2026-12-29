@@ -1,0 +1,17 @@
+{
+  "Finanziatore": "Prestitalia S.p.A.",
+  "Intermediario": "Mediazione Creditizia GE.CO. S.r.l.",
+  "NumeroIscrizioneOam": "M933",
+  "ImportoTotaleCredito": 24148.24,
+  "ImportoTotaleDovuto": 31930.08,
+  "Tan": 8.31,
+  "TaegIsc": 10.41,
+  "NumeroRate": 84,
+  "ImportoRata": 380.12,
+  "DurataMesi": 84,
+  "Decorrenza": "2026-01-01",
+  "Scadenza": null,
+  "Spese": 378.99,
+  "CondizioniEstinzioneAnticipata": "Art. 125-sexies TUB, quote non maturate rimborsabili",
+  "IbanErogazione": "IT90J9867923218648567918651"
+}

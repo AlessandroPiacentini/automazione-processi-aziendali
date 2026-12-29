@@ -1,0 +1,13 @@
+node_modules/
+.venv/
+jobs/
+logs/
+1_da_montare/
+2_in_lavorazione/
+3_da_rivedere/
+4_pronti/
+motion/public/
+assets/
+*.mov
+*.mp4
+*.wav

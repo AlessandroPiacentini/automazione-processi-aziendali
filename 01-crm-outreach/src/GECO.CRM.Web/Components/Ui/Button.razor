@@ -1,0 +1,38 @@
+@* Pulsante GECO — varianti primary/secondary/ghost/danger, IconOnly per IconButton. *@
+
+<button type="@Type"
+        class="geco-btn geco-btn-@Variant geco-btn-@Size @(IconOnly ? "geco-btn-icon" : "") @CssClass"
+        disabled="@Disabled"
+        title="@Title"
+        @onclick="OnClick"
+        @attributes="OtherAttributes">
+    @if (!string.IsNullOrEmpty(IconName))
+    {
+        <Icon Name="@IconName" Size="@(Size == "sm" ? 16 : 18)" />
+    }
+    @if (!IconOnly)
+    {
+        @ChildContent
+    }
+</button>
+
+@code {
+    [Parameter] public string Variant { get; set; } = "secondary"; // primary | secondary | ghost | danger
+    [Parameter] public string Size { get; set; } = "md"; // sm | md
+    [Parameter] public string? IconName { get; set; }
+    [Parameter] public bool IconOnly { get; set; }
+    [Parameter] public bool Disabled { get; set; }
+    [Parameter] public string Type { get; set; } = "button";
+    [Parameter] public string? Title { get; set; }
+    [Parameter] public EventCallback<MouseEventArgs> OnClick { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string CssClass => AdditionalAttributes is not null && AdditionalAttributes.TryGetValue("class", out var c)
+        ? c?.ToString() ?? string.Empty
+        : string.Empty;
+
+    private Dictionary<string, object>? OtherAttributes => AdditionalAttributes is null
+        ? null
+        : AdditionalAttributes.Where(kv => kv.Key != "class").ToDictionary(kv => kv.Key, kv => kv.Value);
+}

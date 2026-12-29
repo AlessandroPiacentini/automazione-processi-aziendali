@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Poste Vita S.p.A.",
+  "Contraente": "IBL Banca S.p.A.",
+  "Assicurato": "Gianinazzi Fernanda (GNNFNN51M68F839J)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 9222.7,
+  "DurataCoperturaMesi": 108,
+  "Premio": 368.91,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "IBL Banca S.p.A."
+}

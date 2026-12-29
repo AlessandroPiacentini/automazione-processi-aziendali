@@ -1,0 +1,17 @@
+<Project>
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+    <!-- Ogni avviso è un errore, ovunque (src, tests, tools): non si decide progetto per progetto. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <MinVerDefaultPreReleaseIdentifiers>alpha.0</MinVerDefaultPreReleaseIdentifiers>
+    <!-- NU1900: vulnerability audit feed unreachable (private Azure DevOps feed requires auth) -->
+    <!-- NU5104: in a MinVer monorepo, untagged dependency packages show prerelease versions at pack time -->
+    <NoWarn>$(NoWarn);NU1900;NU5104</NoWarn>
+  </PropertyGroup>
+  <!-- Diagnostics.* e Probes.* non sono sotto le regole di ordine di questo repository: restano come sono su develop. -->
+  <PropertyGroup Condition="$(MSBuildProjectName.StartsWith('GECO.Omni.Diagnostics.')) Or $(MSBuildProjectName.StartsWith('GECO.Omni.Probes.'))">
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <!-- le loro versioni fissate più in basso di quelle del resto del repository: vince la più alta, come su develop prima dell'ordine -->
+    <NoWarn>$(NoWarn);NU1605</NoWarn>
+  </PropertyGroup>
+</Project>

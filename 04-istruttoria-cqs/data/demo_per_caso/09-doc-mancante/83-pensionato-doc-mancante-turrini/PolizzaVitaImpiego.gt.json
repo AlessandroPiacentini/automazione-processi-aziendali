@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Cardif Assurance Vie",
+  "Contraente": "Prestitalia S.p.A.",
+  "Assicurato": "Turrini Evangelista (TRRVGL49S66G273G)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 20879.52,
+  "DurataCoperturaMesi": 120,
+  "Premio": 835.18,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Prestitalia S.p.A."
+}

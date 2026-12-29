@@ -1,0 +1,206 @@
+{
+  "Gradino": "D1",
+  "Descrizione": "PDF nativi puliti delle ancore (OBIS/M, comunicazione cedibilit\u00E0 INPS, Allegato B1 NoiPA, CU, SECCI) \u2014 dati interamente fittizi, nessuna persona reale.",
+  "Generato": [
+    {
+      "TipoDocumento": "ObisM",
+      "TipoSlug": "obis-m",
+      "Variante": "obis-m-01",
+      "Layout": "letter",
+      "PdfPath": "obis-m/obis-m-01.pdf",
+      "GroundTruthPath": "obis-m/obis-m-01.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "ComunicazioneCedibilitaInps",
+      "TipoSlug": "comunicazione-cedibilita-inps",
+      "Variante": "comunicazione-cedibilita-inps-01",
+      "Layout": "letter",
+      "PdfPath": "comunicazione-cedibilita-inps/comunicazione-cedibilita-inps-01.pdf",
+      "GroundTruthPath": "comunicazione-cedibilita-inps/comunicazione-cedibilita-inps-01.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "ObisM",
+      "TipoSlug": "obis-m",
+      "Variante": "obis-m-02",
+      "Layout": "table",
+      "PdfPath": "obis-m/obis-m-02.pdf",
+      "GroundTruthPath": "obis-m/obis-m-02.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "ComunicazioneCedibilitaInps",
+      "TipoSlug": "comunicazione-cedibilita-inps",
+      "Variante": "comunicazione-cedibilita-inps-02",
+      "Layout": "table",
+      "PdfPath": "comunicazione-cedibilita-inps/comunicazione-cedibilita-inps-02.pdf",
+      "GroundTruthPath": "comunicazione-cedibilita-inps/comunicazione-cedibilita-inps-02.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "ObisM",
+      "TipoSlug": "obis-m",
+      "Variante": "obis-m-03",
+      "Layout": "compact",
+      "PdfPath": "obis-m/obis-m-03.pdf",
+      "GroundTruthPath": "obis-m/obis-m-03.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "ComunicazioneCedibilitaInps",
+      "TipoSlug": "comunicazione-cedibilita-inps",
+      "Variante": "comunicazione-cedibilita-inps-03",
+      "Layout": "compact",
+      "PdfPath": "comunicazione-cedibilita-inps/comunicazione-cedibilita-inps-03.pdf",
+      "GroundTruthPath": "comunicazione-cedibilita-inps/comunicazione-cedibilita-inps-03.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "ObisM",
+      "TipoSlug": "obis-m",
+      "Variante": "obis-m-04",
+      "Layout": "letter",
+      "PdfPath": "obis-m/obis-m-04.pdf",
+      "GroundTruthPath": "obis-m/obis-m-04.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "ComunicazioneCedibilitaInps",
+      "TipoSlug": "comunicazione-cedibilita-inps",
+      "Variante": "comunicazione-cedibilita-inps-04",
+      "Layout": "letter",
+      "PdfPath": "comunicazione-cedibilita-inps/comunicazione-cedibilita-inps-04.pdf",
+      "GroundTruthPath": "comunicazione-cedibilita-inps/comunicazione-cedibilita-inps-04.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "ObisM",
+      "TipoSlug": "obis-m",
+      "Variante": "obis-m-05",
+      "Layout": "table",
+      "PdfPath": "obis-m/obis-m-05.pdf",
+      "GroundTruthPath": "obis-m/obis-m-05.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "ComunicazioneCedibilitaInps",
+      "TipoSlug": "comunicazione-cedibilita-inps",
+      "Variante": "comunicazione-cedibilita-inps-05",
+      "Layout": "table",
+      "PdfPath": "comunicazione-cedibilita-inps/comunicazione-cedibilita-inps-05.pdf",
+      "GroundTruthPath": "comunicazione-cedibilita-inps/comunicazione-cedibilita-inps-05.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "AllegatoB1Noipa",
+      "TipoSlug": "allegato-b1-noipa",
+      "Variante": "allegato-b1-noipa-01",
+      "Layout": "letter",
+      "PdfPath": "allegato-b1-noipa/allegato-b1-noipa-01.pdf",
+      "GroundTruthPath": "allegato-b1-noipa/allegato-b1-noipa-01.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "AllegatoB1Noipa",
+      "TipoSlug": "allegato-b1-noipa",
+      "Variante": "allegato-b1-noipa-02",
+      "Layout": "table",
+      "PdfPath": "allegato-b1-noipa/allegato-b1-noipa-02.pdf",
+      "GroundTruthPath": "allegato-b1-noipa/allegato-b1-noipa-02.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "AllegatoB1Noipa",
+      "TipoSlug": "allegato-b1-noipa",
+      "Variante": "allegato-b1-noipa-03",
+      "Layout": "compact",
+      "PdfPath": "allegato-b1-noipa/allegato-b1-noipa-03.pdf",
+      "GroundTruthPath": "allegato-b1-noipa/allegato-b1-noipa-03.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "AllegatoB1Noipa",
+      "TipoSlug": "allegato-b1-noipa",
+      "Variante": "allegato-b1-noipa-04",
+      "Layout": "letter",
+      "PdfPath": "allegato-b1-noipa/allegato-b1-noipa-04.pdf",
+      "GroundTruthPath": "allegato-b1-noipa/allegato-b1-noipa-04.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "AllegatoB1Noipa",
+      "TipoSlug": "allegato-b1-noipa",
+      "Variante": "allegato-b1-noipa-05",
+      "Layout": "table",
+      "PdfPath": "allegato-b1-noipa/allegato-b1-noipa-05.pdf",
+      "GroundTruthPath": "allegato-b1-noipa/allegato-b1-noipa-05.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "CertificazioneUnica",
+      "TipoSlug": "certificazione-unica",
+      "Variante": "certificazione-unica-01",
+      "Layout": "letter",
+      "PdfPath": "certificazione-unica/certificazione-unica-01.pdf",
+      "GroundTruthPath": "certificazione-unica/certificazione-unica-01.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "CertificazioneUnica",
+      "TipoSlug": "certificazione-unica",
+      "Variante": "certificazione-unica-02",
+      "Layout": "table",
+      "PdfPath": "certificazione-unica/certificazione-unica-02.pdf",
+      "GroundTruthPath": "certificazione-unica/certificazione-unica-02.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "CertificazioneUnica",
+      "TipoSlug": "certificazione-unica",
+      "Variante": "certificazione-unica-03",
+      "Layout": "compact",
+      "PdfPath": "certificazione-unica/certificazione-unica-03.pdf",
+      "GroundTruthPath": "certificazione-unica/certificazione-unica-03.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "CertificazioneUnica",
+      "TipoSlug": "certificazione-unica",
+      "Variante": "certificazione-unica-04",
+      "Layout": "letter",
+      "PdfPath": "certificazione-unica/certificazione-unica-04.pdf",
+      "GroundTruthPath": "certificazione-unica/certificazione-unica-04.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "CertificazioneUnica",
+      "TipoSlug": "certificazione-unica",
+      "Variante": "certificazione-unica-05",
+      "Layout": "table",
+      "PdfPath": "certificazione-unica/certificazione-unica-05.pdf",
+      "GroundTruthPath": "certificazione-unica/certificazione-unica-05.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "Secci",
+      "TipoSlug": "secci",
+      "Variante": "secci-01",
+      "Layout": "letter",
+      "PdfPath": "secci/secci-01.pdf",
+      "GroundTruthPath": "secci/secci-01.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "Secci",
+      "TipoSlug": "secci",
+      "Variante": "secci-02",
+      "Layout": "table",
+      "PdfPath": "secci/secci-02.pdf",
+      "GroundTruthPath": "secci/secci-02.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "Secci",
+      "TipoSlug": "secci",
+      "Variante": "secci-03",
+      "Layout": "compact",
+      "PdfPath": "secci/secci-03.pdf",
+      "GroundTruthPath": "secci/secci-03.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "Secci",
+      "TipoSlug": "secci",
+      "Variante": "secci-04",
+      "Layout": "letter",
+      "PdfPath": "secci/secci-04.pdf",
+      "GroundTruthPath": "secci/secci-04.ground-truth.json"
+    },
+    {
+      "TipoDocumento": "Secci",
+      "TipoSlug": "secci",
+      "Variante": "secci-05",
+      "Layout": "table",
+      "PdfPath": "secci/secci-05.pdf",
+      "GroundTruthPath": "secci/secci-05.ground-truth.json"
+    }
+  ]
+}

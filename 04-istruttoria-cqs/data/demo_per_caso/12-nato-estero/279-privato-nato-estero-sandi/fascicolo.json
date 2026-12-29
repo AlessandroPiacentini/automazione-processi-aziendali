@@ -1,0 +1,66 @@
+{
+  "id": "279-privato-nato-estero-sandi",
+  "platea": "privato",
+  "variante": "nato-estero",
+  "titolare": "Nico Sandi",
+  "codice_fiscale": "SNDNCI66P26Z330F",
+  "idoneo_atteso": true,
+  "note": "Nato all'estero (Marocco): codice fiscale con codice catastale estero 'Z...'. La validazione CF deve accettarlo; il luogo di nascita è uno Stato estero.",
+  "documenti": [
+    {
+      "tipo": "DocumentoIdentita",
+      "html": "DocumentoIdentita.html",
+      "ground_truth": "DocumentoIdentita.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "CodiceFiscale",
+      "html": "CodiceFiscale.html",
+      "ground_truth": "CodiceFiscale.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "BustaPaga",
+      "html": "BustaPaga.html",
+      "ground_truth": "BustaPaga.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "CertificatoStipendioQuotaCedibile",
+      "html": "CertificatoStipendioQuotaCedibile.html",
+      "ground_truth": "CertificatoStipendioQuotaCedibile.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "CertificazioneUnica",
+      "html": "CertificazioneUnica.html",
+      "ground_truth": "CertificazioneUnica.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "EstrattoConto",
+      "html": "EstrattoConto.html",
+      "ground_truth": "EstrattoConto.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "Secci",
+      "html": "Secci.html",
+      "ground_truth": "Secci.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "AttoCessioneBenestare",
+      "html": "AttoCessioneBenestare.html",
+      "ground_truth": "AttoCessioneBenestare.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "PolizzaVitaImpiego",
+      "html": "PolizzaVitaImpiego.html",
+      "ground_truth": "PolizzaVitaImpiego.gt.json",
+      "degrada_forte": false
+    }
+  ],
+  "data_istruttoria": "2025-08-09"
+}

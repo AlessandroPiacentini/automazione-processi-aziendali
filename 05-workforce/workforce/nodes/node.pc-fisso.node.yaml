@@ -1,0 +1,19 @@
+apiVersion: workforce.geco/v1
+kind: Node
+id: node.pc-fisso
+tipo: workstation
+os: windows
+sempre_acceso: false
+# MAC e broadcast sono segnaposto: vanno sostituiti con quelli della scheda di rete fisica.
+# Il pacchetto WoL è un broadcast di LAN: lo invia un nodo sempre acceso sulla stessa rete (relay-casa), non un VPS in datacenter.
+wake_on_lan: { mac: "02:00:00:00:00:01", via: node.relay-casa, broadcast: "192.168.1.255" }
+capacita:
+  - claude-code
+  - chrome:profilo-personale
+  - ffmpeg
+  - repo:progetti-personali
+  - connettore:google-calendar
+limiti: { sessioni_parallele: 6, sessioni_browser_parallele: 1 }
+finestre: { disponibile: "always", non_disturbare: ["00:00-07:00"] }
+tenant_ammessi: [personale]
+stato: attivo

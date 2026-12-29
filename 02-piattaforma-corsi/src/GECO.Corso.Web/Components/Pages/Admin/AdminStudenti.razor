@@ -1,0 +1,187 @@
+@page "/admin/studenti"
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = "Admin")]
+@layout AdminLayout
+@inject AdminService Admin
+
+<PageTitle>Studenti · Admin</PageTitle>
+<h1>Studenti</h1>
+
+@if (_messaggio is not null)
+{
+    <div class="alert @(_errore ? "error" : "ok")" role="status">@_messaggio</div>
+}
+@if (_linkInvito is not null)
+{
+    <div class="alert info">
+        Link di invito (valido 7 giorni, monouso). Copialo e mandalo allo studente se l'email non arriva:
+        <input type="text" readonly value="@_linkInvito" style="margin-top:6px" onfocus="this.select()" />
+    </div>
+}
+
+<div class="card">
+    <h2 style="margin-top:0">Nuovo studente</h2>
+    <div class="filters">
+        <div class="field"><label for="n-nome">Nome</label><input id="n-nome" type="text" @bind="_nome" /></div>
+        <div class="field"><label for="n-email">Email</label><input id="n-email" type="email" @bind="_email" /></div>
+        <div class="field">
+            <label for="n-piano">Accesso</label>
+            <select id="n-piano" @bind="_accesso">
+                @foreach (var p in Enum.GetValues<Piano>()) { <option value="@p">Piano @p</option> }
+                <option value="@SceltaModuli">Solo moduli scelti</option>
+            </select>
+        </div>
+        <button class="btn" type="button" @onclick="CreaAsync" disabled="@_occupato">Crea e invia invito</button>
+    </div>
+    @if (_accesso == SceltaModuli)
+    {
+        <fieldset data-moduli style="border:0;padding:0;margin:12px 0 0">
+            <legend class="small muted">Vedrà solo questi moduli, con tutte le loro lezioni pubblicate.</legend>
+            @foreach (var m in _moduli)
+            {
+                <label style="display:block;margin-top:6px">
+                    <input type="checkbox" checked="@_scelti.Contains(m.Id)" @onchange="e => Scegli(m.Id, e.Value is true)" /> @m.Codice · @m.Titolo
+                </label>
+            }
+        </fieldset>
+    }
+</div>
+
+<h2>Elenco</h2>
+<div class="filters">
+    <div class="field"><label for="f-t">Cerca</label><input id="f-t" type="text" @bind="_testo" @bind:event="oninput" @bind:after="CaricaAsync" placeholder="nome o email" /></div>
+    <div class="field">
+        <label for="f-p">Piano</label>
+        <select id="f-p" @bind="_fPiano" @bind:after="CaricaAsync">
+            <option value="">Tutti</option>
+            @foreach (var p in Enum.GetValues<Piano>()) { <option value="@p">@p</option> }
+        </select>
+    </div>
+    <div class="field">
+        <label for="f-s">Stato</label>
+        <select id="f-s" @bind="_fStato" @bind:after="CaricaAsync">
+            <option value="">Tutti</option>
+            <option value="@StatoStudente.Attivo">Attivi</option>
+            <option value="@StatoStudente.Sospeso">Sospesi</option>
+        </select>
+    </div>
+</div>
+
+<div class="table-scroll">
+    <table class="data">
+        <thead><tr><th>Nome</th><th>Email</th><th>Piano</th><th>Stato</th><th>Ultimo accesso</th><th>Azioni</th></tr></thead>
+        <tbody>
+        @foreach (var s in _righe)
+        {
+            <tr>
+                <td><a href="/admin/studenti/@s.Id" data-enhance-nav="false">@s.Nome</a> @if (s.Admin) { <span class="chip info">Admin</span> }</td>
+                <td>@s.Email</td>
+                <td>
+                    <select value="@(s.SoloModuli ? SceltaModuli : s.Piano.ToString())" @onchange="e => CambiaPianoAsync(s.Id, e.Value?.ToString())" aria-label="Piano di @s.Nome">
+                        @if (s.SoloModuli) { <option value="@SceltaModuli" selected>Moduli @s.Moduli</option> }
+                        @foreach (var p in Enum.GetValues<Piano>()) { <option value="@p" selected="@(!s.SoloModuli && p == s.Piano)">@p</option> }
+                    </select>
+                    @if (!s.SoloModuli && s.Moduli.Length > 0) { <div class="small muted">+ moduli @s.Moduli</div> }
+                </td>
+                <td>
+                    @if (s.Stato == StatoStudente.Sospeso) { <span class="chip off">Sospeso</span> }
+                    else if (s.InvitoAccettatoIl is null) { <span class="chip warn">Invitato</span> }
+                    else { <span class="chip ok">Attivo</span> }
+                </td>
+                <td>@Fmt.Data(s.UltimoAccesso)</td>
+                <td>
+                    <div class="row-actions">
+                        @if (s.InvitoAccettatoIl is null)
+                        {
+                            <button class="btn small secondary" type="button" @onclick="() => ReinviaAsync(s.Id)">Reinvia invito</button>
+                        }
+                        @if (s.Stato == StatoStudente.Attivo && !s.Admin)
+                        {
+                            <button class="btn small danger" type="button" @onclick="() => ImpostaStatoAsync(s.Id, StatoStudente.Sospeso)">Sospendi</button>
+                        }
+                        else if (s.Stato == StatoStudente.Sospeso)
+                        {
+                            <button class="btn small secondary" type="button" @onclick="() => ImpostaStatoAsync(s.Id, StatoStudente.Attivo)">Riattiva</button>
+                        }
+                    </div>
+                </td>
+            </tr>
+        }
+        @if (_righe.Count == 0) { <tr><td colspan="6" class="muted">Nessuno studente trovato.</td></tr> }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    private List<StudenteRiga> _righe = new();
+    private string _nome = "", _email = "", _testo = "";
+    private const string SceltaModuli = "moduli";
+    private string _accesso = nameof(Piano.Base);
+    private List<ModuloScelta> _moduli = new();
+    private readonly HashSet<Guid> _scelti = new();
+    private string _fPiano = "", _fStato = "";
+    private string? _messaggio, _linkInvito;
+    private bool _errore, _occupato;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _moduli = await Admin.ElencoModuliAsync();
+        await CaricaAsync();
+    }
+
+    private void Scegli(Guid id, bool si)
+    {
+        if (si) _scelti.Add(id); else _scelti.Remove(id);
+    }
+
+    private async Task CaricaAsync()
+    {
+        Piano? p = Enum.TryParse<Piano>(_fPiano, out var pp) ? pp : null;
+        StatoStudente? s = Enum.TryParse<StatoStudente>(_fStato, out var ss) ? ss : null;
+        _righe = await Admin.ListaStudentiAsync(p, s, _testo);
+    }
+
+    private void Messaggio(string testo, bool errore = false) { _messaggio = testo; _errore = errore; }
+
+    private async Task CreaAsync()
+    {
+        _occupato = true; _linkInvito = null;
+        try
+        {
+            var conModuli = _accesso == SceltaModuli;
+            var (esito, errore) = await Admin.CreaStudenteAsync(_email, _nome, conModuli ? Piano.Starter : Enum.Parse<Piano>(_accesso),
+                conModuli ? _scelti.ToList() : null);
+            if (esito is null) { Messaggio(errore ?? "Errore.", true); return; }
+            _linkInvito = esito.Link;
+            Messaggio(esito.EmailInviata ? $"Invito inviato a {esito.Studente.Email}."
+                : $"Studente creato, ma l'email non è partita{(esito.Errore is null ? " (SMTP non configurato)" : ": " + esito.Errore)}. Usa il link qui sotto.");
+            _nome = _email = "";
+            _scelti.Clear();
+            await CaricaAsync();
+        }
+        finally { _occupato = false; }
+    }
+
+    private async Task ReinviaAsync(Guid id)
+    {
+        var r = await Admin.ReinviaInvitoAsync(id);
+        if (r is null) { Messaggio("Impossibile reinviare l'invito.", true); return; }
+        _linkInvito = r.Link;
+        Messaggio(r.EmailInviata ? "Invito reinviato. I link precedenti non valgono più." : "Nuovo link creato, ma l'email non è partita. Usa il link qui sotto.");
+    }
+
+    private async Task CambiaPianoAsync(Guid id, string? valore)
+    {
+        if (!Enum.TryParse<Piano>(valore, out var p)) return;
+        var err = await Admin.CambiaPianoAsync(id, p);
+        Messaggio(err ?? "Piano aggiornato.", err is not null);
+        await CaricaAsync();
+    }
+
+    private async Task ImpostaStatoAsync(Guid id, StatoStudente stato)
+    {
+        var err = await Admin.ImpostaStatoAsync(id, stato);
+        Messaggio(err ?? (stato == StatoStudente.Sospeso ? "Studente sospeso: le sue sessioni si chiudono entro un minuto." : "Studente riattivato."), err is not null);
+        await CaricaAsync();
+    }
+}

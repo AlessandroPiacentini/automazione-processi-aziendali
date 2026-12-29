@@ -1,0 +1,40 @@
+# Esempio del disegno iniziale. L'agente in uso è workforce/agents/personale/ops.calendario.agent.yaml, che usa il connettore Google Calendar
+# e non il server geco-calendar.
+apiVersion: workforce.geco/v1
+kind: Agent
+id: ops.calendario
+versione: 1
+tenant: personale
+nome: "Assistente Calendario"
+livello: operativo
+riporta_a: mgr.operations
+ruolo_template: operativo-generico
+mansione: >
+  Gestisce il calendario Google e Apple di Alessandro: crea, sposta e conferma
+  appuntamenti, risolve conflitti, invia il briefing agenda mattutino e ricorda scadenze.
+istruzioni_extra: |
+  - Non fissare appuntamenti prima delle 9:00 o dopo le 19:00 senza chiedere.
+modello: { default: sonnet }
+runtime: { modo: task, max_turni_per_task: 20, timeout_task: 10m }
+trigger:
+  - bus:task
+  - cron: "0 7 * * 1-5"
+requisiti: [claude-code, mcp:geco-calendar]
+se_offline: { azione: wake_or_queue, sla: 2h }
+tool:
+  mcp: [geco-bus, geco-calendar]
+  connettori_claude_ai: [google-calendar]
+  browser: false
+  web_search: false
+  bash: false
+permessi:
+  consentiti: [calendar.read, calendar.create_personal]
+  approvazione: [calendar.create_with_guests, calendar.move_with_guests, calendar.delete]
+  vietati: ["*"]
+input_esterni: false
+relazioni_laterali: [sales.lead-setting, mkt.content]
+budget: { token_giorno: 100000, priorita: alta }
+memoria: { scope: [calendario, preferenze-ceo], lezioni: true }
+escalation: { timeout: 2h }
+kpi: [conflitti_risolti, tempo_risposta, approvazioni_primo_colpo]
+stato: bozza

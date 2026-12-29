@@ -1,0 +1,17 @@
+{
+  "CodiceFiscale": "MZZDNL44S28D612O",
+  "NumeroPensione": "24862807",
+  "CategoriaPensione": "VO - Pensione di vecchiaia",
+  "Decorrenza": "2021-02-01",
+  "ImportoLordoMensile": 1345.0,
+  "NettoMensile": 1210.16,
+  "Tredicesima": null,
+  "RitenuteIrpef": null,
+  "Addizionali": null,
+  "Detrazioni": null,
+  "QuotaCedibile": 242.03,
+  "QuotaPignorabile": null,
+  "CessioniODelegheInCorso": 0.0,
+  "DataEmissioneComunicazione": "2026-12-01",
+  "ValiditaGiorniComunicazione": 60
+}

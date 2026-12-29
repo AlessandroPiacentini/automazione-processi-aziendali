@@ -1,0 +1,17 @@
+{
+  "Finanziatore": "Prestitalia S.p.A.",
+  "Intermediario": "Finpoint Mediazione S.r.l.",
+  "NumeroIscrizioneOam": "M129",
+  "ImportoTotaleCredito": 20879.52,
+  "ImportoTotaleDovuto": 28564.8,
+  "Tan": 6.59,
+  "TaegIsc": 9.18,
+  "NumeroRate": 120,
+  "ImportoRata": 238.04,
+  "DurataMesi": 120,
+  "Decorrenza": "2026-01-01",
+  "Scadenza": null,
+  "Spese": 188.68,
+  "CondizioniEstinzioneAnticipata": "Art. 125-sexies TUB, quote non maturate rimborsabili",
+  "IbanErogazione": "IT52Q2120354333399522415882"
+}

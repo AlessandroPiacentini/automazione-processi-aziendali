@@ -1,0 +1,46 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+<style>
+* { box-sizing: border-box; }
+@page { size: A4; margin: 0; }
+html,body { margin:0; padding:0; }
+body { font-family: 'DejaVu Sans', Arial, Helvetica, sans-serif; color:#111; font-size:11px; }
+.page { width:210mm; min-height:296mm; padding:14mm 15mm; background:#fff; position:relative; }
+.doc-title { font-size:15px; font-weight:bold; letter-spacing:.3px; }
+.small { font-size:9px; } .xs { font-size:8px; color:#444; }
+.muted { color:#555; }
+.row { display:flex; } .between { justify-content:space-between; }
+.b { font-weight:bold; }
+table { border-collapse:collapse; width:100%; }
+td,th { padding:3px 6px; vertical-align:top; }
+.grid td { border:1px solid #bbb; }
+.k { color:#333; font-size:9px; text-transform:uppercase; letter-spacing:.2px; }
+.v { font-size:11px; font-weight:bold; }
+.hr { border:0; border-top:1px solid #999; margin:8px 0; }
+.hdr-band { background:#0a3d62; color:#fff; padding:8px 12px; }
+.hdr-band.green { background:#1e5631; } .hdr-band.grey { background:#37474f; }
+.hdr-band.maroon { background:#6a1b1a; } .hdr-band.navy { background:#12395b; }
+.stamp { position:absolute; opacity:.75; border:2px solid #1a5; color:#1a5; padding:4px 10px;
+         font-weight:bold; transform:rotate(-8deg); border-radius:4px; font-size:12px; }
+.sig { margin-top:26px; font-family:'DejaVu Serif',Georgia,serif; font-style:italic; font-size:15px; }
+.box { border:1px solid #999; padding:8px 10px; }
+.tot { background:#f0f3f7; font-weight:bold; }
+.note { font-size:8px; color:#555; line-height:1.35; }
+</style></head><body><div class="page">
+    <div class="hdr-band row between">
+      <div class="doc-title" style="color:#fff">ESTRATTO CONTO — RENDICONTO PERIODICO</div>
+      <div class="small" style="text-align:right">Banca Compass · Filiale di Milano</div>
+    </div>
+    <table class="grid small" style="margin-top:12px">
+      <tr><td class="k">Intestatario</td><td class="b">Pezzali Silvestro</td>
+          <td class="k">Codice fiscale</td><td>PZZSVS87B04L219O</td></tr>
+      <tr><td class="k">IBAN</td><td colspan="3" class="b" style="letter-spacing:1px">IT76T9089274554944618404337</td></tr>
+      <tr><td class="k">Saldo contabile</td><td>5.092,80 €</td>
+          <td class="k">Saldo disponibile</td><td>4.972,80 €</td></tr>
+    </table>
+    <div class="hdr-band navy small" style="margin-top:10px">MOVIMENTI RICORRENTI</div>
+    <table class="grid small">
+      <tr class="tot"><th style="text-align:left">Data</th><th style="text-align:left">Descrizione</th><th style="text-align:right">Importo</th></tr>
+      <tr><td>27/05/2026</td><td>Accredito stipendio</td><td style="text-align:right" class="b">+2.122,00</td></tr>
+      <tr><td>05/05/2026</td><td>Addebito rata finanziamento in corso</td><td style="text-align:right">0,00</td></tr>
+      <tr><td>15/05/2026</td><td>Utenze / RID</td><td style="text-align:right">-142,30</td></tr>
+    </table></div></body></html>

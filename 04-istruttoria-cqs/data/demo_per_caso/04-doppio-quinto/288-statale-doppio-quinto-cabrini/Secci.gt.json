@@ -1,0 +1,17 @@
+{
+  "Finanziatore": "Compass Banca S.p.A.",
+  "Intermediario": "CQS Broker Italia S.r.l.",
+  "NumeroIscrizioneOam": "M284",
+  "ImportoTotaleCredito": 18042.57,
+  "ImportoTotaleDovuto": 22483.44,
+  "Tan": 6.47,
+  "TaegIsc": 9.64,
+  "NumeroRate": 84,
+  "ImportoRata": 267.66,
+  "DurataMesi": 84,
+  "Decorrenza": "2026-07-01",
+  "Scadenza": null,
+  "Spese": 503.03,
+  "CondizioniEstinzioneAnticipata": "Art. 125-sexies TUB, quote non maturate rimborsabili",
+  "IbanErogazione": "IT34L5338899436955058281670"
+}

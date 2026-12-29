@@ -1,0 +1,17 @@
+{
+  "CodiceFiscale": "TRNSVT55A11G273N",
+  "NumeroPensione": "12879387",
+  "CategoriaPensione": "VA - Pensione anticipata",
+  "Decorrenza": "2018-09-01",
+  "ImportoLordoMensile": 1525.0,
+  "NettoMensile": 1270.77,
+  "Tredicesima": null,
+  "RitenuteIrpef": null,
+  "Addizionali": null,
+  "Detrazioni": null,
+  "QuotaCedibile": 254.15,
+  "QuotaPignorabile": null,
+  "CessioniODelegheInCorso": 0.0,
+  "DataEmissioneComunicazione": "2026-08-01",
+  "ValiditaGiorniComunicazione": 60
+}

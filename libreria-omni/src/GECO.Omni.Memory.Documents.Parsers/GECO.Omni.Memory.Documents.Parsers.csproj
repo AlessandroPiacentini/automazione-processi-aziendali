@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <PackageId>GECO.Omni.Memory.Documents.Parsers</PackageId>
+    <Authors>Alessandro Piacentini</Authors>
+    <Company>GECO</Company>
+    <Description>Document parsers for GECO.Omni Memory: plain text, Markdown (Markdig), HTML (HtmlAgilityPack), PDF (PdfPig), and Word (DocumentFormat.OpenXml).</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;memory;ai;agent;documents;parsers;pdf;word;markdown</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Memory.Documents.Parsers-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Memory.Abstractions\GECO.Omni.Memory.Abstractions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <!-- Markdown -->
+    <PackageReference Include="Markdig" />
+    <!-- HTML -->
+    <PackageReference Include="HtmlAgilityPack" />
+    <!-- PDF -->
+    <PackageReference Include="PdfPig" />
+    <!-- Word -->
+    <PackageReference Include="DocumentFormat.OpenXml" />
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+</Project>

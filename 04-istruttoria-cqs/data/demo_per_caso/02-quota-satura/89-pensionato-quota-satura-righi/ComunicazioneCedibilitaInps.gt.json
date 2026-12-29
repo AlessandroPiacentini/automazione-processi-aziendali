@@ -1,0 +1,17 @@
+{
+  "CodiceFiscale": "RGHLRI51D60D612G",
+  "NumeroPensione": "66765294",
+  "CategoriaPensione": "IN - Assegno ordinario di invalidità",
+  "Decorrenza": "2020-04-01",
+  "ImportoLordoMensile": 1546.0,
+  "NettoMensile": 1246.37,
+  "Tredicesima": null,
+  "RitenuteIrpef": null,
+  "Addizionali": null,
+  "Detrazioni": null,
+  "QuotaCedibile": 249.27,
+  "QuotaPignorabile": null,
+  "CessioniODelegheInCorso": 249.27,
+  "DataEmissioneComunicazione": "2026-08-01",
+  "ValiditaGiorniComunicazione": 60
+}

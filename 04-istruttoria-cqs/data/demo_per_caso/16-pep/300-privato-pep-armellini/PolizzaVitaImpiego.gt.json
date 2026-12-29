@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Poste Vita S.p.A.",
+  "Contraente": "IBL Banca S.p.A.",
+  "Assicurato": "Armellini Fausto (RMLFST71S16L781M)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 16357.03,
+  "DurataCoperturaMesi": 96,
+  "Premio": 654.28,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "IBL Banca S.p.A."
+}

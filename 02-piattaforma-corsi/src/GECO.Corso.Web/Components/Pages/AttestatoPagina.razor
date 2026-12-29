@@ -1,0 +1,72 @@
+@page "/attestato"
+@using Microsoft.AspNetCore.Antiforgery
+@inject AuthenticationStateProvider Auth
+@inject AttestatoService Attestati
+@inject IAntiforgery Antiforgery
+
+<PageTitle>Attestato · Italian AI Specialist</PageTitle>
+
+<div class="narrow">
+    <h1>Attestato di completamento</h1>
+    @if (Errore is not null)
+    {
+        <div class="alert error" role="alert">Scrivi il tuo nome e cognome come devono comparire sull'attestato.</div>
+    }
+
+    @if (_s is not null)
+    {
+        @foreach (var a in _s.Emessi)
+        {
+            <div class="card" data-attestato>
+                <h2 style="margin-top:0">Percorso @a.Piano</h2>
+                <p>Intestato a <strong>@a.Nome</strong>, emesso il @Fmt.Giorno(a.EmessoIl). Codice di verifica @a.Codice.</p>
+                <a class="btn" href="/attestato/@(a.Codice).pdf" data-enhance-nav="false" download>Scarica il PDF</a>
+            </div>
+        }
+
+        @if (_s.PuoEmettere)
+        {
+            <div class="card" data-emetti>
+                <h2 style="margin-top:0">Hai completato tutto il percorso @_s.Piano</h2>
+                <p>Controlla come vuoi che compaia il tuo nome: dopo non si può cambiare da qui.</p>
+                <form method="post" action="/attestato/emetti">
+                    <input type="hidden" name="__RequestVerificationToken" value="@_csrf" />
+                    <div class="field"><label for="nome">Nome e cognome</label><input id="nome" name="nome" type="text" value="@_s.Nome" maxlength="80" required /></div>
+                    <button class="btn" type="submit">Crea l'attestato</button>
+                </form>
+            </div>
+        }
+        else if (_s.DelPiano is null && _s.Previsto)
+        {
+            <div class="card" data-mancanti>
+                <p>Lo ottieni quando completi tutte le lezioni del piano @_s.Piano. Ne hai completate @(_s.Totale - _s.Mancanti.Count) su @_s.Totale.</p>
+                <ul>
+                    @foreach (var l in _s.Mancanti)
+                    {
+                        <li><a href="/lezione/@l.Numero" data-enhance-nav="false">@l.Numero · @l.Titolo</a></li>
+                    }
+                </ul>
+            </div>
+        }
+        else if (_s.Emessi.Count == 0)
+        {
+            <div class="card"><p style="margin:0">L'attestato è previsto per i percorsi Base, Avanzato e Pro.</p></div>
+        }
+    }
+    <p><a class="btn secondary" href="/" data-enhance-nav="false"><Icon Name="arrow-left" /> Torna al corso</a></p>
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "errore")] private string? Errore { get; set; }
+    [CascadingParameter] private HttpContext? Http { get; set; }
+    private SituazioneAttestato? _s;
+    private string _csrf = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        var u = (await Auth.GetAuthenticationStateAsync()).User;
+        if (LessonAccessService.UserId(u) is not { } id) return;
+        _s = await Attestati.SituazioneAsync(id);
+        if (Http is not null) _csrf = Antiforgery.GetAndStoreTokens(Http).RequestToken ?? "";
+    }
+}

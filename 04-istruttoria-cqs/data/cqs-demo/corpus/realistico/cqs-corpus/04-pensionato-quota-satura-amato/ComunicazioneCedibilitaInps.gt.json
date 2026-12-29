@@ -1,0 +1,15 @@
+{
+  "CodiceFiscale": "MTAMRA54E63D612R",
+  "NumeroPensione": "79145394",
+  "CategoriaPensione": "VA - Pensione anticipata",
+  "Decorrenza": "2021-08-01",
+  "ImportoLordoMensile": 2038.0,
+  "NettoMensile": 1668.73,
+  "Tredicesima": null,
+  "RitenuteIrpef": null,
+  "Addizionali": null,
+  "Detrazioni": null,
+  "QuotaCedibile": 333.75,
+  "QuotaPignorabile": null,
+  "CessioniODelegheInCorso": 333.75
+}

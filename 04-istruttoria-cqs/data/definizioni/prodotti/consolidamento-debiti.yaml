@@ -1,0 +1,106 @@
+# Definizione di fascicolo — Consolidamento debiti
+#
+# Fase D — vedi delega-pagamento.yaml per le
+# semplificazioni deliberate comuni a tutti i 10 prodotti nuovi. Nota aggiuntiva specifica di questo
+# prodotto: la ricerca raccomandava AML attivo con motivazione forte (il prodotto per definizione muove
+# denaro verso terzi creditori) — qui resta comunque disattivato per uniformità con gli altri 9 prodotti
+# nuovi (nessuno provato con una run reale in questa sessione), ma è il candidato più forte per essere
+# il primo ad attivarlo quando questa libreria verrà rivista da un umano.
+
+schema: 1
+id: consolidamento-debiti
+nome: "Consolidamento debiti"
+descrizione: "Nuovo finanziamento che estingue uno o più debiti preesistenti del cliente, accorpandoli in un'unica rata."
+icona: refresh
+
+attendibilita:
+  livello: plausibile
+  fonti:
+    - "ConTe Prestiti — Che documenti sono necessari per il consolidamento debiti? — https://www.conteprestiti.it/knowledge/che-documenti-sono-necessari-per-il-consolidamento-debiti-1 (consultato 2026-08-27)"
+    - "Facile.it — Conteggio estintivo (glossario) — https://www.facile.it/prestiti/glossario/conteggio-estintivo.html (consultato 2026-08-27)"
+  note: >
+    Confermato: va richiesto un conteggio estintivo a ogni istituto con cui il cliente ha un contratto in
+    corso (da cui la cardinalità multi-documento di visura-sic-crif/conteggio-estintivo, qui semplificata
+    a una singola istanza per limiti del motore in questa sessione). Il documento
+    'disposizione-pagamento-creditori' è una mia proposta per tradurre in un artefatto verificabile la
+    prassi nota di pagamento diretto ai creditori uscenti — non è un modulo standardizzato di settore.
+    Non rivisto da un umano.
+
+varianti:
+  - {id: dipendente, nome: "Lavoratore dipendente", predefinita: true}
+  - {id: pensionato, nome: "Pensionato"}
+
+documenti:
+  - usa: documento-identita
+    solo_campi: [Nome, Cognome, DataNascita, NumeroDocumento, DataScadenza, CodiceFiscale]
+  - usa: codice-fiscale
+    solo_campi: [Nome, Cognome, CodiceFiscale]
+  - usa: busta-paga
+    solo_campi: [RagioneSocialeDatore, CodiceFiscale, NettoMensile]
+  - usa: cedolino-pensione
+    solo_campi: [CodiceFiscale, NettoMensile]
+  - usa: estratto-conto
+    solo_campi: [Intestatario, Iban, AccreditoRicorrente, NettoMensile]
+  - usa: secci
+  - usa: contratto-piano-ammortamento
+  - usa: visura-sic-crif
+  - usa: conteggio-estintivo
+  - usa: disposizione-pagamento-creditori
+
+checklist:
+  comuni: [documento-identita, codice-fiscale, estratto-conto, secci, contratto-piano-ammortamento, visura-sic-crif, conteggio-estintivo, disposizione-pagamento-creditori]
+  per_variante:
+    dipendente: [busta-paga]
+    pensionato: [cedolino-pensione]
+
+deduzione_variante:
+  regole:
+    - {se_presente: cedolino-pensione, allora: pensionato}
+  predefinita: dipendente
+
+validatori:
+  - {campo: CodiceFiscale, tipo: codice-fiscale-it, gravita: bloccante}
+  - {campo: Iban, tipo: iban, gravita: bloccante}
+
+confronti:
+  - id: netto-coerente
+    nome: "Il netto torna fra i documenti"
+    tipo: tolleranza
+    campo: NettoMensile
+    tolleranza_relativa: 0.05
+    gravita: bloccante
+
+  - id: debito-residuo-coerente
+    nome: "Il debito residuo torna fra visura e conteggio estintivo"
+    tipo: tolleranza
+    campo: DebitoResiduo
+    tolleranza_relativa: 0.02
+    gravita: bloccante
+
+  - id: importo-totale-estinzione-coerente
+    nome: "L'importo di estinzione torna fra visura e conteggio estintivo"
+    tipo: tolleranza
+    campo: ImportoTotaleEstinzione
+    tolleranza_relativa: 0.02
+    gravita: bloccante
+    spiegazione: "Cuore del controllo di copertura: il nuovo finanziamento deve coprire davvero il debito da estinguere."
+
+esclusi_da_confronto_automatico: []
+
+aml: {attivo: false}
+
+calcoli: []
+
+fermate: []
+
+pipeline:
+  - {id: ingresso, nome: "Ingresso & qualità", capacita: ingresso}
+  - {id: lettura, nome: "Lettura documenti", capacita: estrazione}
+  - {id: formali, nome: "Controlli formali", capacita: validatori}
+  - {id: crossdoc, nome: "Riscontro cross-documento", capacita: confronti}
+  - {id: calcoli, nome: "Completezza", capacita: calcoli-completezza}
+  - {id: esito, nome: "Esito → umano", capacita: decisione}
+
+giudice: {attivo: false}
+
+stima_manuale: {minuti_per_pratica: 35, fonte: "stima per analogia con la cessione del quinto, non misurata"}

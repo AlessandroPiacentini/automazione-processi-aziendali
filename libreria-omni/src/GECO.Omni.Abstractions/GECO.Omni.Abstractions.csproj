@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <PackageId>GECO.Omni.Abstractions</PackageId>
+    <Authors>Alessandro Piacentini</Authors>
+    <Company>GECO</Company>
+    <Description>Core abstractions and contracts for GECO.Omni. Zero NuGet dependencies.</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;ai;agent;abstractions</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Abstractions-v</MinVerTagPrefix>
+    <!-- Chiusura Fase 0 (crawl-api-fase0): F0.1/F0.3/F0.4: ILlmResponseCache, CachedInputTokens, FromCache, PromptCacheKey (solo aggiunte). Minore rispetto all'ultimo tag: le build di sviluppo escono come 1.3.0-alpha.*
+         e il tag di rilascio, quando lo si decide, e' GECO.Omni.Abstractions-v1.3.0. -->
+    <MinVerMinimumMajorMinor>1.3</MinVerMinimumMajorMinor>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+</Project>

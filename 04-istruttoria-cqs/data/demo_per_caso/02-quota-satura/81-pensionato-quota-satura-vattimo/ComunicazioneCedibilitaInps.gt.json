@@ -1,0 +1,17 @@
+{
+  "CodiceFiscale": "VTTGRC57S66F205F",
+  "NumeroPensione": "34783685",
+  "CategoriaPensione": "IN - Assegno ordinario di invalidità",
+  "Decorrenza": "2013-06-01",
+  "ImportoLordoMensile": 1925.0,
+  "NettoMensile": 1625.18,
+  "Tredicesima": null,
+  "RitenuteIrpef": null,
+  "Addizionali": null,
+  "Detrazioni": null,
+  "QuotaCedibile": 325.04,
+  "QuotaPignorabile": null,
+  "CessioniODelegheInCorso": 325.04,
+  "DataEmissioneComunicazione": "2026-03-01",
+  "ValiditaGiorniComunicazione": 60
+}

@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Cardif Assurance Vie",
+  "Contraente": "Compass Banca S.p.A.",
+  "Assicurato": "Morricone Sabatino (MRRSTN86S02A944I)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 35801.5,
+  "DurataCoperturaMesi": 120,
+  "Premio": 1432.06,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Compass Banca S.p.A."
+}

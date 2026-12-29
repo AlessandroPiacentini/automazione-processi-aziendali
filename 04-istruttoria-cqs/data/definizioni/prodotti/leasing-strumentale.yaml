@@ -1,0 +1,86 @@
+# Definizione di fascicolo — Leasing strumentale
+#
+# Fase D — vedi delega-pagamento.yaml per le
+# semplificazioni deliberate comuni a tutti i 10 prodotti nuovi. Prodotto B2B: rompe lo schema
+# dipendente/pensionato degli altri prodotti — varianti per forma giuridica del richiedente. Nessuna
+# `deduzione_variante`: il catalogo condiviso in questa sessione non ha un documento che distingua in
+# modo affidabile ditta individuale da società (entrambe usano visura-camerale) — resta manuale.
+
+schema: 1
+id: leasing-strumentale
+nome: "Leasing strumentale"
+descrizione: "Locazione finanziaria di macchinari e attrezzature per l'esercizio dell'attività d'impresa o professionale."
+icona: building
+
+attendibilita:
+  livello: bozza
+  fonti:
+    - "Banca d'Italia — Trasparenza delle operazioni e dei servizi bancari e finanziari — https://www.bancaditalia.it/compiti/vigilanza/normativa/archivio-norme/disposizioni/trasparenza_operazioni/index.html (consultato 2026-08-27)"
+  note: >
+    Confermato che il leasing d'impresa non usa il SECCI (riservato al credito ai consumatori) ma il
+    Documento di Sintesi/Foglio Informativo ex art. 117 TUB — da cui il documento dedicato
+    'documento-sintesi-leasing' invece di riusare 'secci'. Nessuna fonte fornisce uno schema campi
+    strutturato ufficiale per gli altri documenti nuovi (visura-camerale, bilancio, preventivo,
+    dichiarazione-titolare-effettivo, fideiussione): costruiti per analogia con la prassi bancaria
+    italiana generale, non trascritti da un modulo reale. Non rivisto da un umano.
+
+varianti:
+  - {id: ditta-individuale, nome: "Ditta individuale / libero professionista", predefinita: true}
+  - {id: societa, nome: "Società (di persone o di capitali)"}
+
+documenti:
+  - usa: documento-identita
+    solo_campi: [Nome, Cognome, DataNascita, NumeroDocumento, DataScadenza, CodiceFiscale]
+  - usa: codice-fiscale
+    solo_campi: [Nome, Cognome, CodiceFiscale]
+  - usa: visura-camerale
+  - usa: bilancio-dichiarazione-redditi-impresa
+  - usa: preventivo-bene-servizio
+  - usa: estratto-conto-aziendale
+  - usa: documento-sintesi-leasing
+  - usa: dichiarazione-titolare-effettivo
+  - usa: fideiussione-garanzia-personale
+
+checklist:
+  comuni: [documento-identita, codice-fiscale, visura-camerale, bilancio-dichiarazione-redditi-impresa, preventivo-bene-servizio, estratto-conto-aziendale, documento-sintesi-leasing, dichiarazione-titolare-effettivo]
+  per_variante: {}
+
+validatori:
+  - {campo: CodiceFiscale, tipo: codice-fiscale-it, gravita: bloccante}
+  - {campo: PartitaIva, tipo: partita-iva-it, gravita: bloccante}
+  - {campo: Iban, tipo: iban, gravita: bloccante}
+
+confronti:
+  - id: ragione-sociale-coerente
+    nome: "La ragione sociale torna fra i documenti aziendali"
+    tipo: uguaglianza
+    campo: RagioneSociale
+    normalizza: [maiuscolo, senza_spazi]
+    gravita: bloccante
+
+  - id: partita-iva-coerente
+    nome: "La partita IVA torna fra i documenti aziendali"
+    tipo: uguaglianza
+    campo: PartitaIva
+    normalizza: [maiuscolo, senza_spazi]
+    gravita: bloccante
+
+esclusi_da_confronto_automatico: []
+
+aml: {attivo: false}
+
+calcoli: []
+
+fermate: []
+
+pipeline:
+  - {id: ingresso, nome: "Ingresso & qualità", capacita: ingresso}
+  - {id: lettura, nome: "Lettura documenti", capacita: estrazione}
+  - {id: formali, nome: "Controlli formali", capacita: validatori}
+  - {id: crossdoc, nome: "Riscontro cross-documento", capacita: confronti}
+  - {id: calcoli, nome: "Completezza", capacita: calcoli-completezza}
+  - {id: esito, nome: "Esito → umano", capacita: decisione}
+
+giudice: {attivo: false}
+
+stima_manuale: {minuti_per_pratica: 40, fonte: "stima per analogia con altri prodotti B2C, non misurata"}

@@ -1,0 +1,28 @@
+{
+  "id": "incoerenza-bianchi",
+  "variante": "dipendente",
+  "titolare": "Elena Bianchi",
+  "documenti": [
+    {
+      "documento_id": "documento-identita",
+      "degrada_forte": false
+    },
+    {
+      "documento_id": "codice-fiscale",
+      "degrada_forte": false
+    },
+    {
+      "documento_id": "busta-paga",
+      "degrada_forte": false
+    },
+    {
+      "documento_id": "estratto-conto",
+      "degrada_forte": false
+    },
+    {
+      "documento_id": "richiesta-prestito",
+      "degrada_forte": false
+    }
+  ],
+  "data_istruttoria": "2026-08-31"
+}

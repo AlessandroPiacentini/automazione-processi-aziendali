@@ -1,0 +1,24 @@
+{
+  "descrizione": "R4 punto 3 (\u00A74.4): errori critici del corpus D4 rimasti silenziosamente sbagliati dopo gate di qualit\u00E0 immagine \u002B flag fonte-unica.",
+  "totaleCriticiErratiCorpus": 12,
+  "evitatiDalGateQualita": 11,
+  "interceptatiOraDaGateOFlag": 0,
+  "residuiSilenziosi": [
+    {
+      "PraticaId": "pratica-letter",
+      "DocumentoId": "certificato-stipendio-privato-d4-leggera",
+      "Campo": "NettoMensile",
+      "Atteso": "1650.00",
+      "Effettivo": "1659.00"
+    }
+  ],
+  "dettaglio": [
+    "certificato-stipendio-privato-d4-leggera: NettoMensile (atteso 1650.00, letto 1659.00) \u2014 SILENZIOSAMENTE SBAGLIATO.",
+    "busta-paga-privata-letter-d4-forte: RIFIUTATA dal gate (inclinazione eccessiva (stimata 8,5\u00B0, massimo 6,5\u00B0)) \u2014 2 errori critici evitati.",
+    "certificato-stipendio-privato-d4-forte: RIFIUTATA dal gate (inclinazione eccessiva (stimata 8,5\u00B0, massimo 6,5\u00B0)) \u2014 1 errori critici evitati.",
+    "busta-paga-privata-table-d4-forte: RIFIUTATA dal gate (inclinazione eccessiva (stimata 8,5\u00B0, massimo 6,5\u00B0)) \u2014 2 errori critici evitati.",
+    "busta-paga-privata-compact-d4-forte: RIFIUTATA dal gate (inclinazione eccessiva (stimata 7,5\u00B0, massimo 6,5\u00B0)) \u2014 3 errori critici evitati.",
+    "obis-m-01-d4-forte: RIFIUTATA dal gate (inclinazione eccessiva (stimata 8,5\u00B0, massimo 6,5\u00B0)) \u2014 2 errori critici evitati.",
+    "certificazione-unica-01-d4-forte: RIFIUTATA dal gate (inclinazione eccessiva (stimata 8,5\u00B0, massimo 6,5\u00B0)) \u2014 1 errori critici evitati."
+  ]
+}

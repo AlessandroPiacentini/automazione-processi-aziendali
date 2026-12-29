@@ -1,0 +1,15 @@
+{
+  "CodiceFiscale": "CCRMRN56L49G273R",
+  "NumeroPensione": "23761126",
+  "CategoriaPensione": "IN - Assegno ordinario di invalidità",
+  "Decorrenza": "2018-03-01",
+  "ImportoLordoMensile": 1222.0,
+  "NettoMensile": 1094.2,
+  "Tredicesima": 1222.0,
+  "RitenuteIrpef": 127.8,
+  "Addizionali": 11.5,
+  "Detrazioni": 72.42,
+  "QuotaCedibile": 218.84,
+  "QuotaPignorabile": 218.84,
+  "CessioniODelegheInCorso": 0.0
+}

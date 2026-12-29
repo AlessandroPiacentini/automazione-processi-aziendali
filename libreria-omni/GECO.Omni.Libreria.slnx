@@ -1,0 +1,35 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GECO.Omni.Abstractions/GECO.Omni.Abstractions.csproj" />
+    <Project Path="src/GECO.Omni.Audio.Abstractions/GECO.Omni.Audio.Abstractions.csproj" />
+    <Project Path="src/GECO.Omni.Audio.Whisper/GECO.Omni.Audio.Whisper.csproj" />
+    <Project Path="src/GECO.Omni.Audit.Abstractions/GECO.Omni.Audit.Abstractions.csproj" />
+    <Project Path="src/GECO.Omni.Audit.Sqlite/GECO.Omni.Audit.Sqlite.csproj" />
+    <Project Path="src/GECO.Omni.Audit/GECO.Omni.Audit.csproj" />
+    <Project Path="src/GECO.Omni.Core/GECO.Omni.Core.csproj" />
+    <Project Path="src/GECO.Omni.Istruttoria.Abstractions/GECO.Omni.Istruttoria.Abstractions.csproj" />
+    <Project Path="src/GECO.Omni.Istruttoria.Core/GECO.Omni.Istruttoria.Core.csproj" />
+    <Project Path="src/GECO.Omni.Istruttoria.Persistenza/GECO.Omni.Istruttoria.Persistenza.csproj" />
+    <Project Path="src/GECO.Omni.Istruttoria.Tools/GECO.Omni.Istruttoria.Tools.csproj" />
+    <Project Path="src/GECO.Omni.Judge.Abstractions/GECO.Omni.Judge.Abstractions.csproj" />
+    <Project Path="src/GECO.Omni.Judge.Core/GECO.Omni.Judge.Core.csproj" />
+    <Project Path="src/GECO.Omni.Judge.Rubrics/GECO.Omni.Judge.Rubrics.csproj" />
+    <Project Path="src/GECO.Omni.Mcp.Abstractions/GECO.Omni.Mcp.Abstractions.csproj" />
+    <Project Path="src/GECO.Omni.Mcp.Core/GECO.Omni.Mcp.Core.csproj" />
+    <Project Path="src/GECO.Omni.Mcp.Server.Security/GECO.Omni.Mcp.Server.Security.csproj" />
+    <Project Path="src/GECO.Omni.Mcp.Server/GECO.Omni.Mcp.Server.csproj" />
+    <Project Path="src/GECO.Omni.Mcp.Transport.Stdio/GECO.Omni.Mcp.Transport.Stdio.csproj" />
+    <Project Path="src/GECO.Omni.Memory.Abstractions/GECO.Omni.Memory.Abstractions.csproj" />
+    <Project Path="src/GECO.Omni.Memory.Documents.Parsers/GECO.Omni.Memory.Documents.Parsers.csproj" />
+    <Project Path="src/GECO.Omni.Pricing/GECO.Omni.Pricing.csproj" />
+    <Project Path="src/GECO.Omni.Providers.Anthropic.Cli/GECO.Omni.Providers.Anthropic.Cli.csproj" />
+    <Project Path="src/GECO.Omni.Providers.ChatCompletions/GECO.Omni.Providers.ChatCompletions.csproj" />
+    <Project Path="src/GECO.Omni.Providers.OpenAi.Catalog/GECO.Omni.Providers.OpenAi.Catalog.csproj" />
+    <Project Path="src/GECO.Omni.Providers.OpenAi/GECO.Omni.Providers.OpenAi.csproj" />
+    <Project Path="src/GECO.Omni.Providers.OpenRouter/GECO.Omni.Providers.OpenRouter.csproj" />
+    <Project Path="src/GECO.Omni.Tools.Hil.Abstractions/GECO.Omni.Tools.Hil.Abstractions.csproj" />
+    <Project Path="src/GECO.Omni.Tools.Hil/GECO.Omni.Tools.Hil.csproj" />
+    <Project Path="src/GECO.Omni.Istruttoria.Persistenza.PostgreSql/GECO.Omni.Istruttoria.Persistenza.PostgreSql.csproj" />
+    <Project Path="src/GECO.Omni.Istruttoria.Persistenza.Sqlite/GECO.Omni.Istruttoria.Persistenza.Sqlite.csproj" />
+  </Folder>
+</Solution>

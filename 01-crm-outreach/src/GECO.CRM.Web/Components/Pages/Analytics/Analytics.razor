@@ -1,0 +1,360 @@
+@page "/analytics"
+@rendermode InteractiveServer
+@inject IStatsService StatsService
+@inject IAnalyticsService AnalyticsService
+@inject IContactRepository ContactRepository
+@inject IPredictionRepository PredictionRepository
+@inject IAgentRunRepository AgentRunRepository
+@inject IVerticalRepository VerticalRepository
+
+<PageTitle>Analytics — GECO.CRM</PageTitle>
+
+<div class="geco-page-header">
+    <h1 class="text-h1">Analytics</h1>
+    <span class="text-xs text-muted-geco">aggiornato alle @_updatedAt.ToString("HH:mm")</span>
+</div>
+
+@if (_stats is null || _analytics is null)
+{
+    <Skeleton Height="400px" />
+}
+else
+{
+    <div class="geco-analytics-grid">
+        <div class="geco-kpi-row geco-grid-span-12">
+            <KpiTile Label="Da contattare" Value="@_stats.ContactsWithEmailNeverSent.ToString()" Variant="@(_stats.ContactsWithEmailNeverSent > 0 ? "warning" : "accent")" Subtitle="in target, email valida, ancora da scrivere" Href="/contacts?filter=DaScrivere" />
+        </div>
+
+        <div class="geco-card geco-grid-span-6">
+            <div class="geco-card-header">Funnel Email</div>
+            <div class="geco-card-body">
+                <FunnelChart Steps="_emailFunnel" />
+            </div>
+        </div>
+        <div class="geco-card geco-grid-span-6">
+            <div class="geco-card-header">Funnel LinkedIn</div>
+            <div class="geco-card-body">
+                <FunnelChart Steps="_linkedInFunnel" />
+            </div>
+        </div>
+
+        <div class="geco-card geco-grid-span-12">
+            <div class="geco-card-header">Per template</div>
+            <div class="geco-card-body">
+                @if (_analytics.ByTemplate.Count == 0)
+                {
+                    <p class="text-small text-muted-geco">Nessun invio con template ancora registrato — questa tabella si popola dal primo giorno reale di campagna.</p>
+                }
+                else
+                {
+                    <table class="geco-mini-table">
+                        <thead>
+                            <tr><th>Template</th><th>Inviate</th><th>Risposte</th><th>Positive</th><th>Referral</th><th>Call</th><th>% risposta</th><th>% positive</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var t in _analytics.ByTemplate)
+                            {
+                                <tr>
+                                    <td class="mono">@t.TemplateKey</td>
+                                    <td>@t.Sent</td>
+                                    <td>@t.Replies</td>
+                                    <td>@t.Positive</td>
+                                    <td>@t.Referrals</td>
+                                    <td>@t.Calls</td>
+                                    <td>@((t.ResponseRate * 100).ToString("0"))%</td>
+                                    <td>@((t.PositiveRate * 100).ToString("0"))%</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+
+        <div class="geco-card geco-grid-span-6">
+            <div class="geco-card-header">Per segmento</div>
+            <div class="geco-card-body">
+                <table class="geco-mini-table">
+                    <thead>
+                        <tr><th>Segmento</th><th>Inviate</th><th>Risposte</th><th>Positive</th><th>Call</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><StatusChip Spec='StatusMaps.ForSegmento("vertici")' /></td>
+                            <td>@(_verticiFunnel?.Sent ?? 0)</td>
+                            <td>@(_verticiFunnel?.Replies ?? 0)</td>
+                            <td>@(_verticiFunnel?.Positive ?? 0)</td>
+                            <td>@(_verticiFunnel?.Calls ?? 0)</td>
+                        </tr>
+                        <tr>
+                            <td><StatusChip Spec='StatusMaps.ForSegmento("operations")' /></td>
+                            <td>@(_operationsFunnel?.Sent ?? 0)</td>
+                            <td>@(_operationsFunnel?.Replies ?? 0)</td>
+                            <td>@(_operationsFunnel?.Positive ?? 0)</td>
+                            <td>@(_operationsFunnel?.Calls ?? 0)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="geco-card geco-grid-span-6">
+            <div class="geco-card-header">Per canale</div>
+            <div class="geco-card-body">
+                <table class="geco-mini-table">
+                    <thead>
+                        <tr><th>Canale</th><th>Volume</th><th>Risposte</th><th>Positive</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>Email</td><td>@_analytics.MailFunnel.Sent</td><td>@_analytics.MailFunnel.Replies</td><td>@_analytics.MailFunnel.Positive</td></tr>
+                        <tr><td>LinkedIn</td><td>@_analytics.DmFunnel.Sent</td><td>@_analytics.DmFunnel.Replies</td><td>@_analytics.DmFunnel.Positive</td></tr>
+                        <tr><td>Phone</td><td>@_phoneActivityCount</td><td colspan="2" class="text-muted-geco">esito registrato manualmente</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="geco-card geco-grid-span-6">
+            <div class="geco-card-header">Costo per risultato</div>
+            <div class="geco-card-body">
+                @if (_totalAgentCost <= 0)
+                {
+                    <p class="text-small text-muted-geco">Nessun costo agente ancora registrato (<code class="mono text-xs">AgentRun.EstimatedCostUnits</code>) — si popola dal primo run reale.</p>
+                }
+                else
+                {
+                    <table class="geco-mini-table">
+                        <thead><tr><th></th><th>Unità</th></tr></thead>
+                        <tbody>
+                            <tr><td>Costo totale</td><td>@_totalAgentCost.ToString("0.#")</td></tr>
+                            <tr><td>Per contatto</td><td>@_costPerContact.ToString("0.##")</td></tr>
+                            <tr><td>Per risposta</td><td>@(_costPerReply?.ToString("0.##") ?? "—")</td></tr>
+                            <tr><td>Per risposta positiva</td><td>@(_costPerPositiveReply?.ToString("0.##") ?? "—")</td></tr>
+                        </tbody>
+                    </table>
+                    @if (_costByVertical.Count > 0)
+                    {
+                        <table class="geco-mini-table geco-detail-spaced">
+                            <thead><tr><th>Verticale</th><th>Costo</th><th>Per contatto</th></tr></thead>
+                            <tbody>
+                                @foreach (var v in _costByVertical)
+                                {
+                                    <tr>
+                                        <td class="mono">@v.VerticalKey</td>
+                                        <td>@v.Cost.ToString("0.#")</td>
+                                        <td>@(v.ContactCount > 0 ? (v.Cost / v.ContactCount).ToString("0.##") : "—")</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    }
+                }
+            </div>
+        </div>
+
+        <div class="geco-card geco-grid-span-6">
+            <div class="geco-card-header">Andamento nel tempo</div>
+            <div class="geco-card-body">
+                <p class="text-small text-muted-geco">
+                    Nessun invio ancora eseguito su dati reali — qui comparirà l'andamento settimanale
+                    di inviate/bounce/risposte (richiede una prima campagna reale, non ancora avviata).
+                </p>
+            </div>
+        </div>
+
+        <div class="geco-card geco-grid-span-6">
+            <div class="geco-card-header">Deliverability</div>
+            <div class="geco-card-body">
+                <p class="text-small">Bounce rate complessivo (reale): <strong>@(_bounceRate.ToString("0.#"))%</strong></p>
+                @if (_resolvedBounceRiskCount > 0)
+                {
+                    <p class="text-small">
+                        Bounce rate previsto vs reale (@_resolvedBounceRiskCount predizioni <code class="mono text-xs">BounceRisk</code> risolte):
+                        <strong>@(_predictedBounceRate.ToString("0.#"))%</strong> previsto vs <strong>@(_actualBounceRateOnPredicted.ToString("0.#"))%</strong> reale.
+                    </p>
+                }
+                else
+                {
+                    <p class="text-xs text-muted-geco">Bounce rate previsto vs reale: nessuna predizione <code class="mono text-xs">BounceRisk</code> ancora risolta — nessuna campagna reale eseguita finora.</p>
+                }
+                @if (_domainBounces.Count == 0)
+                {
+                    <p class="text-small text-muted-geco">Nessun bounce registrato.</p>
+                }
+                else
+                {
+                    <table class="geco-mini-table geco-detail-spaced">
+                        <thead><tr><th>Dominio</th><th>Bounce</th><th></th></tr></thead>
+                        <tbody>
+                            @foreach (var (domain, count) in _domainBounces)
+                            {
+                                <tr>
+                                    <td class="mono">@domain</td>
+                                    <td>@count</td>
+                                    <td>
+                                        @if (count > 2)
+                                        {
+                                            <StatusChip Spec='new ChipSpec("A rischio", "danger")' />
+                                        }
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+
+        <div class="geco-card geco-grid-span-6">
+            <div class="geco-card-header">Distribuzione stato email</div>
+            <div class="geco-card-body">
+                <Donut Segments="_emailStatusSegments" Size="120" />
+            </div>
+        </div>
+
+        <div class="geco-card geco-grid-span-6">
+            <div class="geco-card-header">Distribuzione stage pipeline</div>
+            <div class="geco-card-body">
+                <FunnelChart Steps="_stageDistribution" />
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private CampaignStats? _stats;
+    private AnalyticsResult? _analytics;
+    private ChannelFunnel? _verticiFunnel;
+    private ChannelFunnel? _operationsFunnel;
+
+    private List<FunnelStep> _emailFunnel = [];
+    private List<FunnelStep> _linkedInFunnel = [];
+    private List<FunnelStep> _stageDistribution = [];
+    private List<(string Domain, int Count)> _domainBounces = [];
+    private List<(string Label, double Value, string Color)> _emailStatusSegments = [];
+    private double _bounceRate;
+    private double _predictedBounceRate;
+    private double _actualBounceRateOnPredicted;
+    private int _resolvedBounceRiskCount;
+    private int _phoneActivityCount;
+    private DateTime _updatedAt;
+    private double _totalAgentCost;
+    private double _costPerContact;
+    private double? _costPerReply;
+    private double? _costPerPositiveReply;
+    private List<VerticalCostRow> _costByVertical = [];
+
+    private sealed record VerticalCostRow(string VerticalKey, double Cost, int ContactCount);
+
+    private static readonly Stage[] PipelineStages =
+    [
+        Stage.Nuovo, Stage.Contattato, Stage.Accettato, Stage.Risposto, Stage.CallFissata, Stage.Vinto, Stage.Perso
+    ];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _updatedAt = DateTime.Now;
+        _stats = await StatsService.GetStatsAsync();
+        _analytics = await AnalyticsService.GetAnalyticsAsync();
+
+        var verticiResult = await AnalyticsService.GetAnalyticsAsync(segment: "vertici");
+        var operationsResult = await AnalyticsService.GetAnalyticsAsync(segment: "operations");
+        _verticiFunnel = new ChannelFunnel(
+            verticiResult.MailFunnel.Sent + verticiResult.DmFunnel.Sent, null,
+            verticiResult.MailFunnel.Replies + verticiResult.DmFunnel.Replies,
+            verticiResult.MailFunnel.Positive + verticiResult.DmFunnel.Positive,
+            verticiResult.MailFunnel.Referrals + verticiResult.DmFunnel.Referrals,
+            verticiResult.MailFunnel.Calls + verticiResult.DmFunnel.Calls);
+        _operationsFunnel = new ChannelFunnel(
+            operationsResult.MailFunnel.Sent + operationsResult.DmFunnel.Sent, null,
+            operationsResult.MailFunnel.Replies + operationsResult.DmFunnel.Replies,
+            operationsResult.MailFunnel.Positive + operationsResult.DmFunnel.Positive,
+            operationsResult.MailFunnel.Referrals + operationsResult.DmFunnel.Referrals,
+            operationsResult.MailFunnel.Calls + operationsResult.DmFunnel.Calls);
+
+        var delivered = Math.Max(0, _stats.EmailsSent - _stats.Bounces);
+        _emailFunnel =
+        [
+            new("Inviate", _analytics.MailFunnel.Sent),
+            new("Consegnate", delivered),
+            new("Risposte", _analytics.MailFunnel.Replies),
+            new("Positive", _analytics.MailFunnel.Positive, "success"),
+            new("Referral", _analytics.MailFunnel.Referrals, "accent"),
+            new("Call", _analytics.MailFunnel.Calls, "success"),
+        ];
+
+        var inSospeso = await ContactRepository.SearchAsync(new ContactSearchQuery(LinkedInStatus: LinkedInStatus.InSospeso, PageSize: 1));
+        var accettato = await ContactRepository.SearchAsync(new ContactSearchQuery(LinkedInStatus: LinkedInStatus.Accettato, PageSize: 1));
+        var bloccato = await ContactRepository.SearchAsync(new ContactSearchQuery(LinkedInStatus: LinkedInStatus.Bloccato, PageSize: 1));
+        _linkedInFunnel =
+        [
+            new("Richieste", inSospeso.TotalCount + accettato.TotalCount + bloccato.TotalCount),
+            new("Accettate", accettato.TotalCount),
+            new("DM inviati", _analytics.DmFunnel.Sent),
+            new("Risposte", _analytics.DmFunnel.Replies),
+            new("Positive", _analytics.DmFunnel.Positive, "success"),
+            new("Referral", _analytics.DmFunnel.Referrals, "accent"),
+        ];
+
+        _phoneActivityCount = _analytics.MailFunnel.Calls + _analytics.DmFunnel.Calls;
+
+        var allContacts = await ContactRepository.SearchAsync(new ContactSearchQuery(PageSize: 500));
+        _domainBounces = allContacts.Items
+            .Where(c => c.EmailStatus == EmailStatus.Bounced && c.Email is not null)
+            .GroupBy(c => c.Email!.Split('@').ElementAtOrDefault(1) ?? "?")
+            .Select(g => (Domain: g.Key, Count: g.Count()))
+            .OrderByDescending(g => g.Count)
+            .ToList();
+
+        _bounceRate = _stats.EmailsSent == 0 ? 0 : _stats.Bounces * 100.0 / _stats.EmailsSent;
+
+        // KPI "Qualità email": riusa le Prediction di tipo BounceRisk già
+        // esistenti invece di inventare un modello di previsione ad hoc — "previsto" è la media
+        // di PredictedValue sulle predizioni risolte, "reale" la media dell'esito effettivo sulle stesse.
+        var resolvedBounceRisk = await PredictionRepository.GetResolvedAsync(
+            PredictionType.BounceRisk, DateTime.UtcNow.AddYears(-5), DateTime.UtcNow);
+        _resolvedBounceRiskCount = resolvedBounceRisk.Count;
+        if (_resolvedBounceRiskCount > 0)
+        {
+            _predictedBounceRate = resolvedBounceRisk.Average(p => p.PredictedValue) * 100.0;
+            _actualBounceRateOnPredicted = resolvedBounceRisk.Average(p => p.ActualOutcome == true ? 1.0 : 0.0) * 100.0;
+        }
+
+        _emailStatusSegments =
+        [
+            ("Da reperire", _stats.ByEmailStatus.GetValueOrDefault(EmailStatus.DaReperire, 0), "var(--border)"),
+            ("Probabile", _stats.ByEmailStatus.GetValueOrDefault(EmailStatus.Probabile, 0), "var(--warning)"),
+            ("Consegnata", _stats.ByEmailStatus.GetValueOrDefault(EmailStatus.Consegnata, 0), "var(--info)"),
+            ("Verificata", _stats.ByEmailStatus.GetValueOrDefault(EmailStatus.Verificata, 0), "var(--success)"),
+            ("Bounce", _stats.ByEmailStatus.GetValueOrDefault(EmailStatus.Bounced, 0), "var(--danger)"),
+            ("Non valida", _stats.ByEmailStatus.GetValueOrDefault(EmailStatus.NonValida, 0), "var(--text-muted)"),
+        ];
+
+        _stageDistribution = PipelineStages.Select(s => new FunnelStep(s.ToString(), _stats.ByStage.GetValueOrDefault(s, 0))).ToList();
+
+        // Costo per risultato — AgentRun.EstimatedCostUnits aggregato via
+        // GetCostSummaryAsync (somma reale su tutti i run, non un SearchAsync paginato/limitato a 200).
+        var costSummary = await AgentRunRepository.GetCostSummaryAsync();
+        _totalAgentCost = costSummary.TotalCost;
+        _costPerContact = _stats.TotalContacts > 0 ? _totalAgentCost / _stats.TotalContacts : 0;
+
+        var totalReplies = _analytics.MailFunnel.Replies + _analytics.DmFunnel.Replies;
+        _costPerReply = totalReplies > 0 ? _totalAgentCost / totalReplies : null;
+
+        var totalPositive = _analytics.MailFunnel.Positive + _analytics.DmFunnel.Positive;
+        _costPerPositiveReply = totalPositive > 0 ? _totalAgentCost / totalPositive : null;
+
+        if (costSummary.CostByVertical.Count > 0)
+        {
+            var verticals = await VerticalRepository.ListAsync(includeArchived: true);
+            var rows = new List<VerticalCostRow>();
+            foreach (var (verticalId, cost) in costSummary.CostByVertical)
+            {
+                var vertical = verticals.FirstOrDefault(v => v.Id == verticalId);
+                var contactCount = (await ContactRepository.SearchAsync(new ContactSearchQuery(VerticalId: verticalId, PageSize: 1))).TotalCount;
+                rows.Add(new VerticalCostRow(vertical?.Key ?? verticalId.ToString(), cost, contactCount));
+            }
+            _costByVertical = rows.OrderByDescending(r => r.Cost).ToList();
+        }
+    }
+}

@@ -1,0 +1,98 @@
+@page "/admin/importa"
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = "Admin")]
+@layout AdminLayout
+@using GECO.Corso.Infrastructure.Services
+@inject AdminService Admin
+
+<PageTitle>Importa · Admin</PageTitle>
+<h1>Importa lezioni</h1>
+<p class="muted">
+    Prima converti e carica i video dal PC con lo strumento di import. Qui leggi le lezioni caricate sul server,
+    controlli l'anteprima e applichi. Le lezioni importate restano <strong>non pubblicate</strong>: le pubblichi da «Contenuti».
+</p>
+
+<button class="btn" type="button" @onclick="ScansionaAsync" disabled="@_occupato">Scansiona il server</button>
+
+@if (_messaggio is not null)
+{
+    <div class="alert @(_errore ? "error" : "ok")" role="status" style="margin-top:12px">@_messaggio</div>
+}
+
+@if (_righe is not null)
+{
+    @if (_righe.Count == 0)
+    {
+        <p class="muted" style="margin-top:12px">Nessuna lezione trovata sul server.</p>
+    }
+    else
+    {
+        <div class="table-scroll" style="margin-top:12px">
+            <table class="data">
+                <thead><tr><th></th><th>N.</th><th>Titolo</th><th>Esito</th><th>Note</th></tr></thead>
+                <tbody>
+                @foreach (var r in _righe)
+                {
+                    var applicabile = r.Stato is StatoImport.Nuova or StatoImport.Aggiornata;
+                    <tr>
+                        <td><input type="checkbox" disabled="@(!applicabile)" checked="@_scelte.Contains(r.Numero)" @onchange="e => Scegli(r.Numero, (bool)(e.Value ?? false))" aria-label="Seleziona @r.Numero" /></td>
+                        <td class="mono">@r.Numero</td>
+                        <td>@r.Titolo</td>
+                        <td>
+                            @switch (r.Stato)
+                            {
+                                case StatoImport.Nuova: <span class="chip warn">Nuova</span> break;
+                                case StatoImport.Aggiornata: <span class="chip info">Da aggiornare</span> break;
+                                case StatoImport.Invariata: <span class="chip">Invariata</span> break;
+                                default: <span class="chip off">Errore</span> break;
+                            }
+                        </td>
+                        <td class="small muted">@r.Dettaglio</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
+        </div>
+        <p style="margin-top:12px">
+            <button class="btn" type="button" @onclick="ApplicaAsync" disabled="@(_occupato || _scelte.Count == 0)">Applica alle @_scelte.Count selezionate</button>
+        </p>
+    }
+}
+
+@code {
+    private List<ImportRiga>? _righe;
+    private readonly HashSet<string> _scelte = new();
+    private string? _messaggio;
+    private bool _errore, _occupato;
+
+    private async Task ScansionaAsync()
+    {
+        _occupato = true; _messaggio = null;
+        try
+        {
+            _righe = await Admin.ScansionaAsync();
+            _scelte.Clear();
+            foreach (var r in _righe.Where(r => r.Stato is StatoImport.Nuova or StatoImport.Aggiornata)) _scelte.Add(r.Numero);
+        }
+        finally { _occupato = false; }
+    }
+
+    private void Scegli(string numero, bool on)
+    {
+        if (on) _scelte.Add(numero); else _scelte.Remove(numero);
+    }
+
+    private async Task ApplicaAsync()
+    {
+        _occupato = true;
+        try
+        {
+            var esito = await Admin.ApplicaImportAsync(_scelte.ToList());
+            var fatte = esito.Count(r => r.Stato is StatoImport.Nuova or StatoImport.Aggiornata);
+            await ScansionaAsync();
+            _messaggio = $"Importate {fatte} lezioni. Ricordati di pubblicarle da «Contenuti».";
+            _errore = false;
+        }
+        finally { _occupato = false; }
+    }
+}

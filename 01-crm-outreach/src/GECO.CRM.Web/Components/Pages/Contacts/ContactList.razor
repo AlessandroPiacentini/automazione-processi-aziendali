@@ -1,0 +1,520 @@
+@page "/contacts"
+@rendermode InteractiveServer
+@implements IDisposable
+@using System.Text
+@inject IContactRepository ContactRepository
+@inject IReminderRepository ReminderRepository
+@inject ITemplateRepository TemplateRepository
+@inject ISendJobQueue Queue
+@inject IUnitOfWork UnitOfWork
+@inject ToastService Toast
+@inject NavigationManager Nav
+@inject IJSRuntime JS
+@inject VerticalContext VerticalContext
+
+<PageTitle>Contatti — GECO.CRM</PageTitle>
+
+<ContactQuickActionsDrawer @ref="_quickActions" OnCompleted="LoadAsync" />
+
+<div class="geco-page-header">
+    <h1 class="text-h1">Contatti</h1>
+    <Button Variant="primary" IconName="plus" OnClick="() => _quickActions?.Open(QuickActionMode.Create)">Nuovo contatto</Button>
+</div>
+
+<div class="geco-filters-bar">
+    <div class="geco-filters-row">
+        <input class="geco-input geco-filters-search" placeholder="Nome, azienda, email…" @bind="_searchText" @bind:event="oninput"
+               @onkeyup="@(async e => { if (e.Key == "Enter") { await ApplyFiltersAsync(); } })" />
+
+        <select class="geco-select" @bind="_stageFilter">
+            <option value="">Stage — tutti</option>
+            @foreach (var stage in Enum.GetValues<Stage>())
+            {
+                <option value="@stage">@StatusMaps.ForStage(stage).Label</option>
+            }
+        </select>
+
+        <select class="geco-select" @bind="_segmentFilter">
+            <option value="">Segmento — tutti</option>
+            <option value="vertici">Vertici</option>
+            <option value="operations">Operations</option>
+        </select>
+
+        <select class="geco-select" @bind="_emailStatusFilter">
+            <option value="">Stato email — tutti</option>
+            @foreach (var status in Enum.GetValues<EmailStatus>())
+            {
+                <option value="@status">@StatusMaps.ForEmailStatus(status).Label</option>
+            }
+        </select>
+
+        <select class="geco-select" @bind="_linkedInStatusFilter">
+            <option value="">LinkedIn — tutti</option>
+            @foreach (var status in Enum.GetValues<LinkedInStatus>())
+            {
+                <option value="@status">@StatusMaps.ForLinkedInStatus(status).Label</option>
+            }
+        </select>
+
+        <select class="geco-select" @bind="_sourceFilter">
+            <option value="">Fonte — tutte</option>
+            @foreach (var source in Enum.GetValues<ContactSource>())
+            {
+                <option value="@source">@source</option>
+            }
+        </select>
+
+        <Button Variant="secondary" OnClick="ApplyFiltersAsync">Filtra</Button>
+    </div>
+
+    <div class="geco-filters-row">
+        <label class="geco-check">
+            <input type="checkbox" @bind="_hasReminderFilter" />
+            Ha promemoria
+        </label>
+        <label class="geco-check">
+            <input type="checkbox" @bind="_withoutEmailFilter" />
+            Senza email
+        </label>
+        <label class="geco-check">
+            <input type="checkbox" @bind="_neverSentFilter" />
+            Con email, mai contattati
+        </label>
+
+        <div class="geco-saved-filters">
+            @foreach (var chip in SavedFilterChips)
+            {
+                <button type="button" class="geco-saved-filter-chip @(_savedFilter == chip.Filter ? "is-active" : "")"
+                        @onclick="() => ToggleSavedFilterAsync(chip.Filter)">
+                    @chip.Label
+                </button>
+            }
+        </div>
+
+        <div class="geco-filters-spacer"></div>
+
+        <div class="geco-density-toggle">
+            <button type="button" class="@(_density == "compact" ? "is-active" : "")" @onclick='() => SetDensity("compact")'>Compact</button>
+            <button type="button" class="@(_density == "comfortable" ? "is-active" : "")" @onclick='() => SetDensity("comfortable")'>Comfortable</button>
+        </div>
+
+        <span class="text-small text-muted-geco">@(_result?.TotalCount ?? 0) contatti</span>
+    </div>
+</div>
+
+@if (_selected.Count > 0)
+{
+    <div class="geco-bulk-bar">
+        <span class="text-small">@_selected.Count selezionati</span>
+        <Button Variant="secondary" Size="sm" OnClick="() => ToggleBulkMode(BulkMode.Send)">Accoda invio</Button>
+        <Button Variant="secondary" Size="sm" OnClick="() => ToggleBulkMode(BulkMode.Stage)">Cambia stage</Button>
+        <Button Variant="secondary" Size="sm" OnClick="() => ToggleBulkMode(BulkMode.Reminder)">Aggiungi promemoria</Button>
+        <Button Variant="secondary" Size="sm" OnClick="ExportCsvAsync">Esporta CSV</Button>
+        <Button Variant="ghost" Size="sm" OnClick="ClearSelection">Annulla selezione</Button>
+
+        @if (_bulkMode == BulkMode.Send)
+        {
+            <div class="geco-bulk-inline">
+                <select class="geco-select" @bind="_bulkTemplateKey">
+                    <option value="">Scegli template…</option>
+                    @foreach (var t in _templates)
+                    {
+                        <option value="@t.Key">@t.Key</option>
+                    }
+                </select>
+                <Button Variant="primary" Size="sm" Disabled="@string.IsNullOrWhiteSpace(_bulkTemplateKey)" OnClick="BulkSendAsync">Conferma</Button>
+            </div>
+        }
+        else if (_bulkMode == BulkMode.Stage)
+        {
+            <div class="geco-bulk-inline">
+                <select class="geco-select" @bind="_bulkStage">
+                    @foreach (var s in Enum.GetValues<Stage>())
+                    {
+                        <option value="@s">@StatusMaps.ForStage(s).Label</option>
+                    }
+                </select>
+                <Button Variant="primary" Size="sm" OnClick="BulkChangeStageAsync">Conferma</Button>
+            </div>
+        }
+        else if (_bulkMode == BulkMode.Reminder)
+        {
+            <div class="geco-bulk-inline">
+                <input type="date" class="geco-input" @bind="_bulkReminderDate" @bind:format="yyyy-MM-dd" />
+                <input class="geco-input" placeholder="Testo" @bind="_bulkReminderText" />
+                <Button Variant="primary" Size="sm" Disabled="@string.IsNullOrWhiteSpace(_bulkReminderText)" OnClick="BulkReminderAsync">Conferma</Button>
+            </div>
+        }
+    </div>
+}
+
+<DataTable TItem="Contact" Items="_result?.Items ?? []" Columns="Columns" Loading="_loading"
+           Density="_density" Selectable="true" SelectedItems="_selected" SelectedItemsChanged="OnSelectionChanged"
+           OnRowClick="OpenDetail" SortKey="_sortKey" SortDescending="_sortDesc" OnSort="OnSortAsync">
+    <EmptyContent>
+        <EmptyState IconName="users" Title="Nessun contatto con questi filtri">
+            <Cta>
+                <Button Variant="secondary" OnClick="ResetFiltersAsync">Reimposta filtri</Button>
+            </Cta>
+        </EmptyState>
+    </EmptyContent>
+    <RowActions Context="contact">
+        <Dropdown Align="end">
+            <Trigger>
+                <button type="button" class="geco-dt-menu-trigger" title="Azioni">⋯</button>
+            </Trigger>
+            <ChildContent>
+                <button type="button" class="geco-dropdown-item" @onclick="() => OpenDetail(contact)">Apri</button>
+                <button type="button" class="geco-dropdown-item" @onclick="() => _quickActions?.Open(QuickActionMode.SendEmail, contact)">Accoda email</button>
+                <button type="button" class="geco-dropdown-item" @onclick="() => _quickActions?.Open(QuickActionMode.RegisterReply, contact)">Registra risposta</button>
+                <button type="button" class="geco-dropdown-item" @onclick="() => _quickActions?.Open(QuickActionMode.ScheduleCall, contact)">Fissa call</button>
+                <button type="button" class="geco-dropdown-item" @onclick="() => _quickActions?.Open(QuickActionMode.NewReminder, contact)">Nuovo promemoria</button>
+                <button type="button" class="geco-dropdown-item" @onclick="() => _quickActions?.Open(QuickActionMode.ChangeStage, contact)">Cambia stage</button>
+                <div class="geco-dropdown-separator"></div>
+                <button type="button" class="geco-dropdown-item" @onclick="() => _quickActions?.Open(QuickActionMode.Edit, contact)">Modifica</button>
+            </ChildContent>
+        </Dropdown>
+    </RowActions>
+</DataTable>
+
+@if (_result is not null && _result.TotalCount > _result.PageSize)
+{
+    <div class="geco-pagination">
+        <span class="text-small text-muted-geco">Pagina @_result.Page</span>
+        <div class="geco-pagination-actions">
+            <Button Variant="secondary" Size="sm" Disabled="@(_page <= 1)" OnClick="() => ChangePageAsync(_page - 1)">« Precedente</Button>
+            <Button Variant="secondary" Size="sm" Disabled="@(_page * _pageSize >= _result.TotalCount)" OnClick="() => ChangePageAsync(_page + 1)">Successiva »</Button>
+        </div>
+    </div>
+}
+
+@code {
+    private enum BulkMode { None, Send, Stage, Reminder }
+
+    private ContactQuickActionsDrawer? _quickActions;
+
+    private ContactSearchResult? _result;
+    private bool _loading = true;
+    private int _page = 1;
+    private const int _pageSize = 25;
+    private string _density = "compact";
+    private string _sortKey = string.Empty;
+    private bool _sortDesc;
+
+    private string _searchText = string.Empty;
+    private string _stageFilter = string.Empty;
+    private string _emailStatusFilter = string.Empty;
+    private string _segmentFilter = string.Empty;
+    private string _linkedInStatusFilter = string.Empty;
+    private string _sourceFilter = string.Empty;
+    private bool _hasReminderFilter;
+    private bool _withoutEmailFilter;
+    private bool _neverSentFilter;
+    private SavedContactFilter _savedFilter = SavedContactFilter.None;
+
+    private HashSet<Contact> _selected = [];
+    private BulkMode _bulkMode;
+    private string _bulkTemplateKey = string.Empty;
+    private Stage _bulkStage;
+    private DateTime _bulkReminderDate = DateTime.Today.AddDays(3);
+    private string _bulkReminderText = string.Empty;
+
+    private IReadOnlyList<EmailTemplate> _templates = [];
+
+    private static readonly (SavedContactFilter Filter, string Label)[] SavedFilterChips =
+    [
+        (SavedContactFilter.DaScrivere, "Da scrivere"),
+        (SavedContactFilter.InAttesaRisposta, "In attesa risposta"),
+        (SavedContactFilter.Caldi, "Caldi"),
+        (SavedContactFilter.BounceDaCorreggere, "Bounce da correggere"),
+    ];
+
+    private List<DataTableColumn<Contact>> Columns => new()
+    {
+        new DataTableColumn<Contact>
+        {
+            Header = "Nome",
+            SortKey = "name",
+            Cell = contact => @<div>
+                <div class="geco-dt-name">@contact.FullName</div>
+                <div class="text-xs text-muted-geco">@contact.Company</div>
+            </div>
+        },
+        new DataTableColumn<Contact>
+        {
+            Header = "Ruolo",
+            Cell = contact => @<text>@contact.Role</text>
+        },
+        new DataTableColumn<Contact>
+        {
+            Header = "Segmento",
+            Cell = contact => @<StatusChip Spec="StatusMaps.ForSegmento(contact.Segment)" />
+        },
+        new DataTableColumn<Contact>
+        {
+            Header = "Stage",
+            SortKey = "stage",
+            Cell = contact => @<StatusChip Spec="StatusMaps.ForStage(contact.Stage)" />
+        },
+        new DataTableColumn<Contact>
+        {
+            Header = "LinkedIn",
+            Cell = contact => @<StatusChip Spec="StatusMaps.ForLinkedInStatus(contact.LinkedInStatus)" />
+        },
+        new DataTableColumn<Contact>
+        {
+            Header = "Email",
+            Cell = contact => @<div class="geco-dt-email">
+                <StatusChip Spec="StatusMaps.ForEmailStatus(contact.EmailStatus)" AsDot="true" />
+                <span class="mono text-small">@(string.IsNullOrWhiteSpace(contact.Email) ? "—" : contact.Email)</span>
+            </div>
+        },
+        new DataTableColumn<Contact>
+        {
+            Header = "Ultima attività",
+            SortKey = "updated",
+            Cell = contact => @<text>
+                @{ var last = _result?.LastActivityByContact?.GetValueOrDefault(contact.Id); }
+                @if (last is not null)
+                {
+                    <div class="text-small">@ActivityMaps.Title(last.Type)</div>
+                    <div class="text-xs text-muted-geco" title="@RelativeTime.Absolute(last.Timestamp)">@RelativeTime.Format(last.Timestamp)</div>
+                }
+                else
+                {
+                    <span class="text-muted-geco">—</span>
+                }
+            </text>
+        },
+        new DataTableColumn<Contact>
+        {
+            Header = "Prossima azione",
+            Cell = contact => @<text>
+                @{ var (icon, label) = NextAction(contact); }
+                @if (icon is not null)
+                {
+                    <div class="geco-dt-next-action"><Icon Name="@icon" Size="14" /><span class="text-small">@label</span></div>
+                }
+                else
+                {
+                    <span class="text-muted-geco">—</span>
+                }
+            </text>
+        },
+    };
+
+    private (string? Icon, string? Label) NextAction(Contact contact)
+    {
+        var reminder = _result?.NextReminderByContact?.GetValueOrDefault(contact.Id);
+        var call = _result?.NextCallByContact?.GetValueOrDefault(contact.Id);
+        var callAt = call?.ScheduledAt;
+
+        if (reminder is not null && (callAt is null || reminder.DueDate <= callAt))
+        {
+            return ("bell", reminder.DueDate.ToLocalTime().ToString("d"));
+        }
+        if (callAt is not null)
+        {
+            return ("phone", callAt.Value.ToLocalTime().ToString("g"));
+        }
+        return (null, null);
+    }
+
+    private bool _openCreate;
+
+    protected override async Task OnInitializedAsync()
+    {
+        VerticalContext.Changed += OnVerticalChanged;
+
+        _templates = await TemplateRepository.GetAllAsync();
+
+        var uri = new Uri(Nav.Uri);
+        var query = Microsoft.AspNetCore.WebUtilities.QueryHelpers.ParseQuery(uri.Query);
+        if (query.TryGetValue("filter", out var filterFlag) && Enum.TryParse<SavedContactFilter>(filterFlag, out var savedFilter))
+        {
+            _savedFilter = savedFilter;
+        }
+
+        await LoadAsync();
+
+        // Il drawer si apre dopo il primo render: SQLite completa in modo sincrono e qui il @ref è ancora null.
+        _openCreate = query.TryGetValue("new", out var newFlag) && newFlag == "1";
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _density = await JS.InvokeAsync<string>("gecoDensity.get");
+            if (_openCreate)
+            {
+                _quickActions?.Open(QuickActionMode.Create);
+            }
+            StateHasChanged();
+        }
+    }
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        _selected = [];
+        StateHasChanged();
+
+        Stage? stage = Enum.TryParse<Stage>(_stageFilter, out var s) ? s : null;
+        EmailStatus? emailStatus = Enum.TryParse<EmailStatus>(_emailStatusFilter, out var es) ? es : null;
+        LinkedInStatus? linkedInStatus = Enum.TryParse<LinkedInStatus>(_linkedInStatusFilter, out var ls) ? ls : null;
+        ContactSource? source = Enum.TryParse<ContactSource>(_sourceFilter, out var src) ? src : null;
+
+        var query2 = new ContactSearchQuery(
+            stage,
+            string.IsNullOrWhiteSpace(_segmentFilter) ? null : _segmentFilter,
+            emailStatus,
+            string.IsNullOrWhiteSpace(_searchText) ? null : _searchText,
+            _page,
+            _pageSize,
+            linkedInStatus,
+            source,
+            null,
+            _withoutEmailFilter,
+            _hasReminderFilter,
+            string.IsNullOrWhiteSpace(_sortKey) ? null : _sortKey,
+            _sortDesc,
+            _savedFilter,
+            _neverSentFilter,
+            VerticalContext.SelectedVerticalId);
+
+        _result = await ContactRepository.SearchAsync(query2);
+        _loading = false;
+    }
+
+    private async void OnVerticalChanged() => await InvokeAsync(async () =>
+    {
+        _page = 1;
+        await LoadAsync();
+        StateHasChanged();
+    });
+
+    public void Dispose() => VerticalContext.Changed -= OnVerticalChanged;
+
+    private async Task ApplyFiltersAsync()
+    {
+        _page = 1;
+        await LoadAsync();
+    }
+
+    private async Task ResetFiltersAsync()
+    {
+        _searchText = _stageFilter = _emailStatusFilter = _segmentFilter = _linkedInStatusFilter = _sourceFilter = string.Empty;
+        _hasReminderFilter = _withoutEmailFilter = _neverSentFilter = false;
+        _savedFilter = SavedContactFilter.None;
+        _page = 1;
+        await LoadAsync();
+    }
+
+    private async Task ToggleSavedFilterAsync(SavedContactFilter filter)
+    {
+        _savedFilter = _savedFilter == filter ? SavedContactFilter.None : filter;
+        _page = 1;
+        await LoadAsync();
+    }
+
+    private async Task OnSortAsync(string sortKey)
+    {
+        if (_sortKey == sortKey)
+        {
+            _sortDesc = !_sortDesc;
+        }
+        else
+        {
+            _sortKey = sortKey;
+            _sortDesc = false;
+        }
+        _page = 1;
+        await LoadAsync();
+    }
+
+    private async Task ChangePageAsync(int page)
+    {
+        _page = page;
+        await LoadAsync();
+    }
+
+    private async Task SetDensity(string density)
+    {
+        _density = density;
+        await JS.InvokeVoidAsync("gecoDensity.set", density);
+    }
+
+    private void OpenDetail(Contact contact) => Nav.NavigateTo($"/contacts/{contact.Id}");
+
+    private void OnSelectionChanged(HashSet<Contact> selected) => _selected = selected;
+
+    private void ClearSelection()
+    {
+        _selected = [];
+        _bulkMode = BulkMode.None;
+    }
+
+    private void ToggleBulkMode(BulkMode mode) => _bulkMode = _bulkMode == mode ? BulkMode.None : mode;
+
+    private async Task BulkSendAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_bulkTemplateKey))
+        {
+            return;
+        }
+
+        foreach (var contact in _selected)
+        {
+            await Queue.EnqueueAsync(SendJob.Create(contact.Id, _bulkTemplateKey));
+        }
+        await UnitOfWork.SaveChangesAsync();
+        Toast.Success($"{_selected.Count} invii accodati.");
+        _bulkMode = BulkMode.None;
+        await LoadAsync();
+    }
+
+    private async Task BulkChangeStageAsync()
+    {
+        var count = _selected.Count;
+        foreach (var contact in _selected)
+        {
+            contact.SetStage(_bulkStage);
+        }
+        await UnitOfWork.SaveChangesAsync();
+        Toast.Success($"Stage aggiornato per {count} contatti.");
+        _bulkMode = BulkMode.None;
+        await LoadAsync();
+    }
+
+    private async Task BulkReminderAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_bulkReminderText))
+        {
+            return;
+        }
+
+        var count = _selected.Count;
+        foreach (var contact in _selected)
+        {
+            await ReminderRepository.AddAsync(Reminder.Create(contact.Id, _bulkReminderDate, _bulkReminderText, "Alessandro"));
+        }
+        await UnitOfWork.SaveChangesAsync();
+        Toast.Success($"Promemoria creato per {count} contatti.");
+        _bulkMode = BulkMode.None;
+        _bulkReminderText = string.Empty;
+        await LoadAsync();
+    }
+
+    private async Task ExportCsvAsync()
+    {
+        var sb = new StringBuilder();
+        sb.AppendLine("Nome,Azienda,Ruolo,Email,Stage,Segmento");
+        foreach (var c in _selected)
+        {
+            sb.AppendLine($"\"{c.FullName}\",\"{c.Company}\",\"{c.Role}\",\"{c.Email}\",\"{c.Stage}\",\"{c.Segment}\"");
+        }
+        await JS.InvokeVoidAsync("gecoDownload.text", $"contatti-{DateTime.Now:yyyyMMdd-HHmm}.csv", sb.ToString(), "text/csv");
+        Toast.Success("Esportazione CSV avviata.");
+    }
+}

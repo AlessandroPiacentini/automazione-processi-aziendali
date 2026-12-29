@@ -1,0 +1,17 @@
+{
+  "Finanziatore": "Dynamica Retail S.p.A.",
+  "Intermediario": "Mediazione Creditizia GE.CO. S.r.l.",
+  "NumeroIscrizioneOam": "M173",
+  "ImportoTotaleCredito": 23182.52,
+  "ImportoTotaleDovuto": 32104.08,
+  "Tan": 7.62,
+  "TaegIsc": 10.05,
+  "NumeroRate": 108,
+  "ImportoRata": 297.26,
+  "DurataMesi": 108,
+  "Decorrenza": "2026-02-01",
+  "Scadenza": null,
+  "Spese": 494.15,
+  "CondizioniEstinzioneAnticipata": "Art. 125-sexies TUB, quote non maturate rimborsabili",
+  "IbanErogazione": "IT93O2876129363780023355114"
+}

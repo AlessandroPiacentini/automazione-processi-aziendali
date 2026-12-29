@@ -1,0 +1,227 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemi.example.com/geco-omni/esito-pratica/1.0",
+  "title": "Esito di una pratica di istruttoria — GECO.Omni, versione 1.0",
+  "description": "Documento di esportazione dell'esito completo di una pratica. Importi come stringa decimale con punto. Il documento non contiene mai decisioni automatiche: la decisione è solo quella registrata dall'operatore nel campo 'decisione'.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["versione_schema", "pratica_id", "tenant", "definizione", "policy", "modello", "variante", "data_istruttoria", "esecuzione", "documenti", "controlli", "passi", "calcoli", "esito", "correzioni", "decisione"],
+  "properties": {
+    "versione_schema": { "const": "1.0" },
+    "pratica_id": { "type": "string", "minLength": 1 },
+    "riferimento_esterno": { "type": ["string", "null"] },
+    "tenant": { "type": "string", "minLength": 1 },
+    "definizione": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "versione", "impronta_sha256"],
+      "properties": {
+        "id": { "type": "string" },
+        "versione": { "type": "string" },
+        "impronta_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["versione", "impronta_sha256"],
+      "properties": {
+        "versione": { "type": "string" },
+        "impronta_sha256": { "$ref": "#/$defs/sha256" }
+      }
+    },
+    "modello": {
+      "type": "object", "additionalProperties": false,
+      "required": ["provider", "nome", "residenza_dichiarata"],
+      "properties": {
+        "provider": { "enum": ["compatibile-openai", "azure-openai", "openrouter", "openai-diretto", "nessuno"] },
+        "nome": { "type": "string" },
+        "deployment": { "type": ["string", "null"] },
+        "residenza_dichiarata": { "type": "string", "description": "Testo del blocco Onesta: mai più ottimista della configurazione reale." }
+      }
+    },
+    "variante": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "origine"],
+      "properties": {
+        "id": { "type": "string" },
+        "origine": { "enum": ["dedotta", "confermata", "dichiarata"] }
+      }
+    },
+    "data_istruttoria": { "type": "string", "format": "date" },
+    "esecuzione": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "numero", "tipo", "avviata_il", "conclusa_il", "versione_prodotto"],
+      "properties": {
+        "id": { "type": "string" },
+        "numero": { "type": "integer", "minimum": 1 },
+        "tipo": { "enum": ["completa", "ricalcolo"] },
+        "avviata_il": { "type": "string", "format": "date-time" },
+        "conclusa_il": { "type": ["string", "null"], "format": "date-time" },
+        "versione_prodotto": { "type": "string" },
+        "versioni_motore": { "type": "object", "additionalProperties": { "type": "string" } },
+        "token": {
+          "type": ["object", "null"], "additionalProperties": false,
+          "properties": { "input": { "type": "integer", "minimum": 0 }, "output": { "type": "integer", "minimum": 0 } }
+        }
+      }
+    },
+    "documenti": { "type": "array", "items": { "$ref": "#/$defs/documento" } },
+    "fonti_sistema": { "type": "array", "items": { "$ref": "#/$defs/fonteSistema" } },
+    "controlli": { "type": "array", "items": { "$ref": "#/$defs/controllo" } },
+    "passi": { "type": "array", "items": { "$ref": "#/$defs/passo" } },
+    "calcoli": { "type": "array", "items": { "$ref": "#/$defs/calcolo" } },
+    "esito": { "$ref": "#/$defs/esito" },
+    "correzioni": { "type": "array", "items": { "$ref": "#/$defs/correzione" } },
+    "decisione": { "oneOf": [ { "type": "null" }, { "$ref": "#/$defs/decisione" } ] }
+  },
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "importo": { "type": "string", "pattern": "^-?[0-9]+(\\.[0-9]+)?$" },
+    "riquadro": {
+      "type": "object", "additionalProperties": false,
+      "required": ["x", "y", "w", "h"],
+      "properties": {
+        "x": { "type": "number", "minimum": 0, "maximum": 1 },
+        "y": { "type": "number", "minimum": 0, "maximum": 1 },
+        "w": { "type": "number", "minimum": 0, "maximum": 1 },
+        "h": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "campo": {
+      "type": "object", "additionalProperties": false,
+      "required": ["nome", "valore", "confidenza", "stato", "tipo_fonte"],
+      "properties": {
+        "nome": { "type": "string" },
+        "valore": { "type": ["string", "null"], "description": "Valore effettivo: l'ultima correzione se presente, altrimenti l'estratto." },
+        "valore_estratto": { "type": ["string", "null"], "description": "Presente solo se diverso da 'valore' per effetto di una correzione." },
+        "testo_originale": { "type": ["string", "null"] },
+        "confidenza": { "type": "number", "minimum": 0, "maximum": 1 },
+        "stato": { "enum": ["presente", "assente", "da_verificare", "formato_non_valido"] },
+        "tipo_fonte": { "enum": ["documento", "sistema"] },
+        "pagina": { "type": ["integer", "null"], "minimum": 1 },
+        "riquadro": { "oneOf": [ { "type": "null" }, { "$ref": "#/$defs/riquadro" } ] },
+        "metodo_localizzazione": { "enum": ["testo-originale-pagina", "valore-pagina", "valore-documento", "non-trovato", null] },
+        "nota": { "type": ["string", "null"] }
+      }
+    },
+    "documento": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "tipo", "nome_file", "sha256", "stato_lettura", "campi"],
+      "properties": {
+        "id": { "type": "string" },
+        "tipo": { "type": "string" },
+        "tipo_origine": { "enum": ["classificato", "confermato"] },
+        "nome_file": { "type": "string" },
+        "pagine": { "type": ["integer", "null"], "minimum": 1 },
+        "sha256": { "$ref": "#/$defs/sha256" },
+        "stato_lettura": { "enum": ["letto", "illeggibile", "non_elaborato"] },
+        "motivo_illeggibile": { "type": ["string", "null"] },
+        "campi": { "type": "array", "items": { "$ref": "#/$defs/campo" } }
+      }
+    },
+    "fonteSistema": {
+      "type": "object", "additionalProperties": false,
+      "required": ["fonte", "riferimento_record", "rilevato_il", "campi"],
+      "properties": {
+        "fonte": { "type": "string" },
+        "riferimento_record": { "type": "string" },
+        "rilevato_il": { "type": "string", "format": "date-time" },
+        "campi": { "type": "array", "items": { "$ref": "#/$defs/campo" } }
+      }
+    },
+    "controllo": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "nome", "esito", "gravita"],
+      "properties": {
+        "id": { "type": "string" },
+        "nome": { "type": "string" },
+        "esito": { "enum": ["rispettato", "violato", "non_valutabile", "non_applicabile"] },
+        "gravita": { "enum": ["bloccante", "attenzione", "informativa"] },
+        "famiglia": { "type": ["string", "null"] },
+        "dettaglio": { "type": ["string", "null"] },
+        "campi": { "type": "array", "items": { "type": "string" } },
+        "documenti": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "passo": {
+      "type": "object", "additionalProperties": false,
+      "required": ["passo", "stato"],
+      "properties": {
+        "passo": { "enum": ["ingresso", "estrazione", "validatori", "confronti", "aml", "giudice", "calcoli-completezza", "decisione", "emissione"] },
+        "stato": { "enum": ["eseguito", "non_eseguito", "errore"] },
+        "motivo": { "type": ["string", "null"] },
+        "durata_ms": { "type": ["integer", "null"], "minimum": 0 },
+        "dati": { "type": ["object", "null"] }
+      }
+    },
+    "calcolo": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "passaggi", "uscite"],
+      "properties": {
+        "id": { "type": "string" },
+        "passaggi": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["nome", "descrizione", "valore"],
+            "properties": {
+              "nome": { "type": "string" },
+              "descrizione": { "type": "string" },
+              "valore": { "$ref": "#/$defs/importo" },
+              "origine": { "type": ["string", "null"] }
+            }
+          }
+        },
+        "uscite": { "type": "object", "additionalProperties": { "$ref": "#/$defs/importo" } },
+        "motivo": { "type": ["string", "null"] }
+      }
+    },
+    "causa": {
+      "type": "object", "additionalProperties": false,
+      "required": ["codice", "messaggio"],
+      "properties": {
+        "codice": { "type": "string" },
+        "famiglia": { "type": ["string", "null"] },
+        "gravita": { "enum": ["bloccante", "attenzione", "informativa", null] },
+        "messaggio": { "type": "string" },
+        "riferimenti": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "esito": {
+      "type": "object", "additionalProperties": false,
+      "required": ["classe", "titolo", "motivazione", "cause", "segnalazioni", "informazioni"],
+      "properties": {
+        "classe": { "enum": ["proposta_di_delibera", "ricarica_richiesta", "bloccato", "verifica_rafforzata", "integrazione", "calcolo_sfavorevole", "errore_tecnico"] },
+        "titolo": { "type": "string" },
+        "motivazione": { "type": "string" },
+        "cause": { "type": "array", "items": { "$ref": "#/$defs/causa" } },
+        "segnalazioni": { "type": "array", "items": { "$ref": "#/$defs/causa" } },
+        "informazioni": { "type": "array", "items": { "$ref": "#/$defs/causa" } }
+      }
+    },
+    "correzione": {
+      "type": "object", "additionalProperties": false,
+      "required": ["documento_id", "campo", "valore_originale", "valore_corretto", "autore", "data", "motivazione"],
+      "properties": {
+        "documento_id": { "type": "string" },
+        "campo": { "type": "string" },
+        "valore_originale": { "type": ["string", "null"] },
+        "valore_corretto": { "type": ["string", "null"] },
+        "autore": { "type": "string" },
+        "data": { "type": "string", "format": "date-time" },
+        "motivazione": { "type": "string", "minLength": 5 },
+        "esecuzione_ricalcolo_id": { "type": ["string", "null"] }
+      }
+    },
+    "decisione": {
+      "type": "object", "additionalProperties": false,
+      "required": ["esito", "autore", "data", "motivazione"],
+      "properties": {
+        "esito": { "enum": ["approvata", "respinta", "integrazione_richiesta"] },
+        "autore": { "type": "string" },
+        "data": { "type": "string", "format": "date-time" },
+        "motivazione": { "type": "string" },
+        "esecuzione_id": { "type": "string" }
+      }
+    }
+  }
+}

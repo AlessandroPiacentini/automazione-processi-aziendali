@@ -1,0 +1,168 @@
+@page "/audit"
+@rendermode InteractiveServer
+@using GECO.CRM.Domain.Enums
+@inject IAgentRunRepository AgentRunRepository
+@inject IVerticalRepository VerticalRepository
+@inject NavigationManager Nav
+
+<PageTitle>Audit — GECO.CRM</PageTitle>
+
+<div class="geco-page-header">
+    <h1 class="text-h1">Audit</h1>
+</div>
+
+<div class="geco-filters-bar">
+    <div class="geco-filters-row">
+        <select class="geco-select" @bind="_runTypeFilter" @bind:after="ReloadFirstPageAsync">
+            <option value="">Tipo — tutti</option>
+            @foreach (var runType in KnownRunTypes)
+            {
+                <option value="@runType">@runType</option>
+            }
+        </select>
+
+        <select class="geco-select" @bind="_roleFilter" @bind:after="ReloadFirstPageAsync">
+            <option value="">Ruolo — tutti</option>
+            @foreach (var role in Enum.GetValues<AgentRole>())
+            {
+                <option value="@role">@role</option>
+            }
+        </select>
+
+        <select class="geco-select" @bind="_verticalIdFilter" @bind:after="ReloadFirstPageAsync">
+            <option value="">Verticale — tutti</option>
+            @foreach (var vertical in _verticals)
+            {
+                <option value="@vertical.Id">@vertical.Name</option>
+            }
+        </select>
+
+        <select class="geco-select" @bind="_statusFilter" @bind:after="ReloadFirstPageAsync">
+            <option value="">Stato — tutti</option>
+            @foreach (var status in Enum.GetValues<RunStatus>())
+            {
+                <option value="@status">@StatusMaps.ForRunStatus(status).Label</option>
+            }
+        </select>
+
+        <select class="geco-select" @bind="_periodFilter" @bind:after="ReloadFirstPageAsync">
+            <option value="">Periodo — tutto</option>
+            <option value="7">Ultimi 7 giorni</option>
+            <option value="30">Ultimi 30 giorni</option>
+            <option value="90">Ultimi 90 giorni</option>
+        </select>
+    </div>
+</div>
+
+<DataTable TItem="AgentRun" Items="_rows" Columns="Columns" Loading="_loading" OnRowClick="OpenRunDetail">
+    <EmptyContent>
+        <EmptyState IconName="calendar-clock" Title="Nessun run" Description="Un run si apre con outreach_start_run — nessun agente ha ancora lavorato con audit trail su questo filtro." />
+    </EmptyContent>
+</DataTable>
+
+@if (_result is not null && _result.TotalCount > _pageSize)
+{
+    <div class="geco-pagination">
+        <span class="text-small text-muted-geco">Pagina @_page — @_result.TotalCount run totali</span>
+        <div class="geco-pagination-actions">
+            <Button Variant="secondary" Size="sm" Disabled="@(_page <= 1)" OnClick="() => ChangePageAsync(_page - 1)">« Precedente</Button>
+            <Button Variant="secondary" Size="sm" Disabled="@(_page * _pageSize >= _result.TotalCount)" OnClick="() => ChangePageAsync(_page + 1)">Successiva »</Button>
+        </div>
+    </div>
+}
+
+@code {
+    private static readonly string[] KnownRunTypes = ["Sourcing", "Enrichment", "Outreach", "ResponseCheck", "FollowUp", "Analysis", "Digest"];
+
+    private List<AgentRun> _rows = [];
+    private AgentRunSearchResult? _result;
+    private IReadOnlyList<Vertical> _verticals = [];
+    private Dictionary<Guid, string> _verticalNames = [];
+    private bool _loading = true;
+    private int _page = 1;
+    private const int _pageSize = 25;
+
+    private string _runTypeFilter = string.Empty;
+    private string _roleFilter = string.Empty;
+    private string _verticalIdFilter = string.Empty;
+    private string _statusFilter = string.Empty;
+    private string _periodFilter = string.Empty;
+
+    private List<DataTableColumn<AgentRun>> Columns =>
+    [
+        new()
+        {
+            Header = "Data",
+            Cell = r => @<span title="@RelativeTime.Absolute(r.StartedAt)">@RelativeTime.Format(r.StartedAt)</span>
+        },
+        new() { Header = "Tipo", Cell = r => @<text>@r.RunType</text> },
+        new() { Header = "Ruolo", Cell = r => @<text>@r.Role</text> },
+        new()
+        {
+            Header = "Verticale",
+            Cell = r => @<text>@(r.VerticalId is not null && _verticalNames.TryGetValue(r.VerticalId.Value, out var name) ? name : "—")</text>
+        },
+        new() { Header = "Decisioni", Cell = r => @<text>@r.DecisionsCount</text> },
+        new()
+        {
+            Header = "Escalation",
+            Cell = r => @<span class="@(r.EscalationsCount > 0 ? "geco-kpi-danger" : "")">@r.EscalationsCount</span>
+        },
+        new() { Header = "Costo", Cell = r => @<text>@r.EstimatedCostUnits.ToString("0.##")</text> },
+        new() { Header = "Stato", Cell = r => @<StatusChip Spec="StatusMaps.ForRunStatus(r.Status)" /> },
+        new()
+        {
+            Header = "Riepilogo",
+            Cell = r => @<span class="text-small text-muted-geco">@Truncate(r.SummaryText ?? r.Error)</span>
+        },
+    ];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _verticals = await VerticalRepository.ListAsync(includeArchived: true);
+        _verticalNames = _verticals.ToDictionary(v => v.Id, v => v.Name);
+        await LoadAsync();
+    }
+
+    private async Task ReloadFirstPageAsync()
+    {
+        _page = 1;
+        await LoadAsync();
+    }
+
+    private async Task ChangePageAsync(int page)
+    {
+        _page = page;
+        await LoadAsync();
+    }
+
+    private void OpenRunDetail(AgentRun run) => Nav.NavigateTo($"/audit/{run.Id}");
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        StateHasChanged();
+
+        var role = Enum.TryParse<AgentRole>(_roleFilter, out var r) ? r : (AgentRole?)null;
+        var status = Enum.TryParse<RunStatus>(_statusFilter, out var s) ? s : (RunStatus?)null;
+        var verticalId = Guid.TryParse(_verticalIdFilter, out var vid) ? vid : (Guid?)null;
+        var from = int.TryParse(_periodFilter, out var days) ? DateTime.UtcNow.AddDays(-days) : (DateTime?)null;
+
+        var query = new AgentRunSearchQuery(
+            string.IsNullOrWhiteSpace(_runTypeFilter) ? null : _runTypeFilter,
+            verticalId, status, role, from, null, _page, _pageSize);
+
+        _result = await AgentRunRepository.SearchAsync(query);
+        _rows = _result.Items.ToList();
+        _loading = false;
+    }
+
+    private static string Truncate(string? text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return "—";
+        }
+        return text.Length <= 80 ? text : text[..80] + "…";
+    }
+}

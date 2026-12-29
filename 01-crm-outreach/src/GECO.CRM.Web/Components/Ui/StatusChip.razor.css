@@ -1,0 +1,38 @@
+.geco-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-family: var(--font-ui);
+    font-size: .75rem;
+    line-height: 1rem;
+    font-weight: 500;
+    padding: 3px var(--space-2);
+    border-radius: var(--radius-pill);
+    white-space: nowrap;
+}
+
+.geco-chip-strike {
+    text-decoration: line-through;
+    opacity: .85; /* .7 riduceva troppo il contrasto testo/sfondo sotto AA — vedi nota in tokens.css */
+}
+
+.geco-chip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* Varianti tenui (sfondo *-soft, testo *-ink — sempre AA sul proprio sfondo, vedi tokens.css) */
+.geco-chip-neutral { background: var(--surface-2); color: var(--text-muted); }
+.geco-chip-neutral-tenue { background: var(--surface-2); color: var(--text-muted); opacity: .85; }
+.geco-chip-info { background: var(--info-soft); color: var(--info-ink); }
+.geco-chip-accent { background: var(--accent-soft); color: var(--accent-ink); }
+.geco-chip-success { background: var(--success-soft); color: var(--success-ink); }
+.geco-chip-warning { background: var(--warning-soft); color: var(--warning-ink); }
+.geco-chip-danger { background: var(--danger-soft); color: var(--danger-ink); }
+.geco-chip-danger-tenue { background: var(--danger-soft); color: var(--danger-ink); opacity: .85; }
+
+/* Varianti piene (fondo colore pieno, testo bianco) */
+.geco-chip-brand-solid { background: var(--brand); color: #fff; }
+.geco-chip-success-solid { background: var(--success); color: #fff; }

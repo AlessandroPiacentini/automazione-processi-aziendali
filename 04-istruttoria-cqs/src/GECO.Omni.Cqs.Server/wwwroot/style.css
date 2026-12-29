@@ -1,0 +1,61 @@
+/* F3.11 — Interfaccia dell'operatore. Stesso stile di App.IstruttoriaDemoWeb/wwwroot/index.html
+   (D-08: "evolvere l'interfaccia esistente" — stesso approccio, non lo stesso file: nuovo host,
+   nuova API): palette a custom properties, font di sistema, nessun framework CSS. */
+:root {
+  --bg: #eef1f5; --surface: #ffffff; --surface-2: #f5f7fa; --line: #e4e9ef;
+  --navy: #0a2740; --navy-2: #0f3a5c; --ink: #0c1116; --ink-2: #48566a; --ink-3: #8592a2;
+  --blue: #2a78d6; --blue-d: #1c5cab; --green: #0a8a3f; --amber: #cf8500; --red: #d64541;
+  --shadow: 0 1px 2px rgba(10, 30, 50, .05), 0 10px 34px rgba(10, 30, 50, .07);
+  --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 var(--font-body); }
+header.top { background: var(--navy); color: #fff; padding: 10px 18px; display: flex; align-items: center; justify-content: space-between; }
+header.top .brand { font-weight: 600; letter-spacing: .02em; }
+header.top .sessione { font-size: 12px; color: #cfe0f2; display: flex; gap: 12px; align-items: center; }
+header.top button { background: var(--navy-2); color: #fff; border: 1px solid #ffffff33; border-radius: 6px; padding: 5px 10px; cursor: pointer; }
+main { max-width: 1100px; margin: 0 auto; padding: 18px; }
+h1 { font-size: 20px; margin: 0 0 4px; }
+h2 { font-size: 16px; margin: 18px 0 8px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow); }
+.riga { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+label { display: block; font-size: 12px; color: var(--ink-2); margin-bottom: 3px; }
+input, select, textarea { font: inherit; padding: 7px 9px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-2); color: var(--ink); }
+textarea { width: 100%; min-height: 60px; resize: vertical; }
+button.primario { background: var(--blue); color: #fff; border: none; border-radius: 6px; padding: 8px 14px; cursor: pointer; font-weight: 600; }
+button.primario:hover { background: var(--blue-d); }
+button.secondario { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 7px 12px; cursor: pointer; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+th { color: var(--ink-2); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .03em; }
+tr.clic { cursor: pointer; }
+tr.clic:hover { background: var(--surface-2); }
+.badge { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
+.badge.verde, .badge.pass, .badge.eseguito, .badge.rispettato { background: #e4f6ea; color: var(--green); }
+.badge.rosso, .badge.block, .badge.bloccante, .badge.violato { background: #fbe9e8; color: var(--red); }
+.badge.ambra, .badge.attenzione, .badge.non_eseguito, .badge.da_verificare { background: #fdf1dc; color: var(--amber); }
+.badge.neutro { background: var(--surface-2); color: var(--ink-2); }
+.nodo { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface-2); font-size: 12px; }
+.nodo.work { border-color: var(--blue); color: var(--blue); }
+.nodo.pass { border-color: var(--green); color: var(--green); background: #e4f6ea; }
+.nodo.block { border-color: var(--red); color: var(--red); background: #fbe9e8; }
+.nodo.non_eseguito { border-color: var(--amber); color: var(--amber); background: #fdf1dc; }
+.pipeline { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.campo { display: grid; grid-template-columns: 1fr 1fr auto auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px dashed var(--line); }
+.campo .nome { color: var(--ink-2); font-size: 12px; }
+.campo .valore.clic { cursor: pointer; color: var(--blue); text-decoration: underline dotted; }
+.campo.assente .valore, .campo.formato_non_valido .valore { color: var(--red); }
+.campo.da_verificare .valore { color: var(--amber); }
+.errore { background: #fbe9e8; color: var(--red); border: 1px solid #f3c7c5; border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+.muto { color: var(--ink-3); font-size: 12px; }
+dialog { border: none; border-radius: 12px; box-shadow: var(--shadow); padding: 0; max-width: 900px; width: 92vw; }
+dialog .intestazione { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; border-bottom: 1px solid var(--line); }
+dialog .corpo { padding: 16px; max-height: 78vh; overflow: auto; }
+#viewerCanvasWrap { position: relative; display: inline-block; }
+.viewerhi { position: absolute; border: 2px solid var(--red); background: rgba(214, 69, 65, .16); border-radius: 2px; pointer-events: none; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 12px; }
+.tabs button { background: none; border: none; padding: 8px 12px; cursor: pointer; color: var(--ink-2); border-bottom: 2px solid transparent; }
+.tabs button.attivo { color: var(--navy); border-bottom-color: var(--blue); font-weight: 600; }
+.nascosto { display: none !important; }
+pre.json { background: var(--surface-2); border: 1px solid var(--line); border-radius: 8px; padding: 10px; font-size: 12px; overflow: auto; max-height: 60vh; }

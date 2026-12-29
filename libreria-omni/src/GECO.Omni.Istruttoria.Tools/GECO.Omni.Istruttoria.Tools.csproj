@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!-- NuGet metadata -->
+    <PackageId>GECO.Omni.Istruttoria.Tools</PackageId>
+    <Authors>Alessandro Piacentini</Authors>
+    <Company>GECO</Company>
+    <Description>IAgentTool exposure of the GECO.Omni generic dossier-instruction domain to the agent. Ports only.</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;istruttoria;ai;agent;tools</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Istruttoria.Tools-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Solo le porte (Istruttoria.Abstractions + GECO.Omni.Abstractions + Judge.Abstractions): nessuna
+         dipendenza da Istruttoria.Core/Judge.Core, wiring a carico dell'host (stesso principio degli
+         altri pacchetti di tool e di Judge.Tools). Judge.Abstractions è un pacchetto di contratti neutro (IJudgeService,
+         Evidence, JudgmentRequest — nessun tipo CQS-specifico), stesso livello di GECO.Omni.Abstractions:
+         referenziarlo da qui non inverte la direzione di dipendenza (P3,
+         docs/plans/istruttoria-generica-chiusura-limiti.md — valuta_coerenza). -->
+    <ProjectReference Include="..\GECO.Omni.Istruttoria.Abstractions\GECO.Omni.Istruttoria.Abstractions.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Abstractions\GECO.Omni.Abstractions.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Judge.Abstractions\GECO.Omni.Judge.Abstractions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GECO.Omni.Istruttoria.Tools.Tests" />
+  </ItemGroup>
+
+</Project>

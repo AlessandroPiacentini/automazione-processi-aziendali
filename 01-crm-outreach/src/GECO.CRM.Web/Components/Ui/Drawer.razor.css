@@ -1,0 +1,47 @@
+.geco-drawer-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(14, 23, 38, .35);
+    z-index: 200;
+    animation: geco-fade-in 150ms ease-out;
+}
+
+.geco-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 201;
+    background: var(--surface);
+    box-shadow: var(--shadow-lg);
+    display: flex;
+    flex-direction: column;
+    max-width: 100%;
+    animation: geco-drawer-in 200ms cubic-bezier(.2, .6, .2, 1);
+}
+
+.geco-drawer-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+    flex: 0 0 auto;
+    padding: 0 var(--space-4) 0 var(--space-6);
+    border-bottom: 1px solid var(--border);
+}
+
+.geco-drawer-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: var(--space-6);
+}
+
+@keyframes geco-fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes geco-drawer-in {
+    from { transform: translateX(100%); }
+    to { transform: translateX(0); }
+}

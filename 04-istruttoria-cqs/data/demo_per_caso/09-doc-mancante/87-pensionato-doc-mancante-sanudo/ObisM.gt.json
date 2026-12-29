@@ -1,0 +1,15 @@
+{
+  "CodiceFiscale": "SNDMHL50T22D612A",
+  "NumeroPensione": "62199385",
+  "CategoriaPensione": "VO - Pensione di vecchiaia",
+  "Decorrenza": "2019-03-01",
+  "ImportoLordoMensile": 1242.0,
+  "NettoMensile": 1110.45,
+  "Tredicesima": 1242.0,
+  "RitenuteIrpef": 131.55,
+  "Addizionali": 11.84,
+  "Detrazioni": 75.42,
+  "QuotaCedibile": 222.09,
+  "QuotaPignorabile": 222.09,
+  "CessioniODelegheInCorso": 0.0
+}

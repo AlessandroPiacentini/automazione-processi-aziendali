@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GECO.Omni.App.IstruttoriaDemoWeb/GECO.Omni.App.IstruttoriaDemoWeb.csproj" />
+    <Project Path="src/GECO.Omni.Cqs.Abstractions/GECO.Omni.Cqs.Abstractions.csproj" />
+    <Project Path="src/GECO.Omni.Cqs.Core/GECO.Omni.Cqs.Core.csproj" />
+    <Project Path="src/GECO.Omni.Cqs.Tools/GECO.Omni.Cqs.Tools.csproj" />
+    <Project Path="src/GECO.Omni.Cqs.Server/GECO.Omni.Cqs.Server.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GECO.Omni.App.IstruttoriaDemoWeb.Tests/GECO.Omni.App.IstruttoriaDemoWeb.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Cqs.Server.Tests/GECO.Omni.Cqs.Server.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Cqs.Server.PlaywrightTests/GECO.Omni.Cqs.Server.PlaywrightTests.csproj" />
+    <Project Path="tests/GECO.Omni.Cqs.Certification.Tests/GECO.Omni.Cqs.Certification.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Cqs.Core.Tests/GECO.Omni.Cqs.Core.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Cqs.Motore.Tests/GECO.Omni.Cqs.Motore.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Cqs.Parita.Tests/GECO.Omni.Cqs.Parita.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Cqs.Tools.Tests/GECO.Omni.Cqs.Tools.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/GECO.Omni.CqsCorpusGenerator/GECO.Omni.CqsCorpusGenerator.csproj" />
+    <Project Path="tools/GECO.Omni.CqsImageCorpusGenerator/GECO.Omni.CqsImageCorpusGenerator.csproj" />
+    <Project Path="tools/GECO.Omni.CqsImageSpikeGenerator/GECO.Omni.CqsImageSpikeGenerator.csproj" />
+  </Folder>
+</Solution>

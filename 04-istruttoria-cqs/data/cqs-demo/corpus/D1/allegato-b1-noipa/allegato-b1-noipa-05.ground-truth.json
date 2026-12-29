@@ -1,0 +1,20 @@
+{
+  "TipoDocumento": "AllegatoB1Noipa",
+  "Variante": "allegato-b1-noipa-05",
+  "NomeFile": "allegato-b1-noipa-05.pdf",
+  "Layout": "table",
+  "Persona": "Elena Ricci",
+  "CampiAttesi": {
+    "RagioneSocialeFinanziaria": "Nuova Cessione SpA",
+    "ImportoFinanziamento": "10500.00",
+    "DurataMesi": "60",
+    "ImportoRata": "195.00",
+    "CodiceFiscale": "RCCLNE88E41H501G",
+    "StatoGiuridico": "Ruolo",
+    "Anzianita": "6 anni",
+    "Inquadramento": "Area Seconda F4",
+    "CessioniODelegheInCorso": "0.00",
+    "QuotaCedibileAttestata": "200.00",
+    "ValiditaGiorni": "60"
+  }
+}

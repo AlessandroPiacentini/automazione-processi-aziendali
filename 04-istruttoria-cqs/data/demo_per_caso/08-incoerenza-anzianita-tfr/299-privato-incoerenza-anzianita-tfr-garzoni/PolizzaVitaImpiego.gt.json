@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Generali Italia S.p.A.",
+  "Contraente": "IBL Banca S.p.A.",
+  "Assicurato": "Garzoni Gelsomina (GRZGSM75D43L781F)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 31135.91,
+  "DurataCoperturaMesi": 96,
+  "Premio": 1245.44,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "IBL Banca S.p.A."
+}

@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GECO.Corso.Domain/GECO.Corso.Domain.csproj" />
+    <Project Path="src/GECO.Corso.Import/GECO.Corso.Import.csproj" />
+    <Project Path="src/GECO.Corso.Infrastructure/GECO.Corso.Infrastructure.csproj" />
+    <Project Path="src/GECO.Corso.Web/GECO.Corso.Web.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GECO.Corso.IntegrationTests/GECO.Corso.IntegrationTests.csproj" />
+    <Project Path="tests/GECO.Corso.UnitTests/GECO.Corso.UnitTests.csproj" />
+  </Folder>
+</Solution>

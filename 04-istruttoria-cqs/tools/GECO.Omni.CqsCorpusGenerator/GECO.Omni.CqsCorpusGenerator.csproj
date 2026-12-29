@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="QuestPDF" />
+    <!-- Schema unica fonte di verità (DocumentExtractionSchemas) per non far divergere il ground
+         truth dai campi realmente attesi dall'estrattore. -->
+    <ProjectReference Include="..\..\src\GECO.Omni.Cqs.Abstractions\GECO.Omni.Cqs.Abstractions.csproj" />
+    <ProjectReference Include="..\..\src\GECO.Omni.Cqs.Core\GECO.Omni.Cqs.Core.csproj" />
+  </ItemGroup>
+
+</Project>

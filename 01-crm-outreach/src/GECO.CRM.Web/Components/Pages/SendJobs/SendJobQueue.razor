@@ -1,0 +1,198 @@
+@page "/sendjobs"
+@rendermode InteractiveServer
+@using GECO.CRM.Domain.Entities
+@using GECO.CRM.Domain.Enums
+@using GECO.CRM.Domain.Repositories
+@using GECO.CRM.Web.Components.Shared
+@inject IContactRepository ContactRepository
+@inject ITemplateRepository TemplateRepository
+@inject ISendJobQueue Queue
+@inject IUnitOfWork UnitOfWork
+
+<PageTitle>Coda invii — GECO.CRM</PageTitle>
+
+<h1>Coda invii</h1>
+
+<div class="card mb-4">
+    <div class="card-body">
+        <h5 class="card-title">Accoda un invio</h5>
+        <div class="row g-2">
+            <div class="col-md-5">
+                <label class="form-label">Contatto</label>
+                <input class="form-control" placeholder="Cerca per nome o azienda…"
+                       @bind="_contactSearchText" @bind:event="oninput"
+                       @onkeyup="@(async e => { if (e.Key == "Enter") await SearchContactsAsync(); })" />
+                @if (_contactResults.Count > 0)
+                {
+                    <div class="list-group mt-1" style="max-height: 200px; overflow-y: auto;">
+                        @foreach (var c in _contactResults)
+                        {
+                            <button type="button"
+                                    class="list-group-item list-group-item-action @(c.Id == _selectedContact?.Id ? "active" : "")"
+                                    @onclick="() => SelectContact(c)">
+                                <strong>@c.FullName</strong> — @c.Company
+                                <span class="badge @StatusBadge.EmailStatusClass(c.EmailStatus) ms-1">@c.EmailStatus</span>
+                            </button>
+                        }
+                    </div>
+                }
+                @if (_selectedContact is not null)
+                {
+                    <div class="form-text">Selezionato: <strong>@_selectedContact.FullName</strong> — @_selectedContact.Company</div>
+                }
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Template</label>
+                <select class="form-select" @bind="_selectedTemplateKey">
+                    <option value="">Scegli…</option>
+                    @foreach (var t in _templates)
+                    {
+                        <option value="@t.Key">@t.Key — @t.Subject</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+                <button class="btn btn-primary w-100" disabled="@(!CanQueue)" @onclick="QueueSendAsync">Accoda invio</button>
+            </div>
+        </div>
+        @if (!string.IsNullOrEmpty(_queueError))
+        {
+            <div class="alert alert-danger mt-3 mb-0">@_queueError</div>
+        }
+        @if (!string.IsNullOrEmpty(_queueSuccess))
+        {
+            <div class="alert alert-success mt-3 mb-0">@_queueSuccess</div>
+        }
+    </div>
+</div>
+
+<p class="text-muted">Inviate oggi: <strong>@_sentToday</strong></p>
+
+<table class="table table-hover align-middle">
+    <thead>
+        <tr>
+            <th>Contatto</th>
+            <th>Template</th>
+            <th>Stato</th>
+            <th>Quando</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var job in _recentJobs)
+        {
+            <tr>
+                <td>@ResolveContactLabel(job.ContactId)</td>
+                <td>@job.TemplateKey</td>
+                <td><span class="badge @StatusBadge.SendStatusClass(job.Status)">@job.Status</span></td>
+                <td>
+                    @if (job.Status == SendStatus.Inviata && job.SentAt is not null)
+                    {
+                        @job.SentAt.Value.ToLocalTime().ToString("g")
+                    }
+                    else if (job.Status == SendStatus.Fallita)
+                    {
+                        <span class="text-danger">@job.Error</span>
+                    }
+                    else
+                    {
+                        @job.ScheduledAt.ToLocalTime().ToString("g")
+                    }
+                </td>
+            </tr>
+        }
+        @if (_recentJobs.Count == 0)
+        {
+            <tr><td colspan="4" class="text-muted">Nessun invio ancora accodato.</td></tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private const int RecentJobsCount = 50;
+
+    private string _contactSearchText = string.Empty;
+    private IReadOnlyList<Contact> _contactResults = [];
+    private Contact? _selectedContact;
+
+    private IReadOnlyList<EmailTemplate> _templates = [];
+    private string _selectedTemplateKey = string.Empty;
+
+    private string? _queueError;
+    private string? _queueSuccess;
+
+    private int _sentToday;
+    private IReadOnlyList<SendJob> _recentJobs = [];
+    private Dictionary<Guid, string> _contactLabels = [];
+
+    private bool CanQueue => _selectedContact is not null && !string.IsNullOrWhiteSpace(_selectedTemplateKey);
+
+    protected override async Task OnInitializedAsync()
+    {
+        _templates = await TemplateRepository.GetAllAsync();
+        await LoadQueueAsync();
+    }
+
+    private async Task SearchContactsAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_contactSearchText))
+        {
+            _contactResults = [];
+            return;
+        }
+
+        var result = await ContactRepository.SearchAsync(new ContactSearchQuery(SearchText: _contactSearchText, PageSize: 10));
+        _contactResults = result.Items;
+    }
+
+    private void SelectContact(Contact contact)
+    {
+        _selectedContact = contact;
+        _contactResults = [];
+        _contactSearchText = string.Empty;
+    }
+
+    private async Task QueueSendAsync()
+    {
+        _queueError = null;
+        _queueSuccess = null;
+
+        if (_selectedContact is null || string.IsNullOrWhiteSpace(_selectedTemplateKey))
+        {
+            return;
+        }
+
+        if (_selectedContact.Unsubscribed)
+        {
+            _queueError = "Contatto disiscritto: impossibile accodare un invio.";
+            return;
+        }
+
+        var job = SendJob.Create(_selectedContact.Id, _selectedTemplateKey);
+        await Queue.EnqueueAsync(job);
+        await UnitOfWork.SaveChangesAsync();
+
+        _queueSuccess = $"Invio accodato per {_selectedContact.FullName}.";
+        _selectedContact = null;
+        _selectedTemplateKey = string.Empty;
+
+        await LoadQueueAsync();
+    }
+
+    private async Task LoadQueueAsync()
+    {
+        _sentToday = await Queue.CountSentSinceAsync(DateTime.UtcNow.Date);
+        _recentJobs = await Queue.GetRecentAsync(RecentJobsCount);
+
+        _contactLabels = [];
+        foreach (var contactId in _recentJobs.Select(j => j.ContactId).Distinct())
+        {
+            var contact = await ContactRepository.GetByIdAsync(contactId);
+            _contactLabels[contactId] = contact is null
+                ? "(contatto eliminato)"
+                : $"{contact.FullName} — {contact.Company}";
+        }
+    }
+
+    private string ResolveContactLabel(Guid contactId) =>
+        _contactLabels.GetValueOrDefault(contactId, contactId.ToString());
+}

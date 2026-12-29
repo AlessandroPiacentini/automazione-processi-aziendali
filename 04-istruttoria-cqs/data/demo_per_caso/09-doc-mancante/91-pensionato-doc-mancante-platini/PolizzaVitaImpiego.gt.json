@@ -1,0 +1,13 @@
+{
+  "Compagnia": "AXA Assicurazioni S.p.A.",
+  "Contraente": "Compass Banca S.p.A.",
+  "Assicurato": "Platini Maurizio (PLTMRZ60S09G224N)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 20520.62,
+  "DurataCoperturaMesi": 108,
+  "Premio": 820.82,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Compass Banca S.p.A."
+}

@@ -1,0 +1,67 @@
+.geco-kpi-tile {
+    position: relative;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-4) var(--space-4) var(--space-3);
+}
+
+a.geco-kpi-clickable {
+    display: block;
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: box-shadow var(--transition), transform var(--transition);
+}
+
+a.geco-kpi-clickable:hover {
+    box-shadow: var(--shadow-md, 0 4px 14px rgba(0, 0, 0, .08));
+    transform: translateY(-1px);
+}
+
+.geco-kpi-tile::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    opacity: .85;
+    background: var(--accent);
+}
+
+.geco-kpi-brand::before { background: var(--brand); }
+.geco-kpi-success::before { background: var(--success); }
+.geco-kpi-warning::before { background: var(--warning); }
+.geco-kpi-danger::before { background: var(--danger); }
+
+.geco-kpi-value {
+    font-size: 1.875rem;
+    font-weight: 750;
+    color: var(--text-strong);
+    line-height: 1;
+    letter-spacing: -.02em;
+    font-family: var(--font-display);
+}
+
+.geco-kpi-value small {
+    font-size: .9375rem;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-left: 2px;
+}
+
+.geco-kpi-sub {
+    font-size: .75rem;
+    color: var(--text-muted);
+    margin-top: var(--space-2);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.geco-kpi-sub ::deep .up { color: var(--success-ink); font-weight: 600; }
+.geco-kpi-sub ::deep .warn { color: var(--danger-ink); font-weight: 600; }
+.geco-kpi-sub ::deep b { color: var(--text); }

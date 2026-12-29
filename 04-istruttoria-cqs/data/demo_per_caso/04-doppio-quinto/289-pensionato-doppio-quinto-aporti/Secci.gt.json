@@ -1,0 +1,17 @@
+{
+  "Finanziatore": "IBL Banca S.p.A.",
+  "Intermediario": "Finpoint Mediazione S.r.l.",
+  "NumeroIscrizioneOam": "M355",
+  "ImportoTotaleCredito": 14157.25,
+  "ImportoTotaleDovuto": 19378.44,
+  "Tan": 7.33,
+  "TaegIsc": 8.96,
+  "NumeroRate": 108,
+  "ImportoRata": 179.43,
+  "DurataMesi": 108,
+  "Decorrenza": "2026-10-01",
+  "Scadenza": null,
+  "Spese": 159.31,
+  "CondizioniEstinzioneAnticipata": "Art. 125-sexies TUB, quote non maturate rimborsabili",
+  "IbanErogazione": "IT79Z6128655367231584845174"
+}

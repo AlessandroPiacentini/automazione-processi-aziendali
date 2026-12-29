@@ -1,0 +1,31 @@
+apiVersion: workforce.geco/v1
+kind: Agent
+id: mgr.marketing
+versione: 1
+tenant: personale
+nome: "Manager Marketing"
+livello: manager
+riporta_a: dir.generale
+ruolo_template: manager
+mansione: >
+  Coordina social e contenuti. Manager leggero: interviene solo su escalation e nella review settimanale. Il suo budget è il fondo dell'area.
+modello: { default: sonnet }
+runtime: { modo: task, solo_su_escalation: true, max_turni_per_task: 30, timeout_task: 20m }
+trigger:
+  - bus:task
+requisiti: [claude-code]
+tool:
+  mcp: [geco-bus]
+  browser: false
+  web_search: false
+  bash: false
+permessi:
+  consentiti: [bus.delegate, fs.read, fs.write, media.edit, outbound.compose]
+  approvazione: [outbound.social_reply, outbound.social_post]
+  vietati: ["*"]
+input_esterni: false
+budget: { token_giorno: 400000, priorita: normale }
+memoria: { scope: [marketing], lezioni: true }
+escalation: { timeout: 4h }
+kpi: [escalation_risolte]
+stato: bozza

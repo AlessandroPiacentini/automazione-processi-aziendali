@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Generali Italia S.p.A.",
+  "Contraente": "Compass Banca S.p.A.",
+  "Assicurato": "Righi Ilaria (RGHLRI51D60D612G)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 14398.69,
+  "DurataCoperturaMesi": 84,
+  "Premio": 575.95,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Compass Banca S.p.A."
+}

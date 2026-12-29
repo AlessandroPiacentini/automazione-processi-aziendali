@@ -1,0 +1,17 @@
+{
+  "Finanziatore": "Pitagora S.p.A.",
+  "Intermediario": "Finpoint Mediazione S.r.l.",
+  "NumeroIscrizioneOam": "M761",
+  "ImportoTotaleCredito": 14328.55,
+  "ImportoTotaleDovuto": 17571.84,
+  "Tan": 5.24,
+  "TaegIsc": 8.63,
+  "NumeroRate": 96,
+  "ImportoRata": 183.04,
+  "DurataMesi": 96,
+  "Decorrenza": "2026-08-01",
+  "Scadenza": null,
+  "Spese": 294.57,
+  "CondizioniEstinzioneAnticipata": "Art. 125-sexies TUB, quote non maturate rimborsabili",
+  "IbanErogazione": "IT74F3740343881541848476650"
+}

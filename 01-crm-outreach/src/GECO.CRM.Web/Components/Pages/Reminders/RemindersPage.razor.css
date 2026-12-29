@@ -1,0 +1,63 @@
+.geco-promemoria-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-6);
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .geco-promemoria-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.geco-reminder-section {
+    margin-top: var(--space-4);
+}
+
+.geco-reminder-section-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: .75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    color: var(--text-muted);
+    margin-bottom: var(--space-2);
+}
+
+.geco-reminder-section-header.is-danger {
+    color: var(--danger);
+}
+
+.geco-reminder-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--radius-pill);
+    background: var(--surface-2);
+    font-size: .6875rem;
+}
+
+.geco-reminder-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-bottom: var(--space-2);
+}
+
+.geco-call-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+}

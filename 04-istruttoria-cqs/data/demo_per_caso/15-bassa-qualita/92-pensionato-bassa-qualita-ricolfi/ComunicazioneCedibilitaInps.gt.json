@@ -1,0 +1,17 @@
+{
+  "CodiceFiscale": "RCLDNG50C10F205I",
+  "NumeroPensione": "70912793",
+  "CategoriaPensione": "IN - Assegno ordinario di invalidità",
+  "Decorrenza": "2011-06-01",
+  "ImportoLordoMensile": 1602.0,
+  "NettoMensile": 1309.65,
+  "Tredicesima": null,
+  "RitenuteIrpef": null,
+  "Addizionali": null,
+  "Detrazioni": null,
+  "QuotaCedibile": 261.93,
+  "QuotaPignorabile": null,
+  "CessioniODelegheInCorso": 0.0,
+  "DataEmissioneComunicazione": "2026-01-01",
+  "ValiditaGiorniComunicazione": 60
+}

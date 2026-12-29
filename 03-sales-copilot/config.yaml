@@ -1,0 +1,127 @@
+# Sales Copilot - configurazione. Tutte le soglie e le frasi stanno qui.
+# Frasi, prezzi e offerte sono un ESEMPIO inventato per un corso generico: vanno adattati al proprio caso.
+
+audio:
+  sample_rate: 16000
+  frame: 512                 # campioni per frame VAD (32 ms)
+  mic_device: null           # null = microfono predefinito di Windows
+  loopback_device: null      # null = loopback dell'uscita predefinita
+  anti_rientro_db: 6         # scarta il mic se il loopback e' > mic + N dB
+  anti_rientro_min_db: -50   # sotto questo livello il loopback non conta
+
+segmenter:
+  vad_threshold: 0.5
+  silence_ms: 600            # chiude il segmento dopo N ms di silenzio
+  max_segment_s: 12          # o dopo N s di parlato continuo
+  min_speech_ms: 250
+  preroll_ms: 200
+
+stt:
+  model: large-v3-turbo      # in cache HF; fallback automatico a "small"
+  device: cuda
+  compute_type: int8         # fallback: int8_float32
+  fallback_model: small
+  beam_size: 1
+  language: it
+  no_speech_max: 0.6
+  # In diretta il glossario come initial_prompt faceva saltare frasi intere: lo usa solo analyze.
+  glossario_live: false
+  glossario: "Call di vendita su Google Meet. Alessandro Piacentini, corso online, consulenza individuale, webinar, formula mensile, community."
+
+coach:
+  backend: ollama            # ollama | claude_cli | off
+  ollama_url: http://127.0.0.1:11434/api/chat
+  ollama_model: qwen2.5:3b-instruct
+  timeout_s: 8
+  cooldown_s: 30
+  periodic_s: 45
+  periodic_min_words: 20
+  context_minutes: 4
+  suggestion_ttl_s: 60
+
+rules:
+  durata_target_min: 45
+  alert_ttl_s: 8
+  banner_ttl_s: 60
+  talk_ratio_green: 0.45
+  talk_ratio_yellow: 0.55
+  talk_ratio_min_s: 60       # sotto questi secondi totali il rapporto non e' significativo
+  monologo_giallo_s: 45
+  monologo_rosso_s: 75
+  lead_reset_s: 2            # parlato del lead che azzera il monologo
+  sforamento_min: 50
+  acconto_finestra_s: 600    # dopo "zero" del lead, "acconto" entro N s scatta l'allarme
+  fasi:
+    - {da: 0,  a: 3,  nome: Apertura,   obiettivo: "Agenda: 40 min, ti dico io se non ha senso"}
+    - {da: 3,  a: 18, nome: Scavo,      obiettivo: "Fai parlare lui: situazione, obiettivo, tentativi, costo di restare fermo"}
+    - {da: 18, a: 20, nome: Riepilogo,  obiettivo: "Ripeti il suo problema con le SUE parole"}
+    - {da: 20, a: 30, nome: Offerta,    obiettivo: "Solo i 2-3 pezzi che risolvono il suo problema. Prezzo una volta + rata"}
+    - {da: 30, a: 40, nome: Decisione,  obiettivo: "Obiezione -> isolala"}
+    - {da: 40, a: 50, nome: Chiusura,   obiettivo: "Next step concreto con data"}
+
+  checklist:
+    - {id: costo,     label: Costo,     regex: 'sei mesi|se (resti|rimani|sei ancora)|cosa (succede|cambia) se'}
+    - {id: riepilogo, label: Riepilogo, regex: 'quindi se ho capito|riassumendo|fammi capire se ho capito|il punto [eè] che'}
+    - {id: budget,    label: Budget,    regex: 'quanto (puoi|riesci).*(mese|investire)|budget|sei nelle condizioni'}
+    - {id: impegno,   label: Impegno,   regex: 'se ti (convince|mostro).*(partire|partiresti)'}
+
+  # prezzo detto prima di aver spuntato "costo" e "riepilogo"
+  # cifra + euro ("300 euro", "1.200 €"), oppure "mille" detto come prezzo
+  prezzo_regex: '\d{3,4} ?(euro|€)|\b\d ?\.\d{2,3} ?(euro|€)|(trecento|seicento) euro|(?<!\w)mille(?! ?(opere|cose|volte|modi|dubbi))'
+  prezzo_allarme: "Hai dato il prezzo prima di far pesare il problema"
+
+  vietate:
+    - {id: promessa_risultato, regex: 'ti (garantisco|assicuro)|garantit', allarme: "Promessa di risultato: correggi"}
+    - {id: promessa_guadagno,  regex: "ti sei (già |gia )?(ampiamente )?ripagat|rientr\\w+ (dell'|nell')investimento|garantit\\w+ (lo )?stipendio|\\d+ ?mila euro al mese", allarme: "Promessa di guadagno"}
+    - {id: scarsita,           regex: 'solo (in questa call|oggi|adesso)|non posso (tenerti|mantenerti)|finestra', allarme: "Scarsità forzata: il lead la sgama"}
+    - {id: regalo,             regex: 'te lo regalo', allarme: "Stai svalutando il corso"}
+  acconto:
+    regex: 'acconto|\ba conto\b'   # senza prompt Whisper sente a volte "a conto minimo"
+    lead_zero_regex: 'non ho (soldi|i soldi)|\bzero\b|non ce li ho|non riesco'
+    allarme: "Ha detto zero: niente acconto, proponi una data o la formula mensile"
+  parrucchiere:
+    regex: 'parrucchier'
+    allarme: "Esempio generico: usa il settore del lead"
+
+  segnale_acquisto:
+    regex: "come (si paga|pago)|forme di pagamento|se decido (per il )?s[ìi]|se decidessi (per il )?s[ìi]|al \\d+ ?(%|per cento)|dove (pago|mi iscrivo)"
+    banner: "STOP VENDITA: chiudi ora (link + ricevuta)"
+  obiezioni:
+    budget:   {regex: 'non ho (i )?(soldi|budget)|costa|mi pesa|cifra|non (ce la faccio|riesco)', fallback: "Mettiamo da parte i soldi: se li avessi, partiresti?"}
+    tempismo: {regex: 'fine mese|mi arrivano|stipendio|tra una settimana|risentiamoci', fallback: "Quindi è il quando, non il se: fissiamo la data e partiamo quel giorno?"}
+    fiducia:  {regex: 'fregat|deluso|scottat|non ti conosco|sorpres|garanzi', fallback: "Ti dico anche la parte faticosa, e ti mando i termini per iscritto."}
+    pensarci: {regex: 'ci devo pensare|ne parlo con|mia moglie|mio marito', fallback: "Da 1 a 10 quanto ti convince? Cosa manca per il 10?"}
+  obiezione_cooldown_s: 45   # stessa classe non rifa' scattare l'evento prima di N s
+
+manuale: ""   # facoltativo: percorso di un file di testo con il proprio metodo, usato solo da analyze.
+              # Vuoto = analyze lo segnala come assente e usa playbook.md. Lasciare "" e non null.
+
+ui:
+  width: 440
+  height: 240
+  x: null                    # null = angolo in alto a destra
+  y: 40
+  alpha: 0.92
+  hotkey_start: F8
+  hotkey_mark: F9
+  hotkey_hide: F10
+
+# Scaletta di ESEMPIO di una call di vendita (16 passi, in ordine). Si spuntano da soli sulle frasi di Alessandro
+# (regex, case-insensitive). Il primo passo non fatto e' il "prossimo passo" mostrato in UI e dato al coach.
+manuale_passi:
+  - {id: regole,     label: "Regole della casa",   domanda: "Ti faccio qualche domanda; se posso esserti utile ti propongo qualcosa, se no me lo dici e va benissimo.", regex: 'ti spiego come funziona|ti faccio (qualche|alcune) domand|liber[oa] di dire (di )?no|puoi dirmi (di )?no'}
+  - {id: motivo,     label: "Motivo e problema",   domanda: "Cosa ti ha spinto a iscriverti? Qual e' la difficolta' piu' grande adesso?", regex: 'cosa ti ha spinto|perch[eé] ti sei iscritt|perch[eé] hai partecipato|difficolt[aà] (pi[uù] )?grande|qual [eè] il (tuo )?problema'}
+  - {id: tentativi,  label: "Tentativi fatti",     domanda: "Cos'altro hai provato? Com'e' andata, da 1 a 10? Da quanto ci stai provando?", regex: "cos'altro hai provato|com'[eè] andata|cosa hai (gi[aà] )?provato|quanto ci hai investito|da quanto (tempo )?ci stai"}
+  - {id: attuale,    label: "Stato attuale",       domanda: "Da 1 a 10 quanto sei soddisfatto di dove sei? Perche' un [numero]?", regex: 'da 1 a 10.{0,60}(soddisfatt|risultat)|perch[eé] un [0-9]|quanto (stai )?guadagn|che entrate'}
+  - {id: ideale,     label: "Stato ideale",        domanda: "Dove vorresti essere tra un anno? Cosa significherebbe per te arrivarci?", regex: 'cosa vorresti ottenere|tra un anno|cosa significherebbe per te|come cambierebbe la tua vita|perch[eé] ti sentiresti'}
+  - {id: blocco,     label: "Blocco",              domanda: "Cosa ti blocca, concretamente, dall'arrivarci da solo?", regex: 'cosa ti (blocca|frena|impedisce)|da solo.{0,30}(ci arrivi|riesci)|ti blocca'}
+  - {id: costo,      label: "Costo non-azione",    domanda: "Se resti cosi' per altri sei mesi, cosa succede? (poi silenzio)", regex: 'sei mesi|se (resti|rimani|sei ancora|continua)|cosa (succede|cambia) se|perch[eé] non (restare|rimanere)'}
+  - {id: urgenza,    label: "Urgenza",             domanda: "Quando vuoi risolverlo? Da 1 a 10 quanto e' urgente?", regex: 'quando vuoi (risolver|partire|iniziare)|quanto [eè] urgente'}
+  - {id: range,      label: "Range e budget",      domanda: "Se ti mostro come, valuteresti un investimento tra 300 e 600 euro? Quanto puoi al mese?", regex: 'valuteresti un investimento|quanto (puoi|riesci).{0,25}(mese|investire)|budget|sei nelle condizioni'}
+  - {id: decisore,   label: "Chi decide",          domanda: "In trasparenza: decidi tu o c'e' qualcuno (moglie, socio) che decide con te?", regex: 'decidi tu|decide con te|qualcun altro.{0,30}(decide|socio)|chi decide'}
+  - {id: vedere,     label: "Vuoi vedere come?",   domanda: "Mi sono preso degli appunti: se vuoi ti faccio vedere come possiamo aiutarti?", regex: 'ti faccio vedere come|vuoi che ti (faccio|mostri)|se vuoi.{0,25}vedere'}
+  - {id: leve,       label: "3 condizioni",   domanda: "Dimmi 3 cose che non devono mancare perche' sia la soluzione giusta per te.", regex: '(^| )(3|tre) cose.{0,40}(mancare|fondamental)'}
+  - {id: presenta,   label: "Presentazione",   domanda: "Presenta il percorso con le SUE condizioni e chiudi con il riepilogo dei benefici.", regex: 'ricapitolando|prima farai|poi farai|tutto questo ti permetter'}
+  - {id: prezzo,     label: "Prezzo e rata",  domanda: "Cosa comprende, poi il prezzo una volta sola, poi la rata.", regex: '(il|di) prezzo|di listino|\brat[ae]\b'}
+  - {id: obiezione,  label: "Obiezione risolta",   domanda: "Isola: 'solo questo?' e 'se i soldi non fossero un problema, partiresti?'", regex: 'solo questo|se i soldi non fossero|se (non ci fosse|fosse risolto)|cosa (ti )?manca per'}
+  - {id: pagamento,  label: "Pagamento e avvio", domanda: "Smetti di vendere: manda il link di pagamento, poi benvenuto e prossimi passi.", regex: 'ti mando il link|link (di|per il) pagamento|benvenut|prossimi passi'}

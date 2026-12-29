@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <PackageId>GECO.Omni.Core</PackageId>
+    <Authors>Alessandro Piacentini</Authors>
+    <Company>GECO</Company>
+    <Description>Core orchestration engine for GECO.Omni AI agents.</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;ai;agent;core;orchestration</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Core-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Abstractions\GECO.Omni.Abstractions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- T-08.2.2: i test del capability token costruiscono un AgentOrchestrator reale e devono
+         poter impostare AgentProfile.ToolMap (internal), altrimenti non c'è modo di verificare il
+         gate senza passare da AgentOrchestratorFactory (privato/non testabile in isolamento). -->
+    <InternalsVisibleTo Include="GECO.Omni.Security.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+</Project>

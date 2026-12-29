@@ -1,0 +1,17 @@
+{
+  "Finanziatore": "IBL Banca S.p.A.",
+  "Intermediario": "CQS Broker Italia S.r.l.",
+  "NumeroIscrizioneOam": "M997",
+  "ImportoTotaleCredito": 22450.24,
+  "ImportoTotaleDovuto": 32020.8,
+  "Tan": 7.53,
+  "TaegIsc": 10.89,
+  "NumeroRate": 120,
+  "ImportoRata": 266.84,
+  "DurataMesi": 120,
+  "Decorrenza": "2026-02-01",
+  "Scadenza": null,
+  "Spese": 362.84,
+  "CondizioniEstinzioneAnticipata": "Art. 125-sexies TUB, quote non maturate rimborsabili",
+  "IbanErogazione": "IT24V6014377105093786430984"
+}

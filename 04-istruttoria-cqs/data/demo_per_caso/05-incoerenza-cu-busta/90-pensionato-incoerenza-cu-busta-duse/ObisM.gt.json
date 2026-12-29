@@ -1,0 +1,15 @@
+{
+  "CodiceFiscale": "DSUGRC45T67F205B",
+  "NumeroPensione": "13643431",
+  "CategoriaPensione": "IN - Assegno ordinario di invalidità",
+  "Decorrenza": "2018-09-01",
+  "ImportoLordoMensile": 1217.0,
+  "NettoMensile": 1014.76,
+  "Tredicesima": 1217.0,
+  "RitenuteIrpef": 202.24,
+  "Addizionali": 18.2,
+  "Detrazioni": 111.22,
+  "QuotaCedibile": 202.95,
+  "QuotaPignorabile": 202.95,
+  "CessioniODelegheInCorso": 0.0
+}

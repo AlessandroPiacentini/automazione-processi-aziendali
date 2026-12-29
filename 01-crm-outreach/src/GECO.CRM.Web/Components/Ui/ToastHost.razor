@@ -1,0 +1,38 @@
+@* Toast globale: ogni azione mostra un toast (successo/errore) in basso a destra. *@
+@rendermode InteractiveServer
+@implements IDisposable
+@inject ToastService Toast
+
+<div class="geco-toast-host">
+    @foreach (var toast in _toasts)
+    {
+        <div class="geco-toast geco-toast-@toast.Variant.ToString().ToLowerInvariant()">
+            <Icon Name="@IconFor(toast.Variant)" Size="16" />
+            <span>@toast.Text</span>
+        </div>
+    }
+</div>
+
+@code {
+    private readonly List<ToastMessage> _toasts = [];
+
+    protected override void OnInitialized() => Toast.OnToast += HandleToast;
+
+    private async void HandleToast(ToastMessage message)
+    {
+        _toasts.Add(message);
+        await InvokeAsync(StateHasChanged);
+        await Task.Delay(4000);
+        _toasts.Remove(message);
+        await InvokeAsync(StateHasChanged);
+    }
+
+    private static string IconFor(ToastVariant variant) => variant switch
+    {
+        ToastVariant.Success => "check",
+        ToastVariant.Error => "x",
+        _ => "bell"
+    };
+
+    public void Dispose() => Toast.OnToast -= HandleToast;
+}

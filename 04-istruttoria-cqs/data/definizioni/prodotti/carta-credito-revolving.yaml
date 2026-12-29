@@ -1,0 +1,90 @@
+# Definizione di fascicolo — Carta di credito rateale / revolving
+#
+# Fase D — vedi delega-pagamento.yaml per le
+# semplificazioni deliberate comuni a tutti i 10 prodotti nuovi.
+
+schema: 1
+id: carta-credito-revolving
+nome: "Carta di credito rateale / revolving"
+descrizione: "Fido rotativo associato a una carta di pagamento, con rimborso a rate fisse o quota minima mensile."
+icona: card
+
+attendibilita:
+  livello: plausibile
+  fonti:
+    - "Banca d'Italia — Il credito c.d. 'revolving'. Orientamenti di Vigilanza di tutela (19 aprile 2023) — https://www.bancaditalia.it/compiti/tutela-educazione/avvisi-comunicazioni/2023.04.19/index.html (consultato 2026-08-27)"
+    - "Studio Cataldi — Carte revolving: le regole della Banca d'Italia a tutela dei clienti — https://www.studiocataldi.it/articoli/45790-carte-revolving-le-regole-della-banca-d-italia-a-tutela-dei-clienti.asp (consultato 2026-08-27)"
+  note: >
+    Gli Orientamenti di Vigilanza Banca d'Italia 2023 confermano un requisito specifico di questo
+    prodotto, tradotto qui nel documento 'richiesta-attivazione-carta-revolving': l'attivazione del fido
+    deve avvenire solo su richiesta esplicita e scritta del cliente, mai in automatico — criticità
+    esplicitamente segnalata dalla Vigilanza. Il documento reddituale per autonomi/partita IVA
+    (dichiarazione-redditi-pf) colma un gap del catalogo, non è confermato da uno standard di settore
+    per questo prodotto specifico. Non rivisto da un umano.
+
+varianti:
+  - {id: dipendente, nome: "Lavoratore dipendente", predefinita: true}
+  - {id: pensionato, nome: "Pensionato"}
+  - {id: autonomo, nome: "Libero professionista / partita IVA"}
+
+documenti:
+  - usa: documento-identita
+    solo_campi: [Nome, Cognome, DataNascita, NumeroDocumento, DataScadenza, CodiceFiscale]
+  - usa: codice-fiscale
+    solo_campi: [Nome, Cognome, CodiceFiscale]
+  - usa: busta-paga
+    solo_campi: [RagioneSocialeDatore, CodiceFiscale, NettoMensile]
+  - usa: cedolino-pensione
+    solo_campi: [CodiceFiscale, NettoMensile]
+  - usa: dichiarazione-redditi-pf
+  - usa: estratto-conto
+    solo_campi: [Intestatario, Iban, AccreditoRicorrente, NettoMensile]
+  - usa: secci
+  - usa: visura-sic-crif
+    solo_campi: [ElencoRapporti, DebitoResiduo, ValiditaGiorni]
+  - usa: richiesta-attivazione-carta-revolving
+
+checklist:
+  comuni: [documento-identita, codice-fiscale, secci, richiesta-attivazione-carta-revolving, estratto-conto, visura-sic-crif]
+  per_variante:
+    dipendente: [busta-paga]
+    pensionato: [cedolino-pensione]
+    autonomo: [dichiarazione-redditi-pf]
+
+deduzione_variante:
+  regole:
+    - {se_presente: cedolino-pensione, allora: pensionato}
+    - {se_presente: dichiarazione-redditi-pf, allora: autonomo}
+  predefinita: dipendente
+
+validatori:
+  - {campo: CodiceFiscale, tipo: codice-fiscale-it, gravita: bloccante}
+  - {campo: Iban, tipo: iban, gravita: bloccante}
+
+confronti:
+  - id: netto-coerente
+    nome: "Il netto torna fra i documenti"
+    tipo: tolleranza
+    campo: NettoMensile
+    tolleranza_relativa: 0.05
+    gravita: bloccante
+
+esclusi_da_confronto_automatico: []
+
+aml: {attivo: false}
+
+calcoli: []
+
+fermate: []
+
+pipeline:
+  - {id: ingresso, nome: "Ingresso & qualità", capacita: ingresso}
+  - {id: lettura, nome: "Lettura documenti", capacita: estrazione}
+  - {id: formali, nome: "Controlli formali", capacita: validatori}
+  - {id: crossdoc, nome: "Riscontro cross-documento", capacita: confronti}
+  - {id: calcoli, nome: "Completezza", capacita: calcoli-completezza}
+  - {id: esito, nome: "Esito → umano", capacita: decisione}
+
+giudice: {attivo: false}
+
+stima_manuale: {minuti_per_pratica: 20, fonte: "stima per analogia con prestito personale, non misurata"}

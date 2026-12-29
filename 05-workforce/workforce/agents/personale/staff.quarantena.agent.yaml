@@ -1,0 +1,33 @@
+apiVersion: workforce.geco/v1
+kind: Agent
+id: staff.quarantena
+versione: 1
+tenant: personale
+nome: "Lettore in quarantena"
+livello: staff
+riporta_a: dir.generale
+ruolo_template: operativo-generico
+mansione: >
+  Legge i contenuti scritti da terzi (commenti, messaggi, email, pagine) e restituisce solo JSON conforme a uno schema chiuso. Non ha alcun tool: è un modello
+  senza strumenti, invocato dal codice a sessione usa-e-getta; il suo output lo valida e lo ricostruisce il codice (QuarantineService) prima che arrivi a qualunque agente.
+modello: { default: haiku }
+runtime: { modo: task, max_turni_per_task: 1, timeout_task: 5m }
+trigger:
+  - bus:task
+requisiti: [claude-code]
+tool:
+  mcp: []
+  file_system: false
+  browser: false
+  web_search: false
+  bash: false
+permessi:
+  consentiti: []
+  approvazione: []
+  vietati: ["*"]
+input_esterni: true
+budget: { token_giorno: 100000, priorita: normale }
+memoria: { scope: [], lezioni: false }
+escalation: { timeout: 4h }
+kpi: [output_validi]
+stato: attivo

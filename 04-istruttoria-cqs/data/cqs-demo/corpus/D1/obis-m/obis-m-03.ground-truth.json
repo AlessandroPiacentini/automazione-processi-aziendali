@@ -1,0 +1,22 @@
+{
+  "TipoDocumento": "ObisM",
+  "Variante": "obis-m-03",
+  "NomeFile": "obis-m-03.pdf",
+  "Layout": "compact",
+  "Persona": "Sara Conti",
+  "CampiAttesi": {
+    "CodiceFiscale": "CNTSRA82D50G273N",
+    "NumeroPensione": "IT3456789C",
+    "CategoriaPensione": "SO",
+    "Decorrenza": "2020-01-01",
+    "ImportoLordoMensile": "980.00",
+    "NettoMensile": "800.00",
+    "Tredicesima": "800.00",
+    "RitenuteIrpef": "140.00",
+    "Addizionali": "10.00",
+    "Detrazioni": "30.00",
+    "QuotaCedibile": "160.00",
+    "QuotaPignorabile": "0.00",
+    "CessioniODelegheInCorso": "0.00"
+  }
+}

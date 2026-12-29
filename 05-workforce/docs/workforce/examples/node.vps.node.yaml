@@ -1,0 +1,11 @@
+# Esempio del disegno iniziale. Oggi non c'è un VPS: in workforce/nodes/ questo nodo è un segnaposto sospeso.
+apiVersion: workforce.geco/v1
+kind: Node
+id: node.vps
+tipo: server
+os: linux
+sempre_acceso: true
+capacita: [claude-code, control-plane, wol-relay]
+limiti: { sessioni_parallele: 4, sessioni_browser_parallele: 0 }
+tenant_ammessi: [personale, cliente-beta]
+stato: attivo

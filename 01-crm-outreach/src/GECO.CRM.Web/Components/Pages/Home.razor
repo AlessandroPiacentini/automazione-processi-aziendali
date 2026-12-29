@@ -1,0 +1,334 @@
+@page "/"
+@rendermode InteractiveServer
+@inject IStatsService StatsService
+@inject IAnalyticsService AnalyticsService
+@inject ISendJobQueue Queue
+@inject IActivityService ActivityService
+@inject IContactRepository ContactRepository
+@inject IReminderRepository ReminderRepository
+@inject IUnitOfWork UnitOfWork
+@inject ToastService Toast
+
+<PageTitle>Dashboard — GECO.CRM</PageTitle>
+
+<h1 class="text-h1 geco-page-title">Dashboard</h1>
+
+@if (_stats is null || _analytics is null)
+{
+    <div class="geco-kpi-row">
+        @for (var i = 0; i < 7; i++)
+        {
+            <Skeleton Height="88px" />
+        }
+    </div>
+}
+else
+{
+    <div class="geco-dashboard-grid">
+        <div class="geco-kpi-row geco-grid-span-12">
+            <KpiTile Label="Contatti totali" Value="@_stats.TotalContacts.ToString()" Variant="brand">
+                <SubtitleContent>di cui <b>@_inTargetCount</b>&nbsp;in target</SubtitleContent>
+            </KpiTile>
+            <KpiTile Label="Email inviate" Value="@_stats.EmailsSent.ToString()" Subtitle="@($"{_emailsSentToday} oggi")" />
+            <KpiTile Label="Tasso risposta email" Value="@_emailResponseRate.ToString("0")" ValueSuffix="%" Variant="success">
+                <SubtitleContent>@_analytics.MailFunnel.Replies risposte · <span class="up">@_analytics.MailFunnel.Positive positive</span></SubtitleContent>
+            </KpiTile>
+            <KpiTile Label="DM LinkedIn" Value="@_analytics.DmFunnel.Sent.ToString()">
+                <SubtitleContent>tasso risposta <span class="up">@_dmResponseRate.ToString("0")%</span></SubtitleContent>
+            </KpiTile>
+            <KpiTile Label="Call fissate" Value="@_callsFutureCount.ToString()" Variant="brand" Subtitle="@(_nextCallAt is not null ? $"prossima: {_nextCallAt.Value.ToLocalTime():dd/MM}" : "nessuna programmata")" />
+            <KpiTile Label="Promemoria" Value="@_remindersToday.ToString()" Variant="@(_remindersOverdue > 0 ? "warning" : "accent")">
+                <SubtitleContent>
+                    @if (_remindersOverdue > 0)
+                    {
+                        <span class="warn">@_remindersOverdue scaduti</span>
+                    }
+                    else
+                    {
+                        @:0 scaduti
+                    }
+                </SubtitleContent>
+            </KpiTile>
+            <KpiTile Label="Da contattare" Value="@_stats.ContactsWithEmailNeverSent.ToString()" Variant="@(_stats.ContactsWithEmailNeverSent > 0 ? "warning" : "accent")" Subtitle="in target, email valida, ancora da scrivere" Href="/contacts?filter=DaScrivere" />
+        </div>
+
+        <div class="geco-card geco-grid-span-6">
+            <div class="geco-card-body">
+                <div class="geco-card-header-row"><span class="geco-card-title">Funnel Email</span></div>
+                <FunnelChart Steps="_emailFunnel" />
+            </div>
+        </div>
+        <div class="geco-card geco-grid-span-6">
+            <div class="geco-card-body">
+                <div class="geco-card-header-row"><span class="geco-card-title">Funnel LinkedIn</span></div>
+                <FunnelChart Steps="_linkedInFunnel" />
+            </div>
+        </div>
+
+        <div class="geco-card geco-grid-span-major">
+            <div class="geco-card-body">
+                <div class="geco-card-header-row">
+                    <span class="geco-card-title">Da fare oggi</span>
+                    <span class="text-xs text-muted-geco">@_todoToday.Count impegn@(_todoToday.Count == 1 ? "o" : "i")</span>
+                </div>
+                @if (_todoToday.Count == 0)
+                {
+                    <p class="text-small text-muted-geco">Nessun impegno per oggi 🎉</p>
+                }
+                else
+                {
+                    @foreach (var item in _todoToday)
+                    {
+                        var (name, company) = ResolveContact(item.ContactId);
+                        <div class="geco-list-item">
+                            <div class="geco-timeline-icon geco-timeline-icon-@(item.IsCall ? "info" : "warning")">
+                                <Icon Name="@(item.IsCall ? "calendar-clock" : "bell")" Size="14" />
+                            </div>
+                            <div class="geco-li-body">
+                                <div class="geco-li-top">
+                                    <span class="geco-li-name"><a href="@($"/contacts/{item.ContactId}")" class="geco-inline-link">@name</a> <span class="geco-li-co">— @company</span></span>
+                                    <span class="geco-li-time @(item.IsOverdue ? "geco-kpi-danger" : "")">@FormatTodoTime(item)</span>
+                                </div>
+                                <div class="geco-li-desc geco-li-desc-wrap">@item.Text</div>
+                            </div>
+                            @if (!item.IsCall)
+                            {
+                                <button type="button" class="geco-li-check" title="Completa" @onclick="() => CompleteReminderAsync(item.ReminderId!.Value)">
+                                    <Icon Name="check" Size="14" />
+                                </button>
+                            }
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <div class="geco-card geco-grid-span-minor">
+            <div class="geco-card-body">
+                <div class="geco-card-header-row">
+                    <span class="geco-card-title">Attività recenti</span>
+                </div>
+                @if (_recentActivities.Count == 0)
+                {
+                    <p class="text-small text-muted-geco">Nessuna attività ancora.</p>
+                }
+                else
+                {
+                    @foreach (var activity in _recentActivities)
+                    {
+                        var (icon, variant) = ActivityMaps.ForType(activity.Type);
+                        var (name, company) = ResolveContact(activity.ContactId);
+                        <div class="geco-list-item">
+                            <div class="geco-timeline-icon geco-timeline-icon-@variant">
+                                <Icon Name="@icon" Size="14" />
+                            </div>
+                            <div class="geco-li-body">
+                                <div class="geco-li-top">
+                                    <span class="geco-li-name"><a href="@($"/contacts/{activity.ContactId}")" class="geco-inline-link">@name</a> <span class="geco-li-co">— @company</span></span>
+                                    <span class="geco-li-time" title="@RelativeTime.Absolute(activity.Timestamp)">@RelativeTime.Format(activity.Timestamp)</span>
+                                </div>
+                                <div class="geco-li-desc">@ActivityMaps.Title(activity.Type)@(string.IsNullOrWhiteSpace(activity.Text) ? "" : $" · {activity.Text}")</div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+
+        <div class="geco-card geco-grid-span-major">
+            <div class="geco-card-body">
+                <div class="geco-card-header-row">
+                    <span class="geco-card-title">Performance per template</span>
+                </div>
+                @if (_analytics.ByTemplate.Count == 0)
+                {
+                    <p class="text-small text-muted-geco">Nessun invio con template ancora registrato.</p>
+                }
+                else
+                {
+                    <table class="geco-mini-table">
+                        <thead>
+                            <tr><th>Template</th><th class="geco-num">Inviate</th><th class="geco-num">Risposte</th><th class="geco-num">%</th><th class="geco-num">Positive</th><th class="geco-num">Referral</th></tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var t in _analytics.ByTemplate)
+                            {
+                                <tr class="@(t.TemplateKey == _bestTemplateKey ? "is-best" : "")">
+                                    <td class="mono">@t.TemplateKey</td>
+                                    <td class="geco-num">@t.Sent</td>
+                                    <td class="geco-num">@t.Replies</td>
+                                    <td class="geco-num">@((t.ResponseRate * 100).ToString("0"))%</td>
+                                    <td class="geco-num">@t.Positive</td>
+                                    <td class="geco-num">@t.Referrals</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                }
+            </div>
+        </div>
+
+        <div class="geco-card geco-grid-span-minor">
+            <div class="geco-card-body">
+                <div class="geco-card-header-row">
+                    <span class="geco-card-title">Deliverability</span>
+                </div>
+                <Donut Segments="_deliverabilitySegments" CenterLabel="@($"{_deliveredPct:0}%")" CenterSub="consegna" Size="110" />
+                @if (_bounceRate > 15)
+                {
+                    <div class="geco-callout geco-callout-warning geco-detail-spaced">
+                        <Icon Name="mail-x" Size="16" />
+                        <span>Bounce rate @(_bounceRate.ToString("0"))% — indirizzi dedotti da correggere.</span>
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    private sealed record TodoItem(Guid ContactId, string Text, DateTime When, bool IsOverdue, bool IsCall, Guid? ReminderId);
+
+    private CampaignStats? _stats;
+    private AnalyticsResult? _analytics;
+
+    private int _inTargetCount;
+    private int _emailsSentToday;
+    private double _emailResponseRate;
+    private double _dmResponseRate;
+    private int _callsFutureCount;
+    private DateTime? _nextCallAt;
+    private int _remindersToday;
+    private int _remindersOverdue;
+
+    private List<FunnelStep> _emailFunnel = [];
+    private List<FunnelStep> _linkedInFunnel = [];
+    private List<TodoItem> _todoToday = [];
+    private IReadOnlyList<Activity> _recentActivities = [];
+    private Dictionary<Guid, (string Name, string Company)> _contactLabels = [];
+    private string? _bestTemplateKey;
+    private double _bounceRate;
+    private double _deliveredPct;
+    private List<(string Label, double Value, string Color)> _deliverabilitySegments = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _stats = await StatsService.GetStatsAsync();
+        _analytics = await AnalyticsService.GetAnalyticsAsync();
+
+        _inTargetCount = _stats.TotalContacts - _stats.ByStage.GetValueOrDefault(Stage.NonInTarget, 0);
+        _emailsSentToday = await Queue.CountSentSinceAsync(DateTime.UtcNow.Date);
+        _emailResponseRate = _analytics.MailFunnel.Sent == 0 ? 0 : _analytics.MailFunnel.Replies * 100.0 / _analytics.MailFunnel.Sent;
+        _dmResponseRate = _analytics.DmFunnel.Sent == 0 ? 0 : _analytics.DmFunnel.Replies * 100.0 / _analytics.DmFunnel.Sent;
+
+        // Funnel LinkedIn: Richieste/Accettate non sono nel ChannelFunnel (derivato da Activity) — si
+        // ricostruiscono dallo stato corrente del contatto (approssimazione: chi non è più NonInviato ha
+        // ricevuto una richiesta, a prescindere dall'esito).
+        var inSospeso = await ContactRepository.SearchAsync(new ContactSearchQuery(LinkedInStatus: LinkedInStatus.InSospeso, PageSize: 1));
+        var accettato = await ContactRepository.SearchAsync(new ContactSearchQuery(LinkedInStatus: LinkedInStatus.Accettato, PageSize: 1));
+        var bloccato = await ContactRepository.SearchAsync(new ContactSearchQuery(LinkedInStatus: LinkedInStatus.Bloccato, PageSize: 1));
+        var richieste = inSospeso.TotalCount + accettato.TotalCount + bloccato.TotalCount;
+
+        _linkedInFunnel =
+        [
+            new("Richieste", richieste),
+            new("Accettate", accettato.TotalCount),
+            new("DM inviati", _analytics.DmFunnel.Sent),
+            new("Risposte", _analytics.DmFunnel.Replies),
+            new("Positive", _analytics.DmFunnel.Positive, "success"),
+            new("Referral", _analytics.DmFunnel.Referrals, "accent"),
+        ];
+
+        // "Consegnate" = inviate meno bounce: non esiste un evento di conferma consegna distinto.
+        var delivered = Math.Max(0, _stats.EmailsSent - _stats.Bounces);
+        _emailFunnel =
+        [
+            new("Inviate", _analytics.MailFunnel.Sent),
+            new("Consegnate", delivered),
+            new("Risposte", _analytics.MailFunnel.Replies),
+            new("Positive", _analytics.MailFunnel.Positive, "success"),
+            new("Referral", _analytics.MailFunnel.Referrals, "accent"),
+            new("Call", _analytics.MailFunnel.Calls, "success"),
+        ];
+
+        await LoadTodoAndCallsAsync();
+
+        _recentActivities = await ActivityService.GetRecentAsync(15);
+
+        _contactLabels = [];
+        foreach (var contactId in _recentActivities.Select(a => a.ContactId).Concat(_todoToday.Select(t => t.ContactId)).Distinct())
+        {
+            var contact = await ContactRepository.GetByIdAsync(contactId);
+            _contactLabels[contactId] = contact is null ? ("(contatto eliminato)", string.Empty) : (contact.FullName, contact.Company ?? string.Empty);
+        }
+
+        _bestTemplateKey = _analytics.ByTemplate.Where(t => t.Sent > 0).OrderByDescending(t => t.ResponseRate).FirstOrDefault()?.TemplateKey;
+
+        _bounceRate = _stats.EmailsSent == 0 ? 0 : _stats.Bounces * 100.0 / _stats.EmailsSent;
+        var notYetSent = Math.Max(0, _stats.TotalContacts - _stats.EmailsSent);
+        _deliveredPct = _stats.EmailsSent == 0 ? 0 : delivered * 100.0 / _stats.EmailsSent;
+        _deliverabilitySegments =
+        [
+            ("Consegnate", delivered, "var(--success)"),
+            ("Bounce", _stats.Bounces, "var(--danger)"),
+            ("Da inviare", notYetSent, "var(--surface-3)"),
+        ];
+    }
+
+    private async Task LoadTodoAndCallsAsync()
+    {
+        var today = DateTime.UtcNow.Date;
+        var openReminders = await ReminderRepository.GetOpenAsync();
+        _remindersToday = openReminders.Count(r => r.DueDate.Date == today);
+        _remindersOverdue = openReminders.Count(r => r.DueDate.Date < today);
+
+        var todo = openReminders
+            .Where(r => r.DueDate.Date <= today)
+            .OrderBy(r => r.DueDate)
+            .Select(r => new TodoItem(r.ContactId, r.Text, r.DueDate, r.DueDate.Date < today, false, r.Id))
+            .ToList();
+
+        var callsResult = await ContactRepository.SearchAsync(new ContactSearchQuery(Stage: Stage.CallFissata, PageSize: 100));
+        var upcoming = new List<(Contact Contact, DateTime? ScheduledAt)>();
+        foreach (var summary in callsResult.Items)
+        {
+            var full = await ContactRepository.GetByIdAsync(summary.Id, includeActivities: true);
+            var lastCall = full?.Activities.Where(a => a.Type == ActivityType.CallFissata).MaxBy(a => a.Timestamp);
+            upcoming.Add((summary, lastCall?.ScheduledAt));
+        }
+
+        _callsFutureCount = upcoming.Count(u => u.ScheduledAt is not null && u.ScheduledAt > DateTime.UtcNow);
+        _nextCallAt = upcoming.Where(u => u.ScheduledAt is not null && u.ScheduledAt > DateTime.UtcNow).Select(u => u.ScheduledAt).OrderBy(d => d).FirstOrDefault();
+
+        var next7 = today.AddDays(7);
+        var callsInNext7 = upcoming
+            .Where(u => u.ScheduledAt is not null && u.ScheduledAt.Value.Date >= today && u.ScheduledAt.Value.Date <= next7)
+            .Select(u => new TodoItem(u.Contact.Id, "Call fissata", u.ScheduledAt!.Value, false, true, null));
+
+        todo.AddRange(callsInNext7);
+        _todoToday = todo.OrderBy(t => t.When).ToList();
+    }
+
+    private (string Name, string Company) ResolveContact(Guid contactId) => _contactLabels.GetValueOrDefault(contactId, (contactId.ToString(), string.Empty));
+
+    private static string FormatTodoTime(TodoItem item)
+    {
+        var local = item.When.ToLocalTime();
+        var dayLabel = local.Date == DateTime.Today ? "oggi" : item.IsOverdue ? local.ToString("dd/MM") : local.ToString("dd/MM");
+        return item.IsCall ? local.ToString("dd/MM HH:mm") : $"{dayLabel} · {local:HH:mm}";
+    }
+
+    private async Task CompleteReminderAsync(Guid reminderId)
+    {
+        var reminder = await ReminderRepository.GetByIdAsync(reminderId);
+        if (reminder is null)
+        {
+            return;
+        }
+
+        reminder.Close(ReminderStatus.Fatto);
+        await UnitOfWork.SaveChangesAsync();
+        Toast.Success("Promemoria completato.");
+        await LoadTodoAndCallsAsync();
+    }
+}

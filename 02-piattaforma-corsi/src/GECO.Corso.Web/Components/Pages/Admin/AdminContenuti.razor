@@ -1,0 +1,456 @@
+@page "/admin/contenuti"
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = "Admin")]
+@layout AdminLayout
+@implements IAsyncDisposable
+@using GECO.Corso.Infrastructure.Content
+@inject ContenutiService Contenuti
+@inject IJSRuntime JS
+
+<PageTitle>Contenuti · Admin</PageTitle>
+
+<div class="page-head">
+    <h1>Contenuti</h1>
+    <button class="btn" type="button" @onclick="() => _nuovoModulo = !_nuovoModulo">Nuovo modulo</button>
+</div>
+<p class="muted">Moduli e lezioni del corso. Una lezione resta nascosta agli studenti finché non la pubblichi; tu la vedi sempre in anteprima.</p>
+
+@if (_messaggio is not null)
+{
+    <div class="alert @(_errore ? "error" : "ok")" role="status">@_messaggio</div>
+}
+
+@if (_nuovoModulo)
+{
+    <div class="panel">
+        <h2>Nuovo modulo</h2>
+        <div class="filters">
+            <div class="field"><label for="nm-cod">Codice</label><input id="nm-cod" type="text" maxlength="6" @bind="_nmCodice" placeholder="es. 7" style="max-width:110px" /></div>
+            <div class="field" style="flex:1;min-width:240px"><label for="nm-tit">Titolo</label><input id="nm-tit" type="text" @bind="_nmTitolo" placeholder="es. Casi d'uso" /></div>
+            <button class="btn" type="button" @onclick="CreaModuloAsync">Crea modulo</button>
+        </div>
+        <p class="small muted" style="margin:0">Il codice è la sigla che compare nel numero delle lezioni (7.1, 7.2…).</p>
+    </div>
+}
+
+@foreach (var (m, mi) in _moduli.Select((m, i) => (m, i)))
+{
+    <section class="mod" aria-labelledby="mod-@m.Id">
+        <header class="mod-head">
+            <span class="entry-num" aria-hidden="true">@m.Codice</span>
+            @if (m.Copertina is not null) { <img class="mod-cover-thumb" src="/copertina/@m.Codice?v=@m.Copertina" alt="Copertina del modulo @m.Titolo" /> }
+            <h2 id="mod-@m.Id">@m.Titolo</h2>
+            <div class="row-actions">
+                <button class="btn small secondary" type="button" disabled="@(mi == 0)" aria-label="Sposta il modulo @m.Titolo in alto" @onclick="() => EseguiAsync(Contenuti.SpostaModuloAsync(m.Id, -1))">▲</button>
+                <button class="btn small secondary" type="button" disabled="@(mi == _moduli.Count - 1)" aria-label="Sposta il modulo @m.Titolo in basso" @onclick="() => EseguiAsync(Contenuti.SpostaModuloAsync(m.Id, 1))">▼</button>
+                <button class="btn small secondary" type="button" @onclick="() => ApriModifica(m)">Modifica modulo</button>
+                <button class="btn small secondary" type="button" @onclick="() => _copIn = (_copIn == m.Id ? null : m.Id)">Copertina</button>
+                <button class="btn small secondary" type="button" @onclick="() => _nuovaLezioneIn = (_nuovaLezioneIn == m.Id ? null : m.Id)">Nuova lezione</button>
+                <button class="btn small danger" type="button" @onclick="() => _confermaModulo = (_confermaModulo == m.Id ? null : m.Id)">Elimina</button>
+            </div>
+        </header>
+
+        @if (_copIn == m.Id)
+        {
+            <div class="panel cover-panel">
+                <div class="cover-preview">
+                    @if (m.Copertina is not null) { <img src="/copertina/@m.Codice?v=@m.Copertina" alt="Copertina attuale" /> }
+                    else { <span class="muted small">Nessuna copertina: nella home il modulo mostra un segnaposto con il suo numero.</span> }
+                </div>
+                <div class="cover-form">
+                    <div class="field">
+                        <label for="cop-@m.Id">Immagine (JPG, PNG o WebP, fino a 8 MB)</label>
+                        <input id="cop-@m.Id" type="file" accept="image/jpeg,image/png,image/webp" />
+                    </div>
+                    <p class="small muted" style="margin:0 0 12px">Formato consigliato 16:9, per esempio 1600 × 900 px. Il testo del titolo si sovrappone in basso: lascia libera quella zona.</p>
+                    <div class="row-actions" style="justify-content:flex-start">
+                        <button class="btn" type="button" disabled="@_carica.ContainsKey($"{m.Id}:cop")" @onclick="() => AvviaCopertinaAsync(m)">@(_carica.TryGetValue($"{m.Id}:cop", out var tc) ? tc : "Carica la copertina")</button>
+                        @if (m.Copertina is not null) { <button class="btn secondary" type="button" @onclick="() => RimuoviCopertinaAsync(m.Id)">Rimuovi</button> }
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (_modEdit == m.Id)
+        {
+            <div class="panel">
+                <div class="filters">
+                    <div class="field"><label for="me-cod-@m.Id">Codice</label><input id="me-cod-@m.Id" type="text" maxlength="6" @bind="_meCodice" style="max-width:110px" /></div>
+                    <div class="field" style="flex:1;min-width:240px"><label for="me-tit-@m.Id">Titolo</label><input id="me-tit-@m.Id" type="text" @bind="_meTitolo" /></div>
+                    <button class="btn" type="button" @onclick="() => SalvaModuloAsync(m.Id)">Salva</button>
+                    <button class="btn secondary" type="button" @onclick="() => _modEdit = null">Annulla</button>
+                </div>
+                <p class="small muted" style="margin:0">Se cambi il codice, le lezioni del modulo si rinumerano (per esempio 2.3 diventa 7.3). I file non si toccano.</p>
+            </div>
+        }
+
+        @if (_confermaModulo == m.Id)
+        {
+            <div class="alert error">
+                @if (m.Lezioni.Count == 0)
+                {
+                    <span>Eliminare il modulo «@m.Titolo»?</span>
+                }
+                else
+                {
+                    <span>Eliminare il modulo «@m.Titolo» e le sue @m.Lezioni.Count lezioni? Si cancellano anche video, appunti e avanzamenti degli studenti. Non si può annullare.</span>
+                }
+                <span class="row-actions" style="margin-top:8px">
+                    <button class="btn small danger" type="button" @onclick="() => EliminaModuloAsync(m)">Elimina definitivamente</button>
+                    <button class="btn small secondary" type="button" @onclick="() => _confermaModulo = null">Annulla</button>
+                </span>
+            </div>
+        }
+
+        @if (_nuovaLezioneIn == m.Id)
+        {
+            <div class="panel">
+                <div class="filters">
+                    <div class="field" style="flex:1;min-width:240px"><label for="nl-tit-@m.Id">Titolo della lezione</label><input id="nl-tit-@m.Id" type="text" @bind="_nlTitolo" /></div>
+                    <div class="field">
+                        <label for="nl-piano-@m.Id">Piano minimo</label>
+                        <select id="nl-piano-@m.Id" @bind="_nlPiano">@foreach (var p in Enum.GetValues<Piano>()) { <option value="@p">@p</option> }</select>
+                    </div>
+                    <button class="btn" type="button" @onclick="() => CreaLezioneAsync(m.Id)">Crea lezione</button>
+                </div>
+                <p class="small muted" style="margin:0">Il numero si assegna da solo (il prossimo libero del modulo). Poi carichi il video dalla lezione.</p>
+            </div>
+        }
+
+        @if (m.Lezioni.Count == 0)
+        {
+            <p class="muted small" style="margin:8px 0 0">Nessuna lezione in questo modulo.</p>
+        }
+        else
+        {
+            <div class="table-scroll">
+                <table class="data lez">
+                    <thead><tr><th style="width:72px"><span class="sr-only">Ordine</span></th><th>N.</th><th>Titolo</th><th>Video</th><th>Piano minimo</th><th>Pubblicata</th><th></th></tr></thead>
+                    <tbody>
+                    @foreach (var (l, li) in m.Lezioni.Select((l, i) => (l, i)))
+                    {
+                        <tr class="@(_aperta == l.Id ? "open" : "")">
+                            <td>
+                                <span class="row-actions" style="flex-wrap:nowrap">
+                                    <button class="btn small secondary" type="button" disabled="@(li == 0)" aria-label="Sposta la lezione @l.Numero in alto" @onclick="() => EseguiAsync(Contenuti.SpostaLezioneAsync(l.Id, -1))">▲</button>
+                                    <button class="btn small secondary" type="button" disabled="@(li == m.Lezioni.Count - 1)" aria-label="Sposta la lezione @l.Numero in basso" @onclick="() => EseguiAsync(Contenuti.SpostaLezioneAsync(l.Id, 1))">▼</button>
+                                </span>
+                            </td>
+                            <td class="mono">@l.Numero</td>
+                            <td><button class="linklike" type="button" @onclick="() => Apri(l)">@l.Titolo</button></td>
+                            <td>@StatoVideo(l)</td>
+                            <td>
+                                <select aria-label="Piano minimo della lezione @l.Numero" value="@l.PianoMinimo" @onchange="e => ImpostaPianoAsync(l.Id, e.Value?.ToString())">
+                                    @foreach (var p in Enum.GetValues<Piano>()) { <option value="@p" selected="@(p == l.PianoMinimo)">@p</option> }
+                                </select>
+                            </td>
+                            <td><input type="checkbox" checked="@l.Pubblicata" aria-label="Pubblicata: lezione @l.Numero" @onchange="e => ImpostaPubblicataAsync(l.Id, (bool)(e.Value ?? false))" /></td>
+                            <td>
+                                <span class="row-actions">
+                                    <button class="btn small secondary" type="button" @onclick="() => Apri(l)">@(_aperta == l.Id ? "Chiudi" : "Modifica")</button>
+                                    <button class="btn small danger" type="button" @onclick="() => _confermaLezione = (_confermaLezione == l.Id ? null : l.Id)">Elimina</button>
+                                </span>
+                            </td>
+                        </tr>
+                        @if (_confermaLezione == l.Id)
+                        {
+                            <tr><td colspan="7">
+                                <div class="alert error" style="margin:0">
+                                    Eliminare la lezione @l.Numero «@l.Titolo»? Si cancellano video, appunti e avanzamenti degli studenti. Non si può annullare.
+                                    <span class="row-actions" style="margin-top:8px">
+                                        <button class="btn small danger" type="button" @onclick="() => EliminaLezioneAsync(l)">Elimina definitivamente</button>
+                                        <button class="btn small secondary" type="button" @onclick="() => _confermaLezione = null">Annulla</button>
+                                    </span>
+                                </div>
+                            </td></tr>
+                        }
+                        @if (_aperta == l.Id)
+                        {
+                            <tr class="detail"><td colspan="7">@Dettaglio(l, m)</td></tr>
+                        }
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    </section>
+}
+
+@if (_moduli.Count == 0)
+{
+    <div class="empty"><h2>Nessun modulo</h2><p>Crea il primo modulo con «Nuovo modulo».</p></div>
+}
+
+@code {
+    private List<ModuloContenuto> _moduli = new();
+    private string? _messaggio;
+    private bool _errore;
+
+    private bool _nuovoModulo;
+    private string _nmCodice = "", _nmTitolo = "";
+    private Guid? _modEdit; private string _meCodice = "", _meTitolo = "";
+    private Guid? _nuovaLezioneIn; private string _nlTitolo = ""; private Piano _nlPiano = Piano.Base;
+    private Guid? _confermaModulo, _confermaLezione;
+    private Guid? _aperta;
+    private LezioneContenuto? _lezioneAperta;
+    // modifica lezione
+    private string _lNumero = "", _lTitolo = "", _lDescrizione = ""; private Piano _lPiano; private bool _lPubblicata; private Guid _lSposta;
+    // caricamenti: chiave -> avanzamento
+    private readonly Dictionary<string, string> _carica = new();
+    private DotNetObjectReference<AdminContenuti>? _ref;
+    private Timer? _timer;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _ref = DotNetObjectReference.Create(this);
+        await CaricaAsync();
+        _timer = new Timer(_ => _ = InvokeAsync(AggiornaSeAttivoAsync), null, TimeSpan.FromSeconds(3), TimeSpan.FromSeconds(3));
+    }
+
+    private async Task CaricaAsync()
+    {
+        _moduli = await Contenuti.ElencoAsync();
+        if (_aperta is { } id) _lezioneAperta = _moduli.SelectMany(m => m.Lezioni).FirstOrDefault(l => l.Id == id);
+    }
+
+    private async Task AggiornaSeAttivoAsync()
+    {
+        var attivo = _moduli.SelectMany(m => m.Lezioni).Any(l => l.Lavorazione is { Stato: StatoLavorazione.InCoda or StatoLavorazione.InCorso });
+        if (!attivo) return;
+        await CaricaAsync();
+        StateHasChanged();
+    }
+
+    private void Msg(string testo, bool errore = false) { _messaggio = testo; _errore = errore; }
+
+    private async Task EseguiAsync(Task<Esito> operazione, string? ok = null)
+    {
+        var e = await operazione;
+        if (!e.Ok) Msg(e.Errore ?? "Operazione non riuscita.", true);
+        else if (ok is not null) Msg(ok);
+        await CaricaAsync();
+    }
+
+    // ---- moduli
+    private async Task CreaModuloAsync()
+    {
+        var e = await Contenuti.CreaModuloAsync(_nmCodice, _nmTitolo);
+        if (!e.Ok) { Msg(e.Errore!, true); return; }
+        Msg($"Modulo {_nmCodice.Trim()} creato."); _nmCodice = _nmTitolo = ""; _nuovoModulo = false;
+        await CaricaAsync();
+    }
+
+    private void ApriModifica(ModuloContenuto m) { _modEdit = _modEdit == m.Id ? null : m.Id; _meCodice = m.Codice; _meTitolo = m.Titolo; }
+
+    private async Task SalvaModuloAsync(Guid id)
+    {
+        var e = await Contenuti.ModificaModuloAsync(id, _meCodice, _meTitolo);
+        if (!e.Ok) { Msg(e.Errore!, true); return; }
+        _modEdit = null; Msg("Modulo salvato."); await CaricaAsync();
+    }
+
+    private async Task EliminaModuloAsync(ModuloContenuto m)
+    {
+        var e = await Contenuti.EliminaModuloAsync(m.Id, conLezioni: true);
+        _confermaModulo = null;
+        Msg(e.Ok ? $"Modulo «{m.Titolo}» eliminato." : e.Errore!, !e.Ok);
+        await CaricaAsync();
+    }
+
+    // ---- lezioni
+    private async Task CreaLezioneAsync(Guid moduloId)
+    {
+        var e = await Contenuti.CreaLezioneAsync(moduloId, _nlTitolo, _nlPiano);
+        if (!e.Ok) { Msg(e.Errore!, true); return; }
+        Msg("Lezione creata: aprila per caricare il video e gli appunti."); _nlTitolo = ""; _nuovaLezioneIn = null;
+        await CaricaAsync();
+    }
+
+    private void Apri(LezioneContenuto l)
+    {
+        if (_aperta == l.Id) { _aperta = null; _lezioneAperta = null; return; }
+        _aperta = l.Id; _lezioneAperta = l;
+        _lNumero = l.Numero; _lTitolo = l.Titolo; _lDescrizione = l.Descrizione ?? ""; _lPiano = l.PianoMinimo; _lPubblicata = l.Pubblicata;
+        _lSposta = _moduli.First(m => m.Lezioni.Any(x => x.Id == l.Id)).Id;
+    }
+
+    private async Task SalvaLezioneAsync(Guid id)
+    {
+        var e = await Contenuti.ModificaLezioneAsync(id, _lNumero, _lTitolo, _lDescrizione, _lPiano, _lPubblicata);
+        if (!e.Ok) { Msg(e.Errore!, true); return; }
+        Msg("Lezione salvata."); await CaricaAsync();
+    }
+
+    private async Task SpostaInModuloAsync(Guid id)
+    {
+        var e = await Contenuti.SpostaInModuloAsync(id, _lSposta);
+        if (!e.Ok) { Msg(e.Errore!, true); return; }
+        _aperta = null; Msg("Lezione spostata: ha preso il prossimo numero libero del nuovo modulo."); await CaricaAsync();
+    }
+
+    private async Task EliminaLezioneAsync(LezioneContenuto l)
+    {
+        var e = await Contenuti.EliminaLezioneAsync(l.Id);
+        _confermaLezione = null;
+        if (e.Ok && _aperta == l.Id) _aperta = null;
+        Msg(e.Ok ? $"Lezione {l.Numero} eliminata." : e.Errore!, !e.Ok);
+        await CaricaAsync();
+    }
+
+    private Task ImpostaPianoAsync(Guid id, string? valore)
+        => Enum.TryParse<Piano>(valore, out var p) ? EseguiAsync(Contenuti.ImpostaPianoAsync(id, p)) : Task.CompletedTask;
+
+    private Task ImpostaPubblicataAsync(Guid id, bool pubblicata) => EseguiAsync(Contenuti.ImpostaPubblicataAsync(id, pubblicata));
+
+    private async Task EliminaAllegatoAsync(Guid id) => await EseguiAsync(Contenuti.EliminaAllegatoAsync(id), "Allegato eliminato.");
+
+    // ---- caricamenti (XHR dal browser: i file grandi non passano da SignalR)
+    private async Task AvviaCaricamentoAsync(LezioneContenuto l, string tipo)
+    {
+        var chiave = $"{l.Id}:{tipo}";
+        if (_carica.ContainsKey(chiave)) return;
+        _carica[chiave] = "Preparazione…";
+        object[] passi = tipo == "video"
+            ? [new { inputId = $"srt-{l.Id}", url = $"/admin/api/lezioni/{l.Id}/sottotitoli" }, new { inputId = $"vid-{l.Id}", url = $"/admin/api/lezioni/{l.Id}/video" }]
+            : tipo == "cop"
+                ? [new { inputId = $"lcop-{l.Id}", url = $"/admin/api/lezioni/{l.Id}/copertina" }]
+                : [new { inputId = $"all-{l.Id}", url = $"/admin/api/lezioni/{l.Id}/allegati" }];
+        await JS.InvokeVoidAsync("corsoUpload.avvia", _ref, chiave, passi);
+    }
+
+    private Guid? _copIn;
+
+    private async Task AvviaCopertinaAsync(ModuloContenuto m)
+    {
+        var chiave = $"{m.Id}:cop";
+        if (_carica.ContainsKey(chiave)) return;
+        _carica[chiave] = "Caricamento…";
+        await JS.InvokeVoidAsync("corsoUpload.avvia", _ref, chiave, new object[] { new { inputId = $"cop-{m.Id}", url = $"/admin/api/moduli/{m.Id}/copertina" } });
+    }
+
+    private async Task RimuoviCopertinaLezioneAsync(Guid id) => await EseguiAsync(Contenuti.RimuoviCopertinaLezioneAsync(id), "Copertina rimossa.");
+
+    private async Task RimuoviCopertinaAsync(Guid id) => await EseguiAsync(Contenuti.RimuoviCopertinaAsync(id), "Copertina rimossa.");
+
+    [JSInvokable]
+    public Task Avanzamento(string chiave, string testo)
+    {
+        _carica[chiave] = testo;
+        StateHasChanged();
+        return Task.CompletedTask;
+    }
+
+    [JSInvokable]
+    public async Task Fine(string chiave, bool ok, string messaggio)
+    {
+        _carica.Remove(chiave);
+        Msg(ok ? (chiave.EndsWith(":video") ? "Video caricato: la conversione è partita (puoi lasciare la pagina)." : chiave.EndsWith(":cop") ? "Copertina caricata." : "Allegati caricati.") : messaggio, !ok);
+        await CaricaAsync();
+        StateHasChanged();
+    }
+
+    // ---- pezzi di interfaccia
+    private RenderFragment StatoVideo(LezioneContenuto l) => @<span>
+        @if (l.Lavorazione is { } j)
+        {
+            if (j.Stato == StatoLavorazione.InCoda) { <span class="chip warn">In coda</span> }
+            else if (j.Stato == StatoLavorazione.InCorso) { <span class="chip info">Conversione @j.Percentuale%</span> }
+            else { <span class="chip off" title="@j.Messaggio">Errore</span> }
+        }
+        else if (l.HaVideo) { <span class="chip ok">@Minuti(l.DurataSecondi)</span> }
+        else { <span class="muted small">Nessun video</span> }
+    </span>;
+
+    private RenderFragment Dettaglio(LezioneContenuto l, ModuloContenuto m) => @<div class="detail-grid">
+        <div>
+            <h3>Dati della lezione</h3>
+            <div class="field"><label for="l-num-@l.Id">Numero</label><input id="l-num-@l.Id" type="text" maxlength="10" @bind="_lNumero" style="max-width:140px" /></div>
+            <div class="field"><label for="l-tit-@l.Id">Titolo</label><input id="l-tit-@l.Id" type="text" @bind="_lTitolo" /></div>
+            <div class="field"><label for="l-des-@l.Id">Descrizione breve</label><textarea id="l-des-@l.Id" rows="3" maxlength="2000" @bind="_lDescrizione"></textarea></div>
+            <div class="filters">
+                <div class="field"><label for="l-pia-@l.Id">Piano minimo</label><select id="l-pia-@l.Id" @bind="_lPiano">@foreach (var p in Enum.GetValues<Piano>()) { <option value="@p">@p</option> }</select></div>
+                <label class="check"><input type="checkbox" @bind="_lPubblicata" /> Pubblicata</label>
+            </div>
+            <button class="btn" type="button" @onclick="() => SalvaLezioneAsync(l.Id)">Salva le modifiche</button>
+
+            <h3 style="margin-top:24px">Sposta in un altro modulo</h3>
+            <div class="filters">
+                <div class="field"><label for="l-mod-@l.Id">Modulo</label>
+                    <select id="l-mod-@l.Id" @bind="_lSposta">@foreach (var x in _moduli) { <option value="@x.Id">@x.Codice, @x.Titolo</option> }</select></div>
+                <button class="btn secondary" type="button" @onclick="() => SpostaInModuloAsync(l.Id)">Sposta</button>
+            </div>
+        </div>
+
+        <div>
+            <h3>Video</h3>
+            @if (l.Lavorazione is { } j)
+            {
+                @if (j.Stato == StatoLavorazione.Errore)
+                {
+                    <div class="alert error">La conversione non è riuscita: @j.Messaggio<br />Carica di nuovo il video.</div>
+                }
+                else
+                {
+                    <p><strong>@(j.Stato == StatoLavorazione.InCoda ? "In coda" : $"Conversione al {j.Percentuale}%")</strong> · @j.NomeFile</p>
+                    <div class="bar"><span style="width:@(j.Percentuale)%"></span></div>
+                    <p class="small muted">Puoi lasciare la pagina: la conversione continua sul server. Un video di 15 minuti richiede qualche minuto.</p>
+                }
+            }
+            else if (l.HaVideo)
+            {
+                <div class="poster-row">
+                    @if (l.HaPoster) { <img src="/poster/@l.Numero" alt="" /> }
+                    <div>
+                        <p style="margin:0"><strong>Video pronto</strong> (@Minuti(l.DurataSecondi))@(l.HaSottotitoli ? ", con sottotitoli" : ", senza sottotitoli")</p>
+                        <p class="small muted" style="margin:4px 0 0">Per sostituirlo carica un nuovo file: il vecchio resta finché il nuovo non è pronto.</p>
+                    </div>
+                </div>
+            }
+            else { <p class="muted">Nessun video caricato.</p> }
+
+            @if (l.Lavorazione is not { Stato: StatoLavorazione.InCoda or StatoLavorazione.InCorso })
+            {
+                <div class="field"><label for="vid-@l.Id">@(l.HaVideo ? "Nuovo video" : "Video") (mp4, mov, mkv…)</label><input id="vid-@l.Id" type="file" accept="video/*,.mkv" /></div>
+                <div class="field"><label for="srt-@l.Id">Sottotitoli (.srt, facoltativi)</label><input id="srt-@l.Id" type="file" accept=".srt" /></div>
+                <button class="btn" type="button" disabled="@_carica.ContainsKey($"{l.Id}:video")" @onclick='() => AvviaCaricamentoAsync(l, "video")'>@(_carica.TryGetValue($"{l.Id}:video", out var t) ? t : "Carica e converti")</button>
+            }
+
+            <h3 style="margin-top:28px">Copertina della lezione</h3>
+            <div class="poster-row">
+                @if (l.HaPoster) { <img src="/poster/@l.Numero?t=@DateTime.UtcNow.Ticks" alt="Copertina attuale" /> }
+                else { <p class="muted small" style="margin:0">Nessuna copertina: la home usa un'immagine a colori con il numero della lezione.</p> }
+                <div style="flex:1;min-width:220px">
+                    <div class="field"><label for="lcop-@l.Id">Immagine JPG, 16:9 (per esempio 1600 × 900), fino a 8 MB</label><input id="lcop-@l.Id" type="file" accept="image/jpeg" /></div>
+                    <div class="row-actions" style="justify-content:flex-start">
+                        <button class="btn secondary" type="button" disabled="@_carica.ContainsKey($"{l.Id}:cop")" @onclick='() => AvviaCaricamentoAsync(l, "cop")'>@(_carica.TryGetValue($"{l.Id}:cop", out var tcl) ? tcl : "Carica la copertina")</button>
+                        @if (l.HaPoster) { <button class="btn small secondary" type="button" @onclick="() => RimuoviCopertinaLezioneAsync(l.Id)">Rimuovi</button> }
+                    </div>
+                </div>
+            </div>
+
+            <h3 style="margin-top:28px">Appunti e allegati</h3>
+            @if (l.Allegati.Count == 0) { <p class="muted small">Nessun allegato.</p> }
+            else
+            {
+                <ul class="files">
+                    @foreach (var a in l.Allegati)
+                    {
+                        <li class="file-row"><span>@a.Nome <span class="muted small">(@Dimensione(a.Dimensione))</span></span>
+                            <button class="btn small secondary" type="button" @onclick="() => EliminaAllegatoAsync(a.Id)">Elimina</button></li>
+                    }
+                </ul>
+            }
+            <div class="field"><label for="all-@l.Id">Aggiungi allegati (PDF, zip, immagini…)</label><input id="all-@l.Id" type="file" multiple /></div>
+            <button class="btn secondary" type="button" disabled="@_carica.ContainsKey($"{l.Id}:allegati")" @onclick='() => AvviaCaricamentoAsync(l, "allegati")'>@(_carica.TryGetValue($"{l.Id}:allegati", out var t2) ? t2 : "Carica allegati")</button>
+        </div>
+    </div>;
+
+    private static string Minuti(int? s) => s is > 0 ? $"{s / 60}:{s % 60:00}" : "";
+    private static string Dimensione(long b) => b < 1024 * 1024 ? $"{Math.Max(1, b / 1024)} KB" : $"{b / 1024.0 / 1024.0:0.#} MB";
+
+    public async ValueTask DisposeAsync()
+    {
+        if (_timer is not null) await _timer.DisposeAsync();
+        _ref?.Dispose();
+    }
+}

@@ -1,0 +1,151 @@
+@* DataTable GECO: colonne configurabili, sort, selezione,
+   densità, empty/skeleton, paginazione (paginazione resta a carico della pagina chiamante, che è
+   quella che sa parlare col repository server-side). *@
+@typeparam TItem
+
+<div class="geco-dt-wrap">
+    <table class="geco-dt geco-dt-@Density">
+        <thead>
+            <tr>
+                @if (Selectable)
+                {
+                    <th class="geco-dt-check">
+                        <input type="checkbox" checked="@AllSelected" @onchange="ToggleAll" />
+                    </th>
+                }
+                @foreach (var col in Columns)
+                {
+                    <th class="@col.HeaderClass @(col.SortKey is not null ? "geco-dt-sortable" : "")"
+                        @onclick="() => RequestSort(col.SortKey)">
+                        @col.Header
+                        @if (col.SortKey is not null && col.SortKey == SortKey)
+                        {
+                            <span class="geco-dt-sort-arrow">@(SortDescending ? "▼" : "▲")</span>
+                        }
+                    </th>
+                }
+                @if (RowActions is not null)
+                {
+                    <th class="geco-dt-actions-col"></th>
+                }
+            </tr>
+        </thead>
+        <tbody>
+            @if (Loading)
+            {
+                @for (var i = 0; i < SkeletonRows; i++)
+                {
+                    <tr class="geco-dt-skeleton-row">
+                        <td colspan="@TotalColumnCount">
+                            <Skeleton Height="@(Density == "compact" ? "16px" : "20px")" />
+                        </td>
+                    </tr>
+                }
+            }
+            else if (Items.Count == 0)
+            {
+                <tr>
+                    <td colspan="@TotalColumnCount" class="geco-dt-empty-cell">
+                        @if (EmptyContent is not null)
+                        {
+                            @EmptyContent
+                        }
+                        else
+                        {
+                            <EmptyState IconName="circle-dot" Title="Nessun risultato" />
+                        }
+                    </td>
+                </tr>
+            }
+            else
+            {
+                @foreach (var item in Items)
+                {
+                    <tr class="@RowClass?.Invoke(item) @(OnRowClick.HasDelegate ? "geco-dt-row-clickable" : "")"
+                        @onclick="() => OnRowClick.InvokeAsync(item)">
+                        @if (Selectable)
+                        {
+                            <td class="geco-dt-check" @onclick:stopPropagation="true">
+                                <input type="checkbox" checked="@SelectedItems.Contains(item)" @onchange="e => ToggleSelect(item, e)" />
+                            </td>
+                        }
+                        @foreach (var col in Columns)
+                        {
+                            <td class="@col.CellClass">@col.Cell(item)</td>
+                        }
+                        @if (RowActions is not null)
+                        {
+                            <td class="geco-dt-actions-col" @onclick:stopPropagation="true">@RowActions(item)</td>
+                        }
+                    </tr>
+                }
+            }
+        </tbody>
+    </table>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public IReadOnlyList<TItem> Items { get; set; } = [];
+    [Parameter, EditorRequired] public List<DataTableColumn<TItem>> Columns { get; set; } = [];
+    [Parameter] public bool Loading { get; set; }
+    [Parameter] public int SkeletonRows { get; set; } = 6;
+    [Parameter] public RenderFragment? EmptyContent { get; set; }
+    [Parameter] public string Density { get; set; } = "compact"; // compact | comfortable
+    [Parameter] public bool Selectable { get; set; }
+    [Parameter] public HashSet<TItem> SelectedItems { get; set; } = [];
+    [Parameter] public EventCallback<HashSet<TItem>> SelectedItemsChanged { get; set; }
+    [Parameter] public EventCallback<TItem> OnRowClick { get; set; }
+    [Parameter] public RenderFragment<TItem>? RowActions { get; set; }
+    [Parameter] public Func<TItem, string>? RowClass { get; set; }
+    [Parameter] public string? SortKey { get; set; }
+    [Parameter] public bool SortDescending { get; set; }
+    [Parameter] public EventCallback<string> OnSort { get; set; }
+
+    private int TotalColumnCount => Columns.Count + (Selectable ? 1 : 0) + (RowActions is not null ? 1 : 0);
+
+    private bool AllSelected => Items.Count > 0 && Items.All(SelectedItems.Contains);
+
+    private async Task ToggleAll(ChangeEventArgs e)
+    {
+        var check = e.Value is bool b && b;
+        var next = new HashSet<TItem>(SelectedItems);
+        foreach (var item in Items)
+        {
+            if (check)
+            {
+                next.Add(item);
+            }
+            else
+            {
+                next.Remove(item);
+            }
+        }
+        SelectedItems = next;
+        await SelectedItemsChanged.InvokeAsync(next);
+    }
+
+    private async Task ToggleSelect(TItem item, ChangeEventArgs e)
+    {
+        var check = e.Value is bool b && b;
+        var next = new HashSet<TItem>(SelectedItems);
+        if (check)
+        {
+            next.Add(item);
+        }
+        else
+        {
+            next.Remove(item);
+        }
+        SelectedItems = next;
+        await SelectedItemsChanged.InvokeAsync(next);
+    }
+
+    private async Task RequestSort(string? sortKey)
+    {
+        if (sortKey is null)
+        {
+            return;
+        }
+        await OnSort.InvokeAsync(sortKey);
+    }
+}

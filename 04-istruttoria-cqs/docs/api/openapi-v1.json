@@ -1,0 +1,847 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "GECO.Omni.Cqs.Server | v1",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost/"
+    }
+  ],
+  "paths": {
+    "/api/v1/auth/accedi": {
+      "post": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "Accedi",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RichiestaAccesso"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RispostaAccesso"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/pratiche/{id}/registro": {
+      "get": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "OttieniRegistro",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/health/live": {
+      "get": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "SaluteVivo",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/health/ready": {
+      "get": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "SalutePronto",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/configurazione": {
+      "get": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "Configurazione",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/definizioni": {
+      "get": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "ElencaDefinizioni",
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/definizioni/{id}": {
+      "get": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "OttieniDefinizione",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/definizioni/valida": {
+      "post": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "ValidaDefinizione",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/pratiche": {
+      "post": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "CreaPratica",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreaPraticaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "ElencaPratiche",
+        "parameters": [
+          {
+            "name": "stato",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "dal",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "al",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "riferimento_esterno",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limite",
+            "in": "query",
+            "schema": {
+              "pattern": "^-?(?:0|[1-9]\\d*)$",
+              "type": [
+                "integer",
+                "string"
+              ],
+              "format": "int32"
+            }
+          },
+          {
+            "name": "cursore",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "formato",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/pratiche/{id}": {
+      "get": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "OttieniPratica",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "AggiornaPratica",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AggiornaPraticaRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "CancellaPratica",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/pratiche/{id}/documenti": {
+      "post": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "CaricaDocumento",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/pratiche/{id}/documenti/{doc}/contenuto": {
+      "get": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "ContenutoDocumento",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "doc",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/pratiche/{id}/documenti/{doc}": {
+      "delete": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "RimuoviDocumento",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "doc",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/pratiche/{id}/istruttorie": {
+      "post": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "AvviaIstruttoria",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/pratiche/{id}/istruttorie/{esec}": {
+      "get": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "OttieniEsecuzione",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "esec",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/pratiche/{id}/eventi": {
+      "get": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "EventiEsecuzione",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/pratiche/{id}/esito": {
+      "get": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "OttieniEsito",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/pratiche/{id}/esito/aperto": {
+      "post": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "RegistraEsitoAperto",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/pratiche/{id}/correzioni": {
+      "post": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "CorreggiCampo",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreaCorrezioneRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "ElencaCorrezioni",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/v1/pratiche/{id}/decisioni": {
+      "post": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "Decidi",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreaDecisioneRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      },
+      "get": {
+        "tags": [
+          "GECO.Omni.Cqs.Server"
+        ],
+        "operationId": "ElencaDecisioni",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AggiornaPraticaRequest": {
+        "required": [
+          "variante",
+          "data_istruttoria",
+          "riferimento_esterno"
+        ],
+        "type": "object",
+        "properties": {
+          "variante": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "data_istruttoria": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "riferimento_esterno": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "CreaCorrezioneRequest": {
+        "required": [
+          "documento_id",
+          "campo",
+          "valore",
+          "motivazione"
+        ],
+        "type": "object",
+        "properties": {
+          "documento_id": {
+            "type": "string"
+          },
+          "campo": {
+            "type": "string"
+          },
+          "valore": {
+            "type": "string"
+          },
+          "motivazione": {
+            "type": "string"
+          }
+        }
+      },
+      "CreaDecisioneRequest": {
+        "required": [
+          "esito",
+          "motivazione"
+        ],
+        "type": "object",
+        "properties": {
+          "esito": {
+            "type": "string"
+          },
+          "motivazione": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "CreaPraticaRequest": {
+        "required": [
+          "definizione_id",
+          "variante",
+          "data_istruttoria",
+          "riferimento_esterno"
+        ],
+        "type": "object",
+        "properties": {
+          "definizione_id": {
+            "type": "string"
+          },
+          "variante": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "data_istruttoria": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date"
+          },
+          "riferimento_esterno": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "ProblemDetails": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "title": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "status": {
+            "pattern": "^-?(?:0|[1-9]\\d*)$",
+            "type": [
+              "null",
+              "integer",
+              "string"
+            ],
+            "format": "int32"
+          },
+          "detail": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "instance": {
+            "type": [
+              "null",
+              "string"
+            ]
+          }
+        }
+      },
+      "RichiestaAccesso": {
+        "required": [
+          "nome_utente",
+          "password"
+        ],
+        "type": "object",
+        "properties": {
+          "nome_utente": {
+            "type": "string"
+          },
+          "password": {
+            "type": "string"
+          }
+        }
+      },
+      "RispostaAccesso": {
+        "required": [
+          "access_token",
+          "scade_il",
+          "tenant_id",
+          "ruolo"
+        ],
+        "type": "object",
+        "properties": {
+          "access_token": {
+            "type": "string"
+          },
+          "scade_il": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "tenant_id": {
+            "type": "string"
+          },
+          "ruolo": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "GECO.Omni.Cqs.Server"
+    }
+  ]
+}

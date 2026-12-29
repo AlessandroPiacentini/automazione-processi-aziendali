@@ -1,0 +1,14 @@
+@* Una tacca per lezione: il modulo come lo vede lo studente, a colpo d'occhio. *@
+<span class="ticks" aria-hidden="true">
+    @foreach (var l in Lezioni)
+    {
+        <i class="@Classe(l)"></i>
+    }
+</span>
+
+@code {
+    [Parameter, EditorRequired] public IEnumerable<GECO.Corso.Web.Services.LezioneRiga> Lezioni { get; set; } = [];
+
+    private static string Classe(GECO.Corso.Web.Services.LezioneRiga l)
+        => l.Completata ? "done" : l.Lucchetto ? "lock" : l.InCorso ? "now" : "";
+}

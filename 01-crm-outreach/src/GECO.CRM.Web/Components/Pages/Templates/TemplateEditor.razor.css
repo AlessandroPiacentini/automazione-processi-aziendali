@@ -1,0 +1,64 @@
+.geco-template-editor-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: var(--space-6);
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .geco-template-editor-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.geco-template-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.geco-template-card {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-3);
+    cursor: pointer;
+}
+
+.geco-template-card:hover {
+    background: var(--surface-2);
+}
+
+.geco-template-card.is-active {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+}
+
+.geco-template-card-subject {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.geco-template-detail {
+    min-width: 0;
+}
+
+.geco-placeholder-panel {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    margin-top: var(--space-2);
+}
+
+.geco-placeholder-btn {
+    width: auto;
+    display: inline-block;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 2px var(--space-2);
+}

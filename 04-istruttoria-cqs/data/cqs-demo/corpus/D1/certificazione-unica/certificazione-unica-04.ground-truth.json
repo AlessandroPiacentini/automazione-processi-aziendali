@@ -1,0 +1,21 @@
+{
+  "TipoDocumento": "CertificazioneUnica",
+  "Variante": "certificazione-unica-04",
+  "NomeFile": "certificazione-unica-04.pdf",
+  "Layout": "letter",
+  "Persona": "Paolo Galli",
+  "CampiAttesi": {
+    "CodiceFiscaleSostituto": "ACME000998877X",
+    "CodiceFiscale": "GLLPLA70A10L219D",
+    "RedditoLavoroDipendenteIndeterminato": "38200.00",
+    "RedditoLavoroDipendenteDeterminato": null,
+    "GiorniDetrazioni": "365",
+    "RitenuteIrpef": "7650.00",
+    "Addizionali": "350.00",
+    "ImponibilePrevidenziale": "38200.00",
+    "ContributiPrevidenziali": "3660.00",
+    "TfrAltreIndennita": "2950.00",
+    "CategoriaPensione": null,
+    "RedditoPensione": null
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "Finanziatore": "Dynamica Retail S.p.A.",
+  "Intermediario": "CQS Broker Italia S.r.l.",
+  "NumeroIscrizioneOam": "M465",
+  "ImportoTotaleCredito": 25250.94,
+  "ImportoTotaleDovuto": 30712.08,
+  "Tan": 5.73,
+  "TaegIsc": 7.62,
+  "NumeroRate": 84,
+  "ImportoRata": 365.62,
+  "DurataMesi": 84,
+  "Decorrenza": "2026-08-01",
+  "Scadenza": null,
+  "Spese": 212.63,
+  "CondizioniEstinzioneAnticipata": "Art. 125-sexies TUB, quote non maturate rimborsabili",
+  "IbanErogazione": "IT56B0478461792228667904184"
+}

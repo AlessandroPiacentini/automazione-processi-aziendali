@@ -1,0 +1,13 @@
+{
+  "Compagnia": "AXA Assicurazioni S.p.A.",
+  "Contraente": "Dynamica Retail S.p.A.",
+  "Assicurato": "Ferrucci Ottavio (FRRTTV92A10E506U)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 24102.61,
+  "DurataCoperturaMesi": 108,
+  "Premio": 964.1,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Dynamica Retail S.p.A."
+}

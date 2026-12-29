@@ -1,0 +1,15 @@
+{
+  "CodiceFiscale": "TMSTTE57P64L781T",
+  "NumeroPensione": "16342734",
+  "CategoriaPensione": "VO - Pensione di vecchiaia",
+  "Decorrenza": "2017-10-01",
+  "ImportoLordoMensile": 792.0,
+  "NettoMensile": 686.35,
+  "Tredicesima": 792.0,
+  "RitenuteIrpef": 105.65,
+  "Addizionali": 9.51,
+  "Detrazioni": 41.6,
+  "QuotaCedibile": 137.27,
+  "QuotaPignorabile": 137.27,
+  "CessioniODelegheInCorso": 57.63
+}

@@ -1,0 +1,68 @@
+{
+  "rubricId": "cqs-coerenza-documentale",
+  "version": "1.0.0",
+  "title": "Coerenza documentale di una pratica di Cessione del Quinto (CQS)",
+  "description": "Valuta la coerenza tra i documenti di una pratica CQS prima che avanzi verso la delibera: reddito dichiarato, dati anagrafici, identità del datore/ente, coerenza qualifica/importo, anzianità/TFR, quota cedibile e assenza di segnali di alterazione. Riferimento: §7 e §11.2 del documento sorgente (CQS_mappa_operativa_e_demo_Omni.docx). R5-bis (docs/plans/cqs-task-R5-giudice-e-completezza.md): rubrica ampliata dopo una prima misura (recall 60%, criteri dedicati solo per reddito e quota, coerenza-reddito unidirezionale). Task cqs-task-giudice-robusto.md (finding 05): guida irrigidita con soglie quantitative esplicite per ridurre l'ambiguità che generava varianza tra run identici — nessuna delle 7 categorie né la semantica dei criteri è cambiata, solo la formulazione della regola di decisione.",
+  "systemGuidance": "Valuta esclusivamente sulla base dei campi estratti forniti come evidenze, ciascuno con la propria provenienza documentale e confidence. Non presumere frode da una sola discrepanza minima o da bassa confidence isolata: la bassa confidence segnala incertezza dell'estrazione, non necessariamente un'anomalia nel documento. Sii severo quando due o più documenti riportano lo stesso dato con valori sostanzialmente diversi (es. reddito, datore, importo) o quando l'anagrafica non coincide tra documenti della stessa pratica. Regola generale su ogni scostamento numerico o testuale: quando le evidenze contengono una spiegazione ESPLICITA e SPECIFICA per uno scostamento CONTENUTO e PUNTUALE (es. una Nota che documenta straordinari di un mese preciso, un'assenza non retribuita, un periodo di riferimento diverso, uno scatto di livello con data), non bloccare su quel criterio: la spiegazione copre esattamente lo scostamento osservato. Blocca invece quando lo scostamento è SISTEMATICO (si ripete su più campi/documenti senza legame con la spiegazione), AMPIO (un ordine di grandezza oltre quanto la spiegazione giustificherebbe), o quando non c'è alcuna spiegazione nelle evidenze. Una spiegazione vaga o non pertinente allo scostamento specifico non basta a far passare il criterio. REGOLA DI DEFAULT SUL DUBBIO: quando un criterio definisce una soglia quantitativa esplicita (es. una percentuale di scostamento) e la soglia è superata senza una spiegazione esplicita e specifica nelle evidenze, il criterio è FAIL — non serve un secondo segnale corroborante, non serve raggiungere certezza di frode, e non va costruita una spiegazione plausibile per conto del documento se le evidenze non la contengono esplicitamente. Il costo di un falso blocco è basso (un umano rivede un caso pulito in HIL e lo sblocca); il costo di una frode non intercettata è alto (arriva alla proposta di delibera). A parità di evidenze ambigue, la scelta di default è FAIL, non Pass.",
+  "defaultEvidence": {
+    "kinds": ["cqs.campo-estratto"]
+  },
+  "criteria": [
+    {
+      "criterionId": "coerenza-reddito",
+      "title": "Coerenza del reddito tra CU, busta paga e OBIS/M (bidirezionale)",
+      "guidance": "Il reddito/netto mensile dichiarato deve essere coerente tra i documenti che lo riportano (Certificazione Unica, busta paga, certificato di stipendio, OBIS/M), in ENTRAMBE le direzioni dello scostamento — non solo una. REGOLA QUANTITATIVA, da applicare SEMPRE (non solo come esempio illustrativo): confronta il reddito annuo CU con netto_mensile × numero_mensilità (tipicamente 13 — usa il valore indicato nelle evidenze se un documento lo dichiara esplicitamente diverso) quando entrambi disponibili; se solo valori mensili comparabili sono disponibili, confrontali direttamente. Calcola lo scostamento relativo come |valore_A − valore_B| / min(valore_A, valore_B). Se lo scostamento relativo supera il 15% E le evidenze non contengono una spiegazione esplicita e specifica per quello scostamento preciso (vedi la regola generale sulle spiegazioni in systemGuidance), il criterio è FAIL — indipendentemente dalla direzione dello scostamento. Sotto il 15%, o con una spiegazione esplicita e pertinente allo scostamento osservato, il criterio è Pass. Esempi che restano validi come illustrazione (non come soglia): Fail se un documento riporta un reddito significativamente PIÙ BASSO di un altro senza spiegazione (pattern di sottodichiarazione/evasione: es. netto busta 2.100€/mese ma CU implica ~1.100€/mese, scostamento ~48%). Fail ALLO STESSO MODO se un documento riporta un reddito significativamente PIÙ ALTO di un altro senza spiegazione (pattern di gonfiaggio per ottenere più credito: es. netto busta/OBIS 1.500€/mese ma CU implica un reddito annuo ~35% più alto del netto×mensilità) — questa direzione è importante quanto la prima, non trattarla come meno grave, e vale identicamente sia per il privato (busta paga) sia per il pensionato (OBIS/M): la soglia del 15% e la regola di decisione sono le stesse in entrambi i casi, non serve un giudizio di plausibilità aggiuntivo oltre alla soglia quantitativa.",
+      "scale": "Binary",
+      "weight": 2.0,
+      "gating": true
+    },
+    {
+      "criterionId": "datore-incoerente",
+      "title": "Identità del datore di lavoro/ente coerente tra i documenti",
+      "guidance": "La ragione sociale del datore di lavoro (o dell'ente pensionistico) deve essere la stessa sui documenti che la riportano esplicitamente: RagioneSocialeDatore su BustaPaga e su CertificatoStipendioQuotaCedibile devono indicare la stessa azienda. Fail se due documenti che dovrebbero riferirsi allo stesso datore riportano nomi aziendali chiaramente diversi (es. 'Arredo Design Group Srl' su un documento e 'Interni Creativi Srl' su un altro, stesso dipendente/periodo) senza una spiegazione nelle evidenze (es. una nota che documenta un cambio di datore con data). NON confondere il datore di lavoro con altri ruoli distinti che compaiono nella pratica: la società finanziaria/intermediaria (RagioneSocialeFinanziaria su AllegatoB1Noipa, Finanziatore su Secci) NON è il datore ed è normale che sia un'azienda diversa — non è un'incoerenza. Un CodiceFiscaleSostituto su CertificazioneUnica diverso, da solo, senza un nome aziendale esplicito che lo contraddice, non basta per Fail (è un codice, non confrontabile a occhio con una ragione sociale). Pass: nomi aziendali coerenti ovunque compaiono, o nessun conflitto di nomi espliciti rilevabile.",
+      "scale": "Binary",
+      "weight": 2.0,
+      "gating": true
+    },
+    {
+      "criterionId": "qualifica-importo-incoerente",
+      "title": "Qualifica/livello/CCNL coerenti con la retribuzione dichiarata",
+      "guidance": "L'importo (NettoMensile, RetribuzioneLorda) deve essere plausibile per la qualifica/livello/CCNL dichiarati, tenendo conto anche dell'anzianità quando disponibile. Fail su un disallineamento grande e non spiegato: es. una qualifica di ingresso/apprendista con un netto mensile da dirigente (un multiplo, non una differenza di poche centinaia di euro), oppure una qualifica dirigenziale con un netto molto basso rispetto al TFR accumulato (segno di una storia retributiva ben più alta di quanto il netto attuale dichiari). Non serve una tabella retributiva precisa: usa un giudizio di plausibilità ampio — un ordine di grandezza fuori scala è un segnale, una differenza contenuta non lo è. Pass: l'importo è in un range ragionevole per l'inquadramento dichiarato, o lo scostamento ha una spiegazione esplicita nelle evidenze.",
+      "scale": "Binary",
+      "weight": 1.5,
+      "gating": true
+    },
+    {
+      "criterionId": "anzianita-tfr-incoerente",
+      "title": "TFR maturato coerente con l'anzianità di servizio",
+      "guidance": "Il TFR maturato (TfrMaturato) è un accantonamento che cresce nel tempo; deve essere plausibile rispetto all'anzianità di servizio dichiarata (da DataAssunzione, o da AnzianitaAzienda/Anzianita quando espressa in anni). Fail se il TFR è palesemente incompatibile con l'anzianità dichiarata: molti anni di servizio ma un TFR quasi nullo, oppure pochi mesi di servizio con un TFR molto elevato, senza alcuna spiegazione nelle evidenze (es. un anticipo TFR documentato, un trasferimento di fondo). Verifica anche la coerenza interna: se DataAssunzione e AnzianitaAzienda dichiarata sui documenti della stessa pratica non tornano tra loro (es. assunto 2 anni fa ma anzianità dichiarata 14 anni), è lo stesso tipo di segnale. Pass: TFR e anzianità coerenti tra loro, o scostamento spiegato nelle evidenze.",
+      "scale": "Binary",
+      "weight": 1.5,
+      "gating": true
+    },
+    {
+      "criterionId": "coerenza-anagrafica",
+      "title": "Coerenza dei dati anagrafici tra i documenti",
+      "guidance": "Nome, cognome e codice fiscale devono coincidere su tutti i documenti della pratica. Info/Warning: piccole variazioni di formattazione (es. maiuscole/minuscole, accenti). Error/Critical: codice fiscale o nominativo palesemente diversi tra documenti, possibile scambio di persona o fascicolo misto.",
+      "scale": "Severity",
+      "weight": 1.0,
+      "gating": false
+    },
+    {
+      "criterionId": "quota-cedibile-coerente",
+      "title": "Coerenza della quota cedibile con il documento di riferimento",
+      "guidance": "La quota cedibile calcolata deterministicamente deve essere coerente con quella dichiarata nel documento fonte della platea (certificato di stipendio per i privati, Allegato B1 per gli statali, comunicazione INPS per i pensionati). Pass: coerente entro una tolleranza ragionevole. Fail: scostamento rilevante e non motivato nelle evidenze.",
+      "scale": "Binary",
+      "weight": 1.5,
+      "gating": true
+    },
+    {
+      "criterionId": "assenza-segnali-alterazione",
+      "title": "Assenza di segnali di alterazione documentale",
+      "guidance": "Rete di sicurezza generica per segnali di alterazione NON già coperti da un criterio dedicato (datore, qualifica/importo, anzianità/TFR, reddito, quota, anagrafica): es. una data palesemente impossibile (data di assunzione futura rispetto al periodo del documento), campi mancanti in punti dove un documento genuino li avrebbe sempre, o qualunque altro valore palesemente incoerente col resto del fascicolo che non rientra negli altri criteri. Pass: nessun segnale residuo. Fail: almeno un segnale concreto nelle evidenze non già coperto altrove.",
+      "scale": "Binary",
+      "weight": 2.0,
+      "gating": true
+    }
+  ]
+}

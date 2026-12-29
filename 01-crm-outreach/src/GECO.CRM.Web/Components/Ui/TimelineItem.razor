@@ -1,0 +1,52 @@
+@* Evento della timeline contatto: icona, titolo, canale, attore,
+   tempo relativo (assoluto in tooltip), corpo espandibile, chip. *@
+
+<div class="geco-timeline-item">
+    <div class="geco-timeline-icon geco-timeline-icon-@Variant">
+        <Icon Name="@IconName" Size="16" />
+    </div>
+    <div class="geco-timeline-content">
+        <div class="geco-timeline-header">
+            <span class="geco-timeline-title">@Title</span>
+            @if (!string.IsNullOrEmpty(Channel))
+            {
+                <span class="text-xs text-muted-geco">· @Channel</span>
+            }
+            @if (!string.IsNullOrEmpty(Actor))
+            {
+                <span class="text-xs text-muted-geco">· @Actor</span>
+            }
+            <span class="geco-timeline-time text-xs" title="@AbsoluteTime">@RelativeTimeText</span>
+        </div>
+        @if (Chips is not null)
+        {
+            <div class="geco-timeline-chips">@Chips</div>
+        }
+        @if (!string.IsNullOrWhiteSpace(Body))
+        {
+            @if (_expanded)
+            {
+                <div class="geco-timeline-body">@Body</div>
+            }
+            <button type="button" class="geco-timeline-toggle" @onclick="() => _expanded = !_expanded">
+                @(_expanded ? "Nascondi" : "Mostra")
+            </button>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public string IconName { get; set; } = "circle-dot";
+    [Parameter] public string Variant { get; set; } = "neutral";
+    [Parameter] public string Title { get; set; } = string.Empty;
+    [Parameter] public string? Channel { get; set; }
+    [Parameter] public string? Actor { get; set; }
+    [Parameter] public DateTime TimestampUtc { get; set; }
+    [Parameter] public string? Body { get; set; }
+    [Parameter] public RenderFragment? Chips { get; set; }
+
+    private bool _expanded;
+
+    private string RelativeTimeText => RelativeTime.Format(TimestampUtc);
+    private string AbsoluteTime => RelativeTime.Absolute(TimestampUtc);
+}

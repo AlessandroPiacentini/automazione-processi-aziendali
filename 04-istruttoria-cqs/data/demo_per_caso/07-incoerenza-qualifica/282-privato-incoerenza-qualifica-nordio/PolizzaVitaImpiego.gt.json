@@ -1,0 +1,13 @@
+{
+  "Compagnia": "AXA Assicurazioni S.p.A.",
+  "Contraente": "IBL Banca S.p.A.",
+  "Assicurato": "Nordio Filippa (NRDFPP95S61L219T)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 20815.44,
+  "DurataCoperturaMesi": 108,
+  "Premio": 832.62,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "IBL Banca S.p.A."
+}

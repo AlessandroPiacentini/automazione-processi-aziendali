@@ -1,0 +1,98 @@
+# Definizione di fascicolo — Prestito finalizzato (auto/moto)
+#
+# Fase D — vedi delega-pagamento.yaml per le
+# semplificazioni deliberate comuni a tutti i 10 prodotti nuovi (aml/giudice disattivati, nessun calcolo
+# di dominio, confronti solo su nomi campo condivisi).
+
+schema: 1
+id: prestito-finalizzato-auto
+nome: "Prestito finalizzato auto/moto"
+descrizione: "Finanziamento vincolato all'acquisto di un veicolo, erogato tramite convenzione con il venditore/concessionario."
+icona: car
+
+attendibilita:
+  livello: plausibile
+  fonti:
+    - "Banca d'Italia — Il SECCI e il PIES — https://economiapertutti.bancaditalia.it/notizie-e-rubriche/notizie/il-secci-e-il-pies-due-strane-sigle-che-ci-tutelano-quando-chiediamo-un-prestito/ (consultato 2026-08-27)"
+    - "NoiCompriamoAuto — Modulo SECCI nel finanziamento auto — https://www.noicompriamoauto.it/finanziamento-auto/modulo-secci/ (consultato 2026-08-27)"
+    - "Automobilista.it — Come leggere il libretto di circolazione — https://www.automobilista.it/come-leggere-il-libretto-di-circolazione-dellauto-e-capire-tutti-i-dati/ (consultato 2026-08-27)"
+  note: >
+    Checklist confermata da più fonti indipendenti (identità, reddito, preventivo/ordine veicolo,
+    libretto di circolazione se il veicolo è già immatricolato, SECCI). Non confermata da fonte
+    specifica: l'uso sistematico della riserva di proprietà come garanzia (tipica del leasing, non
+    verificata come prassi standard del prestito finalizzato bancario). Non rivisto da un umano.
+
+varianti:
+  - {id: dipendente-privato, nome: "Dipendente privato", predefinita: true}
+  - {id: dipendente-pubblico, nome: "Dipendente pubblico"}
+  - {id: pensionato-inps, nome: "Pensionato INPS"}
+
+documenti:
+  - usa: documento-identita
+    solo_campi: [Nome, Cognome, DataNascita, NumeroDocumento, DataScadenza, CodiceFiscale]
+  - usa: codice-fiscale
+    solo_campi: [Nome, Cognome, CodiceFiscale]
+  - usa: busta-paga
+    solo_campi: [RagioneSocialeDatore, CodiceFiscale, DataAssunzione, TipoContratto, NettoMensile, CessioniODelegheInCorso]
+  - usa: certificazione-unica
+    solo_campi: [CodiceFiscale, RitenuteIrpef]
+  - usa: cedolino-pensione
+    solo_campi: [CodiceFiscale, ImportoLordoMensile, NettoMensile, QuotaCedibile, CessioniODelegheInCorso]
+  - usa: estratto-conto
+    solo_campi: [Intestatario, Iban, AccreditoRicorrente, NettoMensile]
+  - usa: richiesta-prestito
+  - usa: secci
+  - usa: contratto-piano-ammortamento
+  - usa: preventivo-veicolo
+  - usa: libretto-circolazione
+
+checklist:
+  comuni: [documento-identita, codice-fiscale, richiesta-prestito, secci, contratto-piano-ammortamento, preventivo-veicolo, estratto-conto]
+  per_variante:
+    dipendente-privato: [busta-paga, certificazione-unica]
+    dipendente-pubblico: [busta-paga, certificazione-unica]
+    pensionato-inps: [cedolino-pensione]
+
+deduzione_variante:
+  regole:
+    - {se_presente: cedolino-pensione, allora: pensionato-inps}
+  predefinita: dipendente-privato
+
+validatori:
+  - {campo: CodiceFiscale, tipo: codice-fiscale-it, gravita: bloccante}
+  - {campo: Iban, tipo: iban, gravita: bloccante}
+
+confronti:
+  - id: netto-coerente
+    nome: "Il netto torna fra i documenti"
+    tipo: tolleranza
+    campo: NettoMensile
+    tolleranza_relativa: 0.05
+    gravita: bloccante
+
+  - id: importo-rata-coerente
+    nome: "La rata torna fra SECCI e piano di ammortamento"
+    tipo: tolleranza
+    campo: ImportoRata
+    tolleranza_relativa: 0.01
+    gravita: bloccante
+
+esclusi_da_confronto_automatico: []
+
+aml: {attivo: false}
+
+calcoli: []
+
+fermate: []
+
+pipeline:
+  - {id: ingresso, nome: "Ingresso & qualità", capacita: ingresso}
+  - {id: lettura, nome: "Lettura documenti", capacita: estrazione}
+  - {id: formali, nome: "Controlli formali", capacita: validatori}
+  - {id: crossdoc, nome: "Riscontro cross-documento", capacita: confronti}
+  - {id: calcoli, nome: "Completezza", capacita: calcoli-completezza}
+  - {id: esito, nome: "Esito → umano", capacita: decisione}
+
+giudice: {attivo: false}
+
+stima_manuale: {minuti_per_pratica: 25, fonte: "stima per analogia con prestito personale, non misurata"}

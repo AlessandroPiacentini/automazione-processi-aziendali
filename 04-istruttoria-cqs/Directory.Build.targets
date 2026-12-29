@@ -1,0 +1,16 @@
+<Project>
+  <!--
+    Modalita' "sorgenti locali". Se GecoOmniSorgenti e' impostata (da riga di comando: -p:GecoOmniSorgenti=../libreria-omni,
+    o dal file non versionato Directory.Build.user.props) ogni PackageReference di un pacchetto della libreria elencato in
+    eng/GecoOmniPacchetti.props diventa una ProjectReference al progetto nel checkout di GECO.Omni. Cosi' si sviluppa libreria e
+    prodotto insieme senza pubblicare a ogni modifica. Senza la proprieta' il repository consuma i pacchetti pubblicati.
+    Convenzione verificata su tutti i progetti di src/ della libreria: PackageId = nome del progetto = nome della cartella.
+  -->
+  <Import Project="$(MSBuildThisFileDirectory)eng/GecoOmniPacchetti.props" />
+  <ItemGroup Condition="'$(GecoOmniSorgenti)' != ''">
+    <_GecoNonLibreria Include="@(PackageReference)" Exclude="@(GecoOmniPacchetto)" />
+    <_GecoLibreria Include="@(PackageReference)" Exclude="@(_GecoNonLibreria)" />
+    <PackageReference Remove="@(_GecoLibreria)" />
+    <ProjectReference Include="@(_GecoLibreria->'$(GecoOmniSorgenti)/src/%(Identity)/%(Identity).csproj')" />
+  </ItemGroup>
+</Project>

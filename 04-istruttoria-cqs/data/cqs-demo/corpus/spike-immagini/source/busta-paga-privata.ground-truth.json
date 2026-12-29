@@ -1,0 +1,26 @@
+{
+  "TipoDocumento": "BustaPaga",
+  "Variante": "busta-paga-privata",
+  "NomeFile": "busta-paga-privata.pdf",
+  "Layout": "letter",
+  "Persona": "Mario Rossi",
+  "CampiAttesi": {
+    "RagioneSocialeDatore": "ACME SRL",
+    "PartitaIvaDatore": "01234567890",
+    "MatricolaInps": "9988776655",
+    "CodiceFiscale": "RSSMRA80A01H501U",
+    "MatricolaLavoratore": "M-4521",
+    "DataAssunzione": "2015-06-01",
+    "Qualifica": "Impiegato",
+    "Livello": "5",
+    "Ccnl": "Commercio",
+    "TipoContratto": "Tempo indeterminato",
+    "PeriodoCompetenza": "2026-06",
+    "RetribuzioneLorda": "2200.00",
+    "NettoMensile": "1650.00",
+    "TrattenuteInps": "350.00",
+    "TrattenuteIrpef": "200.00",
+    "CessioniODelegheInCorso": "0.00",
+    "TfrMaturato": "4800.00"
+  }
+}

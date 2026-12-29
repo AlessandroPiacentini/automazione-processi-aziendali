@@ -1,0 +1,102 @@
+@page "/piano"
+@using GECO.Corso.Web.Billing
+@inject AuthenticationStateProvider Auth
+@inject CatalogService Catalogo
+@inject IBillingService Billing
+@inject CreditoRateService Credito
+@inject SaldoService Saldo
+@inject OffertaService Offerte
+@inject GECO.Corso.Infrastructure.Services.AnalisiRegistro Registro
+
+<PageTitle>Il tuo piano · Italian AI Specialist</PageTitle>
+
+<div class="narrow">
+    <h1>Il tuo piano</h1>
+
+    @if (Esito is "errore" or "non-attivo")
+    {
+        <div class="alert error" role="alert">
+            @(Esito == "errore"
+                ? "Non siamo riusciti ad aprire il pagamento. Riprova tra poco, oppure scrivi a info@example.com."
+                : "I pagamenti online non sono ancora attivi. Scrivi a info@example.com e ti attiviamo il piano a mano.")
+        </div>
+    }
+
+    @if (_attuale is { } att)
+    {
+        <div class="card">
+            <div class="plan-now">
+                <span class="chip info">Piano @att</span>
+                <p style="margin:12px 0 0">@Riassunto(att)</p>
+            </div>
+            <p class="muted small" style="margin:12px 0 0">@_pronte @(_pronte == 1 ? "lezione pronta" : "lezioni pronte") da guardare, @_completate @(_completate == 1 ? "completata" : "completate").</p>
+        </div>
+
+        @if (_saldo is { } sa)
+        {
+            <div class="card" data-saldo>
+                <h2>Stai pagando a rate</h2>
+                <p>Hai pagato @sa.Abbonamento.RatePagate rate su @sa.Abbonamento.RateTotali. Se vuoi puoi saldare in una volta le @sa.RateResidue che mancano (@OrdineCalcolo.Euro(sa.ImportoCentesimi, sa.Abbonamento.Valuta)): non pagherai altre rate e tutto il corso si apre subito.</p>
+                <p><a class="btn" href="/saldo" data-enhance-nav="false">Salda ora @OrdineCalcolo.Euro(sa.ImportoCentesimi, sa.Abbonamento.Valuta)</a></p>
+            </div>
+        }
+
+        @if (_sblocco is not null)
+        {
+            <ConfrontoPiani Attuale="att" Offerta="_offerta" Listino="_listino" Riservate="_riservate" />
+            <div class="card">
+                <h2>Come funziona il passaggio</h2>
+                <ol class="steps compact">
+                    <li><span class="step-n" aria-hidden="true">1</span><div><p>Premi «Passa al piano @_sblocco.Prossimo» e paghi la differenza su Stripe, con la stessa email di questo account.</p></div></li>
+                    <li><span class="step-n" aria-hidden="true">2</span><div><p>Appena il pagamento è confermato, il piano cambia da solo. Di solito bastano pochi secondi.</p></div></li>
+                    <li><span class="step-n" aria-hidden="true">3</span><div><p>Torna al corso: le lezioni nuove sono già aperte. Non perdi niente di quello che hai fatto.</p></div></li>
+                </ol>
+            </div>
+        }
+        else
+        {
+            <div class="card"><p style="margin:0">Hai il piano più completo: tutte le lezioni, le call di gruppo e le sessioni 1-to-1.</p></div>
+        }
+    }
+    else
+    {
+        <div class="card"><p style="margin:0">Hai l'accesso ai moduli che trovi nella pagina del corso. Se vuoi aggiungerne altri, scrivi a info@example.com.</p></div>
+    }
+    <p><a class="btn secondary" href="/" data-enhance-nav="false"><Icon Name="arrow-left" /> Torna al corso</a></p>
+</div>
+
+@code {
+    [SupplyParameterFromQuery(Name = "esito")] private string? Esito { get; set; }
+    private Piano? _attuale;
+    private Sblocco? _sblocco;
+    private Listino? _listino;
+    private Offerta? _offerta;
+    private List<LezionePiano> _riservate = [];
+    private int _pronte, _completate;
+    private ResiduoRate? _saldo;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var u = (await Auth.GetAuthenticationStateAsync()).User;
+        if (LessonAccessService.UserId(u) is not { } id) return;
+        _attuale = await Catalogo.PianoAsync(id);
+        if (_attuale is null) return;
+        var cat = await Catalogo.CatalogoAsync(id, false);
+        var pronte = cat.SelectMany(m => m.Lezioni).Where(l => l.Stato == StatoAccesso.Accessibile && !l.InArrivo).ToList();
+        _pronte = pronte.Count;
+        _completate = pronte.Count(l => l.Completata);
+        _sblocco = CatalogService.CalcolaSblocco(cat, _attuale.Value);
+        _listino = await Credito.ListinoAsync(await Billing.GetListinoAsync(), id, _attuale.Value);
+        _saldo = await Saldo.PerStudenteAsync(id);
+        _offerta = await Offerte.LeggiAsync();
+        _riservate = await Offerte.LezioniRiservateAsync();
+        if (_sblocco is not null) await Registro.UpsellVistoAsync(id, "piano");
+    }
+
+    private static string Riassunto(Piano p) => p switch
+    {
+        Piano.Base => "Include le lezioni del blocco Base, gli appunti e la community.",
+        Piano.Avanzato => "Include le lezioni Base e Avanzato, gli appunti, la community e le call di gruppo.",
+        _ => "Include tutte le lezioni, gli appunti, la community, le call di gruppo e le sessioni 1-to-1.",
+    };
+}

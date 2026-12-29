@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!-- NuGet metadata -->
+    <PackageId>GECO.Omni.Judge.Rubrics</PackageId>
+    <Authors>Alessandro Piacentini</Authors>
+    <Company>GECO</Company>
+    <Description>File-based rubric provider for the GECO.Omni Judge subsystem: loads, validates and versions rubrics from JSON files.</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;judge;ai;agent;rubrics</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Judge.Rubrics-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Judge.Abstractions\GECO.Omni.Judge.Abstractions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.FileProviders.Physical" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GECO.Omni.Judge.Rubrics.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+
+    <PackageId>GECO.Omni.Mcp.Abstractions</PackageId>
+    <Authors>Alessandro Piacentini, Alessio Greco</Authors>
+    <Company>GECO</Company>
+    <Description>Public stable contracts for the GECO.Omni MCP subsystem: transport, JSON-RPC envelope, server tool surface, session. Zero NuGet dependencies (only System.Text.Json from the BCL).</Description>
+    <PackageTags>geco;omni;mcp;model-context-protocol;abstractions</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Mcp.Abstractions-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+</Project>

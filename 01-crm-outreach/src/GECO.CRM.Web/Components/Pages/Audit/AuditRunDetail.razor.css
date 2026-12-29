@@ -1,0 +1,56 @@
+.geco-back-link {
+    display: inline-block;
+    font-size: .8125rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-bottom: var(--space-4);
+}
+
+.geco-back-link:hover {
+    color: var(--text-strong);
+}
+
+.geco-audit-decision-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    cursor: pointer;
+}
+
+.geco-audit-decision-body {
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.geco-audit-conf {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-left: auto;
+}
+
+.geco-audit-conf-track {
+    width: 64px;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border);
+    overflow: hidden;
+}
+
+.geco-audit-conf-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 3px;
+}
+
+.geco-audit-sources {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}

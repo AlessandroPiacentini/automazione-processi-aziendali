@@ -1,0 +1,27 @@
+<Project>
+  <!-- Pacchetti della libreria GECO.Omni consumati da questo repository (chiusura calcolata in F1.3: 19). Elenco esplicito, nessuna euristica sui prefissi. -->
+  <ItemGroup>
+    <GecoOmniPacchetto Include="GECO.Omni.Abstractions" />
+    <GecoOmniPacchetto Include="GECO.Omni.Audit" />
+    <GecoOmniPacchetto Include="GECO.Omni.Core" />
+    <GecoOmniPacchetto Include="GECO.Omni.Istruttoria.Abstractions" />
+    <GecoOmniPacchetto Include="GECO.Omni.Istruttoria.Core" />
+    <GecoOmniPacchetto Include="GECO.Omni.Istruttoria.Persistenza" />
+    <GecoOmniPacchetto Include="GECO.Omni.Istruttoria.Persistenza.Sqlite" />
+    <GecoOmniPacchetto Include="GECO.Omni.Istruttoria.Persistenza.PostgreSql" />
+    <GecoOmniPacchetto Include="GECO.Omni.Istruttoria.Tools" />
+    <GecoOmniPacchetto Include="GECO.Omni.Judge.Abstractions" />
+    <GecoOmniPacchetto Include="GECO.Omni.Judge.Core" />
+    <GecoOmniPacchetto Include="GECO.Omni.Judge.Rubrics" />
+    <GecoOmniPacchetto Include="GECO.Omni.Judge.Storage.Sqlite" />
+    <GecoOmniPacchetto Include="GECO.Omni.Judge.Tools" />
+    <GecoOmniPacchetto Include="GECO.Omni.Memory.Abstractions" />
+    <GecoOmniPacchetto Include="GECO.Omni.Memory.Documents.Parsers" />
+    <GecoOmniPacchetto Include="GECO.Omni.Pricing" />
+    <GecoOmniPacchetto Include="GECO.Omni.Providers.ChatCompletions" />
+    <GecoOmniPacchetto Include="GECO.Omni.Providers.OpenAi" />
+    <GecoOmniPacchetto Include="GECO.Omni.Providers.OpenRouter" />
+    <GecoOmniPacchetto Include="GECO.Omni.Security.Vault" />
+    <GecoOmniPacchetto Include="GECO.Omni.Tools.Hil" />
+  </ItemGroup>
+</Project>

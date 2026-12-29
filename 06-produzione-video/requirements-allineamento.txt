@@ -1,0 +1,10 @@
+# Secondo ambiente Python, usato solo da engine/v3/_allinea.py (allineamento forzato).
+# torch e torchaudio con CUDA: pip install torch==2.5.1 torchaudio==2.5.1 --index-url https://download.pytorch.org/whl/cu121
+torch==2.5.1
+torchaudio==2.5.1
+transformers==4.57.6
+huggingface_hub
+safetensors
+num2words
+numpy
+soundfile

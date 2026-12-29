@@ -1,0 +1,17 @@
+{
+  "CodiceFiscale": "MZZSMN57R17A662F",
+  "NumeroPensione": "50790446",
+  "CategoriaPensione": "VO - Pensione di vecchiaia",
+  "Decorrenza": "2020-12-01",
+  "ImportoLordoMensile": 1484.0,
+  "NettoMensile": 1204.58,
+  "Tredicesima": null,
+  "RitenuteIrpef": null,
+  "Addizionali": null,
+  "Detrazioni": null,
+  "QuotaCedibile": 240.92,
+  "QuotaPignorabile": null,
+  "CessioniODelegheInCorso": 66.52,
+  "DataEmissioneComunicazione": "2026-07-01",
+  "ValiditaGiorniComunicazione": 60
+}

@@ -1,0 +1,15 @@
+{
+  "CodiceFiscale": "CSTPRI60S05G224A",
+  "NumeroPensione": "30095464",
+  "CategoriaPensione": "VA - Pensione anticipata",
+  "Decorrenza": "2021-03-01",
+  "ImportoLordoMensile": 1970.0,
+  "NettoMensile": 1749.82,
+  "Tredicesima": 1970.0,
+  "RitenuteIrpef": 220.18,
+  "Addizionali": 19.82,
+  "Detrazioni": 105.88,
+  "QuotaCedibile": 349.96,
+  "QuotaPignorabile": 349.96,
+  "CessioniODelegheInCorso": 0.0
+}

@@ -1,0 +1,9 @@
+{
+  "scenario": "netto busta paga (foto degradata, severit\u00E0 forte) vs certificato di stipendio (valore vero, gi\u00E0 estratto)",
+  "nettoVero": "1650.00",
+  "nettoLettoDallaFoto": "1650.00",
+  "discordante": false,
+  "intercettatoDaDisaccordoCrossDocumento": false,
+  "sospensioneRichiesta": false,
+  "noteCertificato": null
+}

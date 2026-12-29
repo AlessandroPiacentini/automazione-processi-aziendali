@@ -1,0 +1,88 @@
+# Definizione di fascicolo — Leasing auto
+#
+# Fase D — vedi delega-pagamento.yaml per le
+# semplificazioni deliberate comuni a tutti i 10 prodotti nuovi.
+
+schema: 1
+id: leasing-auto
+nome: "Leasing auto"
+descrizione: "Locazione finanziaria di un'automobile per uso privato o professionale, con canoni periodici e riscatto finale opzionale."
+icona: car
+
+attendibilita:
+  livello: bozza
+  fonti:
+    - "Assilea — Associazione Italiana Leasing, Codice di Comportamento — https://www.assilea.it/jsp/struttura/codicecomportamento/index.do (consultato 2026-08-27)"
+    - "youFin — Come richiedere un leasing: documenti e requisiti — https://www.youfin.it/blog/come-richiedere-un-leasing-documenti-e-requisiti/ (consultato 2026-08-27)"
+  note: >
+    Confermato che il SECCI si applica al leasing solo quando il locatario è un consumatore persona
+    fisica (variante privato) — per la variante professionale/impresa si usa il Documento di Sintesi
+    (vedi leasing-strumentale.yaml). La ripartizione reale fra volumi privato/professionale non è
+    verificata con dati Assilea puntuali. Non rivisto da un umano.
+
+varianti:
+  - {id: professionale, nome: "Professionale / impresa", predefinita: true}
+  - {id: privato, nome: "Privato consumatore"}
+
+documenti:
+  - usa: documento-identita
+    solo_campi: [Nome, Cognome, DataNascita, NumeroDocumento, DataScadenza, CodiceFiscale]
+  - usa: codice-fiscale
+    solo_campi: [Nome, Cognome, CodiceFiscale]
+  - usa: busta-paga
+    solo_campi: [RagioneSocialeDatore, CodiceFiscale, NettoMensile]
+  - usa: cedolino-pensione
+    solo_campi: [CodiceFiscale, NettoMensile]
+  - usa: estratto-conto
+    solo_campi: [Intestatario, Iban, AccreditoRicorrente, NettoMensile]
+  - usa: secci
+  - usa: preventivo-veicolo
+  - usa: libretto-circolazione
+  - usa: visura-camerale
+  - usa: bilancio-dichiarazione-redditi-impresa
+  - usa: documento-sintesi-leasing
+
+checklist:
+  comuni: [documento-identita, codice-fiscale, preventivo-veicolo, estratto-conto, documento-sintesi-leasing]
+  per_variante:
+    privato: [busta-paga, secci]
+    professionale: [visura-camerale, bilancio-dichiarazione-redditi-impresa]
+
+deduzione_variante:
+  regole:
+    - {se_presente: visura-camerale, allora: professionale}
+    - {se_presente: busta-paga, allora: privato}
+  predefinita: professionale
+
+validatori:
+  - {campo: CodiceFiscale, tipo: codice-fiscale-it, gravita: bloccante}
+  - {campo: Iban, tipo: iban, gravita: bloccante}
+  - {campo: PartitaIva, tipo: partita-iva-it, gravita: bloccante}
+
+confronti:
+  - id: netto-coerente
+    nome: "Il netto torna fra i documenti"
+    tipo: tolleranza
+    campo: NettoMensile
+    tolleranza_relativa: 0.05
+    gravita: bloccante
+
+esclusi_da_confronto_automatico: []
+
+aml: {attivo: false}
+
+calcoli: []
+
+fermate: []
+
+pipeline:
+  - {id: ingresso, nome: "Ingresso & qualità", capacita: ingresso}
+  - {id: lettura, nome: "Lettura documenti", capacita: estrazione}
+  - {id: formali, nome: "Controlli formali", capacita: validatori}
+  - {id: crossdoc, nome: "Riscontro cross-documento", capacita: confronti}
+  - {id: calcoli, nome: "Completezza", capacita: calcoli-completezza}
+  - {id: esito, nome: "Esito → umano", capacita: decisione}
+
+giudice: {attivo: false}
+
+stima_manuale: {minuti_per_pratica: 30, fonte: "stima per analogia con prestito finalizzato auto, non misurata"}

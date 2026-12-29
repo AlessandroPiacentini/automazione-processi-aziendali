@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Generali Italia S.p.A.",
+  "Contraente": "Pitagora S.p.A.",
+  "Assicurato": "Piazzi Lucrezia (PZZLRZ69L58F205O)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 22610.93,
+  "DurataCoperturaMesi": 84,
+  "Premio": 904.44,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Pitagora S.p.A."
+}

@@ -1,0 +1,451 @@
+/* Campi form GECO — usati al posto delle classi Bootstrap (form-control/form-select) nelle pagine
+   già migrate al design system. Non tocca le pagine non ancora migrate. */
+
+.geco-label {
+    display: block;
+    font-size: .75rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    margin-bottom: var(--space-1);
+}
+
+.geco-input,
+.geco-select,
+.geco-textarea {
+    width: 100%;
+    font-family: var(--font-ui);
+    font-size: .875rem;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-2) var(--space-3);
+    transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.geco-input,
+.geco-select {
+    height: 36px;
+}
+
+.geco-textarea {
+    resize: vertical;
+    min-height: 72px;
+}
+
+.geco-input:focus,
+.geco-select:focus,
+.geco-textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.geco-input::placeholder,
+.geco-textarea::placeholder {
+    color: var(--text-muted);
+}
+
+.geco-field {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.geco-field + .geco-field {
+    margin-top: var(--space-3);
+}
+
+.geco-field-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: var(--space-3);
+}
+
+.geco-check {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: .875rem;
+    color: var(--text);
+}
+
+.geco-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+}
+
+.geco-card-header {
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--border);
+    font-weight: 600;
+    font-size: .875rem;
+    color: var(--text-strong);
+}
+
+.geco-card-body {
+    padding: var(--space-4);
+}
+
+.geco-drawer-actions {
+    margin-top: var(--space-6);
+    display: flex;
+    gap: var(--space-2);
+}
+
+.geco-drawer-error {
+    color: var(--danger);
+    margin: var(--space-2) 0 0;
+}
+
+.geco-drawer-separator {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: var(--space-6) 0 var(--space-4);
+}
+
+.geco-drawer-separator-top {
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-2);
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--border);
+}
+
+/* Riga di metadati in cima a un pannello/drawer di dettaglio (chip stato + info brevi) — usata da
+   /verticali e /aziende. */
+.geco-meta-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    flex-wrap: wrap;
+    margin-top: var(--space-2);
+}
+
+/* Riga di una lista semplice dentro un drawer (storico versioni, contatti collegati, ...). */
+.geco-list-row {
+    padding: var(--space-3) 0;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.geco-link-button {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--accent);
+    cursor: pointer;
+    text-align: left;
+    width: fit-content;
+    font-size: inherit;
+}
+
+.geco-link-button:hover {
+    text-decoration: underline;
+}
+
+.geco-callout {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    font-size: .8125rem;
+    line-height: 1.4;
+}
+
+.geco-callout-info {
+    background: var(--info-soft);
+    color: var(--text);
+    border: 1px solid var(--accent-soft);
+}
+
+.geco-callout-warning {
+    background: var(--warning-soft);
+    color: var(--text);
+    border: 1px solid var(--warning);
+}
+
+.geco-callout-danger {
+    background: var(--danger-soft);
+    color: var(--text);
+    border: 1px solid var(--danger);
+    align-items: center;
+}
+
+/* Utility di layout generiche, condivise da più pagine (non scoped a un solo componente). */
+
+.geco-page-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-4);
+}
+
+/* Barra filtri + paginazione — usate da /aziende e /audit. Portate qui da
+   ContactList.razor.css (dove restavano scoped a quel solo componente) perché /aziende le usava
+   già senza che nessuna regola le raggiungesse: gap chiuso qui invece di
+   duplicarlo una terza volta in ogni nuova pagina con la stessa barra filtri. */
+.geco-filters-bar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-3) var(--space-4);
+    margin-bottom: var(--space-4);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.geco-filters-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.geco-filters-search {
+    flex: 1 1 220px;
+    min-width: 180px;
+}
+
+.geco-filters-row select {
+    width: auto;
+    min-width: 140px;
+}
+
+.geco-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--space-4);
+}
+
+.geco-pagination-actions {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.geco-page-title {
+    margin-bottom: var(--space-4);
+}
+
+.geco-detail-spaced {
+    margin-top: var(--space-3);
+}
+
+.geco-bulk-inline {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.geco-kpi-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: var(--space-4);
+    margin-bottom: var(--space-4);
+}
+
+.geco-template-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--space-3);
+}
+
+.geco-autocomplete-list {
+    max-height: 200px;
+    overflow-y: auto;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    margin-top: var(--space-1);
+    background: var(--surface);
+}
+
+.geco-menu-item-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: var(--space-2) var(--space-3);
+    border: none;
+    background: none;
+    font-family: var(--font-ui);
+    font-size: .8125rem;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.geco-menu-item-btn:hover {
+    background: var(--surface-2);
+}
+
+.geco-kpi-danger {
+    color: var(--danger);
+}
+
+.geco-mini-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .8125rem;
+}
+
+.geco-mini-table th {
+    text-align: left;
+    font-size: .6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: var(--space-1) var(--space-2);
+    border-bottom: 1px solid var(--border);
+}
+
+.geco-mini-table td {
+    padding: var(--space-2);
+    border-bottom: 1px solid var(--border);
+}
+
+.geco-mini-table tr:last-child td {
+    border-bottom: none;
+}
+
+.geco-mini-table tr.is-best {
+    background: var(--accent-soft);
+}
+
+.geco-num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono);
+    font-size: .8125rem;
+}
+
+th.geco-num {
+    font-family: var(--font-ui);
+    font-size: .6875rem;
+}
+
+/* Header di card compatto, senza separatore — usato nelle card a lista (Dashboard). */
+.geco-card-header-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-3);
+}
+
+.geco-card-title {
+    font-size: .8125rem;
+    font-weight: 600;
+    color: var(--text-strong);
+    text-transform: uppercase;
+    letter-spacing: .04em;
+}
+
+/* Righe lista con icona colorata a sinistra — Dashboard "Da fare oggi"/"Attività recenti". */
+.geco-list-item {
+    display: flex;
+    gap: 11px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.geco-list-item:last-child {
+    border-bottom: none;
+}
+
+.geco-li-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.geco-li-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2);
+}
+
+.geco-li-name {
+    font-weight: 600;
+    color: var(--text-strong);
+    font-size: .84375rem;
+}
+
+.geco-li-co {
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+.geco-li-time {
+    font-size: .71875rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.geco-li-desc {
+    font-size: .78125rem;
+    color: var(--text-muted);
+    margin-top: 2px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.geco-li-desc-wrap {
+    white-space: normal;
+}
+
+.geco-li-check {
+    width: 26px;
+    height: 26px;
+    flex: 0 0 auto;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.geco-li-check:hover {
+    border-color: var(--success);
+    color: var(--success-ink);
+}
+
+/* Griglia 12 colonne — Dashboard/Analytics e altre pagine a card. */
+
+.geco-dashboard-grid,
+.geco-analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: var(--space-6);
+    align-items: start;
+}
+
+.geco-grid-span-12 { grid-column: span 12; }
+.geco-grid-span-7 { grid-column: span 7; }
+.geco-grid-span-6 { grid-column: span 6; }
+.geco-grid-span-5 { grid-column: span 5; }
+/* Rapporto 1.15fr/.85fr del target, approssimato su 12 colonne. */
+.geco-grid-span-major { grid-column: span 7; }
+.geco-grid-span-minor { grid-column: span 5; }
+
+@media (max-width: 1100px) {
+    .geco-grid-span-7,
+    .geco-grid-span-6,
+    .geco-grid-span-5,
+    .geco-grid-span-major,
+    .geco-grid-span-minor {
+        grid-column: span 12;
+    }
+}

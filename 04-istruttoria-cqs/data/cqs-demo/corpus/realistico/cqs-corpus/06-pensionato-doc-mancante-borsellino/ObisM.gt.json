@@ -1,0 +1,15 @@
+{
+  "CodiceFiscale": "BRSSLV56R50G224X",
+  "NumeroPensione": "13461507",
+  "CategoriaPensione": "VA - Pensione anticipata",
+  "Decorrenza": "2025-09-01",
+  "ImportoLordoMensile": 1953.0,
+  "NettoMensile": 1689.93,
+  "Tredicesima": 1953.0,
+  "RitenuteIrpef": 263.07,
+  "Addizionali": 23.68,
+  "Detrazioni": 78.08,
+  "QuotaCedibile": 337.99,
+  "QuotaPignorabile": 337.99,
+  "CessioniODelegheInCorso": 0.0
+}

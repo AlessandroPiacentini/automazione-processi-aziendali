@@ -1,0 +1,22 @@
+{
+  "TipoDocumento": "ObisM",
+  "Variante": "obis-m-02",
+  "NomeFile": "obis-m-02.pdf",
+  "Layout": "table",
+  "Persona": "Luca Moretti",
+  "CampiAttesi": {
+    "CodiceFiscale": "MRTLCU75B15F205O",
+    "NumeroPensione": "IT2345678B",
+    "CategoriaPensione": "IO",
+    "Decorrenza": "2018-07-01",
+    "ImportoLordoMensile": "1450.00",
+    "NettoMensile": "1120.00",
+    "Tredicesima": "1120.00",
+    "RitenuteIrpef": "260.00",
+    "Addizionali": "18.00",
+    "Detrazioni": "35.00",
+    "QuotaCedibile": "224.00",
+    "QuotaPignorabile": "0.00",
+    "CessioniODelegheInCorso": "0.00"
+  }
+}

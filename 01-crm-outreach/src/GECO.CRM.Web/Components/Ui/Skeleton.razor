@@ -1,0 +1,17 @@
+@* Skeleton di caricamento. *@
+
+<div class="geco-skeleton @CssClass" style="width:@Width;height:@Height" @attributes="OtherAttributes"></div>
+
+@code {
+    [Parameter] public string Width { get; set; } = "100%";
+    [Parameter] public string Height { get; set; } = "16px";
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string CssClass => AdditionalAttributes is not null && AdditionalAttributes.TryGetValue("class", out var c)
+        ? c?.ToString() ?? string.Empty
+        : string.Empty;
+
+    private Dictionary<string, object>? OtherAttributes => AdditionalAttributes is null
+        ? null
+        : AdditionalAttributes.Where(kv => kv.Key != "class").ToDictionary(kv => kv.Key, kv => kv.Value);
+}

@@ -1,0 +1,15 @@
+{
+  "CodiceFiscale": "CRQGST56C16B354X",
+  "NumeroPensione": "35442934",
+  "CategoriaPensione": "IN - Assegno ordinario di invalidità",
+  "Decorrenza": "2025-02-01",
+  "ImportoLordoMensile": 1886.0,
+  "NettoMensile": 1536.43,
+  "Tredicesima": 1886.0,
+  "RitenuteIrpef": 349.57,
+  "Addizionali": 31.46,
+  "Detrazioni": 71.21,
+  "QuotaCedibile": 307.29,
+  "QuotaPignorabile": 307.29,
+  "CessioniODelegheInCorso": 0.0
+}

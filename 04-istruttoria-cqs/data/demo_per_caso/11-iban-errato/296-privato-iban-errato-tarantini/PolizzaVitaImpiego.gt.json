@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Poste Vita S.p.A.",
+  "Contraente": "IBL Banca S.p.A.",
+  "Assicurato": "Tarantini Livia (TRNLVI86B65L781E)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 22271.55,
+  "DurataCoperturaMesi": 108,
+  "Premio": 890.86,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "IBL Banca S.p.A."
+}

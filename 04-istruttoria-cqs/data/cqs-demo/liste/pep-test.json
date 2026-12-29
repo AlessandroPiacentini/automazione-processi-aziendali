@@ -1,0 +1,35 @@
+{
+  "nota": "Lista PEP/sanzioni interamente fittizia, a uso esclusivo del demo CQS su GECO.Omni. Nessuna voce rappresenta una persona reale. Non usare in produzione.",
+  "voci": [
+    {
+      "nominativo": "Giulia Ferrari Test",
+      "codiceFiscale": "FRRGLI80A41H501W",
+      "motivo": "Persona politicamente esposta (PEP) — carica pubblica locale (dato fittizio di test, caso 8 della galleria).",
+      "livello": "Alto"
+    },
+    {
+      "nominativo": "Marco Verdi Test",
+      "codiceFiscale": null,
+      "motivo": "Presente in una lista sanzioni di test (fittizia, non collegata a liste reali UE/ONU/OFAC).",
+      "livello": "Alto"
+    },
+    {
+      "nominativo": "Gianpaolo Ostinelli",
+      "codiceFiscale": "STNGPL84M04D612P",
+      "motivo": "Persona politicamente esposta (PEP) — fascicolo 25 del corpus realistico (dato fittizio di test).",
+      "livello": "Alto"
+    },
+    {
+      "nominativo": "Adele Foa",
+      "codiceFiscale": "FOADLA93L68L219W",
+      "motivo": "Persona politicamente esposta (PEP) — fascicolo 284-privato-pep-foa della galleria demo (dato fittizio di test).",
+      "livello": "Alto"
+    },
+    {
+      "nominativo": "Fausto Armellini",
+      "codiceFiscale": "RMLFST71S16L781M",
+      "motivo": "Persona politicamente esposta (PEP) — fascicolo 300-privato-pep-armellini della galleria demo (dato fittizio di test).",
+      "livello": "Alto"
+    }
+  ]
+}

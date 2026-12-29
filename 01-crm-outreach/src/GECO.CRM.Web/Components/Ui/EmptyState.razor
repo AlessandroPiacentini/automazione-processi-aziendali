@@ -1,0 +1,23 @@
+@* Stato vuoto: icona, testo e azione. *@
+
+<div class="geco-empty-state">
+    <div class="geco-empty-state-icon">
+        <Icon Name="@IconName" Size="24" />
+    </div>
+    <div class="text-h3">@Title</div>
+    @if (!string.IsNullOrWhiteSpace(Description))
+    {
+        <p class="text-body text-muted-geco geco-empty-state-desc">@Description</p>
+    }
+    @if (Cta is not null)
+    {
+        <div class="geco-empty-state-cta">@Cta</div>
+    }
+</div>
+
+@code {
+    [Parameter] public string IconName { get; set; } = "circle-dot";
+    [Parameter] public string Title { get; set; } = string.Empty;
+    [Parameter] public string? Description { get; set; }
+    [Parameter] public RenderFragment? Cta { get; set; }
+}

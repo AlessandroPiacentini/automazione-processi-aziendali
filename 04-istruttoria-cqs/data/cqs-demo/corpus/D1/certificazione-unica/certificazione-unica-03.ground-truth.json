@@ -1,0 +1,21 @@
+{
+  "TipoDocumento": "CertificazioneUnica",
+  "Variante": "certificazione-unica-03",
+  "NomeFile": "certificazione-unica-03.pdf",
+  "Layout": "compact",
+  "Persona": "Sara Conti",
+  "CampiAttesi": {
+    "CodiceFiscaleSostituto": "GMMSPA00123450X",
+    "CodiceFiscale": "CNTSRA82D50G273N",
+    "RedditoLavoroDipendenteIndeterminato": null,
+    "RedditoLavoroDipendenteDeterminato": "15800.00",
+    "GiorniDetrazioni": "210",
+    "RitenuteIrpef": "1890.00",
+    "Addizionali": "95.00",
+    "ImponibilePrevidenziale": "15800.00",
+    "ContributiPrevidenziali": "1520.00",
+    "TfrAltreIndennita": "1200.00",
+    "CategoriaPensione": null,
+    "RedditoPensione": null
+  }
+}

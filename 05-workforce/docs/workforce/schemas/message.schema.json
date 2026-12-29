@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workforce.geco/schemas/message.schema.json",
+  "title": "Bus message envelope",
+  "type": "object",
+  "required": ["id", "traceId", "spanId", "tenant", "from", "to", "type", "priority", "trust", "payload", "createdAt"],
+  "additionalProperties": false,
+  "properties": {
+    "id": { "type": "string" },
+    "traceId": { "type": "string" },
+    "spanId": { "type": "string" },
+    "parentSpanId": { "type": "string" },
+    "correlationId": { "type": "string" },
+    "tenant": { "type": "string" },
+    "from": { "type": "string", "pattern": "^(user|router|system:[a-z.-]+|agent:[a-z0-9.-]+)$" },
+    "to": { "type": "string", "pattern": "^(user|router|agent:[a-z0-9.-]+|dept:[a-z0-9.-]+)$" },
+    "type": { "enum": ["task", "notify", "ask", "answer", "approval_request", "approval_result", "delegate", "escalate", "progress", "complete", "fail", "event"] },
+    "priority": { "enum": ["low", "normal", "urgent"] },
+    "trust": { "enum": ["internal", "external_sanitized"] },
+    "payload": { "type": "object" },
+    "decision": {
+      "type": "object",
+      "required": ["motivazione"],
+      "properties": {
+        "motivazione": { "type": "string", "minLength": 10 },
+        "alternative_scartate": { "type": "array", "items": { "type": "string" } },
+        "input_refs": { "type": "array", "items": { "type": "string" } },
+        "confidenza": { "type": "number", "minimum": 0, "maximum": 1 }
+      },
+      "additionalProperties": false
+    },
+    "expiresAt": { "type": "string", "format": "date-time" },
+    "onExpire": { "enum": ["skip", "default_action", "escalate"] },
+    "createdAt": { "type": "string", "format": "date-time" }
+  },
+  "allOf": [
+    { "if": { "properties": { "type": { "enum": ["delegate", "escalate", "approval_request", "complete"] } } }, "then": { "required": ["decision"] } },
+    { "if": { "properties": { "type": { "enum": ["ask", "approval_request"] } } }, "then": { "required": ["expiresAt", "onExpire", "correlationId"] } }
+  ]
+}

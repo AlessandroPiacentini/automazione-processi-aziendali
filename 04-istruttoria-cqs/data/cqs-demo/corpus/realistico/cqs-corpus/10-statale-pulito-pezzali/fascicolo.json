@@ -1,0 +1,59 @@
+{
+  "id": "10-statale-pulito-pezzali",
+  "platea": "statale",
+  "variante": "pulito",
+  "titolare": "Silvestro Pezzali",
+  "codice_fiscale": "PZZSVS87B04L219O",
+  "idoneo_atteso": true,
+  "note": "",
+  "documenti": [
+    {
+      "tipo": "DocumentoIdentita",
+      "html": "DocumentoIdentita.html",
+      "ground_truth": "DocumentoIdentita.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "CodiceFiscale",
+      "html": "CodiceFiscale.html",
+      "ground_truth": "CodiceFiscale.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "AllegatoB1Noipa",
+      "html": "AllegatoB1Noipa.html",
+      "ground_truth": "AllegatoB1Noipa.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "CertificazioneUnica",
+      "html": "CertificazioneUnica.html",
+      "ground_truth": "CertificazioneUnica.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "EstrattoConto",
+      "html": "EstrattoConto.html",
+      "ground_truth": "EstrattoConto.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "Secci",
+      "html": "Secci.html",
+      "ground_truth": "Secci.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "AttoCessioneBenestare",
+      "html": "AttoCessioneBenestare.html",
+      "ground_truth": "AttoCessioneBenestare.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "PolizzaVitaImpiego",
+      "html": "PolizzaVitaImpiego.html",
+      "ground_truth": "PolizzaVitaImpiego.gt.json",
+      "degrada_forte": false
+    }
+  ]
+}

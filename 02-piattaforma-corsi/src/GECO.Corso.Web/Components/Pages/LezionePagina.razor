@@ -1,0 +1,295 @@
+@page "/lezione/{Numero}"
+@using GECO.Corso.Infrastructure.Persistence
+@using GECO.Corso.Infrastructure.Video
+@using Microsoft.AspNetCore.Antiforgery
+@using Microsoft.EntityFrameworkCore
+@inject AuthenticationStateProvider Auth
+@inject CorsoDbContext Db
+@inject LessonAccessService Access
+@inject CatalogService Catalogo
+@inject TestService Test
+@inject PosterService Posters
+@inject VideoTokenService Tokens
+@inject IAntiforgery Antiforgery
+@inject TimeProvider Time
+@inject GECO.Corso.Web.Billing.IBillingService Billing
+@inject CreditoRateService Credito
+@inject GECO.Corso.Infrastructure.Services.AnalisiRegistro Registro
+
+<PageTitle>@(_lezione?.Titolo ?? "Lezione") · Italian AI Specialist</PageTitle>
+
+@if (_lezione is null || _acc is null || (_acc.Stato == StatoAccesso.NonDisponibile && !_acc.Anteprima))
+{
+    <div class="service">
+        <h1>Lezione non disponibile</h1>
+        <p>Questa lezione non esiste o non è ancora stata pubblicata.</p>
+        <a class="btn" href="/" data-enhance-nav="false">Torna al corso</a>
+    </div>
+}
+else
+{
+    var cinema = _acc.Consentito && _lezione.HaVideo;
+    var inAnteprima = _acc.Anteprima && !_lezione.Pubblicata;
+
+    @if (cinema)
+    {
+        @* Fascia scura a tutta larghezza attorno al video: la lezione è il centro della pagina. *@
+        <div class="cinema bleed">
+            <div class="container">
+                <a class="crumb" href="/modulo/@_lezione.Modulo!.Codice" data-enhance-nav="false"><Icon Name="arrow-left" /> Modulo @_lezione.Modulo.Codice, @_lezione.Modulo.Titolo</a>
+                <div class="player-wrap" data-player-wrap>
+                    <video id="player" controls playsinline preload="metadata" poster="@_poster"
+                           data-player
+                           data-src="/video/@_token/master.m3u8"
+                           data-lezione="@_lezione.Id"
+                           data-start="@_start"
+                           data-durata="@(_lezione.DurataSecondi ?? 0)"
+                           data-csrf="@_csrf"
+                           data-vtt="@(string.IsNullOrEmpty(_lezione.FileSottotitoli) ? "" : $"/video/{_token}/{_lezione.FileSottotitoli}")">
+                    </video>
+                </div>
+                <div class="cinema-title">
+                    <p class="lesson-no">Lezione @_lezione.Numero @if (inAnteprima) { <span class="chip warn" style="margin-left:8px">Anteprima, non pubblicata</span> }</p>
+                    <h1>@_lezione.Titolo</h1>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <a class="crumb" href="/modulo/@_lezione.Modulo!.Codice" data-enhance-nav="false"><Icon Name="arrow-left" /> Modulo @_lezione.Modulo.Codice, @_lezione.Modulo.Titolo</a>
+    }
+
+    <div class="lesson-layout @(cinema ? "after-cinema" : "")">
+        <div class="lesson-main">
+            @if (!cinema)
+            {
+                <p class="lesson-no">Lezione @_lezione.Numero @if (inAnteprima) { <span class="chip warn" style="margin-left:8px">Anteprima, non pubblicata</span> }</p>
+                <h1>@_lezione.Titolo</h1>
+            }
+
+            @if (_acc.Stato == StatoAccesso.Bloccata && !_acc.Anteprima)
+            {
+                <div class="lock-panel" data-lock>
+                    <span class="state lock" aria-hidden="true"><Icon Name="lock" /></span>
+                    <h2>Questa lezione è inclusa nel piano @_lezione.PianoMinimo</h2>
+                    @{ var diff = _attuale is { } att ? _listino?.Differenza(att, _lezione.PianoMinimo) : null; }
+                    <p>Passa al piano @_lezione.PianoMinimo e la apri subito, insieme alle altre lezioni del piano.@(diff is not null ? $" Paghi solo la differenza: {GECO.Corso.Web.Billing.Listino.Formatta(diff)}." : "")</p>
+                    <div class="lock-actions">
+                        <a class="btn" href="/passa-a/@GECO.Corso.Web.Billing.PianoSlug.Of(_lezione.PianoMinimo)" data-enhance-nav="false">Passa al piano @_lezione.PianoMinimo</a>
+                        <a class="btn secondary" href="/piano" data-enhance-nav="false">Vedi cosa cambia</a>
+                    </div>
+                </div>
+            }
+            else if (_acc.Stato == StatoAccesso.InAttesaRate && !_acc.Anteprima)
+            {
+                <div class="lock-panel" data-rate-lock>
+                    <span class="state lock" aria-hidden="true"><Icon Name="lock" /></span>
+                    <h2>Questa lezione si sblocca con le prossime rate</h2>
+                    <p>È nel tuo piano: man mano che le rate vengono pagate se ne aprono altre. Appena arriva la prossima rata la trovi qui.</p>
+                </div>
+            }
+            else if (!_lezione.HaVideo && _lezione.Allegati.Count == 0)
+            {
+                <div class="lock-panel" data-in-arrivo>
+                    <h2>Questa lezione arriva a breve</h2>
+                    <p>È inclusa nel tuo piano ma non è ancora pronta. Appena la pubblichiamo la trovi qui.</p>
+                </div>
+            }
+            else
+            {
+                <div class="player-bar">
+                    @if (_lezione.HaVideo)
+                    {
+                        <div class="group">
+                            <label class="ctl" for="vel">Velocità
+                                <select id="vel" data-speed>
+                                    <option value="1">1x</option><option value="1.25">1,25x</option><option value="1.5">1,5x</option>
+                                    <option value="1.75">1,75x</option><option value="2">2x</option>
+                                </select>
+                            </label>
+                            <label class="ctl" for="qual">Qualità
+                                <select id="qual" data-quality><option value="-1">Auto</option></select>
+                            </label>
+                        </div>
+                        <span class="small muted" data-msg role="status"></span>
+                    }
+                    @if (_acc.Stato == StatoAccesso.Accessibile)
+                    {
+                        <button class="btn @(_completata ? "secondary" : "")" type="button" data-complete data-lezione="@_lezione.Id" data-csrf="@_csrf" disabled="@_completata">
+                            <Icon Name="check" /> @(_completata ? "Lezione completata" : "Segna come completata")
+                        </button>
+                    }
+                </div>
+
+                <div class="lesson-body">
+                    @if (_test != StatoTest.NonDisponibile)
+                    {
+                        <div class="card" data-test-lezione>
+                            <h2 style="margin-top:0">Test della lezione</h2>
+                            <p class="muted">@(_ultimaProva is null
+                                ? "Verifica di aver acquisito le competenze. Si apre quando completi la lezione."
+                                : $"Ultimo risultato: {_ultimaProva.Giuste} su {_ultimaProva.Totale}. Puoi rifarlo quando vuoi.")</p>
+                            <a class="btn secondary" href="/lezione/@_lezione.Numero/test" data-enhance-nav="false">@(_ultimaProva is null ? "Fai il test" : "Rifai il test o rivedi i risultati")</a>
+                        </div>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(_lezione.Descrizione))
+                    {
+                        <p>@_lezione.Descrizione</p>
+                    }
+
+                    @if (_lezione.Allegati.Count > 0)
+                    {
+                        <h2>Appunti e allegati</h2>
+                        <ul class="files">
+                            @foreach (var a in _lezione.Allegati.OrderBy(x => x.Ordine))
+                            {
+                                <li>
+                                    <a class="file" href="/allegati/@a.Id" data-enhance-nav="false" download>
+                                        <Icon Name="file" /> @a.NomeVisualizzato
+                                        <span class="size">@Dimensione(a.DimensioneByte)</span>
+                                    </a>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </div>
+            }
+
+            @if (_prec is not null || _succ is not null)
+            {
+                <nav class="pager" aria-label="Altre lezioni">
+                    @if (_prec is not null)
+                    {
+                        <a href="/lezione/@_prec.Numero" data-enhance-nav="false"><span class="k"><Icon Name="arrow-left" /> Lezione precedente</span>@_prec.Titolo</a>
+                    }
+                    @if (_succ is not null)
+                    {
+                        <a class="next" href="/lezione/@_succ.Numero" data-enhance-nav="false"><span class="k">Lezione successiva <Icon Name="arrow-right" /></span>@_succ.Titolo</a>
+                    }
+                </nav>
+            }
+        </div>
+
+        @if (_modulo is not null)
+        {
+            <aside class="side-card" aria-label="Lezioni del modulo">
+                <h2>@_modulo.Titolo</h2>
+                @if (_modulo.Accessibili == 0)
+                {
+                    <span class="small muted">Incluso nel piano @_modulo.Lezioni.Min(x => x.PianoMinimo)</span>
+                    <div style="height:14px"></div>
+                }
+                else
+                {
+                    <span class="small muted">@_modulo.Completate di @_modulo.Accessibili lezioni completate</span>
+                    <div style="margin:10px 0 14px"><Ticks Lezioni="_modulo.Lezioni" /></div>
+                }
+                <ul class="side-list">
+                    @foreach (var l in _modulo.Lezioni)
+                    {
+                        <li>
+                            <a href="/lezione/@l.Numero" data-enhance-nav="false" aria-current="@(l.Numero == _lezione.Numero ? "page" : null)">
+                                <span class="state @(l.Completata ? "done" : l.Lucchetto ? "lock" : l.InCorso ? "now" : "")" aria-hidden="true">
+                                    @if (l.Completata) { <Icon Name="check" /> } else if (l.Lucchetto) { <Icon Name="lock" /> }
+                                </span>
+                                <span><span class="n">@l.Numero</span>@l.Titolo</span>
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </aside>
+        }
+    </div>
+}
+
+@if (_acc?.Consentito == true)
+{
+    @if (_lezione?.HaVideo == true)
+    {
+        <script src="/lib/hls.js/hls.min.js"></script>
+    }
+    <script src="/js/player.js"></script>
+}
+
+@code {
+    [Parameter] public string Numero { get; set; } = "";
+    [CascadingParameter] private HttpContext? Http { get; set; }
+
+    private Lezione? _lezione;
+    private AccessSnapshot? _acc;
+    private ModuloVista? _modulo;
+    private LezioneRiga? _prec, _succ;
+    private string _token = "";
+    private string? _poster;
+    private string _csrf = "";
+    private int _start;
+    private bool _completata;
+    private StatoTest _test;
+    private ProvaTest? _ultimaProva;
+    private Piano? _attuale;
+    private GECO.Corso.Web.Billing.Listino? _listino;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var u = (await Auth.GetAuthenticationStateAsync()).User;
+        if (LessonAccessService.UserId(u) is not { } uid) return;
+
+        _lezione = await Db.Lezioni.AsNoTracking().Include(l => l.Modulo).Include(l => l.Allegati)
+            .FirstOrDefaultAsync(l => l.Numero == Numero);
+        if (_lezione is null)
+        {
+            if (Http is not null) Http.Response.StatusCode = StatusCodes.Status404NotFound;
+            return;
+        }
+
+        _acc = await Access.CheckAsync(u, _lezione.Id);
+        // Non pubblicata o studente sospeso: 404. La lezione di piano superiore invece resta visibile, bloccata.
+        if (_acc.Stato == StatoAccesso.NonDisponibile && !_acc.Anteprima)
+        {
+            if (Http is not null) Http.Response.StatusCode = StatusCodes.Status404NotFound;
+            return;
+        }
+
+        if (_acc.Stato == StatoAccesso.Bloccata && !_acc.Anteprima)
+        {
+            _attuale = await Catalogo.PianoAsync(uid);
+            _listino = _attuale is { } pa ? await Credito.ListinoAsync(await Billing.GetListinoAsync(), uid, pa) : await Billing.GetListinoAsync();
+            await Registro.UpsellVistoAsync(uid, "lezione-bloccata");
+        }
+
+        // Elenco del modulo e lezione precedente/successiva, come le vede questo studente.
+        var catalogo = await Catalogo.CatalogoAsync(uid, u.IsInRole("Admin"));
+        _modulo = catalogo.FirstOrDefault(m => m.Codice == _lezione.Modulo!.Codice);
+        var piatto = catalogo.SelectMany(m => m.Lezioni).ToList();
+        var i = piatto.FindIndex(l => l.Id == _lezione.Id);
+        if (i > 0) _prec = piatto[i - 1];
+        if (i >= 0 && i < piatto.Count - 1) _succ = piatto[i + 1];
+
+        if (!_acc.Consentito) return;
+        _test = await Test.StatoAsync(u, _lezione.Id);
+        if (_test != StatoTest.NonDisponibile) _ultimaProva = (await Test.StoricoAsync(uid, _lezione.Id)).FirstOrDefault();
+
+        _poster = Posters.Url(_lezione.Numero, _lezione.Cartella);
+        if (_lezione.HaVideo)
+        {
+            _token = Tokens.Create(uid, _lezione.Id);
+            Db.Eventi.Add(Evento.Create(TipoEvento.VideoAperto, Time.GetUtcNow().UtcDateTime, uid, _lezione.Id));
+            await Db.SaveChangesAsync();
+        }
+
+        var av = await Db.Avanzamenti.AsNoTracking().FirstOrDefaultAsync(a => a.StudenteId == uid && a.LezioneId == _lezione.Id);
+        _completata = av?.CompletataIl is not null;
+        // Riprende da dove eri, ma non se avevi quasi finito (riparte dall'inizio).
+        if (av is not null && _lezione.DurataSecondi is > 0 && av.UltimaPosizione < _lezione.DurataSecondi * 0.95) _start = av.UltimaPosizione;
+
+        if (Http is not null) _csrf = Antiforgery.GetAndStoreTokens(Http).RequestToken ?? "";
+    }
+
+    private static string Dimensione(long b) => b switch
+    {
+        < 1024 => $"{b} B",
+        < 1024 * 1024 => $"{b / 1024} KB",
+        _ => $"{b / 1024.0 / 1024.0:0.#} MB",
+    };
+}

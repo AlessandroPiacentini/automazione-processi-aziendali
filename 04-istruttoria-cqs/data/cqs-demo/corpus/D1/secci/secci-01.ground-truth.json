@@ -1,0 +1,24 @@
+{
+  "TipoDocumento": "Secci",
+  "Variante": "secci-01",
+  "NomeFile": "secci-01.pdf",
+  "Layout": "letter",
+  "Persona": "Anna Bianchi",
+  "CampiAttesi": {
+    "Finanziatore": "Prestito Sereno SpA",
+    "Intermediario": "Mediazione Quinto Srl",
+    "NumeroIscrizioneOam": "A12345",
+    "ImportoTotaleCredito": "12000.00",
+    "ImportoTotaleDovuto": "14400.00",
+    "Tan": "6.50",
+    "TaegIsc": "7.20",
+    "NumeroRate": "60",
+    "ImportoRata": "240.00",
+    "DurataMesi": "60",
+    "Decorrenza": "2026-08-01",
+    "Scadenza": "2031-07-31",
+    "Spese": "150.00",
+    "CondizioniEstinzioneAnticipata": "Nessuna penale",
+    "IbanErogazione": "IT60X0542811101000000123456"
+  }
+}

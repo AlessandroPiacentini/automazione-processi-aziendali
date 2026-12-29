@@ -1,0 +1,60 @@
+.geco-funnel {
+    display: flex;
+    flex-direction: column;
+}
+
+.geco-funnel-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: 9px;
+}
+
+.geco-funnel-row:last-child {
+    margin-bottom: 0;
+}
+
+.geco-funnel-label {
+    width: 92px;
+    flex-shrink: 0;
+    font-size: .78125rem;
+    color: var(--text);
+}
+
+.geco-funnel-track {
+    flex: 1 1 auto;
+    height: 26px;
+    background: var(--surface-2);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    position: relative;
+}
+
+.geco-funnel-fill {
+    height: 100%;
+    min-width: 34px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    padding-left: 10px;
+    transition: width var(--transition);
+    background: linear-gradient(90deg, var(--brand), var(--accent));
+}
+
+.geco-funnel-fill-success {
+    background: linear-gradient(90deg, var(--success-ink), var(--success));
+}
+
+.geco-funnel-val {
+    font-size: .78125rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.geco-funnel-pct {
+    width: 44px;
+    flex-shrink: 0;
+    text-align: right;
+    font-size: .75rem;
+    color: var(--text-muted);
+}

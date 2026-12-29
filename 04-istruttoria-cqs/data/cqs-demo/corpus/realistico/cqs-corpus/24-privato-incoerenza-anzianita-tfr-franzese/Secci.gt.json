@@ -1,0 +1,17 @@
+{
+  "Finanziatore": "Prestitalia S.p.A.",
+  "Intermediario": "CQS Broker Italia S.r.l.",
+  "NumeroIscrizioneOam": "M582",
+  "ImportoTotaleCredito": 20352.87,
+  "ImportoTotaleDovuto": 27186.6,
+  "Tan": 8.63,
+  "TaegIsc": 11.75,
+  "NumeroRate": 84,
+  "ImportoRata": 323.65,
+  "DurataMesi": 84,
+  "Decorrenza": "2026-05-01",
+  "Scadenza": null,
+  "Spese": 235.78,
+  "CondizioniEstinzioneAnticipata": "Art. 125-sexies TUB, quote non maturate rimborsabili",
+  "IbanErogazione": "IT61G2110457006953521238561"
+}

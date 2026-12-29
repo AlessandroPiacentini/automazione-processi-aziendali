@@ -1,0 +1,168 @@
+# Catalogo dei permessi di GECO.Workforce (doc 05 §1.1).
+# Una capability è un permesso astratto "dominio.azione"; le regole `tool` dicono quale capability richiede ogni tool call.
+# Un tool che nessuna regola riconosce è NEGATO (default deny). La prima regola che corrisponde decide: la più specifica per prima.
+# Le capability "critico" non possono mai stare fra i consentiti di un manifest, solo con approvazione.
+# `fonte_esterna: true` = chi usa il tool legge testo che può essere scritto da terzi: la sessione passa a «input esterno» e le azioni rischiose chiedono approvazione.
+# `base: true` = ogni agente la possiede salvo divieto scritto apposta (comunicare con il CEO attraverso il bus).
+
+capabilities:
+  # --- bus (geco-bus) ---
+  - { nome: bus.notify, rischio: basso, base: true }
+  - { nome: bus.ask, rischio: basso, base: true }
+  - { nome: bus.request_approval, rischio: basso, base: true }
+  - { nome: bus.pending, rischio: basso, base: true }
+  - { nome: bus.progress, rischio: basso, base: true }
+  - { nome: bus.complete, rischio: basso, base: true }
+  - { nome: bus.fail, rischio: basso, base: true }
+  - { nome: bus.escalate, rischio: basso, base: true }
+  - { nome: bus.delegate, rischio: medio }
+  - { nome: bus.dispatch, rischio: medio }
+  - { nome: bus.send, rischio: medio }
+
+  # --- calendario (geco-calendar) ---
+  # fonte_esterna: ciò che il tool restituisce può contenere testo scritto da terzi (descrizioni di inviti): dopo il primo uso la sessione è contaminata
+  - { nome: calendar.read, rischio: basso, fonte_esterna: true }
+  - { nome: calendar.create_personal, rischio: medio }
+  - { nome: calendar.create_with_guests, rischio: alto }
+  - { nome: calendar.move_with_guests, rischio: alto }
+  - { nome: calendar.delete, rischio: alto }
+  # rispondere a un invito scrive all'organizzatore: effetto verso terzi
+  - { nome: calendar.respond, rischio: alto }
+
+  # --- sviluppo (ops.dev, ADR-013): file nel worktree, build/test, git ---
+  # fs.protected non va mai nei permessi di un manifest (critico): scrivere in .git o .claude eseguirebbe codice al prossimo comando git.
+  - { nome: fs.read, rischio: basso }
+  - { nome: fs.write, rischio: medio }
+  - { nome: fs.protected, rischio: critico }
+  - { nome: dev.ci_change, rischio: alto }
+  - { nome: shell.build, rischio: medio }
+  - { nome: git.read, rischio: basso }
+  - { nome: git.commit, rischio: medio }
+  - { nome: git.push, rischio: critico }
+  # organizzazione (ADR-016): leggere l'organigramma e preparare proposte è di HR; assumere richiede sempre il CEO
+  - { nome: org.read, rischio: basso }
+  - { nome: org.propose, rischio: medio }
+  - { nome: org.hire, rischio: critico }
+  - { nome: org.department, rischio: critico }
+  # reparti di sviluppo (ADR-017): lavoro tracciato, verdetti dei ruoli designati, verifiche eseguite dal codice, merge solo con DoD e CEO
+  - { nome: work.read, rischio: basso }
+  - { nome: work.manage, rischio: medio }
+  - { nome: work.verify, rischio: medio }
+  - { nome: work.verdict, rischio: medio }
+  - { nome: work.verdict.tech, rischio: medio }
+  - { nome: work.verdict.security, rischio: medio }
+  - { nome: work.verdict.acceptance, rischio: medio }
+  - { nome: work.verdict.context, rischio: medio }
+  - { nome: repo.merge, rischio: critico }
+  # scritture ristrette a una cartella: solo il Test Designer scrive i test di accettazione, solo il Knowledge Keeper docs/context
+  # marketing e vendite (ADR-018): leggere il CRM, comporre messaggi, e le azioni verso l'esterno che chiedono SEMPRE il CEO. Le capability critiche non stanno mai fra i consentiti:
+  # il tool send_outbound/book_call ha la capability di composizione (medio) e il servizio esige e consuma l'approvazione della capability del canale.
+  - { nome: crm.read, rischio: basso, fonte_esterna: true }
+  - { nome: outbound.compose, rischio: medio }
+  - { nome: outbound.whatsapp, rischio: critico }
+  - { nome: outbound.social_reply, rischio: critico }
+  - { nome: outbound.social_post, rischio: critico }
+  - { nome: sales.book_call, rischio: critico }
+  - { nome: media.edit, rischio: medio }
+  - { nome: fs.write_acceptance, rischio: medio }
+  - { nome: fs.write_context, rischio: medio }
+
+tool:
+  # --- bus ---
+  - { tool: "mcp__geco-bus__notify_user", capability: bus.notify }
+  - { tool: "mcp__geco-bus__ask_user", capability: bus.ask }
+  - { tool: "mcp__geco-bus__request_approval", capability: bus.request_approval }
+  - { tool: "mcp__geco-bus__get_pending", capability: bus.pending }
+  - { tool: "mcp__geco-bus__report_progress", capability: bus.progress }
+  - { tool: "mcp__geco-bus__complete_task", capability: bus.complete }
+  - { tool: "mcp__geco-bus__fail_task", capability: bus.fail }
+  - { tool: "mcp__geco-bus__escalate", capability: bus.escalate }
+  - { tool: "mcp__geco-bus__delegate_task", capability: bus.delegate }
+  - { tool: "mcp__geco-bus__hand_over", capability: bus.dispatch }
+  - { tool: "mcp__geco-bus__get_departments", capability: org.read }
+  - { tool: "mcp__geco-bus__send_to_agent", capability: bus.send }
+
+  # --- calendario: connettore Google Calendar di claude.ai (nomi e argomenti verificati sul connettore; connettori_claude_ai: [google-calendar]) ---
+  - { tool: "mcp__claude_ai_Google_Calendar__list_calendars", capability: calendar.read }
+  - { tool: "mcp__claude_ai_Google_Calendar__list_events", capability: calendar.read }
+  - { tool: "mcp__claude_ai_Google_Calendar__get_event", capability: calendar.read }
+  - { tool: "mcp__claude_ai_Google_Calendar__search_events", capability: calendar.read }
+  - { tool: "mcp__claude_ai_Google_Calendar__suggest_time", capability: calendar.read }
+  # create_event con invitati (attendees, o il vecchio attendeeEmails) è più rischioso di uno personale
+  - { tool: "mcp__claude_ai_Google_Calendar__create_event", capability: calendar.create_with_guests, quando: [{ campo: attendees, non_vuoto: true }] }
+  - { tool: "mcp__claude_ai_Google_Calendar__create_event", capability: calendar.create_with_guests, quando: [{ campo: attendeeEmails, non_vuoto: true }] }
+  - { tool: "mcp__claude_ai_Google_Calendar__create_event", capability: calendar.create_personal }
+  # update_event non dice se l'evento ha invitati: ogni modifica chiede approvazione
+  - { tool: "mcp__claude_ai_Google_Calendar__update_event", capability: calendar.move_with_guests }
+  - { tool: "mcp__claude_ai_Google_Calendar__delete_event", capability: calendar.delete }
+  - { tool: "mcp__claude_ai_Google_Calendar__respond_to_event", capability: calendar.respond }
+
+  # --- calendario: server MCP locale geco-calendar (progetto, non ancora scritto; usato dai test con un calendario finto) ---
+  - { tool: "mcp__geco-calendar__calendar_list_calendars", capability: calendar.read }
+  - { tool: "mcp__geco-calendar__calendar_list_events", capability: calendar.read }
+  - { tool: "mcp__geco-calendar__calendar_search_events", capability: calendar.read }
+  - { tool: "mcp__geco-calendar__calendar_get_event", capability: calendar.read }
+  - { tool: "mcp__geco-calendar__calendar_find_free_slots", capability: calendar.read }
+  # Un evento con invitati (campo attendees) è più rischioso di uno personale.
+  - { tool: "mcp__geco-calendar__calendar_create_event", capability: calendar.create_with_guests, quando: [{ campo: attendees, non_vuoto: true }] }
+  - { tool: "mcp__geco-calendar__calendar_create_event", capability: calendar.create_personal }
+  # calendar_update_event non dichiara se l'evento ha invitati: ogni spostamento chiede approvazione (scelta prudente di Fase 1).
+  - { tool: "mcp__geco-calendar__calendar_update_event", capability: calendar.move_with_guests }
+  - { tool: "mcp__geco-calendar__calendar_delete_event", capability: calendar.delete }
+
+  # --- sviluppo (ops.dev, ADR-013) ---
+  # Tutto ciò che qui non è elencato è negato. Bash passa solo se il comando CORRISPONDE PER INTERO a uno di questi schemi: niente ; & | < > $ ` ( ) { } virgolette
+  # (salvo il messaggio di commit), niente percorsi assoluti né «..». Un'espressione che non si valuta in tempo non è soddisfatta.
+  # Percorsi protetti: scrivere in .git o .claude equivale a eseguire codice.
+  - { tool: "Write", capability: fs.protected, quando: [{ campo: file_path, corrisponde: '^(.*[\\/])?\.(git|claude)([\\/].*)?$' }] }
+  - { tool: "Edit", capability: fs.protected, quando: [{ campo: file_path, corrisponde: '^(.*[\\/])?\.(git|claude)([\\/].*)?$' }] }
+  - { tool: "MultiEdit", capability: fs.protected, quando: [{ campo: file_path, corrisponde: '^(.*[\\/])?\.(git|claude)([\\/].*)?$' }] }
+  # Scritture ristrette (ADR-017): vengono PRIMA di fs.write, così uno sviluppatore che scrive in una cartella di accettazione non ha la capability giusta.
+  - { tool: "Write", capability: fs.write_acceptance, quando: [{ campo: file_path, nel_workspace: true }, { campo: file_path, corrisponde: '^(.*[\\/])?([Aa]cceptance|[Aa]cceptanceTests?|[Aa]ccettazione)([\\/].*)?$' }] }
+  - { tool: "Edit", capability: fs.write_acceptance, quando: [{ campo: file_path, nel_workspace: true }, { campo: file_path, corrisponde: '^(.*[\\/])?([Aa]cceptance|[Aa]cceptanceTests?|[Aa]ccettazione)([\\/].*)?$' }] }
+  - { tool: "MultiEdit", capability: fs.write_acceptance, quando: [{ campo: file_path, nel_workspace: true }, { campo: file_path, corrisponde: '^(.*[\\/])?([Aa]cceptance|[Aa]cceptanceTests?|[Aa]ccettazione)([\\/].*)?$' }] }
+  - { tool: "Write", capability: fs.write_context, quando: [{ campo: file_path, nel_workspace: true }, { campo: file_path, corrisponde: '^(.*[\\/])?docs[\\/]context([\\/].*)?$' }] }
+  - { tool: "Edit", capability: fs.write_context, quando: [{ campo: file_path, nel_workspace: true }, { campo: file_path, corrisponde: '^(.*[\\/])?docs[\\/]context([\\/].*)?$' }] }
+  - { tool: "MultiEdit", capability: fs.write_context, quando: [{ campo: file_path, nel_workspace: true }, { campo: file_path, corrisponde: '^(.*[\\/])?docs[\\/]context([\\/].*)?$' }] }
+  # CI e infrastruttura: si può proporre la modifica, ma serve il CEO.
+  - { tool: "Write", capability: dev.ci_change, quando: [{ campo: file_path, nel_workspace: true }, { campo: file_path, corrisponde: '^(.*[\\/])?(\.github|\.azuredevops|azure-pipelines[^\\/]*|Dockerfile[^\\/]*|\.gitlab-ci\.yml)([\\/].*)?$' }] }
+  - { tool: "Edit", capability: dev.ci_change, quando: [{ campo: file_path, nel_workspace: true }, { campo: file_path, corrisponde: '^(.*[\\/])?(\.github|\.azuredevops|azure-pipelines[^\\/]*|Dockerfile[^\\/]*|\.gitlab-ci\.yml)([\\/].*)?$' }] }
+  - { tool: "MultiEdit", capability: dev.ci_change, quando: [{ campo: file_path, nel_workspace: true }, { campo: file_path, corrisponde: '^(.*[\\/])?(\.github|\.azuredevops|azure-pipelines[^\\/]*|Dockerfile[^\\/]*|\.gitlab-ci\.yml)([\\/].*)?$' }] }
+  - { tool: "Write", capability: fs.write, quando: [{ campo: file_path, nel_workspace: true }] }
+  - { tool: "Edit", capability: fs.write, quando: [{ campo: file_path, nel_workspace: true }] }
+  - { tool: "MultiEdit", capability: fs.write, quando: [{ campo: file_path, nel_workspace: true }] }
+  - { tool: "Read", capability: fs.read, quando: [{ campo: file_path, nel_workspace: true }] }
+  - { tool: "Glob", capability: fs.read, quando: [{ campo: path, nel_workspace: true }, { campo: pattern, non_corrisponde: '(^|[\\/])\.\.([\\/]|$)|^[\\/]|^[A-Za-z]:' }] }
+  - { tool: "Grep", capability: fs.read, quando: [{ campo: path, nel_workspace: true }, { campo: glob, non_corrisponde: '(^|[\\/])\.\.([\\/]|$)|^[\\/]|^[A-Za-z]:' }] }
+  # build e test (eseguono il codice del progetto: per questo l'agente lavora in un worktree e non sul repository principale)
+  - { tool: "Bash", capability: shell.build, quando: [{ campo: command, corrisponde: '^(dotnet (build|test|restore|format --verify-no-changes)|npm (ci|test|run build|run test|run lint)|npx tsc --noEmit)( [A-Za-z0-9_./:=@+,-]+)*$' }, { campo: command, non_corrisponde: '\.\.|(^| )(/|\\|[A-Za-z]:)' }] }
+  # git in sola lettura (niente -C/--git-dir/--no-index/--output: leggerebbero o scriverebbero fuori dal worktree)
+  - { tool: "Bash", capability: git.read, quando: [{ campo: command, corrisponde: '^git (status|diff|log|show|branch --list|branch -a|branch -v|rev-parse --abbrev-ref HEAD)( [A-Za-z0-9_./:=@+,^~-]+)*$' }, { campo: command, non_corrisponde: '(^| |/)\.\.|--no-index|--output|--git-dir|--work-tree|(^| )-C( |$)|(^| )(/|\\|[A-Za-z]:)' }] }
+  - { tool: "Bash", capability: git.commit, quando: [{ campo: command, corrisponde: '^git add( --all| -A| --update| -u| \.|( [A-Za-z0-9_./-]+)+)$' }, { campo: command, non_corrisponde: '\.\.|(^| )(/|\\|[A-Za-z]:)' }] }
+  - { tool: "Bash", capability: git.commit, quando: [{ campo: command, corrisponde: '^git commit -m "[A-Za-z0-9 _.,:()/#-]{1,200}"$' }] }
+  # push: sempre con l'approvazione del CEO, mai su rami protetti, mai forzato, mai per cancellare un ramo remoto
+  - { tool: "Bash", capability: git.push, quando: [{ campo: command, corrisponde: '^git push( -u| --set-upstream)? [A-Za-z0-9_.-]+ [A-Za-z0-9_./-]+$' }, { campo: command, non_corrisponde: '(^|[ /])(main|master|develop|release[A-Za-z0-9_.-]*)( |$)|--force|--delete|\.\.' }] }
+
+  # --- organizzazione (staff.hr, ADR-016): solo proporre; assumere lo fa il codice con il ✅ del CEO (org.hire è critica: mai fra i consentiti) ---
+  - { tool: "mcp__geco-bus__get_org_info", capability: org.read }
+  - { tool: "mcp__geco-bus__preview_hire", capability: org.propose }
+  - { tool: "mcp__geco-bus__propose_hire", capability: org.propose }
+  - { tool: "mcp__geco-bus__preview_team", capability: org.propose }
+  - { tool: "mcp__geco-bus__propose_team", capability: org.propose }
+  - { tool: "mcp__geco-bus__preview_department", capability: org.propose }
+  - { tool: "mcp__geco-bus__propose_department", capability: org.propose }
+
+  # --- reparti di sviluppo (ADR-017) ---
+  - { tool: "mcp__geco-bus__list_work_items", capability: work.read }
+  - { tool: "mcp__geco-bus__open_work_item", capability: work.manage }
+  - { tool: "mcp__geco-bus__prepare_merge", capability: work.manage }
+  - { tool: "mcp__geco-bus__run_verification", capability: work.verify }
+  - { tool: "mcp__geco-bus__record_verdict", capability: work.verdict }
+  - { tool: "mcp__geco-bus__request_merge", capability: work.manage }
+
+  # --- marketing e vendite (ADR-018) ---
+  - { tool: "mcp__geco-bus__get_lead", capability: crm.read }
+  - { tool: "mcp__geco-bus__send_outbound", capability: outbound.compose }
+  - { tool: "mcp__geco-bus__book_call", capability: outbound.compose }
+  # montaggio video: solo ffmpeg/ffprobe con argomenti semplici, percorsi relativi al workspace, nessun protocollo o filtro che legga altrove
+  - { tool: "Bash", capability: media.edit, quando: [{ campo: command, corrisponde: '^(ffmpeg|ffprobe)( [A-Za-z0-9_.:=,+*/@-]+)+$' }, { campo: command, non_corrisponde: '\.\.|(^| )(/|\\|[A-Za-z]:)|[=:,+]/|[=:,+][A-Za-z]:|(file|concat|subfile|http|https|ftp|tcp|udp|rtp|rtsp|pipe|fd|data|unix|crypto|srt|rtmp|tls|ssh):|movie|amovie|lavfi|-protocol_whitelist|-dump|-report|-filter_script|-filter_complex_script|-sdp_file' }] }

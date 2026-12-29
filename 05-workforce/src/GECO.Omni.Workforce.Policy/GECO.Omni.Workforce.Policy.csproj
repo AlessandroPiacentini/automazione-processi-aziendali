@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <PackageId>GECO.Omni.Workforce.Policy</PackageId>
+    <Authors>Alessandro Piacentini</Authors>
+    <Company>GECO</Company>
+    <Description>PolicyEngine di GECO.Workforce: decide su ogni tool call (default deny, capability dal catalogo, approvazioni legate agli argomenti, budget, taint) e sui messaggi del bus (gerarchia ORG-1..3, tenant, decision record, scadenze). Ogni decisione è auditata; ogni errore è una negazione.</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;workforce;policy;security</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Workforce.Policy-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Workforce.Abstractions\GECO.Omni.Workforce.Abstractions.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Workforce.Domain\GECO.Omni.Workforce.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

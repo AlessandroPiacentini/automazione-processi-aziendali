@@ -1,0 +1,31 @@
+apiVersion: workforce.geco/v1
+kind: Agent
+id: mgr.operations
+versione: 1
+tenant: personale
+nome: "Manager Operations"
+livello: manager
+riporta_a: dir.generale
+ruolo_template: manager
+mansione: >
+  Coordina gli operativi dell'area Operations (calendario, sviluppo personale). Manager leggero:
+  interviene solo su escalation e nella review settimanale. Il suo budget è il fondo dell'area.
+modello: { default: sonnet }
+runtime: { modo: task, solo_su_escalation: true, max_turni_per_task: 30, timeout_task: 20m }
+trigger: [bus:task]
+requisiti: [claude-code]
+tool:
+  mcp: [geco-bus]
+  browser: false
+  web_search: false
+  bash: false
+permessi:
+  consentiti: [calendar.read, calendar.create_personal, bus.delegate, fs.read, fs.write, shell.build, git.read, git.commit]
+  approvazione: [calendar.create_with_guests, calendar.move_with_guests, calendar.delete, calendar.respond, git.push, dev.ci_change]
+  vietati: ["*"]
+input_esterni: false
+budget: { token_giorno: 600000, priorita: normale }
+memoria: { scope: [operations], lezioni: true }
+escalation: { timeout: 4h }
+kpi: [escalation_risolte]
+stato: bozza

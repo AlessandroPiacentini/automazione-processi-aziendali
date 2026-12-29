@@ -1,0 +1,74 @@
+# GECO.Corso — Docker Compose per il VPS.
+# Uso:  cd /srv/corso/app && docker compose --env-file ../.env -f deploy/compose.yaml up -d --build
+# La rete "web" è condivisa con Caddy (e con gli altri servizi del VPS, se ci saranno).
+name: corso
+
+services:
+  corso-web:
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    image: corso-web:latest
+    restart: unless-stopped
+    # Nessun "ports:": l'app si raggiunge solo da Caddy, sulla rete docker "web".
+    expose:
+      - "8080"
+    # ffmpeg (conversione dei video caricati dal pannello) usa più memoria dell'app: 3 GB su un server da 12.
+    mem_limit: 3g
+    mem_reservation: 384m
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      ConnectionStrings__CorsoDb: "Data Source=/app/data/corso.db;Default Timeout=30"
+      DATA_PROTECTION_KEY_PATH: /app/data-protection-keys
+      Logging__Directory: /app/logs
+      CORSO_VIDEO_ROOT: /data/video
+      CORSO_ALLEGATI_ROOT: /data/allegati
+      CORSO_LAVORO_ROOT: /data/lavoro
+      CORSO_BASE_URL: ${CORSO_BASE_URL:?imposta CORSO_BASE_URL nel .env}
+      VIDEO_TOKEN_KEY: ${VIDEO_TOKEN_KEY:?imposta VIDEO_TOKEN_KEY nel .env}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      # Senza SMTP_HOST/SMTP_FROM_ADDRESS le email non partono (si scrive solo un avviso nel log) e l'app parte lo stesso.
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM_ADDRESS: ${SMTP_FROM_ADDRESS:-}
+      SMTP_FROM_NAME: ${SMTP_FROM_NAME:-Italian AI Specialist}
+      # Pagamenti: spenti finché non ci sono le chiavi (DisabledBillingService). Solo chiavi di TEST (sk_test_...).
+      Stripe__Enabled: ${STRIPE_ENABLED:-false}
+      Stripe__AllowLiveKeys: ${STRIPE_ALLOW_LIVE:-false}
+      Stripe__RequireTerms: ${STRIPE_REQUIRE_TERMS:-false}
+      STRIPE_SECRET_KEY: ${STRIPE_SECRET_KEY:-}
+      STRIPE_WEBHOOK_SECRET: ${STRIPE_WEBHOOK_SECRET:-}
+      STRIPE_PRICE_BASE: ${STRIPE_PRICE_BASE:-}
+      STRIPE_PRICE_AVANZATO: ${STRIPE_PRICE_AVANZATO:-}
+      STRIPE_PRICE_PRO: ${STRIPE_PRICE_PRO:-}
+      # Fatture automatiche in GECO.Fatturazione. Spente se Enabled=false.
+      Fatturazione__Enabled: ${FATTURAZIONE_ENABLED:-false}
+      Fatturazione__BaseUrl: ${FATTURAZIONE_BASE_URL:-http://fatturazione:8080}
+      Fatturazione__ClientSecret: ${FATTURAZIONE_CLIENT_SECRET:-}
+      Fatturazione__ContoCorrenteId: ${FATTURAZIONE_CONTO_ID:-}
+      Fatturazione__EmettiDa: ${FATTURAZIONE_EMETTI_DA:-}
+    volumes:
+      # scrivibili dall'app (utente 1654): chown -R 1654:1654 /srv/corso/{data,keys,logs}
+      - /srv/corso/data:/app/data
+      - /srv/corso/keys:/app/data-protection-keys
+      - /srv/corso/logs:/app/logs
+      # video e allegati: li scrive sia l'app (pannello admin) sia l'utente deploy (strumento di import dal PC).
+      # I permessi si danno con setfacl.
+      - /srv/corso/video:/data/video
+      - /srv/corso/allegati:/data/allegati
+      # video caricati dal pannello, in attesa di conversione (sorgenti grandi: si cancellano a fine lavoro)
+      - /srv/corso/lavoro:/data/lavoro
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    networks:
+      - web
+
+networks:
+  web:
+    external: true

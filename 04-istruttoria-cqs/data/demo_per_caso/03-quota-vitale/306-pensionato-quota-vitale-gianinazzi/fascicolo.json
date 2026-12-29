@@ -1,0 +1,66 @@
+{
+  "id": "306-pensionato-quota-vitale-gianinazzi",
+  "platea": "pensionato",
+  "variante": "quota-vitale",
+  "titolare": "Fernanda Gianinazzi",
+  "codice_fiscale": "GNNFNN51M68F839J",
+  "idoneo_atteso": false,
+  "note": "Pensione bassa: un quinto pieno sfonderebbe il trattamento minimo garantito (quota vitale). La cessione va limitata a netto − quota vitale; richiesta al quinto pieno = NON idoneo.",
+  "documenti": [
+    {
+      "tipo": "DocumentoIdentita",
+      "html": "DocumentoIdentita.html",
+      "ground_truth": "DocumentoIdentita.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "CodiceFiscale",
+      "html": "CodiceFiscale.html",
+      "ground_truth": "CodiceFiscale.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "ObisM",
+      "html": "ObisM.html",
+      "ground_truth": "ObisM.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "ComunicazioneCedibilitaInps",
+      "html": "ComunicazioneCedibilitaInps.html",
+      "ground_truth": "ComunicazioneCedibilitaInps.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "CertificazioneUnica",
+      "html": "CertificazioneUnica.html",
+      "ground_truth": "CertificazioneUnica.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "EstrattoConto",
+      "html": "EstrattoConto.html",
+      "ground_truth": "EstrattoConto.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "Secci",
+      "html": "Secci.html",
+      "ground_truth": "Secci.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "AttoCessioneBenestare",
+      "html": "AttoCessioneBenestare.html",
+      "ground_truth": "AttoCessioneBenestare.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "PolizzaVitaImpiego",
+      "html": "PolizzaVitaImpiego.html",
+      "ground_truth": "PolizzaVitaImpiego.gt.json",
+      "degrada_forte": false
+    }
+  ],
+  "data_istruttoria": "2026-10-31"
+}

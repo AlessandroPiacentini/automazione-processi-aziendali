@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workforce.geco/schemas/node.schema.json",
+  "title": "Node manifest",
+  "type": "object",
+  "required": ["apiVersion", "kind", "id", "tipo", "os", "sempre_acceso", "capacita", "limiti", "tenant_ammessi", "stato"],
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": { "const": "workforce.geco/v1" },
+    "kind": { "const": "Node" },
+    "id": { "type": "string", "pattern": "^node\\.[a-z0-9-]+$" },
+    "tipo": { "enum": ["server", "workstation", "laptop"] },
+    "os": { "enum": ["windows", "linux", "macos"] },
+    "sempre_acceso": { "type": "boolean" },
+    "wake_on_lan": {
+      "type": "object",
+      "required": ["mac", "via"],
+      "properties": {
+        "mac": { "type": "string", "pattern": "^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$" },
+        "via": { "type": "string" },
+        "broadcast": { "type": "string" }
+      },
+      "additionalProperties": false
+    },
+    "capacita": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "limiti": {
+      "type": "object",
+      "required": ["sessioni_parallele"],
+      "properties": {
+        "sessioni_parallele": { "type": "integer", "minimum": 1 },
+        "sessioni_browser_parallele": { "type": "integer", "minimum": 0, "default": 1 }
+      },
+      "additionalProperties": false
+    },
+    "finestre": {
+      "type": "object",
+      "properties": {
+        "disponibile": { "type": "string" },
+        "non_disturbare": { "type": "array", "items": { "type": "string", "pattern": "^[0-2][0-9]:[0-5][0-9]-[0-2][0-9]:[0-5][0-9]$" } }
+      },
+      "additionalProperties": false
+    },
+    "tenant_ammessi": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "stato": { "enum": ["attivo", "sospeso", "dismesso"] }
+  }
+}

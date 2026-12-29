@@ -1,0 +1,35 @@
+.geco-back-link {
+    display: inline-block;
+    font-size: .8125rem;
+    color: var(--text-muted);
+    text-decoration: none;
+    margin-bottom: var(--space-4);
+}
+
+.geco-back-link:hover {
+    color: var(--text-strong);
+}
+
+.geco-calib-bar-track {
+    width: 140px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.geco-calib-bar-predicted,
+.geco-calib-bar-actual {
+    height: 6px;
+    border-radius: 3px;
+    background: var(--border);
+    max-width: 100%;
+}
+
+.geco-calib-bar-predicted {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+}
+
+.geco-calib-bar-actual {
+    background: var(--accent);
+}

@@ -1,0 +1,17 @@
+{
+  "Finanziatore": "Dynamica Retail S.p.A.",
+  "Intermediario": "Finpoint Mediazione S.r.l.",
+  "NumeroIscrizioneOam": "M318",
+  "ImportoTotaleCredito": 31390.52,
+  "ImportoTotaleDovuto": 45166.8,
+  "Tan": 7.73,
+  "TaegIsc": 9.37,
+  "NumeroRate": 120,
+  "ImportoRata": 376.39,
+  "DurataMesi": 120,
+  "Decorrenza": "2026-02-01",
+  "Scadenza": null,
+  "Spese": 580.57,
+  "CondizioniEstinzioneAnticipata": "Art. 125-sexies TUB, quote non maturate rimborsabili",
+  "IbanErogazione": "IT23R5186845671061047271999"
+}

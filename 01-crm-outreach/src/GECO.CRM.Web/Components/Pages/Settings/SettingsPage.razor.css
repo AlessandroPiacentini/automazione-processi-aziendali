@@ -1,0 +1,21 @@
+.geco-settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: var(--space-4);
+    align-items: start;
+}
+
+.geco-integrity-ok {
+    color: var(--success);
+    margin: var(--space-2) 0 0;
+}
+
+.geco-integrity-broken {
+    color: var(--danger);
+    margin: var(--space-2) 0 0;
+}
+
+.geco-phrase-inactive {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}

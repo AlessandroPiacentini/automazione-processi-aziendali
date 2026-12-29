@@ -1,0 +1,17 @@
+{
+  "Finanziatore": "Pitagora S.p.A.",
+  "Intermediario": "Mediazione Creditizia GE.CO. S.r.l.",
+  "NumeroIscrizioneOam": "M412",
+  "ImportoTotaleCredito": 13149.03,
+  "ImportoTotaleDovuto": 19029.6,
+  "Tan": 8.73,
+  "TaegIsc": 12.05,
+  "NumeroRate": 108,
+  "ImportoRata": 176.2,
+  "DurataMesi": 108,
+  "Decorrenza": "2026-05-01",
+  "Scadenza": null,
+  "Spese": 289.61,
+  "CondizioniEstinzioneAnticipata": "Art. 125-sexies TUB, quote non maturate rimborsabili",
+  "IbanErogazione": "IT47V6694727173317777077650"
+}

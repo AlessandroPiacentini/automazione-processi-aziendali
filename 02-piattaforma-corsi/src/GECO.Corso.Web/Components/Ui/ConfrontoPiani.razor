@@ -1,0 +1,121 @@
+@using GECO.Corso.Web.Billing
+
+@* Confronto dei tre piani dal punto di vista di uno studente: il suo è evidenziato, gli altri dicono quanto costa passarci e cosa si guadagna. *@
+<section class="compare-plans" aria-labelledby="cp-h" data-confronto>
+    <h2 id="cp-h">Confronta i piani</h2>
+    <div class="plans">
+        @foreach (var p in Piani)
+        {
+            var prezzo = Listino?.Prezzo(p.Piano);
+            var diff = Listino?.Differenza(Attuale, p.Piano);
+            var sopra = (int)p.Piano > (int)Attuale;
+            var ugualePiano = p.Piano == Attuale;
+            <article class="plan @(ugualePiano ? "current" : "") @(p.Piano == Piano.Avanzato ? "featured" : "")" aria-labelledby="cpp-@p.Slug">
+                @if (ugualePiano) { <span class="plan-flag now">Il tuo piano</span> }
+                else if (p.Piano == Piano.Avanzato && sopra) { <span class="plan-flag">Consigliato</span> }
+                <h3 id="cpp-@p.Slug">@p.Nome</h3>
+                <p class="plan-for">@p.Per</p>
+                <p class="plan-price">
+                    @if (sopra && diff is not null) { <strong>+ @Listino.Formatta(diff)</strong><span>per passare da @Attuale</span> }
+                    else if (prezzo is not null) { <strong>@Listino.Formatta(prezzo)</strong><span>una tantum</span> }
+                    else { <strong>Su richiesta</strong> }
+                </p>
+                @if (sopra && diff is not null) { <p class="plan-delta">Paghi solo la differenza: @Listino.Formatta(diff). Non perdi quanto hai già pagato.</p> }
+                <ul class="plan-list">
+                    @foreach (var v in Voci(p.Piano)) { <li><Icon Name="check" /> @v</li> }
+                </ul>
+                @if (sopra)
+                {
+                    <a class="btn @(p.Piano == Attuale + 1 ? "" : "secondary") big" href="/passa-a/@p.Slug" data-enhance-nav="false">Passa al piano @p.Nome</a>
+                }
+                else if (ugualePiano) { <span class="plan-state">Hai già questo piano</span> }
+                else { <span class="plan-state">Già incluso nel tuo piano</span> }
+            </article>
+        }
+    </div>
+
+    @if (Offerta is { Moduli.Count: > 0 })
+    {
+        <h3 class="cp-sub">Lezioni per modulo</h3>
+        <div class="compare-wrap" role="region" aria-label="Lezioni incluse in ogni piano, modulo per modulo" tabindex="0">
+            <table class="compare">
+                <thead><tr>
+                    <th scope="col">Modulo</th>
+                    @foreach (var p in Piani) { <th scope="col" class="@(p.Piano == Attuale ? "col-now" : "")">@p.Nome@(p.Piano == Attuale ? " (tuo)" : "")</th> }
+                </tr></thead>
+                <tbody>
+                    @foreach (var r in Offerta.Moduli)
+                    {
+                        <tr>
+                            <th scope="row"><span class="mono">@r.Codice</span> @r.Titolo</th>
+                            @foreach (var p in Piani) { <td class="@(p.Piano == Attuale ? "col-now" : "")">@(r.Per(p.Piano) > 0 ? r.Per(p.Piano).ToString() : "-")</td> }
+                        </tr>
+                    }
+                    <tr class="total"><th scope="row">Lezioni in tutto</th>@foreach (var p in Piani) { <td class="@(p.Piano == Attuale ? "col-now" : "")">@Offerta.Totale(p.Piano)</td> }</tr>
+                    <tr><th scope="row">Community</th>@foreach (var p in Piani) { <td class="@(p.Piano == Attuale ? "col-now" : "")"><Icon Name="check" /></td> }</tr>
+                    <tr><th scope="row">Call di gruppo</th>@foreach (var p in Piani) { <td class="@(p.Piano == Attuale ? "col-now" : "")">@if (p.Piano >= Piano.Avanzato) { <Icon Name="check" /> } else { <span>-</span> }</td> }</tr>
+                    <tr><th scope="row">Sessioni 1-to-1</th>@foreach (var p in Piani) { <td class="@(p.Piano == Attuale ? "col-now" : "")">@if (p.Piano == Piano.Pro) { <Icon Name="check" /> } else { <span>-</span> }</td> }</tr>
+                </tbody>
+            </table>
+        </div>
+    }
+
+    @foreach (var piano in new[] { Piano.Avanzato, Piano.Pro })
+    {
+        var nuove = Riservate.Where(l => l.Piano == piano).ToList();
+        if ((int)piano <= (int)Attuale || nuove.Count == 0) { continue; }
+        <details class="cp-unlock" open="@(piano == Attuale + 1)">
+            <summary>Cosa sblocchi con il piano @piano: @nuove.Count @(nuove.Count == 1 ? "lezione" : "lezioni")</summary>
+            @foreach (var g in nuove.GroupBy(l => l.Codice))
+            {
+                <h4><span class="mono">@g.Key</span> @g.First().Modulo</h4>
+                <ul class="cp-lessons">
+                    @foreach (var l in g) { <li><span class="mono">@l.Numero</span> @l.Titolo</li> }
+                </ul>
+            }
+        </details>
+    }
+</section>
+
+@code {
+    [Parameter] public Piano Attuale { get; set; }
+    [Parameter] public Offerta? Offerta { get; set; }
+    [Parameter] public Listino? Listino { get; set; }
+    [Parameter] public List<LezionePiano> Riservate { get; set; } = [];
+
+    private sealed record PianoInfo(Piano Piano, string Nome, string Slug, string Per);
+    private static readonly PianoInfo[] Piani =
+    [
+        new(Piano.Base, "Base", "base", "Dal primo agente al primo cliente."),
+        new(Piano.Avanzato, "Avanzato", "avanzato", "Per consegnare lavori da professionista."),
+        new(Piano.Pro, "Pro", "pro", "Per andare più veloce, con noi accanto."),
+    ];
+
+    private IEnumerable<string> Voci(Piano p)
+    {
+        var b = Offerta?.Totale(Piano.Base) ?? 0;
+        var a = Offerta?.Totale(Piano.Avanzato) ?? 0;
+        switch (p)
+        {
+            case Piano.Base:
+                if (b > 0) yield return $"{b} lezioni registrate";
+                yield return "Fondamenta, agenti, sicurezza e deploy";
+                yield return "Il primo cliente: nicchie, outreach, demo";
+                yield return "Appunti in PDF e allegati";
+                yield return "Community";
+                break;
+            case Piano.Avanzato:
+                yield return "Tutto il piano Base";
+                if (a > b) yield return $"{a - b} lezioni in più";
+                yield return "Integrazioni, MCP e tecnico avanzato";
+                yield return "Consulenza: requisiti, preventivo, contratto e canone";
+                yield return "Call di gruppo";
+                break;
+            default:
+                yield return "Tutto il piano Avanzato";
+                yield return "Sessioni 1-to-1 con noi";
+                yield return "Un confronto diretto sul tuo caso";
+                break;
+        }
+    }
+}

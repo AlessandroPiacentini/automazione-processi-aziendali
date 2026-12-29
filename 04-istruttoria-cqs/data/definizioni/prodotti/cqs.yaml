@@ -1,0 +1,755 @@
+# Definizione di fascicolo — Cessione del quinto (CQS)
+#
+# Traduzione dichiarativa del dominio CQS cablato (GECO.Omni.Cqs.*) secondo lo schema di
+# docs/plans/istruttoria-generica-spec.md §3.2. Il test di parità (tests/GECO.Omni.Istruttoria.Parity.Tests,
+# spec §6) prova che il motore generico guidato da questo file produce lo stesso esito del motore
+# cablato sui 25 fascicoli del corpus canonico (data/cqs-demo/corpus/realistico/cqs-corpus/).
+#
+# Cqs.* e App.CqsDemoWeb restano vivi e invariati (spec §2.2): questo file non li sostituisce,
+# li affianca.
+#
+# Fase A: riscritta in forma composta, i 16 documenti
+# vengono da ../comune/documenti.yaml via 'usa:'. `solo_campi` compare solo sui 3 documenti dove il
+# catalogo dichiara l'unione con prestito-personale.yaml (busta-paga, cedolino-pensione, estratto-conto)
+# — per restare esattamente sui campi che questa definizione aveva sempre avuto, zero deriva
+# comportamentale (vedi test di parità). Gli altri 13 documenti sono esclusivi di CQS: `usa:` da solo
+# basta, il catalogo per loro è già l'insieme completo.
+
+schema: 1
+id: cqs
+nome: "Cessione del quinto"
+descrizione: "Istruttoria documentale per la cessione del quinto dello stipendio o della pensione."
+icona: receipt
+
+# Fase B (istruttoria-libreria-prodotti-spec.md §4.2): 'plausibile', non 'verificato' — nessuna
+# revisione umana registrata (rivisto_da resta assente). La checklist qui non è "nuova" content generata
+# per questa spec: è la traduzione dichiarativa 1:1 del dominio Cqs.* già in produzione, provata
+# identica al motore cablato dal test di parità sui 25 fascicoli reali — è questo che giustifica
+# 'plausibile' invece di 'bozza' anche senza fonte citata per ogni singolo campo.
+attendibilita:
+  livello: plausibile
+  fonti:
+    - "DPR 180/1950 (Testo Unico sulla cessione del quinto dello stipendio/pensione) — normativa di riferimento del prodotto, non un set informativo di un ente specifico."
+  note: "Checklist documentale tradotta 1:1 dal dominio Cqs.* già in produzione (non generata per questa spec) — provata identica al motore cablato dal test di parità sui 25 fascicoli reali. Non rivista da un umano per questa libreria (rivisto_da assente)."
+
+varianti:
+  - {id: dipendente-privato, nome: "Dipendente privato", predefinita: true}
+  - {id: dipendente-pubblico, nome: "Dipendente pubblico / NoiPA"}
+  - {id: pensionato-inps, nome: "Pensionato INPS"}
+
+documenti:
+  - usa: documento-identita
+  - usa: codice-fiscale
+
+  - usa: busta-paga
+    solo_campi:
+      [RagioneSocialeDatore, PartitaIvaDatore, MatricolaInps, CodiceFiscale, MatricolaLavoratore,
+       DataAssunzione, Qualifica, Livello, Ccnl, TipoContratto, PeriodoCompetenza, RetribuzioneLorda,
+       NettoMensile, TrattenuteInps, TrattenuteIrpef, CessioniODelegheInCorso, TfrMaturato]
+
+  - usa: certificato-stipendio-quota-cedibile
+  - usa: certificazione-unica
+  - usa: obis-m
+
+  - usa: cedolino-pensione
+    solo_campi:
+      [CodiceFiscale, NumeroPensione, CategoriaPensione, Decorrenza, ImportoLordoMensile, NettoMensile,
+       Tredicesima, RitenuteIrpef, Addizionali, Detrazioni, QuotaCedibile, QuotaPignorabile,
+       CessioniODelegheInCorso]
+
+  - usa: comunicazione-cedibilita-inps
+  - usa: allegato-b1-noipa
+  - usa: atto-cessione-benestare
+  - usa: polizza-vita-impiego
+
+  - usa: estratto-conto
+    solo_campi: [Intestatario, CodiceFiscale, Iban, Saldo, AccreditoRicorrente, AddebitiAltreRate]
+
+  - usa: secci
+  - usa: contratto-piano-ammortamento
+  - usa: visura-sic-crif
+  - usa: conteggio-estintivo
+
+checklist:
+  comuni: [estratto-conto, secci, atto-cessione-benestare, polizza-vita-impiego]
+  per_variante:
+    dipendente-privato: [documento-identita, codice-fiscale, busta-paga, certificazione-unica, certificato-stipendio-quota-cedibile]
+    dipendente-pubblico: [documento-identita, codice-fiscale, allegato-b1-noipa, certificazione-unica]
+    pensionato-inps: [documento-identita, codice-fiscale, obis-m, comunicazione-cedibilita-inps, certificazione-unica]
+
+deduzione_variante:
+  regole:
+    - {se_presente: obis-m, allora: pensionato-inps}
+    - {se_presente: cedolino-pensione, allora: pensionato-inps}
+    - {se_presente: comunicazione-cedibilita-inps, allora: pensionato-inps}
+    - {se_presente: allegato-b1-noipa, allora: dipendente-pubblico}
+  predefinita: dipendente-privato
+
+validatori:
+  - {campo: CodiceFiscale, tipo: codice-fiscale-it, gravita: bloccante}
+  - {campo: Iban, tipo: iban, gravita: bloccante}
+  - {campo: IbanErogazione, tipo: iban, gravita: bloccante}
+  - {campo: IbanFinanziatoreUscente, tipo: iban, gravita: bloccante}
+
+# Nessuna esclusione: il filtro per periodo (sotto, sui campi RitenuteIrpef/Addizionali) basta da solo
+# a evitare il falso positivo mensile/annuo di §3.3 — la valvola di sicurezza non serve qui.
+#
+# ORDINE-LAVORO-demo-registrabile.md P0 (2026-08-28): `RagioneSocialeDatore`/`PartitaIvaDatore`
+# aggiunti dopo diagnosi reale, non per sospetto. Causa accertata: il campo era semplicemente assente
+# da questa lista (mai stato un vero riscontro nel cablato — CrossDocumentReconciler confronta solo
+# valori decimal, mai stringhe — quindi non è una regressione della composizione, è un limite del
+# cablato mai portato qui). Con nessun confronto dichiarato su questi campi, ConfrontoEngine non li
+# valuta affatto: il fascicolo `06-incoerenza-datore` (demo_per_caso) produceva "Fonte unica" — un
+# messaggio vero ma su un campo COMPLETAMENTE DIVERSO (un altro campo critico a fonte singola),
+# scambiato per la diagnosi del disaccordo sul datore perché il messaggio non nominava il campo (fix
+# separato in `LiveTranslatorGenerico`/`ValutaConfrontiTool`/`ConsolidamentoPratica`). Tipo
+# `uguaglianza` (non `tolleranza`: sono stringhe, non importi) — verificato che non altera la parità
+# con il cablato: `ParityTests.Riscontro_cross_documento_combacia...` popola/filtra esplicitamente solo
+# i 5 campi in `CampiCrossDocumento`, quindi questi due nuovi confronti restano fuori dal suo ambito.
+#
+# Verifica indipendente: sul fascicolo `01-pulito`
+# (Danilo Mezzetta) il documento d'identità ha letto `CodiceFiscale` come "ZZDNL44S28D612O" (15
+# caratteri, manca la M iniziale) mentre tessera sanitaria/comunicazione cedibilità/estratto conto
+# hanno letto correttamente "MZZDNL44S28D612O" — un errore di estrazione, non del corpus (il ground
+# truth in DocumentoIdentita.gt.json conferma il valore a 16 caratteri, checksum valido). Il
+# riscontro cross-documento non l'ha intercettato per la stessa ragione di P0: `CodiceFiscale` non
+# era in questa lista. Analisi sistematica di tutti i campi che ricorrono su più di un documento in
+# questo prodotto (comune/documenti.yaml): oltre a Codice Fiscale, anche `Nome`/`Cognome` (su
+# documento-identita e codice-fiscale) e `Iban` (su atto-cessione-benestare ed estratto-conto)
+# ricorrevano senza mai essere confrontati — aggiunti sotto, stesso principio di P0 (tipo
+# `uguaglianza`, sono stringhe).
+#
+# `DataNascita` ricorre anch'esso su due documenti ma resta ESCLUSO qui, non per omissione: verificato
+# sullo stesso fascicolo che i due documenti la riportano in formati diversi ("18/07/1969" su
+# CodiceFiscale.pdf, "1969-07-18" su DocumentoIdentita.pdf) — stessa data, testo diverso. Il blocco
+# TECNICO citato qui in origine non c'è più (Punto 0/1, `ORDINE-LAVORO-PRODOTTO-CQS.md`, 31 agosto
+# 2026): `ConsolidamentoPratica.ValoreDaStringa`/`ComparatoreValori` normalizzano ora i campi `date`
+# (ISO o italiano) prima del confronto, e un `uguaglianza` su questo campo non darebbe più il falso
+# positivo sistematico di prima — un confronto dichiarato oggi funzionerebbe. Resta escluso per
+# DECISIONE, non per limite tecnico: la stessa tabella "Aperto" del piano di lavoro valuta
+# `DataAssunzione`/`MatricolaLavoratore` come candidati a diventare confronti deterministici prima di
+# `DataNascita` — aggiungerlo qui è un cambio di comportamento del prodotto, non tracciato in questo
+# giro.
+#
+# Esclusioni valutate e scartate per lo stesso motivo su altri campi ricorrenti multi-documento:
+# `Qualifica`/`TipoContratto`/`Ccnl`/`DataAssunzione`/`MatricolaLavoratore` (busta-paga vs
+# certificato-stipendio-quota-cedibile) restano un giudizio di plausibilità per il giudice AI, non
+# un'uguaglianza esatta — piccole differenze di formulazione fra due documenti diversi dello stesso
+# datore sono normali e non indicano un problema; `CategoriaPensione`/`Decorrenza` (obis-m/cedolino/
+# comunicazione-cedibilita-inps) per lo stesso motivo; `LuogoNascita` (documento-identita/
+# codice-fiscale) escluso — motivazione corretta il 31 agosto 2026: NON è varianti di scrittura del
+# toponimo, verificato sul corpus reale che la forma "Milano (MI)" è un bug di rendering del
+# generatore del corpus (`_generatore/templates.py`, sigla = comune di RESIDENZA, non provincia di
+# nascita — dettaglio in `ORDINE-LAVORO-PRODOTTO-CQS.md`, Strato 1), non una variante legittima —
+# resta comunque escluso perché il Codice Fiscale (già confrontato) codifica luogo e data di nascita
+# in modo indipendente da come li scrive un documento, rete di sicurezza già coperta altrove.
+confronti:
+  - id: codice-fiscale-coerente
+    nome: "Il codice fiscale torna fra i documenti"
+    tipo: uguaglianza
+    campo: CodiceFiscale
+    normalizza: [maiuscolo, senza_spazi]
+    gravita: bloccante
+    spiegazione: "Il codice fiscale del titolare deve essere identico su ogni documento della pratica — è il campo più identificativo del fascicolo."
+
+  - id: nome-coerente
+    nome: "Il nome torna fra i documenti"
+    tipo: uguaglianza
+    campo: Nome
+    normalizza: [maiuscolo, senza_spazi]
+    gravita: bloccante
+    spiegazione: "Il nome del titolare deve essere identico su documento d'identità e tessera sanitaria/codice fiscale."
+
+  - id: cognome-coerente
+    nome: "Il cognome torna fra i documenti"
+    tipo: uguaglianza
+    campo: Cognome
+    normalizza: [maiuscolo, senza_spazi]
+    gravita: bloccante
+    spiegazione: "Il cognome del titolare deve essere identico su documento d'identità e tessera sanitaria/codice fiscale."
+
+  - id: iban-coerente
+    nome: "L'IBAN torna fra i documenti"
+    tipo: uguaglianza
+    campo: Iban
+    normalizza: [maiuscolo, senza_spazi]
+    gravita: bloccante
+    spiegazione: "L'IBAN su cui verrà accreditato/addebitato deve essere lo stesso sull'atto di cessione e sull'estratto conto."
+
+  - id: ragione-sociale-datore-coerente
+    nome: "La ragione sociale del datore torna fra i documenti"
+    tipo: uguaglianza
+    campo: RagioneSocialeDatore
+    normalizza: [maiuscolo, senza_spazi]
+    gravita: bloccante
+    spiegazione: "Lo stesso datore di lavoro deve comparire con lo stesso nome su busta paga e certificato di stipendio."
+
+  - id: partita-iva-datore-coerente
+    nome: "La partita IVA del datore torna fra i documenti"
+    tipo: uguaglianza
+    campo: PartitaIvaDatore
+    normalizza: [maiuscolo, senza_spazi]
+    gravita: bloccante
+    spiegazione: "Discriminante forte quando la ragione sociale è scritta in modo diverso fra i documenti."
+
+  # Tappa 2, Decisione 1: questo confronto ora si applica
+  # nella pratica solo alla variante pensionato-inps (obis-m/comunicazione-cedibilita-inps/
+  # cedolino-pensione, dove NettoMensile è genuinamente la stessa grandezza — "netto mensile erogato" —
+  # su tutti i documenti che la riportano). Per dipendente-privato NON confronta più nulla: il campo
+  # BustaPaga.NettoMensile (netto GIÀ decurtato delle cessioni in corso) e il campo, ora rinominato,
+  # CertificatoStipendioQuotaCedibile.NettoMensileCertificato (netto AL LORDO delle cessioni — verificato
+  # su 17 fascicoli reali: NettoMensileCertificato − NettoMensile(BustaPaga) = CessioniODelegheInCorso,
+  # identità esatta 17/17) non sono la stessa grandezza — un confronto a tolleranza fra i due era lo
+  # strumento sbagliato in radice (falso negativo con cessione piccola, falso positivo con cessione
+  # grande — 12-nato-estero). Sostituito per quella coppia dalla quadratura sotto.
+  - id: netto-coerente
+    nome: "Il netto torna fra i documenti"
+    tipo: tolleranza
+    campo: NettoMensile
+    tolleranza_relativa_policy: tolleranza_confronto_relativa
+    gravita: bloccante
+    spiegazione: "Il netto mensile deve concordare fra i documenti che lo riportano."
+
+  # Guardato a dipendente-privato (31 agosto 2026 — TROVATO DAL VIVO su 288-cabrini/statale, stesso
+  # rigiro del gate che ha scoperto l'errore sulle 4 regole D1.3 sopra): NettoMensileCertificato vive
+  # solo su certificato-stipendio-quota-cedibile, documento che NÉ dipendente-pubblico NÉ pensionato-inps
+  # hanno in checklist (usano AllegatoB1Noipa/ObisM). Senza guardia, "Non valutabile" costante su ogni
+  # pratica non-privata.
+  - id: netto-certificato-quadra
+    nome: "Il netto del certificato quadra con il netto in busta e le cessioni già in corso"
+    tipo: espressione
+    espressione: "abs((NettoMensile + CessioniODelegheInCorso) - NettoMensileCertificato) <= 0.01"
+    gravita: bloccante
+    famiglia: quadratura
+    applica_per_variante: {dipendente-privato: true, dipendente-pubblico: false, pensionato-inps: false}
+    spiegazione: "NettoMensileCertificato è il netto AL LORDO delle cessioni già in corso: deve tornare esattamente con il netto in busta più quelle cessioni. Se non torna, un valore fra i due netti o le cessioni è stato letto male."
+
+  # L'analoga di quota-cedibile-attestata-coerente-con-teorica (sotto, dipendente-pubblico) per il dipendente
+  # privato — QuotaCedibileDisponibile (CertificatoStipendioQuotaCedibile) era stata lasciata "fuori
+  # perimetro" dal Blocco 2-BIS (commento sopra, sezione calcoli). Stessa gravità/tolleranza relativa
+  # del gemello statale (10%, non un'identità esatta: l'attestazione del datore conosce trattenute che
+  # questo confronto non vede) — QuotaGiaImpegnata sottratta perché "disponibile" è, per costruzione
+  # del nome del campo, quanto RESTA dopo le cessioni già impegnate, non il quinto lordo. Verificato
+  # su 277-antonello (corpus, "pulito"): QuotaCedibileDisponibile=305.70, NettoMensileCertificato×0.20
+  # −QuotaGiaImpegnata = 1528.50×0.20−0 = 305.70 — identità esatta su questo fascicolo, nessuna
+  # segnalazione (QuotaGiaImpegnata=0 lì; la tolleranza esiste per i fascicoli dove differisce).
+  - id: quota-disponibile-certificato-quadra
+    nome: "La quota cedibile disponibile del certificato è coerente col quinto teorico del netto"
+    tipo: espressione
+    espressione: "abs(QuotaCedibileDisponibile - (NettoMensileCertificato * 0.20 - QuotaGiaImpegnata)) <= (NettoMensileCertificato * 0.20) * 0.10"
+    gravita: attenzione
+    famiglia: quadratura
+    applica_per_variante: {dipendente-privato: true, dipendente-pubblico: false, pensionato-inps: false}
+    spiegazione: "Il quinto teorico (20% del netto certificato, art. 5 DPR 180/1950) meno la quota già impegnata dovrebbe corrispondere alla quota cedibile disponibile attestata dal datore — possono divergere legittimamente (il datore conosce trattenute che questo calcolo non vede), ma lo scostamento va segnalato, non nascosto."
+
+  - id: tfr-coerente
+    nome: "Il TFR maturato torna fra i documenti"
+    tipo: tolleranza
+    campo: TfrMaturato
+    tolleranza_relativa_policy: tolleranza_confronto_relativa
+    gravita: bloccante
+    spiegazione: "Il TFR maturato deve concordare fra i documenti che lo riportano."
+
+  - id: cessioni-in-corso-coerenti
+    nome: "Le cessioni/deleghe in corso tornano fra i documenti"
+    tipo: tolleranza
+    campo: CessioniODelegheInCorso
+    tolleranza_relativa_policy: tolleranza_confronto_relativa
+    gravita: bloccante
+    spiegazione: "L'importo delle cessioni/deleghe già in corso deve concordare fra i documenti che lo riportano."
+
+  # Tappa 2: 02-quota-satura/81-vattimo — dopo aver
+  # aggiunto una descrizione a CessioniODelegheInCorso e dato una casa al terzo valore
+  # (QuotaCedibileResiduaAttestata, data/definizioni/comune/documenti.yaml), il modello legge
+  # correttamente la banda a tre valori di ComunicazioneCedibilitaInps su 2 fascicoli su 3
+  # (85-iacovelli, 89-righi) ma non sul terzo (81-vattimo, dove QuotaCedibile e
+  # CessioniODelegheInCorso sono duplicati nel testo — la disambiguazione dello schema non basta
+  # sempre). Rete di sicurezza deterministica, stessa forma della quadratura del netto: tolleranza
+  # ASSOLUTA (non relativa — QuotaCedibileResiduaAttestata può legittimamente valere 0,00, e una
+  # tolleranza relativa esploderebbe su un denominatore zero).
+  # Guardato a pensionato-inps (31 agosto 2026) — TROVATO DAL VIVO rigirando il gate dopo l'idioma
+  # tool→traduttore: QuotaCedibile/QuotaCedibileResiduaAttestata sono concetti nativi del cedolino
+  # pensione (ObisM/ComunicazioneCedibilitaInps), assenti dalla checklist di dipendente-privato/pubblico
+  # — non un dato che capita di mancare, lo stesso criterio scritto accanto a V34. Senza la guardia,
+  # ogni pratica non-pensionato produceva una "Non valutabile" bloccante costante (osservato dal vivo
+  # sul caso 17, 307-privato-...): lo stesso rumore appena chiuso sulle 4 regole D1.3.
+  - id: quadratura-cessioni-quota-residua
+    nome: "Quota cedibile meno cessioni in corso torna con la quota residua attestata"
+    tipo: espressione
+    espressione: "abs((QuotaCedibile - CessioniODelegheInCorso) - QuotaCedibileResiduaAttestata) <= 0.02"
+    gravita: bloccante
+    famiglia: quadratura
+    applica_per_variante: {dipendente-privato: false, dipendente-pubblico: false, pensionato-inps: true}
+    spiegazione: "Quota cedibile meno cessioni/deleghe già in corso deve tornare con la quota residua ancora disponibile attestata dal documento — se non torna, un valore fra i tre è stato letto male."
+
+  # Blocco 2-BIS (ordine-lavoro-demo-vendibile.md, 2 settembre 2026), punto 3: QuotaCedibileAttestata
+  # (Allegato B1 NoiPA) è ora un input del calcolo (vedi calcoli[0].input sopra) ma il calcolo NON la
+  # usa per decidere l'esito (Blocco 2b: sostituirla al quinto teorico avrebbe prodotto un falso
+  # rifiuto su 288-cabrini, dove l'attestazione vale 0,00). Questo confronto è il modo in cui la
+  # divergenza diventa visibile senza bloccare — gravità attenzione, non bloccante: un'attestazione più
+  # bassa del teorico è spesso legittima (trattenute che l'ente conosce e il netto non riporta), ma
+  # "non detta" sarebbe lo stesso silenzio già corretto una volta su NettoMensile. 0,20 è il quinto di
+  # legge (art. 5 DPR 180/1950, lo stesso valore cablato in QuotaCedibileCalculator — non una policy,
+  # duplicarlo qui è lo stesso trattamento già riservato altrove ai valori di legge). Tolleranza 10%
+  # PROVVISORIA (nessun dato per calibrarla su questo confronto specifico — un solo fascicolo del
+  # corpus lo esercita, vedi sotto), stesso trattamento "PRASSI, DA RIVALIDARE" del resto del file.
+  # Guardato a dipendente-pubblico: è l'unica platea con questo campo nella propria checklist.
+  - id: quota-cedibile-attestata-coerente-con-teorica
+    nome: "La quota cedibile attestata (Allegato B1) è coerente con il quinto teorico del netto"
+    tipo: espressione
+    espressione: "abs(QuotaCedibileAttestata - (NettoMensileLordoCessioni * 0.20)) <= (NettoMensileLordoCessioni * 0.20) * 0.10"
+    gravita: attenzione
+    famiglia: quadratura
+    applica_per_variante: {dipendente-privato: false, dipendente-pubblico: true, pensionato-inps: false}
+    spiegazione: "Il quinto teorico (20% del netto mensile, art. 5 DPR 180/1950) e la quota cedibile attestata dall'amministrazione possono divergere legittimamente — l'attestazione conosce trattenute che questo calcolo non vede — ma lo scostamento va segnalato, non nascosto. Un'attestazione a zero è un valore attestato, non un dato mancante: va confrontata come ogni altro."
+
+  # Blocco B — "regalo gratuito", trovato verificando
+  # la semantica di AccreditoRicorrente: AllegatoB1Noipa.CessioniODelegheInCorso ed
+  # EstrattoConto.AddebitiAltreRate dichiarano lo stesso impegno da due documenti indipendenti (la
+  # rata di una cessione/delega già in corso esce dal conto come voce di addebito separata, non come
+  # trattenuta alla fonte sull'accredito) — mai confrontati prima. Verificato sui 3 fascicoli statale
+  # con una cessione già in corso del corpus (288-cabrini 318,20=318,20, 304-treccani 351,80=351,80):
+  # coincidono al centesimo. Corroborazione vera su dipendente-pubblico, la platea con meno confronti
+  # bloccanti (15/28 prima di questo).
+  - id: cessioni-in-corso-corroborate-da-estratto-conto
+    nome: "Le cessioni/deleghe già in corso tornano fra Allegato B1 ed estratto conto"
+    tipo: espressione
+    espressione: "abs(CessioniODelegheInCorso - AddebitiAltreRate) <= 0.02"
+    gravita: bloccante
+    famiglia: quadratura
+    applica_per_variante: {dipendente-privato: false, dipendente-pubblico: true, pensionato-inps: false}
+    spiegazione: "Il totale delle cessioni/deleghe già in corso attestato dall'amministrazione (Allegato B1) deve tornare con l'addebito ricorrente per lo stesso impegno sull'estratto conto — se non torna, uno dei due documenti è stato letto male."
+
+  - id: ritenute-irpef-coerenti
+    nome: "Le ritenute IRPEF tornano fra i documenti dello stesso periodo"
+    tipo: tolleranza
+    campo: RitenuteIrpef
+    tolleranza_relativa_policy: tolleranza_confronto_relativa
+    gravita: bloccante
+
+  - id: addizionali-coerenti
+    nome: "Le addizionali tornano fra i documenti dello stesso periodo"
+    tipo: tolleranza
+    campo: Addizionali
+    tolleranza_relativa_policy: tolleranza_confronto_relativa
+    gravita: bloccante
+
+  # D1.3: aritmetica migrata dalla rubrica del giudice al
+  # codice. Verificato sul corpus reale (data/demo_per_caso/, 41 fascicoli, script di misura) prima di
+  # scegliere ogni soglia — non per ipotesi. NumeroMensilitaEffettive/AnniServizio sono campi derivati
+  # (mai estratti), calcolati da ConsolidamentoPratica prima che questi confronti girino: assenti — mai
+  # zero — quando DataAssunzione/PeriodoCompetenza non sono disponibili o non interpretabili.
+  #
+  # Punto 3 — TROVATO VERIFICANDO, non pianificato: le
+  # 4 regole sotto (tutte tranne coerenza-reddito-pensione) referenziano RetribuzioneLorda/
+  # DataAssunzione/PeriodoCompetenza/TfrMaturato — concetti del RAPPORTO DI LAVORO, mai dichiarati da
+  # nessun documento della checklist di 'pensionato-inps' (che usa ObisM/ComunicazioneCedibilitaInps,
+  # non BustaPaga/CertificatoStipendioQuotaCedibile). Su OGNI pratica pensionato erano quindi SEMPRE
+  # "indeterminato" — mai un dato che capita di mancare, un concetto che per quella platea non si pone
+  # (un pensionato non ha un'assunzione, non matura TFR). Prima della correzione al traduttore che ha
+  # fatto emergere questo (stesso giorno, vedi sopra "Regola di prodotto — guardia indeterminata"), il
+  # difetto era invisibile: sembravano coprire tutte le platee. Guardate ora con
+  # `applica_per_variante` — CRITERIO scritto accanto a V34 (DefinizioneValidator.cs): si guarda per
+  # variante SOLO quando il concetto non esiste per quella platea, mai perché un dato capita di mancare
+  # pur restando applicabile (quel caso deve restare "Non valutabile" e visibile, è il segnale che fa
+  # il suo lavoro).
+  #
+  # SECONDO ERRORE TROVATO RIGIRANDO IL GATE DAL VIVO, STESSO GIORNO: la prima guardia scritta era
+  # {dipendente-privato: true, dipendente-pubblico: true, pensionato-inps: false} — SBAGLIATA. Verificato
+  # sulla checklist reale (`checklist.per_variante`, sopra in questo file):
+  # dipendente-pubblico = [documento-identita, codice-fiscale, allegato-b1-noipa, certificazione-unica] —
+  # NON ha busta-paga NÉ certificato-stipendio-quota-cedibile (usa AllegatoB1Noipa al loro posto, come
+  # il pensionato usa ObisM). Il concetto "rapporto di lavoro" non basta: è "rapporto di lavoro PRIVATO",
+  # gli stessi 4 campi non esistono nemmeno per dipendente-pubblico. Corretto a
+  # {dipendente-privato: true, dipendente-pubblico: false, pensionato-inps: false} — trovato con un run
+  # LIVE su 288-cabrini (statale), che mostrava 5 "Non valutabile" per queste stesse regole: la lezione
+  # è che il criterio va verificato sulla checklist REALE per OGNI variante dichiarata nella guardia, non
+  # dedotto per analogia da "dipendente" come categoria unica. `coerenza-reddito-pensione` non ha questo
+  # problema — usa RedditoPensione/
+  # ImportoLordoMensile, campi nativi del pensionato, applicabile a tutte le platee.
+  #
+  # SCOPERTA più grande delle 4 etichette (stesso giorno): il pensionato — la platea più grande del
+  # mercato CQS — attraversava il motore con 4 controlli bloccanti in meno di un dipendente, e nessuno
+  # se ne era accorto perché fallivano in silenzio. Vedi "Matrice di copertura regola × variante" e
+  # "Inventario equivalenti pensionato mancanti" più sotto.
+
+  - id: retribuzione-annua-quadra
+    nome: "Il lordo annuo del certificato quadra con il lordo mensile in busta"
+    tipo: espressione
+    espressione: "abs(RetribuzioneLorda * NumeroMensilitaEffettive - RetribuzioneLordaAnnua) <= 0.02"
+    gravita: bloccante
+    famiglia: quadratura
+    applica_per_variante: {dipendente-privato: true, dipendente-pubblico: false, pensionato-inps: false}
+    spiegazione: "RetribuzioneLordaAnnua deve tornare esattamente con RetribuzioneLorda (busta paga) moltiplicato per il numero di mensilità del certificato — identità verificata su 17 fascicoli reali (0,00% di scostamento, mai un'eccezione). Se non torna, uno dei tre valori è stato letto male."
+
+  - id: retribuzione-annua-quadra-cu
+    nome: "Il reddito da lavoro dipendente della CU quadra col lordo annuo del certificato"
+    tipo: espressione
+    espressione: "abs((RedditoLavoroDipendenteIndeterminato + RedditoLavoroDipendenteDeterminato) - RetribuzioneLordaAnnua) <= 0.02"
+    gravita: bloccante
+    famiglia: quadratura
+    applica_per_variante: {dipendente-privato: true, dipendente-pubblico: false, pensionato-inps: false}
+    spiegazione: "Il reddito da lavoro dipendente dichiarato in Certificazione Unica deve tornare esattamente con RetribuzioneLordaAnnua del certificato di stipendio — identità verificata su 17 fascicoli reali (0,00% di scostamento). Nessun fascicolo di test genera oggi un'incoerenza su questo lato (solo sul pensionato, sotto); il controllo resta comunque attivo."
+
+  # Guardato a pensionato-inps (31 agosto 2026, stessa correzione di quadratura-cessioni-quota-residua
+  # sopra): RedditoPensione (CU)/ImportoLordoMensile (ObisM) sono concetti nativi del pensionato.
+  - id: coerenza-reddito-pensione
+    nome: "Il reddito da pensione della CU quadra col lordo mensile OBIS/M"
+    tipo: espressione
+    espressione: "scostamento(RedditoPensione, ImportoLordoMensile*12 + Tredicesima) <= SogliaCoerenzaRedditoPensione"
+    gravita: bloccante
+    famiglia: quadratura
+    applica_per_variante: {dipendente-privato: false, dipendente-pubblico: false, pensionato-inps: true}
+    spiegazione: "Il reddito da pensione dichiarato in Certificazione Unica deve essere coerente con l'importo lordo mensile OBIS/M annualizzato (12 mesi + tredicesima) entro il 15% — soglia verificata sul corpus reale: 0,00% sui fascicoli puliti, 25,93% sui fascicoli con un'incoerenza reale pianificata (margine ampio in entrambe le direzioni)."
+
+  - id: intervallo-temporale-coerente
+    nome: "La data di assunzione precede il periodo di competenza della busta paga"
+    tipo: espressione
+    espressione: "AnniServizio >= 0"
+    gravita: bloccante
+    famiglia: quadratura
+    applica_per_variante: {dipendente-privato: true, dipendente-pubblico: false, pensionato-inps: false}
+    spiegazione: "La data di assunzione non può essere successiva al periodo di competenza della busta paga — rete di sicurezza su un'incoerenza temporale grave. Nessun fascicolo del corpus la esercita oggi (17/17 con AnniServizio positivo)."
+
+  - id: tfr-plausibile
+    nome: "Il TFR maturato è compatibile con l'anzianità di servizio"
+    tipo: espressione
+    espressione: "TfrMaturato <= max((RetribuzioneLordaAnnua/13.5)*AnniServizio, (RetribuzioneLordaAnnua/13.5)*0.25) * FattoreTfrPlausibile"
+    gravita: bloccante
+    famiglia: quadratura
+    applica_per_variante: {dipendente-privato: true, dipendente-pubblico: false, pensionato-inps: false}
+    spiegazione: "Il TFR maturato non può superare il rateo annuo atteso (RAL/13,5 per anno di servizio, con un floor di un trimestre per le anzianità cortissime) oltre un fattore 3 — PRASSI calibrata sul corpus reale (17 fascicoli: legittimi 0,05x-1,94x l'atteso, le due anomalie pianificate 31x/37x), DA RIVALIDARE con l'istituto reale, stesso trattamento di QuotaCedibileOptions. Regola A UNA CODA: un TFR basso non è mai un'anomalia (fondo pensione, anticipazioni)."
+
+  # Punto 2 — scadenza documenti. Perimetro verificato
+  # sui PDF reali del corpus, non solo sullo schema: DocumentoIdentita.DataScadenza (già esistente),
+  # ComunicazioneCedibilitaInps e AllegatoB1Noipa (DataEmissione + ValiditaGiorni, aggiunti sopra in
+  # comune/documenti.yaml — entrambi i valori sono STAMPATI sul documento, mai un dato mancante).
+  # ConteggioEstintivo NON è nel perimetro: nessun fascicolo del corpus né alcun template del generatore
+  # lo esercita — nessuna evidenza su cui verificare se la data è sul documento, non un "no" ma un
+  # "non verificabile", riproposto quando esisterà un caso reale.
+  #
+  # NON CABLATO: "60 giorni" non compare in nessuna di queste espressioni — ValiditaGiorni è letto dal
+  # documento stesso (il testo/la tabella lo dichiara), la scadenza è SEMPRE DataEmissione+ValiditaGiorni,
+  # mai una costante nel motore. Un domani NoiPA/INPS passano a 90 giorni, il motore non se ne accorge
+  # nemmeno — esattamente il difetto di classe del 40% di cumulo che si sta togliendo dal calcolo altrove
+  # in questo stesso piano: una regola altrui cementata come se fosse nostra.
+  #
+  # DUE CONFRONTI PER DOCUMENTO, gravità diversa e deliberatamente diversa: "scaduto" (bloccante,
+  # DOMINIO — un documento scaduto non è valido, non è configurabile) e "in scadenza entro il margine di
+  # sicurezza" (attenzione — il documento è ancora tecnicamente valido, MargineSicurezzaGiorniScadenza è
+  # la prudenza dell'istituto, Livello 2, oggi 0/PROVVISORIO — vedi ConsolidamentoPratica). Nessuna
+  # eccezione se il documento non è in checklist per la variante corrente o non è stato caricato: i campi
+  # assenti risolvono a Indeterminato, l'espressione risolve "indeterminato" (mai "violato") — stesso
+  # comportamento nativo di intervallo-temporale-coerente sopra, nessuna guardia `quando` necessaria.
+  #
+  # "DataIstruttoria" (PraticaGenerica.DataIstruttoria — Correzione 2, 31 agosto 2026, ORDINE-LAVORO-
+  # PRODOTTO-CQS.md): fatto della pratica, mai DateTime.Now, derivato via TimeProvider + fuso
+  # configurabile su /api/upload, DICHIARATO nel manifest della galleria (fascicolo.json →
+  # data_istruttoria — ogni fascicolo del corpus ne ha uno scelto al centro delle finestre di validità
+  # dei suoi documenti, con margine, verificato da un test permanente — vedi CorpusRealeDeterministicoTests
+  # equivalente in App.IstruttoriaDemoWeb.Tests). ACCESO: questi confronti non sono più inerti.
+  #
+  # 38/41 fascicoli del corpus hanno DocumentoIdentita con finestra 2020-2030 (10 anni, qualunque
+  # DataIstruttoria plausibile la soddisfa) — la regola documento-identita-scaduto/in-scadenza è quindi
+  # ESERCITATA SOLO DAI 3 FASCICOLI DI 10-doc-scaduto (finestra 2013-2023, deliberatamente scaduta).
+  # Non un problema — è la copertura voluta — ma va scritto qui perché non lo si scambi per una prova
+  # ampia: sugli altri 38 la regola non è mai stata messa davvero alla prova da un caso che la fa
+  # scattare vicino al bordo.
+
+  - id: documento-identita-scaduto
+    nome: "Il documento d'identità non è scaduto alla data di istruttoria"
+    tipo: espressione
+    espressione: "DataScadenza >= DataIstruttoria"
+    gravita: bloccante
+    famiglia: scadenza
+    spiegazione: "Un documento d'identità scaduto non è una identificazione valida — norma, non una scelta del cliente. Verificato sul corpus: il caso 10-doc-scaduto (285-ferrucci) ha DataRilascio 2013-12-13/DataScadenza 2023-12-13, esattamente lo scenario che questo confronto deve catturare."
+
+  # Correzione (31 agosto 2026, trovata dal test permanente sul corpus reale sui 3 fascicoli di
+  # 10-doc-scaduto): la prima versione di questa espressione confondeva "scaduto" con "in scadenza" —
+  # un documento GIÀ scaduto ha un residuo negativo, che con margine 0 falliva ANCHE questo confronto
+  # (residuo negativo >= 0 è falso), producendo due cause di blocco per lo stesso fatto. "In scadenza"
+  # deve valere SOLO quando il documento è ancora valido: residuo negativo (già scaduto, competenza del
+  # confronto -scaduto sopra) o residuo oltre il margine sono entrambi "ok" per QUESTO confronto.
+  - id: documento-identita-in-scadenza
+    nome: "Il documento d'identità è entro il margine di sicurezza dalla scadenza"
+    tipo: espressione
+    espressione: "(DataScadenza - DataIstruttoria) < 0 || (DataScadenza - DataIstruttoria) >= MargineSicurezzaGiorniScadenza"
+    gravita: attenzione
+    famiglia: scadenza
+    spiegazione: "Il documento è ancora valido, ma con meno giorni residui del margine di sicurezza dell'istituto (Livello 2, oggi 0 — nessun margine, mai un blocco)."
+
+  # Punto 3 — TROVATO VERIFICANDO DAL VIVO, non teorico (31 agosto 2026): DataEmissione/ValiditaGiorni
+  # erano lo stesso nome su ComunicazioneCedibilitaInps E AllegatoB1Noipa — due documenti diversi, mai
+  # entrambi nello stesso fascicolo, ma questo NON impediva al motore di risolvere il nome per la prima
+  # fonte trovata. Verificato con ConfrontoEngine su 288-cabrini (dipendente-pubblico, nessuna
+  # ComunicazioneCedibilitaInps): 'comunicazione-cedibilita-scaduta' risultava comunque 'violato',
+  # usando i valori di AllegatoB1Noipa — un blocco reale che nomina il documento sbagliato, la stessa
+  # classe della lezione NettoMensile (Tappa 2). Corretto rinominando i campi per documento
+  # (DataEmissioneComunicazione/ValiditaGiorniComunicazione vs DataEmissioneAllegatoB1/
+  # ValiditaGiorniAllegatoB1, comune/documenti.yaml) — REGOLA D'ORO: un nome logico è la stessa grandezza
+  # ovunque compaia. Guardati con applica_per_variante per lo stesso motivo delle 4 regole D1.3 sopra:
+  # una comunicazione di cedibilità INPS non è un concetto che esiste per un dipendente (non solo un
+  # documento che capita di mancare) — senza la guardia, ogni pratica non-pensionato produrrebbe due
+  # "Non valutabile" bloccanti costanti, lo stesso rumore appena chiuso altrove.
+  - id: comunicazione-cedibilita-scaduta
+    nome: "La comunicazione di cedibilità INPS non è scaduta alla data di istruttoria"
+    tipo: espressione
+    espressione: "DataEmissioneComunicazione + ValiditaGiorniComunicazione >= DataIstruttoria"
+    gravita: bloccante
+    famiglia: scadenza
+    applica_per_variante: {dipendente-privato: false, dipendente-pubblico: false, pensionato-inps: true}
+    spiegazione: "La quota cedibile attestata vale solo per i giorni di validità dichiarati dalla comunicazione stessa (mai una costante cablata: letta dal documento) — oltre quella finestra l'attestazione non è più attendibile. Verificato sul PDF reale: data in intestazione accanto al protocollo, testo 'validità 60 giorni' esplicito."
+
+  - id: comunicazione-cedibilita-in-scadenza
+    nome: "La comunicazione di cedibilità INPS è entro il margine di sicurezza dalla scadenza"
+    tipo: espressione
+    espressione: "((DataEmissioneComunicazione + ValiditaGiorniComunicazione) - DataIstruttoria) < 0 || ((DataEmissioneComunicazione + ValiditaGiorniComunicazione) - DataIstruttoria) >= MargineSicurezzaGiorniScadenza"
+    gravita: attenzione
+    famiglia: scadenza
+    applica_per_variante: {dipendente-privato: false, dipendente-pubblico: false, pensionato-inps: true}
+    spiegazione: "La comunicazione è ancora valida, ma con meno giorni residui del margine di sicurezza dell'istituto (Livello 2, oggi 0 — nessun margine, mai un blocco)."
+
+  - id: allegato-b1-scaduto
+    nome: "L'allegato B1 NoiPA non è scaduto alla data di istruttoria"
+    tipo: espressione
+    espressione: "DataEmissioneAllegatoB1 + ValiditaGiorniAllegatoB1 >= DataIstruttoria"
+    gravita: bloccante
+    famiglia: scadenza
+    applica_per_variante: {dipendente-privato: false, dipendente-pubblico: true, pensionato-inps: false}
+    spiegazione: "Stessa logica della comunicazione di cedibilità INPS, per la variante dipendente pubblico: giorni di validità letti dal documento stesso (tabella 'Validità comunicazione'), mai cablati."
+
+  - id: allegato-b1-in-scadenza
+    nome: "L'allegato B1 NoiPA è entro il margine di sicurezza dalla scadenza"
+    tipo: espressione
+    espressione: "((DataEmissioneAllegatoB1 + ValiditaGiorniAllegatoB1) - DataIstruttoria) < 0 || ((DataEmissioneAllegatoB1 + ValiditaGiorniAllegatoB1) - DataIstruttoria) >= MargineSicurezzaGiorniScadenza"
+    gravita: attenzione
+    famiglia: scadenza
+    applica_per_variante: {dipendente-privato: false, dipendente-pubblico: true, pensionato-inps: false}
+    spiegazione: "L'allegato è ancora valido, ma con meno giorni residui del margine di sicurezza dell'istituto (Livello 2, oggi 0 — nessun margine, mai un blocco)."
+
+  # Correzione 2: un documento datato DOPO la data di
+  # istruttoria non è un artefatto del corpus da ignorare — nella realtà è un errore di trascrizione o
+  # una falsificazione, in entrambi i casi un istruttore la vuole vedere. Stessa forma di
+  # intervallo-temporale-coerente sopra (AnniServizio >= 0): un solo campo, un solo confronto, mai una
+  # data futura tollerata in silenzio. Split in due confronti (31 agosto 2026, insieme alla correzione
+  # del nome condiviso sopra): un unico confronto su un nome generico "DataEmissione" era esattamente il
+  # difetto appena corretto — un solo confronto che copre due documenti diversi per nome condiviso è la
+  # causa, non un dettaglio a parte. Ora un confronto per documento, guardato per variante, ciascuno con
+  # il proprio nome di campo qualificato. Verificato sul corpus reale dopo aver scelto le
+  # date_istruttoria (Correzione 1, punto medio con margine): zero violazioni sui 24 fascicoli con questi
+  # campi — nessuna data di emissione cade mai dopo la data di istruttoria del suo fascicolo, per
+  # costruzione (le date sono state scelte proprio dentro la finestra di validità, che comincia con
+  # l'emissione).
+  - id: comunicazione-cedibilita-non-emessa-nel-futuro
+    nome: "La comunicazione di cedibilità INPS non è datata dopo la data di istruttoria"
+    tipo: espressione
+    espressione: "DataEmissioneComunicazione <= DataIstruttoria"
+    gravita: bloccante
+    famiglia: scadenza
+    applica_per_variante: {dipendente-privato: false, dipendente-pubblico: false, pensionato-inps: true}
+    spiegazione: "Una comunicazione di cedibilità INPS datata dopo l'istruttoria è un errore di trascrizione o un tentativo di alterazione — mai un dato da accettare in silenzio."
+
+  - id: allegato-b1-non-emesso-nel-futuro
+    nome: "L'allegato B1 NoiPA non è datato dopo la data di istruttoria"
+    tipo: espressione
+    espressione: "DataEmissioneAllegatoB1 <= DataIstruttoria"
+    gravita: bloccante
+    famiglia: scadenza
+    applica_per_variante: {dipendente-privato: false, dipendente-pubblico: true, pensionato-inps: false}
+    spiegazione: "Un allegato B1 NoiPA datato dopo l'istruttoria è un errore di trascrizione o un tentativo di alterazione — mai un dato da accettare in silenzio."
+
+  # Punto 3 — obbligo assicurativo art. 54 DPR 180/1950.
+  # MontanteFinanziamento è il concetto canonico (comune/documenti.yaml) risolto da ConsolidamentoPratica
+  # da Secci/ContrattoPianoAmmortamento.ImportoTotaleCredito o AllegatoB1Noipa.ImportoFinanziamento — mai
+  # un campo reale di nessun documento, un nome di contesto in più.
+  #
+  # BONUS trovato verificando l'unificazione: due documenti dichiarano l'importo finanziato e non erano
+  # MAI confrontati fra loro (nomi diversi, ConfrontoEngine confronta per nome esatto). Verificato sui
+  # dati, gli unici due fascicoli con entrambi i documenti (288-cabrini, 304-treccani): esatto, 18.042,57
+  # e 18.954,57 — è il numero del contratto, ora controllato.
+  - id: importo-finanziato-coerente
+    nome: "L'importo finanziato torna fra i documenti che lo dichiarano"
+    tipo: uguaglianza
+    campo: MontanteFinanziamento
+    gravita: bloccante
+    spiegazione: "L'importo del finanziamento deve essere lo stesso su ogni documento che lo dichiara (SECCI/contratto di ammortamento vs allegato B1 NoiPA) — un valore diverso è un errore di trascrizione o un contratto disallineato."
+
+  # Le due regole sotto sono >= per costruzione della norma (una polizza può legittimamente coprire più
+  # del finanziato — arrotondamenti, capitale lordo), NON ==: anche se il corpus reale le esibisce come
+  # identità esatta su tutti i 14 fascicoli con PolizzaVitaImpiego + un finanziamento verificabile (CapitaleAssicurato
+  # == MontanteFinanziamento, PolizzaVitaImpiego.DurataCoperturaMesi == durata del piano, 14/14, mai
+  # un'eccezione), NON esibire mai un valore che le violi davvero — nessun fascicolo del corpus oggi ha
+  # una polizza sottodimensionata o più corta del piano. Verificato prima di scriverle, non ipotizzato:
+  # sono corrette (la norma vuole >=) ma NON ESERCITATE — copertura apparente, da costruire un fascicolo
+  # dedicato prima di contarle come regole verificate (vedi il piano di lavoro).
+  - id: polizza-capienza-montante
+    nome: "Il capitale assicurato copre l'importo finanziato"
+    tipo: espressione
+    espressione: "CapitaleAssicurato >= MontanteFinanziamento"
+    gravita: bloccante
+    famiglia: quadratura
+    gruppo: requisiti-assicurativi
+    spiegazione: "Art. 54 DPR 180/1950: la polizza vita obbligatoria deve coprire il rischio di morte del cedente per l'intero importo finanziato — un capitale assicurato insufficiente lascia scoperto il finanziatore in caso di decesso."
+
+  - id: polizza-copre-durata-piano
+    nome: "La polizza copre l'intera durata del piano di ammortamento"
+    tipo: espressione
+    espressione: "DurataCoperturaMesi >= DurataMesi"
+    gravita: bloccante
+    famiglia: quadratura
+    gruppo: requisiti-assicurativi
+    spiegazione: "Art. 54 DPR 180/1950: la copertura assicurativa deve durare quanto il piano di rimborso — una polizza più corta del piano lascia scoperti gli ultimi mesi/anni della cessione."
+
+  # (d) — non un blocco: una polizza scritta per un importo diverso dal contratto (anche se sovracopre)
+  # è un possibile errore amministrativo/di trascrizione che merita un'occhiata umana, non solo un
+  # controllo automatico che passa. Decisione presa: segnale utile, non rumore — un capitale ESATTAMENTE
+  # uguale al montante è la norma osservata sul corpus (14/14); una divergenza, anche verso l'alto, è
+  # un'anomalia rispetto a quella norma, non attesa.
+  - id: polizza-capitale-diverso-da-montante
+    nome: "Il capitale assicurato coincide esattamente con l'importo finanziato"
+    tipo: espressione
+    espressione: "abs(CapitaleAssicurato - MontanteFinanziamento) <= 0.01"
+    gravita: attenzione
+    famiglia: quadratura
+    gruppo: requisiti-assicurativi
+    spiegazione: "Il capitale assicurato non coincide esattamente con l'importo finanziato — la polizza è comunque capiente, ma un importo diverso da quello del contratto (anche per eccesso) è degno di una verifica umana."
+
+  # Punto 3 — sfumatura di platea. La copertura vita
+  # (premorienza) è richiesta dall'art. 54 per OGNI platea — nessuna guardia. La copertura per rischio
+  # impiego presuppone un rapporto di lavoro: guardata con `applica_per_variante`, l'UNICO modo ammesso
+  # per limitare un confronto per variante (V34/V35, DefinizioneValidator — un `quando: "variante..."`
+  # qui non caricherebbe più). Le tre varianti sono elencate per nome esplicito, non "tutte tranne
+  # pensionato": una quarta variante futura non decisa qui fa fallire il caricamento dell'intero
+  # prodotto, non applica la regola a torto o la salta in silenzio.
+  - id: polizza-copre-vita
+    nome: "La polizza copre il rischio di premorienza"
+    tipo: espressione
+    espressione: "CoperturaVita"
+    gravita: bloccante
+    famiglia: quadratura
+    gruppo: requisiti-assicurativi
+    spiegazione: "Art. 54 DPR 180/1950: la polizza vita obbligatoria deve coprire il rischio di premorienza (decesso) del cedente, per ogni platea."
+
+  - id: polizza-copre-rischio-impiego
+    nome: "La polizza copre il rischio di perdita d'impiego"
+    tipo: espressione
+    espressione: "CoperturaImpiego"
+    gravita: bloccante
+    famiglia: quadratura
+    gruppo: requisiti-assicurativi
+    applica_per_variante: {dipendente-privato: true, dipendente-pubblico: true, pensionato-inps: false}
+    spiegazione: "Art. 54 DPR 180/1950: per un dipendente la polizza vita obbligatoria deve coprire anche il rischio di perdita d'impiego — non richiesto per un pensionato, che non ha un rapporto di lavoro da perdere."
+
+esclusi_da_confronto_automatico: []
+
+aml:
+  attivo: true
+  # P3: uno o più nomi di campo separati da
+  # virgola, concatenati con uno spazio nell'ordine dichiarato — ScreeningAmlTool (Istruttoria.Tools)
+  # compone così il nominativo completo dai campi già estratti, mai da un argomento dell'LLM.
+  campo_soggetto: "Nome, Cognome"
+
+# Punto Policy Cliente, Tappa B — manopole SPECIFICHE
+# di questo prodotto (QuotaCedibileCalculator, Cqs.Core — mai riusate da un altro prodotto). Risolte da
+# DefinizioneLoader (RisolviCalcoli, V38/V39) dentro calcoli[0].parametri quando referenziate da
+# calcoli[0].parametri_policy, sotto — QuotaCedibileCalcoloDominio le legge da lì, mai sa che esiste una
+# policy dietro.
+policy_cliente:
+  # Gruppo 1 — verificato: matrice di copertura invariata, 291+285+189+54 test verdi, build pulita.
+  - nome: limite_cumulo_relativo
+    obbligatoria: false
+    default: 0.40
+    intervallo_min: 0
+    intervallo_max: 0.50
+    descrizione: "Limite cumulativo (cessioni+deleghe già in corso, frazione del netto) oltre il quale non resta capacità per una nuova operazione. PRASSI, non legge — l'art. 70 DPR 180/1950 consente fino al 50% col consenso esplicito dell'amministrazione/datore, il 40% è la prassi diffusa. Gruppo 1, Tappa B — anche fix di onestà: prima cablato nel codice accanto al vero tetto di legge del 20% (rata massima), letto per adiacenza come se fosse anch'esso norma."
+  # Gruppo 2 — QuotaCedibileOptions esisteva già ma non era mai collegata a nulla di esterno: ogni
+  # misura fatta finora (compresa la matrice di copertura) ha sempre usato questi due default, senza
+  # che nessuno potesse cambiarli anche volendo. Ora il binding è reale — vedi
+  # QuotaCedibileCalcoloDominioTests per la prova diretta che cambiare il valore in policy cambia il
+  # risultato del calcolo, non un default che non scatta mai.
+  - nome: soglia_tfr_minimo
+    obbligatoria: false
+    default: 2500
+    intervallo_min: 0
+    descrizione: "Soglia minima di TFR maturato lasciata a copertura del debito residuo (solo dipendenti privati). PRASSI, non legge — policy commerciale interna all'istituto, indicata dal documento sorgente come \"~2.000-3.000 EUR\". DA VALIDARE con l'istituto reale. Gruppo 2, Tappa B."
+  - nome: quota_minima_vitale_pensionato
+    obbligatoria: false
+    default: 550
+    intervallo_min: 0
+    descrizione: "Importo minimo intangibile che deve restare al pensionato dopo la trattenuta, ancorato al trattamento minimo INPS. DA VALIDARE — nessuna fonte primaria conferma la cifra ufficiale. Gruppo 2, Tappa B."
+  # Gruppo 4 — i due derivati calcolati da ConsolidamentoPratica.AggiungiCampiDerivati
+  # (Istruttoria.Tools), non da calcoli[].parametri: risolti da IDefinizioneContextProvider.GetPolicyClienteAsync,
+  # non dal canale parametri_policy usato sopra (quello alimenta solo calcoli[], non i derivati usati
+  # dai confronti/espressioni). Stessi valori di sempre (13, 0) — vedi ConsolidamentoPratica.cs.
+  - nome: numero_mensilita_assunte_fallback
+    obbligatoria: false
+    default: 13
+    intervallo_min: 1
+    descrizione: "Numero di mensilità assunte per NumeroMensilitaEffettive quando NumeroMensilita non è estratto da nessun documento. PROVVISORIO — verificato: il fallback non è oggi esercitato da nessun fascicolo del corpus (dipendente-pubblico non ha questo documento in checklist). Gruppo 4, Tappa B."
+  - nome: margine_sicurezza_giorni_scadenza
+    obbligatoria: false
+    default: 0
+    intervallo_min: 0
+    descrizione: "Giorni di validità residua richiesti oltre la scadenza tecnica di un documento perché sia prudenzialmente accettabile, non solo tecnicamente valido — scelta commerciale dell'istituto, non una norma. Un margine violato è sempre una segnalazione (gravità attenzione), mai un blocco. Gruppo 4, Tappa B."
+  # Gruppo 3 — stesso canale del gruppo 4 (PolicyClienteRisolta -> ConsolidamentoPratica.AggiungiCampiDerivati
+  # -> contesto espressioni), nessun meccanismo nuovo: i due simboli erano già dichiarati in
+  # VocabolarioEspressioni.VariabiliContesto da Tappa A, in attesa di questo momento. Le due espressioni
+  # sotto (coerenza-reddito-pensione, tfr-plausibile) referenziano il simbolo, mai un letterale — vedi
+  # CorpusRealeDeterministicoTests per la verifica che il valore di default non cambi nulla sul corpus
+  # reale (41 fascicoli, zero LLM).
+  - nome: soglia_coerenza_reddito_pensione
+    obbligatoria: false
+    default: 0.15
+    intervallo_min: 0
+    descrizione: "Scostamento massimo ammesso fra il reddito da pensione in Certificazione Unica e l'importo lordo mensile OBIS/M annualizzato (12 mesi + tredicesima). PRASSI calibrata sul corpus reale (17 fascicoli: 0,00% sui puliti, 25,93% sui 2 con un'incoerenza pianificata), DA RIVALIDARE con l'istituto reale. Gruppo 3, Tappa B."
+  - nome: fattore_tfr_plausibile
+    obbligatoria: false
+    default: 3.0
+    intervallo_min: 1
+    descrizione: "Fattore moltiplicativo sopra il rateo TFR annuo atteso (RAL/13,5 per anno di servizio, floor di un trimestre) oltre il quale il TFR maturato dichiarato è implausibile. PRASSI calibrata sul corpus reale (17 fascicoli: legittimi 0,05x-1,94x, anomalie pianificate 31x/37x), DA RIVALIDARE con l'istituto reale. Regola a una coda: un TFR basso non è mai un'anomalia. Gruppo 3, Tappa B."
+
+calcoli:
+  - id: quota-cedibile
+    nome: "Quota cedibile e importo erogabile"
+    motore: csharp
+    riferimento: "GECO.Omni.Cqs.Core.QuotaCedibileCalcoloDominio, GECO.Omni.Cqs.Core"
+    # Blocco 2-BIS (ordine-lavoro-demo-vendibile.md, 2 settembre 2026): QuotaCedibileAttestata
+    # (Allegato B1 NoiPA, statale) e QuotaCedibile (ObisM/Cedolino pensione/Comunicazione cedibilità,
+    # pensionato) erano estratte e usate solo nei confronti (quadratura-cessioni-quota-residua) — il
+    # calcolo non le vedeva mai, ricalcolava sempre netto × 0,20 ignorando l'attestazione dell'ente.
+    # Non aggiunto QuotaCedibileDisponibile (dipendente-privato): fuori perimetro di questo punto.
+    # F3.7 (07-roadmap-work-package.md): DurataMesi/NumeroRate/Tan (SECCI e, con lo stesso schema
+    # campi, ContrattoPianoAmmortamento — comune/documenti.yaml, &campi-finanziamento) aggiunti come
+    # input — QuotaCedibileCalcoloDominio li preferisce ai parametri statici sotto, con un passaggio
+    # che dichiara sempre la fonte usata (dato del fascicolo o parametro di definizione).
+    input: [NettoMensile, NettoMensileCertificato, NettoMensileLordoCessioni, TfrMaturato, CessioniODelegheInCorso, QuotaCedibileAttestata, QuotaCedibile, DurataMesi, NumeroRate, Tan]
+    parametri: {durata_mesi: 120, tasso_annuo_nominale: 0.08} # fallback dichiarato — usato solo quando nessun SECCI/contratto è presente nella pratica (F3.7)
+    parametri_policy: {limite_cumulo_relativo: limite_cumulo_relativo, soglia_tfr_minimo: soglia_tfr_minimo, quota_minima_vitale_pensionato: quota_minima_vitale_pensionato}
+    mostra_passaggi: true
+
+# Punto 1, passo B: 'fermate:' rifiutato al
+# caricamento (V46) — la sezione non era mai interpretata da nessun tool/host, un blocco HIL
+# dichiarativo che prometteva "fermati e chiedi" senza mai mantenerlo. Vedi docs/plans/blocco-HIL-124bis.md.
+fermate: []
+
+pipeline:
+  - {id: ingresso, nome: "Ingresso & qualità", capacita: ingresso, nota: "normalizza e controlla i documenti"}
+  - {id: lettura, nome: "Lettura documenti", capacita: estrazione, nota: "estrazione dei campi con confidenza"}
+  - {id: formali, nome: "Controlli formali", capacita: validatori, nota: "checksum Codice Fiscale e IBAN"}
+  - {id: crossdoc, nome: "Riscontro cross-documento", capacita: confronti, nota: "confronta i dati ripetuti tra i documenti"}
+  - {id: aml, nome: "Antiriciclaggio", capacita: aml, nota: "screening PEP / liste sanzioni"}
+  - {id: coerenza, nome: "Coerenza (giudice AI)", capacita: giudice, nota: "cerca segnali di alterazione o frode"}
+  - {id: calcoli, nome: "Quota & completezza", capacita: calcoli-completezza, nota: "1/5, cumulo, documenti obbligatori"}
+  - {id: esito, nome: "Esito → umano", capacita: decisione, nota: "la persona approva"}
+
+# D1.3: gravita: attenzione — il giudice non blocca più
+# l'esito (quello è riservato ai confronti/calcoli deterministici sotto), segnala solo. V32 impedisce
+# 'bloccante' qui al caricamento.
+giudice: {rubrica: "rubrics/cqs-coerenza-documentale", attivo: true, gravita: attenzione}
+
+# Punto 1, passo B: minuti_per_pratica_policy invece
+# del letterale — il valore (35, invariato) ora vive SOLO in data/policy/cqs.yaml, non qui: questo file
+# dichiara che il tempo viene da policy, non quanto vale per un cliente specifico.
+stima_manuale:
+  minuti_per_pratica_policy: minuti_per_pratica_stima
+  fonte: "stima dichiarata dal cliente, non misurata da noi"

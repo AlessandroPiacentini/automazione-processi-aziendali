@@ -1,0 +1,64 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8">
+<style>
+* { box-sizing: border-box; }
+@page { size: A4; margin: 0; }
+html,body { margin:0; padding:0; }
+body { font-family: 'DejaVu Sans', Arial, Helvetica, sans-serif; color:#111; font-size:11px; }
+.page { width:210mm; min-height:296mm; padding:14mm 15mm; background:#fff; position:relative; }
+.doc-title { font-size:15px; font-weight:bold; letter-spacing:.3px; }
+.small { font-size:9px; } .xs { font-size:8px; color:#444; }
+.muted { color:#555; }
+.row { display:flex; } .between { justify-content:space-between; }
+.b { font-weight:bold; }
+table { border-collapse:collapse; width:100%; }
+td,th { padding:3px 6px; vertical-align:top; }
+.grid td { border:1px solid #bbb; }
+.k { color:#333; font-size:9px; text-transform:uppercase; letter-spacing:.2px; }
+.v { font-size:11px; font-weight:bold; }
+.hr { border:0; border-top:1px solid #999; margin:8px 0; }
+.hdr-band { background:#0a3d62; color:#fff; padding:8px 12px; }
+.hdr-band.green { background:#1e5631; } .hdr-band.grey { background:#37474f; }
+.hdr-band.maroon { background:#6a1b1a; } .hdr-band.navy { background:#12395b; }
+.stamp { position:absolute; opacity:.75; border:2px solid #1a5; color:#1a5; padding:4px 10px;
+         font-weight:bold; transform:rotate(-8deg); border-radius:4px; font-size:12px; }
+.sig { margin-top:26px; font-family:'DejaVu Serif',Georgia,serif; font-style:italic; font-size:15px; }
+.box { border:1px solid #999; padding:8px 10px; }
+.tot { background:#f0f3f7; font-weight:bold; }
+.note { font-size:8px; color:#555; line-height:1.35; }
+</style></head><body><div class="page">
+    <div class="hdr-band navy row between">
+      <div><div class="small">REPUBBLICA ITALIANA</div>
+        <div class="doc-title" style="color:#fff">CARTA D'IDENTITÀ ELETTRONICA</div></div>
+      <div class="small" style="text-align:right">C.I.E.<br>CA35879A24</div>
+    </div>
+    <div style="display:flex; gap:16px; margin-top:14px;">
+      <div style="width:110px;height:140px;border:1px solid #999;background:
+        repeating-linear-gradient(45deg,#e9eef3,#e9eef3 6px,#dde5ec 6px,#dde5ec 12px);
+        display:flex;align-items:flex-end;justify-content:center;font-size:8px;color:#889;">FOTO</div>
+      <table style="flex:1">
+        <tr><td class="k">Cognome / Surname</td><td class="v">Trapani</td></tr>
+        <tr><td class="k">Nome / Name</td><td class="v">Ubaldo</td></tr>
+        <tr><td class="k">Sesso</td><td class="v">M</td>
+            <td class="k">Cittadinanza</td><td class="v">Italiana</td></tr>
+        <tr><td class="k">Luogo di nascita</td><td class="v">Bologna</td>
+            <td class="k">Data di nascita</td><td class="v">19/06/1983</td></tr>
+        <tr><td class="k">Codice fiscale</td><td class="v" colspan="3" style="letter-spacing:2px">TRPBLD83H19A944H</td></tr>
+      </table>
+    </div>
+    <hr class="hr">
+    <div class="row between">
+      <div><div class="k">Comune di rilascio</div><div class="v">Comune di Catania</div></div>
+      <div><div class="k">Data di rilascio</div><div class="v">20/03/2020</div></div>
+      <div><div class="k">Data di scadenza</div><div class="v">20/03/2030</div></div>
+    </div>
+    <div style="margin-top:10px" class="row between">
+      <div><div class="k">Residenza</div><div class="v">Vicolo Gianfranco, 31</div></div>
+      <div><div class="k">Comune</div><div class="v">Catania</div></div>
+      <div><div class="k">CAP</div><div class="v">47923</div></div>
+    </div>
+    <div class="xs" style="margin-top:40px">Documento conforme al Reg. (UE) 2019/1157. Zona a lettura ottica (MRZ) al retro.</div>
+    <div class="small" style="margin-top:6px;font-family:monospace;letter-spacing:1px">
+      IDITACA35879A24&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;<br>
+      19830619&lt;M&lt;20300320ITA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;0<br>
+      TRAPANI&lt;&lt;UBALDO&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;
+    </div></div></body></html>

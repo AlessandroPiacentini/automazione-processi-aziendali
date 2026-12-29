@@ -1,0 +1,26 @@
+<Project>
+  <!--
+    Proprieta' comuni del repository prodotto GECO.Omni.Cqs.
+    Versione: MinVer con UN solo prefisso di versione di prodotto (tag "v0.1.0", ...). I pacchetti della libreria GECO.Omni
+    NON si versionano qui: si compilano dai sorgenti (vedi GecoOmniSorgenti piu' sotto).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <WarningsAsErrors>Nullable</WarningsAsErrors>
+    <IsPackable>false</IsPackable>
+    <MinVerTagPrefix>v</MinVerTagPrefix>
+    <MinVerDefaultPreReleaseIdentifiers>alpha.0</MinVerDefaultPreReleaseIdentifiers>
+    <!-- NU1900: audit delle vulnerabilita' non raggiungibile (es. senza rete) -->
+    <NoWarn>$(NoWarn);NU1900</NoWarn>
+  </PropertyGroup>
+  <!-- La libreria GECO.Omni si compila dai sorgenti nella cartella accanto: nessun feed privato. -->
+  <PropertyGroup Condition="'$(GecoOmniSorgenti)' == ''">
+    <GecoOmniSorgenti>$(MSBuildThisFileDirectory)../libreria-omni</GecoOmniSorgenti>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MinVer" PrivateAssets="all" />
+  </ItemGroup>
+  <!-- Modalita' sorgenti locali (facoltativo): file personale, non versionato, che imposta GecoOmniSorgenti. -->
+  <Import Project="$(MSBuildThisFileDirectory)Directory.Build.user.props" Condition="Exists('$(MSBuildThisFileDirectory)Directory.Build.user.props')" />
+</Project>

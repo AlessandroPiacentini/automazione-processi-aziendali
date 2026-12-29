@@ -1,0 +1,22 @@
+{
+  "TipoDocumento": "ObisM",
+  "Variante": "obis-m-05",
+  "NomeFile": "obis-m-05.pdf",
+  "Layout": "table",
+  "Persona": "Elena Ricci",
+  "CampiAttesi": {
+    "CodiceFiscale": "RCCLNE88E41H501G",
+    "NumeroPensione": "IT5678901E",
+    "CategoriaPensione": "VO",
+    "Decorrenza": "2019-11-01",
+    "ImportoLordoMensile": "1100.00",
+    "NettoMensile": "880.00",
+    "Tredicesima": "880.00",
+    "RitenuteIrpef": "190.00",
+    "Addizionali": "13.00",
+    "Detrazioni": "38.00",
+    "QuotaCedibile": "176.00",
+    "QuotaPignorabile": "0.00",
+    "CessioniODelegheInCorso": "0.00"
+  }
+}

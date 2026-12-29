@@ -1,0 +1,107 @@
+@page "/admin/design"
+@attribute [Authorize(Policy = "Admin")]
+@layout AdminLayout
+
+<PageTitle>Design system · Admin</PageTitle>
+<h1>Design system</h1>
+<p class="muted">Guida viva di colori, caratteri e componenti. Tutto parte dai token in <code>wwwroot/css/tokens.css</code>. Cambia un token e cambia tutto il sito.</p>
+
+<h2>Colori</h2>
+<div class="sg-grid">
+    @foreach (var (nome, v, uso) in Colori)
+    {
+        <div class="sg-sw">
+            <div class="c" style="background:var(@v)"></div>
+            <div class="t"><strong>@nome</strong><code>@v</code><span class="muted">@uso</span></div>
+        </div>
+    }
+</div>
+
+<h2>Gradiente del logo</h2>
+<div class="sg-demo-hero aurora">
+    <div>
+        <p class="hero-kicker" style="margin:0 0 6px">Aurora</p>
+        <strong style="font-family:var(--font-display);font-size:2rem;letter-spacing:-.03em">I colori del logo GECO come luce su blu notte</strong>
+    </div>
+</div>
+<p class="muted small">Si usa solo dove deve "fare luce": banner senza fotogramma, pannello di accesso, segnaposto delle lezioni. Mai come riempimento di bottoni o testi.</p>
+
+<h2>Tipografia</h2>
+<div class="sg-type">
+    <p style="font:600 var(--fs-hero)/1.02 var(--font-display);letter-spacing:-.04em;color:var(--ink)">Hero, Schibsted Grotesk 600</p>
+    <h1>Titolo di pagina (h1)</h1>
+    <h2>Titolo di sezione (h2)</h2>
+    <h3>Titolo di blocco (h3)</h3>
+    <p>Testo di corpo in Inter, 16 px, con interlinea 1,55 e righe sotto i 70 caratteri: si legge bene anche dopo un'ora di lezioni.</p>
+    <p class="small muted">Testo piccolo e secondario, 14 px, per metadati e spiegazioni.</p>
+    <p><span class="entry-num" style="font-size:3rem">1</span> <span class="muted">Numeri dei moduli: Schibsted 600, cifre tabulari.</span></p>
+</div>
+
+<h2>Bottoni e stati</h2>
+<div class="sg-row">
+    <button class="btn" type="button">Principale</button>
+    <button class="btn secondary" type="button">Secondario</button>
+    <button class="btn danger" type="button">Distruttivo</button>
+    <button class="btn" type="button" disabled>Disattivato</button>
+    <button class="btn small" type="button">Piccolo</button>
+    <span class="chip">Neutro</span><span class="chip ok">Fatto</span><span class="chip info">In corso</span><span class="chip warn">Attenzione</span><span class="chip off">Errore</span>
+</div>
+<div class="sg-demo-hero aurora" style="height:auto;gap:12px;flex-wrap:wrap">
+    <a class="btn on-night big" href="#"><Icon Name="play" /> Continua la lezione</a>
+    <a class="btn ghost big" href="#">Vai al modulo</a>
+</div>
+<p class="muted small">Zafferano = avanzamento (un solo bottone così per schermata). Verde = solo "fatto". Il resto è blu.</p>
+
+<h2>Avanzamento</h2>
+<div class="sg-row">
+    <span class="ticks"><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i class="lock"></i></span>
+    <span class="muted small">Una tacca per lezione: fatta, iniziata, da fare, bloccata.</span>
+</div>
+
+<h2>Scheda lezione</h2>
+<ul class="shelf" style="margin:0;padding-left:0">
+    <li>
+        <span class="lcard"><span class="lcard-media"><span class="lcard-ph">1.2</span><span class="edge" style="--p:42%"></span></span>
+        <span class="lcard-title"><span class="n">1.2</span> Normale, iniziata</span><span class="lcard-sub">Sei a 4:25 su 13:15</span></span>
+    </li>
+    <li>
+        <span class="lcard done"><span class="lcard-media"><span class="lcard-ph">1.1</span><span class="badge done"><Icon Name="check" /></span></span>
+        <span class="lcard-title"><span class="n">1.1</span> Completata</span><span class="lcard-sub">Completata, 6:45</span></span>
+    </li>
+    <li>
+        <span class="lcard locked"><span class="lcard-media"><span class="lcard-ph">3.1</span><span class="lcard-lock"><Icon Name="lock" /><span>Piano Avanzato</span></span></span>
+        <span class="lcard-title"><span class="n">3.1</span> Bloccata</span><span class="lcard-sub">Bloccata nel tuo piano</span></span>
+    </li>
+    <li>
+        <span class="lcard soon"><span class="lcard-media"><span class="lcard-ph">3.2</span><span class="lcard-soon">In arrivo</span></span>
+        <span class="lcard-title"><span class="n">3.2</span> In arrivo</span><span class="lcard-sub">Disponibile a breve</span></span>
+    </li>
+</ul>
+
+<h2>Campi e messaggi</h2>
+<div class="panel" style="max-width:560px">
+    <div class="field"><label for="sg-e">Email</label><input id="sg-e" type="email" placeholder="nome@azienda.it" /></div>
+    <div class="field"><label for="sg-s">Piano</label><select id="sg-s"><option>Base</option><option>Avanzato</option><option>Pro</option></select></div>
+    <div class="alert ok">Operazione riuscita.</div>
+    <div class="alert error">Cosa è andato storto e come rimediare.</div>
+    <div class="alert info">Un'informazione utile, senza allarme.</div>
+</div>
+
+@code {
+    private static readonly (string, string, string)[] Colori =
+    [
+        ("Carta", "--paper", "Sfondo delle pagine"),
+        ("Superficie", "--surface", "Schede, campi, barra in alto"),
+        ("Inchiostro", "--ink", "Titoli e testo forte"),
+        ("Testo", "--ink-soft", "Testo di corpo"),
+        ("Secondario", "--muted", "Metadati (contrasto AA)"),
+        ("Linea", "--line", "Filetti e bordi"),
+        ("Blu GECO", "--brand", "Azioni, link, marchio"),
+        ("Blu notte", "--night", "Banner, fascia cinema, accesso"),
+        ("Zafferano", "--saffron", "Avanzamento e azione principale"),
+        ("Verde fatto", "--done", "Solo per \"completata\""),
+        ("Pericolo", "--danger", "Eliminazioni ed errori"),
+        ("Logo verde", "--logo-green", "Solo nel gradiente del logo"),
+        ("Logo azzurro", "--logo-blue", "Solo nel gradiente del logo"),
+    ];
+}

@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Generali Italia S.p.A.",
+  "Contraente": "Prestitalia S.p.A.",
+  "Assicurato": "Duse Greca (DSUGRC45T67F205B)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 15690.61,
+  "DurataCoperturaMesi": 108,
+  "Premio": 627.62,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Prestitalia S.p.A."
+}

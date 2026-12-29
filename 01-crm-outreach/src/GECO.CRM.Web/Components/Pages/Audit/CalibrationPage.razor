@@ -1,0 +1,110 @@
+@page "/audit/calibrazione"
+@rendermode InteractiveServer
+@using GECO.CRM.Domain.Calibration
+@using GECO.CRM.Domain.Enums
+@inject ICalibrationService CalibrationService
+
+<PageTitle>Calibrazione — GECO.CRM</PageTitle>
+
+<a href="/audit" class="geco-back-link">« Torna all'audit</a>
+<h1 class="text-h1 geco-page-title">Calibrazione</h1>
+
+<div class="geco-filters-bar">
+    <div class="geco-filters-row">
+        <select class="geco-select" @bind="_days" @bind:after="LoadAsync">
+            <option value="30">Ultimi 30 giorni</option>
+            <option value="90">Ultimi 90 giorni</option>
+            <option value="180">Ultimi 180 giorni</option>
+            <option value="365">Ultimo anno</option>
+        </select>
+    </div>
+</div>
+
+@if (_loading)
+{
+    <Skeleton Height="160px" />
+    <div class="geco-detail-spaced">
+        <Skeleton Height="160px" />
+    </div>
+}
+else
+{
+    @foreach (var report in _reports)
+    {
+        <div class="geco-card geco-detail-spaced">
+            <div class="geco-card-header">@report.PredictionType</div>
+            <div class="geco-card-body">
+                @if (report.SampleCount == 0)
+                {
+                    <EmptyState IconName="bar-chart-3" Title="Nessun campione risolto" Description="Nessuna predizione di questo tipo è stata risolta nel periodo selezionato." />
+                }
+                else
+                {
+                    <div class="geco-kpi-row">
+                        <KpiTile Label="ECE" Value="@report.Ece.ToString("0.###")" Variant="@(report.Ece > 0.2 ? "danger" : "accent")" Subtitle="più vicino a 0, meglio calibrato" />
+                        <KpiTile Label="Brier medio" Value="@report.AverageBrierScore.ToString("0.###")" Subtitle="più vicino a 0, meglio" />
+                        <KpiTile Label="Campioni" Value="@report.SampleCount.ToString()" />
+                    </div>
+
+                    <table class="geco-mini-table geco-detail-spaced">
+                        <thead>
+                            <tr>
+                                <th>Intervallo predetto</th>
+                                <th class="geco-num">N</th>
+                                <th class="geco-num">Media predetta</th>
+                                <th class="geco-num">Tasso reale</th>
+                                <th>Scarto</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var bin in report.Bins.Where(b => b.SampleCount > 0))
+                            {
+                                <tr>
+                                    <td>@bin.LowerBound.ToString("P0")–@bin.UpperBound.ToString("P0")</td>
+                                    <td class="geco-num">@bin.SampleCount</td>
+                                    <td class="geco-num">@bin.AveragePredicted.ToString("P0")</td>
+                                    <td class="geco-num">@bin.ActualRate.ToString("P0")</td>
+                                    <td>
+                                        <div class="geco-calib-bar-track">
+                                            <div class="geco-calib-bar-predicted" style="width:@((bin.AveragePredicted * 100).ToString("0"))%"></div>
+                                            <div class="geco-calib-bar-actual" style="width:@((bin.ActualRate * 100).ToString("0"))%"></div>
+                                        </div>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                    <p class="text-xs text-muted-geco geco-detail-spaced">
+                        Barra chiara = media predetta, barra scura = tasso reale osservato — più sono vicine, meglio calibrato è il modello su questo intervallo.
+                        Nessuna serie storica di ECE/Brier: questa pagina mostra solo la calibrazione aggregata del periodo selezionato, non ancora un andamento nel tempo (nessuno snapshot periodico è persistito nel dominio).
+                    </p>
+                }
+            </div>
+        </div>
+    }
+}
+
+@code {
+    private List<CalibrationReport> _reports = [];
+    private bool _loading = true;
+    private int _days = 90;
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        StateHasChanged();
+
+        var from = DateTime.UtcNow.AddDays(-_days);
+        var to = DateTime.UtcNow;
+
+        var reports = new List<CalibrationReport>();
+        foreach (var type in Enum.GetValues<PredictionType>())
+        {
+            reports.Add(await CalibrationService.GetCalibrationAsync(type, from, to));
+        }
+        _reports = reports;
+        _loading = false;
+    }
+}

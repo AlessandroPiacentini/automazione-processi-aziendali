@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <PackageId>GECO.Omni.Workforce.Abstractions</PackageId>
+    <Authors>Alessandro Piacentini</Authors>
+    <Company>GECO</Company>
+    <Description>Contratti di GECO.Workforce (organizzazione di agenti Claude Code): porte del runtime degli agenti (IAgentRuntime), del PolicyEngine (IPolicyEngine), delle sessioni (IAgentSessionRegistry) e delle notifiche al CEO (IUserNotifier), con i modelli che le attraversano. Zero dipendenze NuGet.</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;workforce;agents;abstractions</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Workforce.Abstractions-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Zero dipendenze NuGet di runtime: è il contratto. MinVer è build-only. -->
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+</Project>

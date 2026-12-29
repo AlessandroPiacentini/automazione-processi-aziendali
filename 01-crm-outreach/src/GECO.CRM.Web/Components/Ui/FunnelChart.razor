@@ -1,0 +1,41 @@
+@* Funnel a barre orizzontali: valore dentro la barra (bianco,
+   grassetto), % di conversione rispetto allo step precedente a destra. *@
+
+<div class="geco-funnel">
+    @for (var i = 0; i < Steps.Count; i++)
+    {
+        var step = Steps[i];
+        var index = i;
+        <div class="geco-funnel-row">
+            <span class="geco-funnel-label">@step.Label</span>
+            <div class="geco-funnel-track">
+                <div class="geco-funnel-fill geco-funnel-fill-@step.Variant" style="width:@(WidthPercent(step))%">
+                    <span class="geco-funnel-val">@step.Count</span>
+                </div>
+            </div>
+            <span class="geco-funnel-pct">@ConversionLabel(index)</span>
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public List<FunnelStep> Steps { get; set; } = [];
+
+    private int BaseCount => Steps.Count > 0 ? Math.Max(1, Steps[0].Count) : 1;
+
+    private int WidthPercent(FunnelStep step) => Math.Clamp(step.Count * 100 / BaseCount, step.Count > 0 ? 4 : 0, 100);
+
+    private string ConversionLabel(int index)
+    {
+        if (index == 0)
+        {
+            return "—";
+        }
+        var previous = Steps[index - 1].Count;
+        if (previous == 0)
+        {
+            return "—";
+        }
+        return $"{Steps[index].Count * 100 / previous}%";
+    }
+}

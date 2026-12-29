@@ -1,0 +1,1831 @@
+{
+ "1.1": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione 1.1",
+   "Competenza dimostrativa 2 della lezione 1.1",
+   "Competenza dimostrativa 3 della lezione 1.1"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione 1.1?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione 1.1?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione 1.1?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione 1.1?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione 1.1?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "1.2": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione 1.2",
+   "Competenza dimostrativa 2 della lezione 1.2",
+   "Competenza dimostrativa 3 della lezione 1.2"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione 1.2?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione 1.2?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione 1.2?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione 1.2?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione 1.2?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "1.3": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione 1.3",
+   "Competenza dimostrativa 2 della lezione 1.3",
+   "Competenza dimostrativa 3 della lezione 1.3"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione 1.3?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione 1.3?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione 1.3?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione 1.3?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione 1.3?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "1.4": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione 1.4",
+   "Competenza dimostrativa 2 della lezione 1.4",
+   "Competenza dimostrativa 3 della lezione 1.4"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione 1.4?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione 1.4?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione 1.4?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione 1.4?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione 1.4?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "1.5": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione 1.5",
+   "Competenza dimostrativa 2 della lezione 1.5",
+   "Competenza dimostrativa 3 della lezione 1.5"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione 1.5?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione 1.5?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione 1.5?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione 1.5?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione 1.5?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "1.6": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione 1.6",
+   "Competenza dimostrativa 2 della lezione 1.6",
+   "Competenza dimostrativa 3 della lezione 1.6"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione 1.6?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione 1.6?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione 1.6?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione 1.6?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione 1.6?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "1.7": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione 1.7",
+   "Competenza dimostrativa 2 della lezione 1.7",
+   "Competenza dimostrativa 3 della lezione 1.7"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione 1.7?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione 1.7?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione 1.7?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione 1.7?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione 1.7?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "1.8": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione 1.8",
+   "Competenza dimostrativa 2 della lezione 1.8",
+   "Competenza dimostrativa 3 della lezione 1.8"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione 1.8?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione 1.8?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione 1.8?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione 1.8?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione 1.8?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "2.1": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione 2.1",
+   "Competenza dimostrativa 2 della lezione 2.1",
+   "Competenza dimostrativa 3 della lezione 2.1"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione 2.1?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione 2.1?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione 2.1?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione 2.1?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione 2.1?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "2.2": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione 2.2",
+   "Competenza dimostrativa 2 della lezione 2.2",
+   "Competenza dimostrativa 3 della lezione 2.2"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione 2.2?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione 2.2?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione 2.2?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione 2.2?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione 2.2?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "2.3": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione 2.3",
+   "Competenza dimostrativa 2 della lezione 2.3",
+   "Competenza dimostrativa 3 della lezione 2.3"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione 2.3?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione 2.3?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione 2.3?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione 2.3?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione 2.3?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "2.4": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione 2.4",
+   "Competenza dimostrativa 2 della lezione 2.4",
+   "Competenza dimostrativa 3 della lezione 2.4"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione 2.4?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione 2.4?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione 2.4?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione 2.4?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione 2.4?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "3.2": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione 3.2",
+   "Competenza dimostrativa 2 della lezione 3.2",
+   "Competenza dimostrativa 3 della lezione 3.2"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione 3.2?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione 3.2?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione 3.2?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione 3.2?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione 3.2?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "4.2": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione 4.2",
+   "Competenza dimostrativa 2 della lezione 4.2",
+   "Competenza dimostrativa 3 della lezione 4.2"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione 4.2?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione 4.2?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione 4.2?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione 4.2?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione 4.2?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "5.1": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione 5.1",
+   "Competenza dimostrativa 2 della lezione 5.1",
+   "Competenza dimostrativa 3 della lezione 5.1"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione 5.1?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione 5.1?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione 5.1?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione 5.1?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione 5.1?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "5.2": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione 5.2",
+   "Competenza dimostrativa 2 della lezione 5.2",
+   "Competenza dimostrativa 3 della lezione 5.2"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione 5.2?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione 5.2?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione 5.2?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione 5.2?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione 5.2?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "A.1": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione A.1",
+   "Competenza dimostrativa 2 della lezione A.1",
+   "Competenza dimostrativa 3 della lezione A.1"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione A.1?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione A.1?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione A.1?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione A.1?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione A.1?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "A.2": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione A.2",
+   "Competenza dimostrativa 2 della lezione A.2",
+   "Competenza dimostrativa 3 della lezione A.2"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione A.2?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione A.2?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione A.2?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione A.2?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione A.2?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "A.3": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione A.3",
+   "Competenza dimostrativa 2 della lezione A.3",
+   "Competenza dimostrativa 3 della lezione A.3"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione A.3?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione A.3?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione A.3?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione A.3?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione A.3?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "A.4": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione A.4",
+   "Competenza dimostrativa 2 della lezione A.4",
+   "Competenza dimostrativa 3 della lezione A.4"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione A.4?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione A.4?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione A.4?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione A.4?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione A.4?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "A.5": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione A.5",
+   "Competenza dimostrativa 2 della lezione A.5",
+   "Competenza dimostrativa 3 della lezione A.5"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione A.5?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione A.5?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione A.5?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione A.5?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione A.5?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "A.6": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione A.6",
+   "Competenza dimostrativa 2 della lezione A.6",
+   "Competenza dimostrativa 3 della lezione A.6"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione A.6?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione A.6?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione A.6?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione A.6?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione A.6?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "A.7": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione A.7",
+   "Competenza dimostrativa 2 della lezione A.7",
+   "Competenza dimostrativa 3 della lezione A.7"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione A.7?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione A.7?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione A.7?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione A.7?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione A.7?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "A.8": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione A.8",
+   "Competenza dimostrativa 2 della lezione A.8",
+   "Competenza dimostrativa 3 della lezione A.8"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione A.8?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione A.8?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione A.8?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione A.8?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione A.8?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "A.9": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione A.9",
+   "Competenza dimostrativa 2 della lezione A.9",
+   "Competenza dimostrativa 3 della lezione A.9"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione A.9?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione A.9?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione A.9?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione A.9?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione A.9?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "A.10": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione A.10",
+   "Competenza dimostrativa 2 della lezione A.10",
+   "Competenza dimostrativa 3 della lezione A.10"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione A.10?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione A.10?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione A.10?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione A.10?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione A.10?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "P.1": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione P.1",
+   "Competenza dimostrativa 2 della lezione P.1",
+   "Competenza dimostrativa 3 della lezione P.1"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione P.1?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione P.1?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione P.1?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione P.1?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione P.1?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "P.2": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione P.2",
+   "Competenza dimostrativa 2 della lezione P.2",
+   "Competenza dimostrativa 3 della lezione P.2"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione P.2?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione P.2?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione P.2?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione P.2?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione P.2?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "P.3": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione P.3",
+   "Competenza dimostrativa 2 della lezione P.3",
+   "Competenza dimostrativa 3 della lezione P.3"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione P.3?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione P.3?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione P.3?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione P.3?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione P.3?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "V.1": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione V.1",
+   "Competenza dimostrativa 2 della lezione V.1",
+   "Competenza dimostrativa 3 della lezione V.1"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione V.1?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione V.1?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione V.1?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione V.1?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione V.1?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ },
+ "V.2": {
+  "competenze": [
+   "Competenza dimostrativa 1 della lezione V.2",
+   "Competenza dimostrativa 2 della lezione V.2",
+   "Competenza dimostrativa 3 della lezione V.2"
+  ],
+  "domande": [
+   {
+    "testo": "Domanda di esempio 1 della lezione V.2?",
+    "giusta": "Risposta corretta 1",
+    "sbagliate": [
+     "Risposta errata 1a",
+     "Risposta errata 1b",
+     "Risposta errata 1c"
+    ],
+    "spiegazione": "Spiegazione di esempio 1."
+   },
+   {
+    "testo": "Domanda di esempio 2 della lezione V.2?",
+    "giusta": "Risposta corretta 2",
+    "sbagliate": [
+     "Risposta errata 2a",
+     "Risposta errata 2b",
+     "Risposta errata 2c"
+    ],
+    "spiegazione": "Spiegazione di esempio 2."
+   },
+   {
+    "testo": "Domanda di esempio 3 della lezione V.2?",
+    "giusta": "Risposta corretta 3",
+    "sbagliate": [
+     "Risposta errata 3a",
+     "Risposta errata 3b",
+     "Risposta errata 3c"
+    ],
+    "spiegazione": "Spiegazione di esempio 3."
+   },
+   {
+    "testo": "Domanda di esempio 4 della lezione V.2?",
+    "giusta": "Risposta corretta 4",
+    "sbagliate": [
+     "Risposta errata 4a",
+     "Risposta errata 4b",
+     "Risposta errata 4c"
+    ],
+    "spiegazione": "Spiegazione di esempio 4."
+   },
+   {
+    "testo": "Domanda di esempio 5 della lezione V.2?",
+    "giusta": "Risposta corretta 5",
+    "sbagliate": [
+     "Risposta errata 5a",
+     "Risposta errata 5b",
+     "Risposta errata 5c"
+    ],
+    "spiegazione": "Spiegazione di esempio 5."
+   }
+  ]
+ }
+}

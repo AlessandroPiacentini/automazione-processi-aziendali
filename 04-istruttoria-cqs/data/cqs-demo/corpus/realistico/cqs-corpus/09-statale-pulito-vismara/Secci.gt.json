@@ -1,0 +1,17 @@
+{
+  "Finanziatore": "Compass Banca S.p.A.",
+  "Intermediario": "Finpoint Mediazione S.r.l.",
+  "NumeroIscrizioneOam": "M524",
+  "ImportoTotaleCredito": 26142.99,
+  "ImportoTotaleDovuto": 31849.44,
+  "Tan": 5.78,
+  "TaegIsc": 7.7,
+  "NumeroRate": 84,
+  "ImportoRata": 379.16,
+  "DurataMesi": 84,
+  "Decorrenza": "2026-01-01",
+  "Scadenza": null,
+  "Spese": 178.3,
+  "CondizioniEstinzioneAnticipata": "Art. 125-sexies TUB, quote non maturate rimborsabili",
+  "IbanErogazione": "IT35G7568939626294475118530"
+}

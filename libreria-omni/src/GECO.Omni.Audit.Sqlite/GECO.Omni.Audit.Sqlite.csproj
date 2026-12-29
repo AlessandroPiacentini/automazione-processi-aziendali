@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <PackageId>GECO.Omni.Audit.Sqlite</PackageId>
+    <Authors>Alessandro Piacentini, Alessio Greco</Authors>
+    <Company>GECO</Company>
+    <Description>Implementazione SQLite dell'audit log append-only con hash-chain (GECO.Omni.Audit.Abstractions): HashChainedAuditLog, tamper-evident, VerifyIntegrityAsync e letture filtrate. Chi vuole solo il contratto usa Abstractions, senza ereditare SQLite.</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;audit;security;hash-chain;sqlite</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Audit.Sqlite-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Standard SQLite — stesso pin di GECO.Omni.Memory.Storage.Sqlite -->
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <!-- Pin di sicurezza: Microsoft.Data.Sqlite porta transitivamente SQLitePCLRaw.lib.e_sqlite3
+         2.1.10, con CVE-2025-6965 (SQLite nativo < 3.50.2, memory corruption). Nessuna versione
+         patchata esiste per lib.e_sqlite3 2.x: il fix è nella linea 3.x del bundle (stesso pin
+         usato in GECO.Omni.Memory.Storage.Sqlite/S3Vectors). -->
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Audit.Abstractions\GECO.Omni.Audit.Abstractions.csproj" />
+  </ItemGroup>
+
+</Project>

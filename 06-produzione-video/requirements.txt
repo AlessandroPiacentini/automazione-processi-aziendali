@@ -1,0 +1,11 @@
+# Ambiente principale (.venv): worker, preparazione, render, controllo qualità
+faster-whisper==1.2.1
+num2words==0.5.14
+numpy==2.5.4
+pillow==13.0.0
+pydantic==2.14.1
+scipy==1.18.1
+soundfile==0.14.0
+nvidia-cublas-cu12==12.9.2.10
+nvidia-cudnn-cu12==9.27.0.42
+pytest==9.2.0

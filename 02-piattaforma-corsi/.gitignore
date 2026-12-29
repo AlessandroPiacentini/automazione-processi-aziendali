@@ -1,0 +1,31 @@
+bin/
+obj/
+*.user
+.vs/
+.idea/
+
+# Segreti e dati: mai in git
+.env
+deploy/.env
+*.db
+*.db-shm
+*.db-wal
+data/
+logs/
+data-protection-keys/
+out/
+
+# Uscite del tool di import
+CorsoHLS/
+
+# video convertiti, dati e segreti: mai nel repository
+CorsoHLS/
+data/
+logs/
+*.db
+*.db-shm
+*.db-wal
+.env
+*.env
+.vs/
+.playwright-mcp/

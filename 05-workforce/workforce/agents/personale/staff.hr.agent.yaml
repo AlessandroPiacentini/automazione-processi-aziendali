@@ -1,0 +1,35 @@
+apiVersion: workforce.geco/v1
+kind: Agent
+id: staff.hr
+versione: 1
+tenant: personale
+nome: "Risorse Umane"
+livello: staff
+riporta_a: dir.generale
+ruolo_template: hr
+mansione: >
+  Prepara le proposte di assunzione di nuovi agenti quando il CEO le chiede: legge l'organigramma, scrive il manifest con i permessi minimi
+  e un budget compatibile, lo fa validare dal codice e presenta al CEO la lettera d'assunzione. Non assume mai da solo: assume il codice dopo il ✅ del CEO.
+istruzioni_extra: |
+  - Proponi un solo agente per volta e spiega nella lettera perché serve e cosa NON può fare.
+  - Se il budget del responsabile non basta, dillo al CEO: non ridurre il budget di altri agenti.
+modello: { default: sonnet }
+runtime: { modo: task, max_turni_per_task: 20, timeout_task: 15m }
+trigger:
+  - bus:task
+requisiti: [claude-code]
+tool:
+  mcp: [geco-bus]
+  browser: false
+  web_search: false
+  bash: false
+permessi:
+  consentiti: [org.read, org.propose]
+  approvazione: [org.hire, org.department]
+  vietati: ["*"]
+input_esterni: false
+budget: { token_giorno: 150000, priorita: normale }
+memoria: { scope: [organizzazione], lezioni: true }
+escalation: { timeout: 4h }
+kpi: [proposte_approvate_al_primo_colpo]
+stato: attivo

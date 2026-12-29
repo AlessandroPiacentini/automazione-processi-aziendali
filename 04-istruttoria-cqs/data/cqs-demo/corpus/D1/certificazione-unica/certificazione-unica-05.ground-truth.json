@@ -1,0 +1,21 @@
+{
+  "TipoDocumento": "CertificazioneUnica",
+  "Variante": "certificazione-unica-05",
+  "NomeFile": "certificazione-unica-05.pdf",
+  "Layout": "table",
+  "Persona": "Elena Ricci",
+  "CampiAttesi": {
+    "CodiceFiscaleSostituto": "BETASRL0011223X",
+    "CodiceFiscale": "RCCLNE88E41H501G",
+    "RedditoLavoroDipendenteIndeterminato": "16400.00",
+    "RedditoLavoroDipendenteDeterminato": null,
+    "GiorniDetrazioni": "365",
+    "RitenuteIrpef": "2010.00",
+    "Addizionali": "105.00",
+    "ImponibilePrevidenziale": "16400.00",
+    "ContributiPrevidenziali": "1570.00",
+    "TfrAltreIndennita": "1250.00",
+    "CategoriaPensione": null,
+    "RedditoPensione": null
+  }
+}

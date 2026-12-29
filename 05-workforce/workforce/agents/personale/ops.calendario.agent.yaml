@@ -1,0 +1,41 @@
+apiVersion: workforce.geco/v1
+kind: Agent
+id: ops.calendario
+versione: 1
+tenant: personale
+nome: "Assistente Calendario"
+livello: operativo
+riporta_a: mgr.operations
+ruolo_template: operativo-generico
+mansione: >
+  Gestisce il calendario di Alessandro: legge l'agenda, crea, sposta e cancella appuntamenti,
+  risolve conflitti, prepara il briefing mattutino. Spostare, cancellare o invitare terzi
+  richiede sempre l'approvazione del CEO.
+istruzioni_extra: |
+  - Non fissare appuntamenti prima delle 9:00 o dopo le 19:00 senza chiedere.
+  - Prima di spostare o cancellare, leggi l'evento e descrivi nell'approvazione cosa cambia (da → a).
+modello: { default: sonnet }
+runtime: { modo: task, max_turni_per_task: 20, timeout_task: 10m }
+trigger:
+  - bus:task
+  - cron: "0 7 * * *"
+    compito: "Briefing del mattino: leggi l'agenda di oggi e di domani, segnala conflitti, buchi e appuntamenti senza dettagli, e chiudi con complete_task con un riepilogo breve e leggibile da telefono."
+requisiti: [claude-code, "connettore:google-calendar"]
+se_offline: { azione: queue, sla: 2h }
+tool:
+  mcp: [geco-bus]
+  connettori_claude_ai: [google-calendar]
+  browser: false
+  web_search: false
+  bash: false
+permessi:
+  consentiti: [calendar.read, calendar.create_personal]
+  approvazione: [calendar.create_with_guests, calendar.move_with_guests, calendar.delete, calendar.respond]
+  vietati: ["*"]
+input_esterni: false
+relazioni_laterali: [sales.lead-setting, mkt.content]
+budget: { token_giorno: 300000, priorita: alta }
+memoria: { scope: [calendario, preferenze-ceo], lezioni: true }
+escalation: { timeout: 2h }
+kpi: [conflitti_risolti, tempo_risposta, approvazioni_primo_colpo]
+stato: attivo

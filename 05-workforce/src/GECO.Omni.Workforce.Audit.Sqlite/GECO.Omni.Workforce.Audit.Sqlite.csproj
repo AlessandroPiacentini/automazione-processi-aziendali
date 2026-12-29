@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <PackageId>GECO.Omni.Workforce.Audit.Sqlite</PackageId>
+    <Authors>Alessandro Piacentini</Authors>
+    <Company>GECO</Company>
+    <Description>AuditStore di GECO.Workforce: una catena di hash per tenant (sopra GECO.Omni.Audit.Sqlite), dettagli dell'evento verificati dall'hash, redazione dei segreti, query per trace.</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;workforce;audit;hash-chain</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Workforce.Audit.Sqlite-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Workforce.Abstractions\GECO.Omni.Workforce.Abstractions.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Workforce.Domain\GECO.Omni.Workforce.Domain.csproj" />
+    <ProjectReference Include="..\..\..\libreria-omni\src\GECO.Omni.Audit.Abstractions\GECO.Omni.Audit.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\libreria-omni\src\GECO.Omni.Audit.Sqlite\GECO.Omni.Audit.Sqlite.csproj" />
+  </ItemGroup>
+
+</Project>

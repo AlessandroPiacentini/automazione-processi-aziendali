@@ -1,0 +1,17 @@
+{
+  "CodiceFiscale": "CVLRZO53M11A662P",
+  "NumeroPensione": "41291874",
+  "CategoriaPensione": "IN - Assegno ordinario di invalidità",
+  "Decorrenza": "2019-11-01",
+  "ImportoLordoMensile": 1292.0,
+  "NettoMensile": 1103.55,
+  "Tredicesima": null,
+  "RitenuteIrpef": null,
+  "Addizionali": null,
+  "Detrazioni": null,
+  "QuotaCedibile": 220.71,
+  "QuotaPignorabile": null,
+  "CessioniODelegheInCorso": 220.71,
+  "DataEmissioneComunicazione": "2026-04-01",
+  "ValiditaGiorniComunicazione": 60
+}

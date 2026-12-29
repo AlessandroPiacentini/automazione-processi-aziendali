@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <PackageId>GECO.Omni.Tools.Hil.Abstractions</PackageId>
+    <Authors>Alessandro Piacentini, Alessio Greco</Authors>
+    <Company>GECO</Company>
+    <Description>Contracts of the Human-in-the-Loop tool for GECO.Omni: AgentQuestion, IAgentQuestionStore, IHilContextAccessor, HilContext. Zero dependencies: a domain that queues questions for a human depends on this, not on the tool package.</Description>
+    <PackageTags>geco;omni;ai;agent;hil;human-in-the-loop;abstractions</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Tools.Hil.Abstractions-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+</Project>

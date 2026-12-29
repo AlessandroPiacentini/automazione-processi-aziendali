@@ -1,0 +1,11 @@
+faster-whisper>=1.2
+ctranslate2>=4.5
+torch==2.5.1+cu121   # porta anche le DLL CUDA usate da ctranslate2
+silero-vad>=6
+PyAudioWPatch
+keyboard
+scipy
+soundfile
+numpy
+PyYAML
+pytest

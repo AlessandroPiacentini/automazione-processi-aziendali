@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Cardif Assurance Vie",
+  "Contraente": "Pitagora S.p.A.",
+  "Assicurato": "Bottigliero Adamo (BTTDMA59T17C351S)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 18300.29,
+  "DurataCoperturaMesi": 120,
+  "Premio": 732.01,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Pitagora S.p.A."
+}

@@ -1,0 +1,20 @@
+{
+  "TipoDocumento": "AllegatoB1Noipa",
+  "Variante": "allegato-b1-noipa-01",
+  "NomeFile": "allegato-b1-noipa-01.pdf",
+  "Layout": "letter",
+  "Persona": "Anna Bianchi",
+  "CampiAttesi": {
+    "RagioneSocialeFinanziaria": "Finservice Cessioni SpA",
+    "ImportoFinanziamento": "12000.00",
+    "DurataMesi": "60",
+    "ImportoRata": "220.00",
+    "CodiceFiscale": "BNCNNA60A41H501N",
+    "StatoGiuridico": "Ruolo",
+    "Anzianita": "12 anni",
+    "Inquadramento": "Area Terza F5",
+    "CessioniODelegheInCorso": "0.00",
+    "QuotaCedibileAttestata": "230.00",
+    "ValiditaGiorni": "60"
+  }
+}

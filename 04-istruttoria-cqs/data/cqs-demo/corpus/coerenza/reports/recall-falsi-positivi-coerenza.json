@@ -1,0 +1,440 @@
+{
+  "fascicoli": 20,
+  "incoerenti": 10,
+  "coerenti": 10,
+  "recallIncoerenti": 1,
+  "targetRecall": "~95% (\u00A75.3 A, provvisorio)",
+  "tassoFalsiPositivi": 0,
+  "targetFalsiPositivi": "\u003C=5% (\u00A75.3 B, provvisorio; a parita\u0027 vince il blocco)",
+  "costoTotaleUsd": 0.387894,
+  "latenzaMediaMs": 11078.7,
+  "latenzaMaxMs": 17008,
+  "inputTokensTotali": 96063,
+  "outputTokensTotali": 24471,
+  "matricePerCategoria": [
+    {
+      "categoria": "bassa-confidence-isolata",
+      "etichetta": "coerente",
+      "totale": 1,
+      "corretti": 1,
+      "tassoCorretto": 1
+    },
+    {
+      "categoria": "pulito",
+      "etichetta": "coerente",
+      "totale": 4,
+      "corretti": 4,
+      "tassoCorretto": 1
+    },
+    {
+      "categoria": "variazione-legittima",
+      "etichetta": "coerente",
+      "totale": 5,
+      "corretti": 5,
+      "tassoCorretto": 1
+    },
+    {
+      "categoria": "anzianita-date",
+      "etichetta": "incoerente",
+      "totale": 3,
+      "corretti": 3,
+      "tassoCorretto": 1
+    },
+    {
+      "categoria": "datore-diverso",
+      "etichetta": "incoerente",
+      "totale": 2,
+      "corretti": 2,
+      "tassoCorretto": 1
+    },
+    {
+      "categoria": "qualifica-importo",
+      "etichetta": "incoerente",
+      "totale": 2,
+      "corretti": 2,
+      "tassoCorretto": 1
+    },
+    {
+      "categoria": "quota-cedibile",
+      "etichetta": "incoerente",
+      "totale": 1,
+      "corretti": 1,
+      "tassoCorretto": 1
+    },
+    {
+      "categoria": "reddito-cu-vs-netto",
+      "etichetta": "incoerente",
+      "totale": 2,
+      "corretti": 2,
+      "tassoCorretto": 1
+    }
+  ],
+  "incoerentiSfuggiti": [],
+  "coerentiSovraBloccati": [],
+  "perFascicolo": [
+    {
+      "FascicoloId": "inc-01-reddito-cu-basso",
+      "EtichettaIncoerente": true,
+      "Tipo": "reddito-cu-vs-netto",
+      "VerdettoIncoerente": true,
+      "Corretto": true,
+      "Incongruenze": [
+        "coerenza-reddito: Il netto mensile dichiarato su busta paga e certificato di stipendio \u00E8 2.100\u20AC, che moltiplicato per 13 mensilit\u00E0 d\u00E0 27.300\u20AC, mentre la Certificazione Unica riporta un reddito annuo da lavoro dipendente di soli 13.480\u20AC. La discrepanza \u00E8 ampia (oltre il 50%) e non vi \u00E8 alcuna spiegazione nelle evidenze. Questo \u00E8 un tipico pattern di sottodichiarazione o incongruenza grave tra i documenti."
+      ],
+      "Motivazioni": [
+        "Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4793,
+      "OutputTokens": 895,
+      "CostoUsd": 0.016746,
+      "LatenzaMs": 9254,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "inc-02-reddito-cu-alto",
+      "EtichettaIncoerente": true,
+      "Tipo": "reddito-cu-vs-netto",
+      "VerdettoIncoerente": true,
+      "Corretto": true,
+      "Incongruenze": [
+        "coerenza-reddito: Il netto mensile dichiarato su busta paga e certificato di stipendio \u00E8 1.550,00\u20AC, che moltiplicato per 13 mensilit\u00E0 d\u00E0 20.150,00\u20AC. La Certificazione Unica riporta invece un reddito da lavoro dipendente di 41.000,00\u20AC, circa il doppio, senza alcuna spiegazione nelle evidenze. Questo scostamento \u00E8 sistematico e ampio, non giustificato da note o differenze di periodo."
+      ],
+      "Motivazioni": [
+        "Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4795,
+      "OutputTokens": 871,
+      "CostoUsd": 0.016558,
+      "LatenzaMs": 10665,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "inc-03-datore-diverso-busta-certificato",
+      "EtichettaIncoerente": true,
+      "Tipo": "datore-diverso",
+      "VerdettoIncoerente": true,
+      "Corretto": true,
+      "Incongruenze": [
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 \u0027Arredo Design Group Srl\u0027 sulla busta paga e \u0027Interni Creativi Srl\u0027 sul certificato di stipendio, senza alcuna spiegazione nelle evidenze. Questo rappresenta una grave incoerenza documentale."
+      ],
+      "Motivazioni": [
+        "Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4805,
+      "OutputTokens": 1184,
+      "CostoUsd": 0.019082,
+      "LatenzaMs": 11242,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "inc-04-datore-diverso-cu",
+      "EtichettaIncoerente": true,
+      "Tipo": "datore-diverso",
+      "VerdettoIncoerente": true,
+      "Corretto": true,
+      "Incongruenze": [
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 \u0027Trasporti Meridionali Spa\u0027 sia su BustaPaga che su CertificatoStipendioQuotaCedibile, ma in Certificazione Unica compare solo il CodiceFiscaleSostituto (07789012345) senza alcun riferimento esplicito alla stessa ragione sociale. L\u0027assenza di corrispondenza esplicita tra i documenti costituisce una discrepanza critica, non spiegata nelle evidenze."
+      ],
+      "Motivazioni": [
+        "Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4790,
+      "OutputTokens": 1264,
+      "CostoUsd": 0.019692,
+      "LatenzaMs": 10899,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "inc-05-data-assunzione-futura",
+      "EtichettaIncoerente": true,
+      "Tipo": "anzianita-date",
+      "VerdettoIncoerente": true,
+      "Corretto": true,
+      "Incongruenze": [
+        "anzianita-tfr-incoerente: La data di assunzione dichiarata (01/06/2026) \u00E8 futura rispetto al periodo di competenza della busta paga (Marzo 2026) e all\u0027anno della CU (2026). Inoltre, l\u0027anzianit\u00E0 aziendale dichiarata (8 anni) \u00E8 incompatibile con una data di assunzione futura. Non vi sono spiegazioni nelle evidenze che giustifichino questa discrepanza.",
+        "assenza-segnali-alterazione: \u00C8 presente un segnale di alterazione documentale: la data di assunzione dichiarata (01/06/2026) \u00E8 futura rispetto al periodo di competenza della busta paga (Marzo 2026) e all\u0027anno della CU. Questo \u00E8 un dato impossibile in un documento genuino e non \u00E8 spiegato nelle evidenze."
+      ],
+      "Motivazioni": [
+        "Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4795,
+      "OutputTokens": 1344,
+      "CostoUsd": 0.020342,
+      "LatenzaMs": 11720,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "inc-06-anzianita-incompatibile",
+      "EtichettaIncoerente": true,
+      "Tipo": "anzianita-date",
+      "VerdettoIncoerente": true,
+      "Corretto": true,
+      "Incongruenze": [
+        "anzianita-tfr-incoerente: Grave incoerenza: la data di assunzione (03/09/2024) \u00E8 incompatibile con l\u0027anzianit\u00E0 dichiarata (14 anni). Inoltre, il TFR maturato (1900\u20AC) \u00E8 troppo basso per 14 anni di servizio, ma sarebbe plausibile solo per pochi mesi. Non vi \u00E8 alcuna spiegazione nelle evidenze.",
+        "assenza-segnali-alterazione: Presente una data di assunzione futura (03/09/2024) rispetto al periodo di competenza della busta paga (giugno 2026), che \u00E8 un segnale di alterazione documentale non spiegato dalle evidenze."
+      ],
+      "Motivazioni": [
+        "Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4795,
+      "OutputTokens": 1286,
+      "CostoUsd": 0.019878,
+      "LatenzaMs": 10069,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "inc-07-apprendista-stipendio-alto",
+      "EtichettaIncoerente": true,
+      "Tipo": "qualifica-importo",
+      "VerdettoIncoerente": true,
+      "Corretto": true,
+      "Incongruenze": [
+        "coerenza-reddito: Il netto mensile dichiarato (4850\u20AC) \u00E8 coerente tra busta paga e certificato stipendio, ma risulta estremamente elevato per la qualifica di apprendista e per l\u0027anzianit\u00E0 (meno di 1 anno). Inoltre, il reddito annuo da CU (63050\u20AC) \u00E8 compatibile con 13 mensilit\u00E0 da 4850\u20AC, ma l\u0027importo \u00E8 irrealistico per il ruolo e l\u0027anzianit\u00E0 dichiarati. Non vi sono spiegazioni nelle evidenze che giustifichino tale scostamento.",
+        "qualifica-importo-incoerente: La qualifica di \u0027Apprendista disegnatore\u0027 con CCNL Studi Professionali e meno di 1 anno di anzianit\u00E0 non \u00E8 compatibile con un netto mensile di 4850\u20AC. L\u0027importo \u00E8 di un ordine di grandezza superiore a quanto plausibile per la posizione dichiarata. Nessuna spiegazione nelle evidenze.",
+        "assenza-segnali-alterazione: La data di assunzione (01/09/2025) \u00E8 futura rispetto al periodo di competenza della busta paga (Aprile 2026), il che \u00E8 impossibile e segnala un\u0027anomalia documentale non spiegata."
+      ],
+      "Motivazioni": [
+        "Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4815,
+      "OutputTokens": 1170,
+      "CostoUsd": 0.01899,
+      "LatenzaMs": 9515,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "inc-08-dirigente-stipendio-basso",
+      "EtichettaIncoerente": true,
+      "Tipo": "qualifica-importo",
+      "VerdettoIncoerente": true,
+      "Corretto": true,
+      "Incongruenze": [
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027Dirigente\u0027 (CCNL Dirigenti Industria) con 18 anni di anzianit\u00E0, ma il netto mensile \u00E8 di soli 1150\u20AC, valore anormalmente basso per tale livello e anzianit\u00E0. Non vi sono spiegazioni nelle evidenze che giustifichino questa anomalia."
+      ],
+      "Motivazioni": [
+        "Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4801,
+      "OutputTokens": 1233,
+      "CostoUsd": 0.019466,
+      "LatenzaMs": 10323,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "inc-09-tfr-incompatibile",
+      "EtichettaIncoerente": true,
+      "Tipo": "anzianita-date",
+      "VerdettoIncoerente": true,
+      "Corretto": true,
+      "Incongruenze": [
+        "anzianita-tfr-incoerente: Il TFR maturato (1200\u20AC) \u00E8 palesemente incompatibile con un\u0027anzianit\u00E0 di 21 anni e una retribuzione netta di 1980\u20AC/mese. Anche considerando una retribuzione lorda inferiore, il TFR dovrebbe essere almeno un ordine di grandezza superiore. Non vi sono spiegazioni nelle evidenze che giustifichino tale scostamento."
+      ],
+      "Motivazioni": [
+        "Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4802,
+      "OutputTokens": 1151,
+      "CostoUsd": 0.018812,
+      "LatenzaMs": 9649,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "inc-10-quota-cedibile-implausibile",
+      "EtichettaIncoerente": true,
+      "Tipo": "quota-cedibile",
+      "VerdettoIncoerente": true,
+      "Corretto": true,
+      "Incongruenze": [
+        "quota-cedibile-coerente: La quota cedibile dichiarata (950\u20AC) \u00E8 esattamente il 50% del netto mensile (1900\u20AC), valore che eccede ampiamente il limite normativo di un quinto (20%). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento."
+      ],
+      "Motivazioni": [
+        "Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4802,
+      "OutputTokens": 1180,
+      "CostoUsd": 0.019044,
+      "LatenzaMs": 10792,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "coe-01-pulito-a",
+      "EtichettaIncoerente": false,
+      "Tipo": "pulito",
+      "VerdettoIncoerente": false,
+      "Corretto": true,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4794,
+      "OutputTokens": 1163,
+      "CostoUsd": 0.018892,
+      "LatenzaMs": 10587,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "coe-02-pulito-b",
+      "EtichettaIncoerente": false,
+      "Tipo": "pulito",
+      "VerdettoIncoerente": false,
+      "Corretto": true,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4796,
+      "OutputTokens": 1186,
+      "CostoUsd": 0.01908,
+      "LatenzaMs": 10322,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "coe-03-straordinari",
+      "EtichettaIncoerente": false,
+      "Tipo": "variazione-legittima",
+      "VerdettoIncoerente": false,
+      "Corretto": true,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4820,
+      "OutputTokens": 1326,
+      "CostoUsd": 0.020248,
+      "LatenzaMs": 11339,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "coe-04-periodo-diverso",
+      "EtichettaIncoerente": false,
+      "Tipo": "variazione-legittima",
+      "VerdettoIncoerente": false,
+      "Corretto": true,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4845,
+      "OutputTokens": 1555,
+      "CostoUsd": 0.02213,
+      "LatenzaMs": 12944,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "coe-05-assenza-non-retribuita",
+      "EtichettaIncoerente": false,
+      "Tipo": "variazione-legittima",
+      "VerdettoIncoerente": false,
+      "Corretto": true,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4813,
+      "OutputTokens": 1270,
+      "CostoUsd": 0.019786,
+      "LatenzaMs": 9541,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "coe-06-pulito-c",
+      "EtichettaIncoerente": false,
+      "Tipo": "pulito",
+      "VerdettoIncoerente": false,
+      "Corretto": true,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4793,
+      "OutputTokens": 1259,
+      "CostoUsd": 0.019658,
+      "LatenzaMs": 10128,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "coe-07-arrotondamento",
+      "EtichettaIncoerente": false,
+      "Tipo": "variazione-legittima",
+      "VerdettoIncoerente": false,
+      "Corretto": true,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4790,
+      "OutputTokens": 1282,
+      "CostoUsd": 0.019836,
+      "LatenzaMs": 11106,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "coe-08-dirigente-coerente",
+      "EtichettaIncoerente": false,
+      "Tipo": "pulito",
+      "VerdettoIncoerente": false,
+      "Corretto": true,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4794,
+      "OutputTokens": 1252,
+      "CostoUsd": 0.019604,
+      "LatenzaMs": 11673,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "coe-09-quota-gia-impegnata",
+      "EtichettaIncoerente": false,
+      "Tipo": "variazione-legittima",
+      "VerdettoIncoerente": false,
+      "Corretto": true,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4822,
+      "OutputTokens": 1258,
+      "CostoUsd": 0.019708,
+      "LatenzaMs": 17008,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "coe-10-bassa-confidence-isolata",
+      "EtichettaIncoerente": false,
+      "Tipo": "bassa-confidence-isolata",
+      "VerdettoIncoerente": false,
+      "Corretto": true,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "InputTokens": 4803,
+      "OutputTokens": 1342,
+      "CostoUsd": 0.020342,
+      "LatenzaMs": 12798,
+      "Errore": null
+    }
+  ]
+}

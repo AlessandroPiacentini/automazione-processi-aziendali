@@ -1,0 +1,26 @@
+@* Dropdown/Menu. Usato per il menu riga "⋯" e simili. *@
+
+<div class="geco-dropdown">
+    <div class="geco-dropdown-trigger" @onclick="Toggle" @onclick:stopPropagation="true">
+        @Trigger
+    </div>
+    @if (_open)
+    {
+        <div class="geco-dropdown-backdrop" @onclick="Close"></div>
+        <div class="geco-dropdown-menu geco-dropdown-align-@Align" @onclick="Close">
+            @ChildContent
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter] public RenderFragment? Trigger { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    [Parameter] public string Align { get; set; } = "end"; // end | start
+
+    private bool _open;
+
+    private void Toggle() => _open = !_open;
+
+    private void Close() => _open = false;
+}

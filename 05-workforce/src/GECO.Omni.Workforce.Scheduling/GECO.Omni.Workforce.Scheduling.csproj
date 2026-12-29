@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <PackageId>GECO.Omni.Workforce.Scheduling</PackageId>
+    <Authors>Alessandro Piacentini</Authors>
+    <Company>GECO</Company>
+    <Description>Nodi e Scheduler di GECO.Workforce: registro dei nodi (stato, heartbeat, carico), algoritmo di assegnazione dei task (requisiti, tenant, slot, preferenze, Wake-on-LAN, code con SLA) e lock con lease per il browser e le risorse esclusive.</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;workforce;scheduler;nodes;wake-on-lan</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Workforce.Scheduling-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Workforce.Abstractions\GECO.Omni.Workforce.Abstractions.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Workforce.Domain\GECO.Omni.Workforce.Domain.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Workforce.Registry\GECO.Omni.Workforce.Registry.csproj" />
+  </ItemGroup>
+
+</Project>

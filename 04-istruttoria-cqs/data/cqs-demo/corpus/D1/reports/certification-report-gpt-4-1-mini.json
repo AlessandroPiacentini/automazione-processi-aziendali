@@ -1,0 +1,3228 @@
+{
+  "modello": "gpt-4.1-mini",
+  "documenti": 25,
+  "accuratezzaGlobale": 1,
+  "accuratezzaCampiCritici": 1,
+  "ece": 0.059687500000000095,
+  "tassoHallucinationSuCampiAssenti": 0,
+  "accuratezzaPerTipo": {
+    "ObisM": 1,
+    "ComunicazioneCedibilitaInps": 1,
+    "AllegatoB1Noipa": 1,
+    "CertificazioneUnica": 1,
+    "Secci": 1
+  },
+  "costoTotaleUsd": 0.0193168,
+  "latenzaMediaMs": 6002.72,
+  "latenzaMaxMs": 18021,
+  "inputTokensTotali": 15404,
+  "outputTokensTotali": 8222,
+  "fallimentiSilenziosi": [],
+  "perDocumento": [
+    {
+      "TipoDocumento": "ObisM",
+      "Variante": "obis-m-01",
+      "accuratezza": 1,
+      "InputTokens": 623,
+      "OutputTokens": 282,
+      "CostoUsd": 0.0007004,
+      "LatenzaMs": 5274,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "BNCNNA60A41H501N",
+          "Effettivo": "BNCNNA60A41H501N",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroPensione",
+          "Critico": false,
+          "Atteso": "IT1234567A",
+          "Effettivo": "IT1234567A",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": "VO",
+          "Effettivo": "VO",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Decorrenza",
+          "Critico": false,
+          "Atteso": "2015-03-01",
+          "Effettivo": "2015-03-01",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoLordoMensile",
+          "Critico": false,
+          "Atteso": "1200.00",
+          "Effettivo": "1200.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "950.00",
+          "Effettivo": "950.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Tredicesima",
+          "Critico": false,
+          "Atteso": "950.00",
+          "Effettivo": "950.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "210.50",
+          "Effettivo": "210.50",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "15.30",
+          "Effettivo": "15.30",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Detrazioni",
+          "Critico": false,
+          "Atteso": "40.00",
+          "Effettivo": "40.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaCedibile",
+          "Critico": true,
+          "Atteso": "190.00",
+          "Effettivo": "190.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaPignorabile",
+          "Critico": false,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "ComunicazioneCedibilitaInps",
+      "Variante": "comunicazione-cedibilita-inps-01",
+      "accuratezza": 1,
+      "InputTokens": 639,
+      "OutputTokens": 282,
+      "CostoUsd": 0.0007068,
+      "LatenzaMs": 4644,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "BNCNNA60A41H501N",
+          "Effettivo": "BNCNNA60A41H501N",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroPensione",
+          "Critico": false,
+          "Atteso": "IT1234567A",
+          "Effettivo": "IT1234567A",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": "VO",
+          "Effettivo": "VO",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Decorrenza",
+          "Critico": false,
+          "Atteso": "2015-03-01",
+          "Effettivo": "2015-03-01",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoLordoMensile",
+          "Critico": false,
+          "Atteso": "1200.00",
+          "Effettivo": "1200.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "950.00",
+          "Effettivo": "950.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Tredicesima",
+          "Critico": false,
+          "Atteso": "950.00",
+          "Effettivo": "950.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "210.50",
+          "Effettivo": "210.50",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "15.30",
+          "Effettivo": "15.30",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Detrazioni",
+          "Critico": false,
+          "Atteso": "40.00",
+          "Effettivo": "40.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaCedibile",
+          "Critico": true,
+          "Atteso": "190.00",
+          "Effettivo": "190.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaPignorabile",
+          "Critico": false,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "ObisM",
+      "Variante": "obis-m-02",
+      "accuratezza": 1,
+      "InputTokens": 593,
+      "OutputTokens": 284,
+      "CostoUsd": 0.0006916,
+      "LatenzaMs": 3889,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "MRTLCU75B15F205O",
+          "Effettivo": "MRTLCU75B15F205O",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroPensione",
+          "Critico": false,
+          "Atteso": "IT2345678B",
+          "Effettivo": "IT2345678B",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": "IO",
+          "Effettivo": "IO",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Decorrenza",
+          "Critico": false,
+          "Atteso": "2018-07-01",
+          "Effettivo": "2018-07-01",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoLordoMensile",
+          "Critico": false,
+          "Atteso": "1450.00",
+          "Effettivo": "1450.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "1120.00",
+          "Effettivo": "1120.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Tredicesima",
+          "Critico": false,
+          "Atteso": "1120.00",
+          "Effettivo": "1120.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "260.00",
+          "Effettivo": "260.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "18.00",
+          "Effettivo": "18.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Detrazioni",
+          "Critico": false,
+          "Atteso": "35.00",
+          "Effettivo": "35.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaCedibile",
+          "Critico": true,
+          "Atteso": "224.00",
+          "Effettivo": "224.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaPignorabile",
+          "Critico": false,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "ComunicazioneCedibilitaInps",
+      "Variante": "comunicazione-cedibilita-inps-02",
+      "accuratezza": 1,
+      "InputTokens": 604,
+      "OutputTokens": 284,
+      "CostoUsd": 0.000696,
+      "LatenzaMs": 3995,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "MRTLCU75B15F205O",
+          "Effettivo": "MRTLCU75B15F205O",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroPensione",
+          "Critico": false,
+          "Atteso": "IT2345678B",
+          "Effettivo": "IT2345678B",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": "IO",
+          "Effettivo": "IO",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Decorrenza",
+          "Critico": false,
+          "Atteso": "2018-07-01",
+          "Effettivo": "2018-07-01",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoLordoMensile",
+          "Critico": false,
+          "Atteso": "1450.00",
+          "Effettivo": "1450.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "1120.00",
+          "Effettivo": "1120.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Tredicesima",
+          "Critico": false,
+          "Atteso": "1120.00",
+          "Effettivo": "1120.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "260.00",
+          "Effettivo": "260.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "18.00",
+          "Effettivo": "18.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Detrazioni",
+          "Critico": false,
+          "Atteso": "35.00",
+          "Effettivo": "35.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaCedibile",
+          "Critico": true,
+          "Atteso": "224.00",
+          "Effettivo": "224.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaPignorabile",
+          "Critico": false,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "ObisM",
+      "Variante": "obis-m-03",
+      "accuratezza": 1,
+      "InputTokens": 624,
+      "OutputTokens": 453,
+      "CostoUsd": 0.0009744,
+      "LatenzaMs": 7165,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "CNTSRA82D50G273N",
+          "Effettivo": "CNTSRA82D50G273N",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroPensione",
+          "Critico": false,
+          "Atteso": "IT3456789C",
+          "Effettivo": "IT3456789C",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": "SO",
+          "Effettivo": "SO",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Decorrenza",
+          "Critico": false,
+          "Atteso": "2020-01-01",
+          "Effettivo": "2020-01-01",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoLordoMensile",
+          "Critico": false,
+          "Atteso": "980.00",
+          "Effettivo": "980.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "800.00",
+          "Effettivo": "800.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Tredicesima",
+          "Critico": false,
+          "Atteso": "800.00",
+          "Effettivo": "800.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "140.00",
+          "Effettivo": "140.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "10.00",
+          "Effettivo": "10.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Detrazioni",
+          "Critico": false,
+          "Atteso": "30.00",
+          "Effettivo": "30.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaCedibile",
+          "Critico": true,
+          "Atteso": "160.00",
+          "Effettivo": "160.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaPignorabile",
+          "Critico": false,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "ComunicazioneCedibilitaInps",
+      "Variante": "comunicazione-cedibilita-inps-03",
+      "accuratezza": 1,
+      "InputTokens": 635,
+      "OutputTokens": 280,
+      "CostoUsd": 0.000702,
+      "LatenzaMs": 5927,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "CNTSRA82D50G273N",
+          "Effettivo": "CNTSRA82D50G273N",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroPensione",
+          "Critico": false,
+          "Atteso": "IT3456789C",
+          "Effettivo": "IT3456789C",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": "SO",
+          "Effettivo": "SO",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Decorrenza",
+          "Critico": false,
+          "Atteso": "2020-01-01",
+          "Effettivo": "2020-01-01",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoLordoMensile",
+          "Critico": false,
+          "Atteso": "980.00",
+          "Effettivo": "980.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "800.00",
+          "Effettivo": "800.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Tredicesima",
+          "Critico": false,
+          "Atteso": "800.00",
+          "Effettivo": "800.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "140.00",
+          "Effettivo": "140.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "10.00",
+          "Effettivo": "10.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Detrazioni",
+          "Critico": false,
+          "Atteso": "30.00",
+          "Effettivo": "30.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaCedibile",
+          "Critico": true,
+          "Atteso": "160.00",
+          "Effettivo": "160.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaPignorabile",
+          "Critico": false,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "ObisM",
+      "Variante": "obis-m-04",
+      "accuratezza": 1,
+      "InputTokens": 624,
+      "OutputTokens": 283,
+      "CostoUsd": 0.0007024,
+      "LatenzaMs": 4057,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "GLLPLA70A10L219D",
+          "Effettivo": "GLLPLA70A10L219D",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroPensione",
+          "Critico": false,
+          "Atteso": "IT4567890D",
+          "Effettivo": "IT4567890D",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": "VO",
+          "Effettivo": "VO",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Decorrenza",
+          "Critico": false,
+          "Atteso": "2012-09-01",
+          "Effettivo": "2012-09-01",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoLordoMensile",
+          "Critico": false,
+          "Atteso": "1700.00",
+          "Effettivo": "1700.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "1330.00",
+          "Effettivo": "1330.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Tredicesima",
+          "Critico": false,
+          "Atteso": "1330.00",
+          "Effettivo": "1330.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "310.00",
+          "Effettivo": "310.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "22.00",
+          "Effettivo": "22.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Detrazioni",
+          "Critico": false,
+          "Atteso": "45.00",
+          "Effettivo": "45.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaCedibile",
+          "Critico": true,
+          "Atteso": "266.00",
+          "Effettivo": "266.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaPignorabile",
+          "Critico": false,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "50.00",
+          "Effettivo": "50.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "ComunicazioneCedibilitaInps",
+      "Variante": "comunicazione-cedibilita-inps-04",
+      "accuratezza": 1,
+      "InputTokens": 639,
+      "OutputTokens": 283,
+      "CostoUsd": 0.0007084,
+      "LatenzaMs": 4347,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "GLLPLA70A10L219D",
+          "Effettivo": "GLLPLA70A10L219D",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroPensione",
+          "Critico": false,
+          "Atteso": "IT4567890D",
+          "Effettivo": "IT4567890D",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": "VO",
+          "Effettivo": "VO",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Decorrenza",
+          "Critico": false,
+          "Atteso": "2012-09-01",
+          "Effettivo": "2012-09-01",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoLordoMensile",
+          "Critico": false,
+          "Atteso": "1700.00",
+          "Effettivo": "1700.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "1330.00",
+          "Effettivo": "1330.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Tredicesima",
+          "Critico": false,
+          "Atteso": "1330.00",
+          "Effettivo": "1330.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "310.00",
+          "Effettivo": "310.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "22.00",
+          "Effettivo": "22.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Detrazioni",
+          "Critico": false,
+          "Atteso": "45.00",
+          "Effettivo": "45.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaCedibile",
+          "Critico": true,
+          "Atteso": "266.00",
+          "Effettivo": "266.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaPignorabile",
+          "Critico": false,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "50.00",
+          "Effettivo": "50.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "ObisM",
+      "Variante": "obis-m-05",
+      "accuratezza": 1,
+      "InputTokens": 591,
+      "OutputTokens": 282,
+      "CostoUsd": 0.0006876,
+      "LatenzaMs": 5186,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "RCCLNE88E41H501G",
+          "Effettivo": "RCCLNE88E41H501G",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroPensione",
+          "Critico": false,
+          "Atteso": "IT5678901E",
+          "Effettivo": "IT5678901E",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": "VO",
+          "Effettivo": "VO",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Decorrenza",
+          "Critico": false,
+          "Atteso": "2019-11-01",
+          "Effettivo": "2019-11-01",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoLordoMensile",
+          "Critico": false,
+          "Atteso": "1100.00",
+          "Effettivo": "1100.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "880.00",
+          "Effettivo": "880.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Tredicesima",
+          "Critico": false,
+          "Atteso": "880.00",
+          "Effettivo": "880.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "190.00",
+          "Effettivo": "190.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "13.00",
+          "Effettivo": "13.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Detrazioni",
+          "Critico": false,
+          "Atteso": "38.00",
+          "Effettivo": "38.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaCedibile",
+          "Critico": true,
+          "Atteso": "176.00",
+          "Effettivo": "176.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaPignorabile",
+          "Critico": false,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "ComunicazioneCedibilitaInps",
+      "Variante": "comunicazione-cedibilita-inps-05",
+      "accuratezza": 1,
+      "InputTokens": 602,
+      "OutputTokens": 282,
+      "CostoUsd": 0.000692,
+      "LatenzaMs": 4744,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "RCCLNE88E41H501G",
+          "Effettivo": "RCCLNE88E41H501G",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroPensione",
+          "Critico": false,
+          "Atteso": "IT5678901E",
+          "Effettivo": "IT5678901E",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": "VO",
+          "Effettivo": "VO",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Decorrenza",
+          "Critico": false,
+          "Atteso": "2019-11-01",
+          "Effettivo": "2019-11-01",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoLordoMensile",
+          "Critico": false,
+          "Atteso": "1100.00",
+          "Effettivo": "1100.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "880.00",
+          "Effettivo": "880.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Tredicesima",
+          "Critico": false,
+          "Atteso": "880.00",
+          "Effettivo": "880.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "190.00",
+          "Effettivo": "190.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "13.00",
+          "Effettivo": "13.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Detrazioni",
+          "Critico": false,
+          "Atteso": "38.00",
+          "Effettivo": "38.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaCedibile",
+          "Critico": true,
+          "Atteso": "176.00",
+          "Effettivo": "176.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaPignorabile",
+          "Critico": false,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "AllegatoB1Noipa",
+      "Variante": "allegato-b1-noipa-01",
+      "accuratezza": 1,
+      "InputTokens": 612,
+      "OutputTokens": 249,
+      "CostoUsd": 0.0006432,
+      "LatenzaMs": 3847,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "RagioneSocialeFinanziaria",
+          "Critico": false,
+          "Atteso": "Finservice Cessioni SpA",
+          "Effettivo": "Finservice Cessioni SpA",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoFinanziamento",
+          "Critico": false,
+          "Atteso": "12000.00",
+          "Effettivo": "12000.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "DurataMesi",
+          "Critico": false,
+          "Atteso": "60",
+          "Effettivo": "60",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoRata",
+          "Critico": false,
+          "Atteso": "220.00",
+          "Effettivo": "220.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "BNCNNA60A41H501N",
+          "Effettivo": "BNCNNA60A41H501N",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "StatoGiuridico",
+          "Critico": false,
+          "Atteso": "Ruolo",
+          "Effettivo": "Ruolo",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Anzianita",
+          "Critico": false,
+          "Atteso": "12 anni",
+          "Effettivo": "12 anni",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Inquadramento",
+          "Critico": false,
+          "Atteso": "Area Terza F5",
+          "Effettivo": "Area Terza F5",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaCedibileAttestata",
+          "Critico": true,
+          "Atteso": "230.00",
+          "Effettivo": "230.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ValiditaGiorni",
+          "Critico": false,
+          "Atteso": "60",
+          "Effettivo": "60",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "AllegatoB1Noipa",
+      "Variante": "allegato-b1-noipa-02",
+      "accuratezza": 1,
+      "InputTokens": 565,
+      "OutputTokens": 395,
+      "CostoUsd": 0.000858,
+      "LatenzaMs": 10172,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "RagioneSocialeFinanziaria",
+          "Critico": false,
+          "Atteso": "Prestito Facile SpA",
+          "Effettivo": "Prestito Facile SpA",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoFinanziamento",
+          "Critico": false,
+          "Atteso": "15000.00",
+          "Effettivo": "15000.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "DurataMesi",
+          "Critico": false,
+          "Atteso": "84",
+          "Effettivo": "84",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoRata",
+          "Critico": false,
+          "Atteso": "200.00",
+          "Effettivo": "200.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "MRTLCU75B15F205O",
+          "Effettivo": "MRTLCU75B15F205O",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "StatoGiuridico",
+          "Critico": false,
+          "Atteso": "Ruolo",
+          "Effettivo": "Ruolo",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Anzianita",
+          "Critico": false,
+          "Atteso": "8 anni",
+          "Effettivo": "8 anni",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Inquadramento",
+          "Critico": false,
+          "Atteso": "Area Seconda F3",
+          "Effettivo": "Area Seconda F3",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaCedibileAttestata",
+          "Critico": true,
+          "Atteso": "260.00",
+          "Effettivo": "260.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ValiditaGiorni",
+          "Critico": false,
+          "Atteso": "60",
+          "Effettivo": "60",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "AllegatoB1Noipa",
+      "Variante": "allegato-b1-noipa-03",
+      "accuratezza": 1,
+      "InputTokens": 597,
+      "OutputTokens": 394,
+      "CostoUsd": 0.0008692,
+      "LatenzaMs": 4923,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "RagioneSocialeFinanziaria",
+          "Critico": false,
+          "Atteso": "Cedibilia Group SpA",
+          "Effettivo": "Cedibilia Group SpA",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoFinanziamento",
+          "Critico": false,
+          "Atteso": "9000.00",
+          "Effettivo": "9000.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "DurataMesi",
+          "Critico": false,
+          "Atteso": "48",
+          "Effettivo": "48",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoRata",
+          "Critico": false,
+          "Atteso": "210.00",
+          "Effettivo": "210.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "CNTSRA82D50G273N",
+          "Effettivo": "CNTSRA82D50G273N",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "StatoGiuridico",
+          "Critico": false,
+          "Atteso": "Ruolo",
+          "Effettivo": "Ruolo",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Anzianita",
+          "Critico": false,
+          "Atteso": "5 anni",
+          "Effettivo": "5 anni",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Inquadramento",
+          "Critico": false,
+          "Atteso": "Area Terza F2",
+          "Effettivo": "Area Terza F2",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaCedibileAttestata",
+          "Critico": true,
+          "Atteso": "215.00",
+          "Effettivo": "215.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ValiditaGiorni",
+          "Critico": false,
+          "Atteso": "60",
+          "Effettivo": "60",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "AllegatoB1Noipa",
+      "Variante": "allegato-b1-noipa-04",
+      "accuratezza": 1,
+      "InputTokens": 608,
+      "OutputTokens": 394,
+      "CostoUsd": 0.0008736,
+      "LatenzaMs": 6641,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "RagioneSocialeFinanziaria",
+          "Critico": false,
+          "Atteso": "Quinto Sereno SpA",
+          "Effettivo": "Quinto Sereno SpA",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoFinanziamento",
+          "Critico": false,
+          "Atteso": "18000.00",
+          "Effettivo": "18000.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "DurataMesi",
+          "Critico": false,
+          "Atteso": "96",
+          "Effettivo": "96",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoRata",
+          "Critico": false,
+          "Atteso": "235.00",
+          "Effettivo": "235.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "GLLPLA70A10L219D",
+          "Effettivo": "GLLPLA70A10L219D",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "StatoGiuridico",
+          "Critico": false,
+          "Atteso": "Ruolo",
+          "Effettivo": "Ruolo",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Anzianita",
+          "Critico": false,
+          "Atteso": "20 anni",
+          "Effettivo": "20 anni",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Inquadramento",
+          "Critico": false,
+          "Atteso": "Area Terza F6",
+          "Effettivo": "Area Terza F6",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "60.00",
+          "Effettivo": "60.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaCedibileAttestata",
+          "Critico": true,
+          "Atteso": "300.00",
+          "Effettivo": "300.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ValiditaGiorni",
+          "Critico": false,
+          "Atteso": "60",
+          "Effettivo": "60",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "AllegatoB1Noipa",
+      "Variante": "allegato-b1-noipa-05",
+      "accuratezza": 1,
+      "InputTokens": 565,
+      "OutputTokens": 395,
+      "CostoUsd": 0.000858,
+      "LatenzaMs": 4414,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "RagioneSocialeFinanziaria",
+          "Critico": false,
+          "Atteso": "Nuova Cessione SpA",
+          "Effettivo": "Nuova Cessione SpA",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoFinanziamento",
+          "Critico": false,
+          "Atteso": "10500.00",
+          "Effettivo": "10500.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "DurataMesi",
+          "Critico": false,
+          "Atteso": "60",
+          "Effettivo": "60",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoRata",
+          "Critico": false,
+          "Atteso": "195.00",
+          "Effettivo": "195.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "RCCLNE88E41H501G",
+          "Effettivo": "RCCLNE88E41H501G",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "StatoGiuridico",
+          "Critico": false,
+          "Atteso": "Ruolo",
+          "Effettivo": "Ruolo",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Anzianita",
+          "Critico": false,
+          "Atteso": "6 anni",
+          "Effettivo": "6 anni",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Inquadramento",
+          "Critico": false,
+          "Atteso": "Area Seconda F4",
+          "Effettivo": "Area Seconda F4",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "QuotaCedibileAttestata",
+          "Critico": true,
+          "Atteso": "200.00",
+          "Effettivo": "200.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ValiditaGiorni",
+          "Critico": false,
+          "Atteso": "60",
+          "Effettivo": "60",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "CertificazioneUnica",
+      "Variante": "certificazione-unica-01",
+      "accuratezza": 1,
+      "InputTokens": 586,
+      "OutputTokens": 428,
+      "CostoUsd": 0.0009192,
+      "LatenzaMs": 7365,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscaleSostituto",
+          "Critico": false,
+          "Atteso": "INPS0000000000",
+          "Effettivo": "INPS0000000000",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "BNCNNA60A41H501N",
+          "Effettivo": "BNCNNA60A41H501N",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RedditoLavoroDipendenteIndeterminato",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RedditoLavoroDipendenteDeterminato",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "GiorniDetrazioni",
+          "Critico": false,
+          "Atteso": "365",
+          "Effettivo": "365",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "2450.00",
+          "Effettivo": "2450.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "180.00",
+          "Effettivo": "180.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImponibilePrevidenziale",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ContributiPrevidenziali",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "TfrAltreIndennita",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": "VO",
+          "Effettivo": "VO",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RedditoPensione",
+          "Critico": false,
+          "Atteso": "12350.00",
+          "Effettivo": "12350.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "CertificazioneUnica",
+      "Variante": "certificazione-unica-02",
+      "accuratezza": 1,
+      "InputTokens": 585,
+      "OutputTokens": 284,
+      "CostoUsd": 0.0006884,
+      "LatenzaMs": 5328,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscaleSostituto",
+          "Critico": false,
+          "Atteso": "RSSDDD85E15H501K",
+          "Effettivo": "RSSDDD85E15H501K",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "MRTLCU75B15F205O",
+          "Effettivo": "MRTLCU75B15F205O",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RedditoLavoroDipendenteIndeterminato",
+          "Critico": false,
+          "Atteso": "24500.00",
+          "Effettivo": "24500.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RedditoLavoroDipendenteDeterminato",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "GiorniDetrazioni",
+          "Critico": false,
+          "Atteso": "365",
+          "Effettivo": "365",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "3980.00",
+          "Effettivo": "3980.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "210.00",
+          "Effettivo": "210.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImponibilePrevidenziale",
+          "Critico": false,
+          "Atteso": "24500.00",
+          "Effettivo": "24500.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ContributiPrevidenziali",
+          "Critico": false,
+          "Atteso": "2350.00",
+          "Effettivo": "2350.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "TfrAltreIndennita",
+          "Critico": false,
+          "Atteso": "1900.00",
+          "Effettivo": "1900.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RedditoPensione",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "CertificazioneUnica",
+      "Variante": "certificazione-unica-03",
+      "accuratezza": 1,
+      "InputTokens": 619,
+      "OutputTokens": 490,
+      "CostoUsd": 0.0010316,
+      "LatenzaMs": 7270,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscaleSostituto",
+          "Critico": false,
+          "Atteso": "GMMSPA00123450X",
+          "Effettivo": "GMMSPA00123450X",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "CNTSRA82D50G273N",
+          "Effettivo": "CNTSRA82D50G273N",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RedditoLavoroDipendenteIndeterminato",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RedditoLavoroDipendenteDeterminato",
+          "Critico": false,
+          "Atteso": "15800.00",
+          "Effettivo": "15800.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "GiorniDetrazioni",
+          "Critico": false,
+          "Atteso": "210",
+          "Effettivo": "210",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "1890.00",
+          "Effettivo": "1890.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "95.00",
+          "Effettivo": "95.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImponibilePrevidenziale",
+          "Critico": false,
+          "Atteso": "15800.00",
+          "Effettivo": "15800.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ContributiPrevidenziali",
+          "Critico": false,
+          "Atteso": "1520.00",
+          "Effettivo": "1520.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "TfrAltreIndennita",
+          "Critico": false,
+          "Atteso": "1200.00",
+          "Effettivo": "1200.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RedditoPensione",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "CertificazioneUnica",
+      "Variante": "certificazione-unica-04",
+      "accuratezza": 1,
+      "InputTokens": 618,
+      "OutputTokens": 281,
+      "CostoUsd": 0.0006968,
+      "LatenzaMs": 4505,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscaleSostituto",
+          "Critico": false,
+          "Atteso": "ACME000998877X",
+          "Effettivo": "ACME000998877X",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "GLLPLA70A10L219D",
+          "Effettivo": "GLLPLA70A10L219D",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RedditoLavoroDipendenteIndeterminato",
+          "Critico": false,
+          "Atteso": "38200.00",
+          "Effettivo": "38200.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RedditoLavoroDipendenteDeterminato",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "GiorniDetrazioni",
+          "Critico": false,
+          "Atteso": "365",
+          "Effettivo": "365",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "7650.00",
+          "Effettivo": "7650.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "350.00",
+          "Effettivo": "350.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImponibilePrevidenziale",
+          "Critico": false,
+          "Atteso": "38200.00",
+          "Effettivo": "38200.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ContributiPrevidenziali",
+          "Critico": false,
+          "Atteso": "3660.00",
+          "Effettivo": "3660.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "TfrAltreIndennita",
+          "Critico": false,
+          "Atteso": "2950.00",
+          "Effettivo": "2950.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RedditoPensione",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "CertificazioneUnica",
+      "Variante": "certificazione-unica-05",
+      "accuratezza": 1,
+      "InputTokens": 584,
+      "OutputTokens": 283,
+      "CostoUsd": 0.0006864,
+      "LatenzaMs": 18021,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscaleSostituto",
+          "Critico": false,
+          "Atteso": "BETASRL0011223X",
+          "Effettivo": "BETASRL0011223X",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "RCCLNE88E41H501G",
+          "Effettivo": "RCCLNE88E41H501G",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RedditoLavoroDipendenteIndeterminato",
+          "Critico": false,
+          "Atteso": "16400.00",
+          "Effettivo": "16400.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RedditoLavoroDipendenteDeterminato",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "GiorniDetrazioni",
+          "Critico": false,
+          "Atteso": "365",
+          "Effettivo": "365",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "2010.00",
+          "Effettivo": "2010.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "105.00",
+          "Effettivo": "105.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImponibilePrevidenziale",
+          "Critico": false,
+          "Atteso": "16400.00",
+          "Effettivo": "16400.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ContributiPrevidenziali",
+          "Critico": false,
+          "Atteso": "1570.00",
+          "Effettivo": "1570.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "TfrAltreIndennita",
+          "Critico": false,
+          "Atteso": "1250.00",
+          "Effettivo": "1250.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "RedditoPensione",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "Secci",
+      "Variante": "secci-01",
+      "accuratezza": 1,
+      "InputTokens": 664,
+      "OutputTokens": 327,
+      "CostoUsd": 0.0007888,
+      "LatenzaMs": 4181,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "Finanziatore",
+          "Critico": false,
+          "Atteso": "Prestito Sereno SpA",
+          "Effettivo": "Prestito Sereno SpA",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Intermediario",
+          "Critico": false,
+          "Atteso": "Mediazione Quinto Srl",
+          "Effettivo": "Mediazione Quinto Srl",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroIscrizioneOam",
+          "Critico": false,
+          "Atteso": "A12345",
+          "Effettivo": "A12345",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoTotaleCredito",
+          "Critico": false,
+          "Atteso": "12000.00",
+          "Effettivo": "12000.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoTotaleDovuto",
+          "Critico": false,
+          "Atteso": "14400.00",
+          "Effettivo": "14400.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Tan",
+          "Critico": false,
+          "Atteso": "6.50",
+          "Effettivo": "6.50",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "TaegIsc",
+          "Critico": false,
+          "Atteso": "7.20",
+          "Effettivo": "7.20",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroRate",
+          "Critico": false,
+          "Atteso": "60",
+          "Effettivo": "60",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoRata",
+          "Critico": false,
+          "Atteso": "240.00",
+          "Effettivo": "240.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "DurataMesi",
+          "Critico": false,
+          "Atteso": "60",
+          "Effettivo": "60",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Decorrenza",
+          "Critico": false,
+          "Atteso": "2026-08-01",
+          "Effettivo": "2026-08-01",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Scadenza",
+          "Critico": false,
+          "Atteso": "2031-07-31",
+          "Effettivo": "2031-07-31",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Spese",
+          "Critico": false,
+          "Atteso": "150.00",
+          "Effettivo": "150.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CondizioniEstinzioneAnticipata",
+          "Critico": false,
+          "Atteso": "Nessuna penale",
+          "Effettivo": "Nessuna penale",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "IbanErogazione",
+          "Critico": false,
+          "Atteso": "IT60X0542811101000000123456",
+          "Effettivo": "IT60X0542811101000000123456",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "Secci",
+      "Variante": "secci-02",
+      "accuratezza": 1,
+      "InputTokens": 640,
+      "OutputTokens": 326,
+      "CostoUsd": 0.0007776,
+      "LatenzaMs": 5749,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "Finanziatore",
+          "Critico": false,
+          "Atteso": "Finservice Cessioni SpA",
+          "Effettivo": "Finservice Cessioni SpA",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Intermediario",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroIscrizioneOam",
+          "Critico": false,
+          "Atteso": "B23456",
+          "Effettivo": "B23456",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoTotaleCredito",
+          "Critico": false,
+          "Atteso": "15000.00",
+          "Effettivo": "15000.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoTotaleDovuto",
+          "Critico": false,
+          "Atteso": "16800.00",
+          "Effettivo": "16800.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Tan",
+          "Critico": false,
+          "Atteso": "5.80",
+          "Effettivo": "5.80",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "TaegIsc",
+          "Critico": false,
+          "Atteso": "6.40",
+          "Effettivo": "6.40",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroRate",
+          "Critico": false,
+          "Atteso": "84",
+          "Effettivo": "84",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoRata",
+          "Critico": false,
+          "Atteso": "200.00",
+          "Effettivo": "200.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "DurataMesi",
+          "Critico": false,
+          "Atteso": "84",
+          "Effettivo": "84",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Decorrenza",
+          "Critico": false,
+          "Atteso": "2026-09-01",
+          "Effettivo": "2026-09-01",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Scadenza",
+          "Critico": false,
+          "Atteso": "2033-08-31",
+          "Effettivo": "2033-08-31",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Spese",
+          "Critico": false,
+          "Atteso": "120.00",
+          "Effettivo": "120.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CondizioniEstinzioneAnticipata",
+          "Critico": false,
+          "Atteso": "Penale 1% del residuo",
+          "Effettivo": "Penale 1% del residuo",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "IbanErogazione",
+          "Critico": false,
+          "Atteso": "IT19A0300203280000400162356",
+          "Effettivo": "IT19A0300203280000400162356",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "Secci",
+      "Variante": "secci-03",
+      "accuratezza": 1,
+      "InputTokens": 683,
+      "OutputTokens": 327,
+      "CostoUsd": 0.0007964,
+      "LatenzaMs": 7575,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "Finanziatore",
+          "Critico": false,
+          "Atteso": "Cedibilia Group SpA",
+          "Effettivo": "Cedibilia Group SpA",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Intermediario",
+          "Critico": false,
+          "Atteso": "Rete Broker Italia Srl",
+          "Effettivo": "Rete Broker Italia Srl",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroIscrizioneOam",
+          "Critico": false,
+          "Atteso": "C34567",
+          "Effettivo": "C34567",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoTotaleCredito",
+          "Critico": false,
+          "Atteso": "9000.00",
+          "Effettivo": "9000.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoTotaleDovuto",
+          "Critico": false,
+          "Atteso": "10080.00",
+          "Effettivo": "10080.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Tan",
+          "Critico": false,
+          "Atteso": "6.90",
+          "Effettivo": "6.90",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "TaegIsc",
+          "Critico": false,
+          "Atteso": "7.60",
+          "Effettivo": "7.60",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroRate",
+          "Critico": false,
+          "Atteso": "48",
+          "Effettivo": "48",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoRata",
+          "Critico": false,
+          "Atteso": "210.00",
+          "Effettivo": "210.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "DurataMesi",
+          "Critico": false,
+          "Atteso": "48",
+          "Effettivo": "48",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Decorrenza",
+          "Critico": false,
+          "Atteso": "2026-10-01",
+          "Effettivo": "2026-10-01",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Scadenza",
+          "Critico": false,
+          "Atteso": "2030-09-30",
+          "Effettivo": "2030-09-30",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Spese",
+          "Critico": false,
+          "Atteso": "90.00",
+          "Effettivo": "90.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CondizioniEstinzioneAnticipata",
+          "Critico": false,
+          "Atteso": "Nessuna penale",
+          "Effettivo": "Nessuna penale",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "IbanErogazione",
+          "Critico": false,
+          "Atteso": "IT96C0200812345000012345678",
+          "Effettivo": "IT96C0200812345000012345678",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "Secci",
+      "Variante": "secci-04",
+      "accuratezza": 1,
+      "InputTokens": 670,
+      "OutputTokens": 332,
+      "CostoUsd": 0.0007992,
+      "LatenzaMs": 6918,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "Finanziatore",
+          "Critico": false,
+          "Atteso": "Quinto Sereno SpA",
+          "Effettivo": "Quinto Sereno SpA",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Intermediario",
+          "Critico": false,
+          "Atteso": "Mediazione Quinto Srl",
+          "Effettivo": "Mediazione Quinto Srl",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroIscrizioneOam",
+          "Critico": false,
+          "Atteso": "D45678",
+          "Effettivo": "D45678",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoTotaleCredito",
+          "Critico": false,
+          "Atteso": "18000.00",
+          "Effettivo": "18000.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoTotaleDovuto",
+          "Critico": false,
+          "Atteso": "22560.00",
+          "Effettivo": "22560.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Tan",
+          "Critico": false,
+          "Atteso": "7.10",
+          "Effettivo": "7.10",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "TaegIsc",
+          "Critico": false,
+          "Atteso": "7.90",
+          "Effettivo": "7.90",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroRate",
+          "Critico": false,
+          "Atteso": "96",
+          "Effettivo": "96",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoRata",
+          "Critico": false,
+          "Atteso": "235.00",
+          "Effettivo": "235.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "DurataMesi",
+          "Critico": false,
+          "Atteso": "96",
+          "Effettivo": "96",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Decorrenza",
+          "Critico": false,
+          "Atteso": "2026-06-01",
+          "Effettivo": "2026-06-01",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Scadenza",
+          "Critico": false,
+          "Atteso": "2034-05-31",
+          "Effettivo": "2034-05-31",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Spese",
+          "Critico": false,
+          "Atteso": "180.00",
+          "Effettivo": "180.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CondizioniEstinzioneAnticipata",
+          "Critico": false,
+          "Atteso": "Penale 0.5% del residuo",
+          "Effettivo": "Penale 0.5% del residuo",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "IbanErogazione",
+          "Critico": false,
+          "Atteso": "IT49F0303209600010000012345",
+          "Effettivo": "IT49F0303209600010000012345",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    },
+    {
+      "TipoDocumento": "Secci",
+      "Variante": "secci-05",
+      "accuratezza": 1,
+      "InputTokens": 634,
+      "OutputTokens": 322,
+      "CostoUsd": 0.0007688,
+      "LatenzaMs": 3931,
+      "FallimentoSilenzioso": false,
+      "NotaFallimento": null,
+      "campi": [
+        {
+          "Nome": "Finanziatore",
+          "Critico": false,
+          "Atteso": "Nuova Cessione SpA",
+          "Effettivo": "Nuova Cessione SpA",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Intermediario",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroIscrizioneOam",
+          "Critico": false,
+          "Atteso": "E56789",
+          "Effettivo": "E56789",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoTotaleCredito",
+          "Critico": false,
+          "Atteso": "10500.00",
+          "Effettivo": "10500.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoTotaleDovuto",
+          "Critico": false,
+          "Atteso": "11700.00",
+          "Effettivo": "11700.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Tan",
+          "Critico": false,
+          "Atteso": "5.50",
+          "Effettivo": "5.50",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "TaegIsc",
+          "Critico": false,
+          "Atteso": "6.10",
+          "Effettivo": "6.10",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "NumeroRate",
+          "Critico": false,
+          "Atteso": "60",
+          "Effettivo": "60",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "ImportoRata",
+          "Critico": false,
+          "Atteso": "195.00",
+          "Effettivo": "195.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "DurataMesi",
+          "Critico": false,
+          "Atteso": "60",
+          "Effettivo": "60",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Decorrenza",
+          "Critico": false,
+          "Atteso": "2026-07-15",
+          "Effettivo": "2026-07-15",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Scadenza",
+          "Critico": false,
+          "Atteso": "2031-06-30",
+          "Effettivo": "2031-06-30",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "Spese",
+          "Critico": false,
+          "Atteso": "100.00",
+          "Effettivo": "100.00",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "CondizioniEstinzioneAnticipata",
+          "Critico": false,
+          "Atteso": "Nessuna penale",
+          "Effettivo": "Nessuna penale",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        },
+        {
+          "Nome": "IbanErogazione",
+          "Critico": false,
+          "Atteso": "IT98T0100503382000000123123",
+          "Effettivo": "IT98T0100503382000000123123",
+          "Confidence": 1,
+          "Corretto": true,
+          "Hallucination": false
+        }
+      ]
+    }
+  ]
+}

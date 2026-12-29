@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>GECO.Omni.App.IstruttoriaDemoWeb</AssemblyName>
+    <RootNamespace>GECO.Omni.App.IstruttoriaDemoWeb</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <UserSecretsId>b8f2a6e1-2f0d-4b3e-9b7a-3c9f6a1e0d2c</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Motore di istruttoria generico -->
+    <PackageReference Include="GECO.Omni.Istruttoria.Abstractions" />
+    <PackageReference Include="GECO.Omni.Istruttoria.Core" />
+    <PackageReference Include="GECO.Omni.Istruttoria.Tools" />
+    <!-- Motore agentico + contratti runtime -->
+    <PackageReference Include="GECO.Omni.Abstractions" />
+    <PackageReference Include="GECO.Omni.Core" />
+    <!-- Adattatore ICalcoloDominio per la quota cedibile CQS (data/definizioni/cqs.yaml, calcoli[].riferimento) -->
+    <ProjectReference Include="..\GECO.Omni.Cqs.Core\GECO.Omni.Cqs.Core.csproj" />
+    <!-- Provider LLM + parsing documenti -->
+    <PackageReference Include="GECO.Omni.Providers.OpenAi" />
+    <PackageReference Include="GECO.Omni.Providers.OpenRouter" />
+    <PackageReference Include="GECO.Omni.Memory.Documents.Parsers" />
+    <!-- Human-in-the-loop (ask_user_question, riferito dal system prompt dell'agente) -->
+    <PackageReference Include="GECO.Omni.Tools.Hil" />
+    <!-- Giudice di coerenza documentale + screening AML generici (P3, chiusura-limiti.md) -->
+    <PackageReference Include="GECO.Omni.Judge.Core" />
+    <PackageReference Include="GECO.Omni.Judge.Rubrics" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Misura classificatore: il test temporaneo in
+         App.IstruttoriaDemoWeb.Tests riusa DemoRuntime.BuildDocumentServices/DemoOptions (composition
+         root vero, stesso provider/wiring dell'app reale) invece di reimplementarlo. -->
+    <InternalsVisibleTo Include="GECO.Omni.App.IstruttoriaDemoWeb.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="wwwroot\**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

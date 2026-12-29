@@ -1,0 +1,53 @@
+@* Drawer laterale — creazione/modifica. Esc chiude (scorciatoia tastiera). *@
+@implements IDisposable
+@inject IJSRuntime JS
+
+@if (Open)
+{
+    <div class="geco-drawer-overlay" @onclick="Close"></div>
+    <aside class="geco-drawer" style="width:@Width">
+        <header class="geco-drawer-header">
+            <span class="text-h2">@Title</span>
+            <Button Variant="ghost" IconName="x" IconOnly="true" Title="Chiudi (Esc)" OnClick="Close" />
+        </header>
+        <div class="geco-drawer-body">
+            @ChildContent
+        </div>
+    </aside>
+}
+
+@code {
+    [Parameter] public bool Open { get; set; }
+    [Parameter] public EventCallback<bool> OpenChanged { get; set; }
+    [Parameter] public string Title { get; set; } = string.Empty;
+    [Parameter] public string Width { get; set; } = "440px";
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+
+    private bool _wasOpen;
+    private DotNetObjectReference<Drawer>? _selfRef;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (Open && !_wasOpen)
+        {
+            _selfRef ??= DotNetObjectReference.Create(this);
+            await JS.InvokeVoidAsync("gecoKeys.bindEscape", _selfRef);
+        }
+        else if (!Open && _wasOpen)
+        {
+            await JS.InvokeVoidAsync("gecoKeys.unbindEscape");
+        }
+        _wasOpen = Open;
+    }
+
+    [JSInvokable]
+    public async Task HandleEscape() => await Close();
+
+    private async Task Close()
+    {
+        Open = false;
+        await OpenChanged.InvokeAsync(false);
+    }
+
+    public void Dispose() => _selfRef?.Dispose();
+}

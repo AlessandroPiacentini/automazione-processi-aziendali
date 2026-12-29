@@ -1,0 +1,483 @@
+@page "/verticali"
+@rendermode InteractiveServer
+@using GECO.CRM.Domain.Validation
+@inject IVerticalRepository VerticalRepository
+@inject IPlaybookRepository PlaybookRepository
+@inject IAziendaRepository AziendaRepository
+@inject IContactRepository ContactRepository
+@inject IUnitOfWork UnitOfWork
+@inject ToastService Toast
+
+<PageTitle>Verticali — GECO.CRM</PageTitle>
+
+<div class="geco-page-header">
+    <h1 class="text-h1">Verticali</h1>
+    <Button Variant="primary" IconName="plus" OnClick="OpenCreateDrawer">Nuovo verticale</Button>
+</div>
+
+<DataTable TItem="VerticalRow" Items="_rows" Columns="Columns" Loading="_loading" OnRowClick="row => OpenDetailDrawerAsync(row.Vertical.Id)">
+    <EmptyContent>
+        <EmptyState IconName="layers" Title="Nessun verticale" Description="Un nuovo verticale è una riga qui dentro: playbook, aziende e contatti restano tutti partizionati per verticale.">
+            <Cta>
+                <Button Variant="primary" OnClick="OpenCreateDrawer">Nuovo verticale</Button>
+            </Cta>
+        </EmptyState>
+    </EmptyContent>
+</DataTable>
+
+<Drawer Open="_drawerOpen" OpenChanged="OnDrawerOpenChanged" Title="@DrawerTitle" Width="560px">
+    @if (_mode == DrawerMode.Create)
+    {
+        <div class="geco-field">
+            <label class="geco-label">Key (slug, univoca) *</label>
+            <input class="geco-input mono" @bind="_newKey" placeholder="es. dogane" />
+        </div>
+        <div class="geco-field">
+            <label class="geco-label">Nome *</label>
+            <input class="geco-input" @bind="_newName" placeholder="es. Dogane" />
+        </div>
+        @if (!string.IsNullOrEmpty(_error))
+        {
+            <p class="text-small geco-drawer-error">@_error</p>
+        }
+        <div class="geco-drawer-actions">
+            <Button Variant="primary" OnClick="CreateVerticalAsync">Crea verticale</Button>
+        </div>
+    }
+    else if (_selectedVertical is not null)
+    {
+        <div class="geco-field-row">
+            <div class="geco-field">
+                <label class="geco-label">Nome</label>
+                <input class="geco-input" @bind="_editName" />
+            </div>
+            <Button Variant="secondary" Size="sm" OnClick="SaveNameAsync">Salva nome</Button>
+        </div>
+
+        <div class="geco-meta-row">
+            <span class="mono text-small text-muted-geco">@_selectedVertical.Key</span>
+            <StatusChip Spec="StatusMaps.ForVerticalStatus(_selectedVertical.Status)" />
+            @if (_selectedVertical.ActivatedAt is not null)
+            {
+                <span class="text-xs text-muted-geco">Attivo dal @RelativeTime.Absolute(_selectedVertical.ActivatedAt.Value)</span>
+            }
+            @if (!string.IsNullOrWhiteSpace(_selectedVertical.PauseReason))
+            {
+                <span class="text-xs text-muted-geco">Motivo: @_selectedVertical.PauseReason</span>
+            }
+        </div>
+
+        <div class="geco-drawer-actions">
+            @if (_selectedVertical.Status != VerticalStatus.Attivo)
+            {
+                <Button Variant="primary" Size="sm" OnClick="ActivateAsync">Attiva</Button>
+            }
+            @if (_selectedVertical.Status != VerticalStatus.InPausa)
+            {
+                <Button Variant="secondary" Size="sm" OnClick="() => _pendingAction = PendingAction.Pause">Metti in pausa</Button>
+            }
+            @if (_selectedVertical.Status != VerticalStatus.Archiviato)
+            {
+                <Button Variant="danger" Size="sm" OnClick="() => _pendingAction = PendingAction.Archive">Archivia</Button>
+            }
+        </div>
+
+        @if (_pendingAction != PendingAction.None)
+        {
+            <div class="geco-field">
+                <label class="geco-label">Motivo (obbligatorio) *</label>
+                <input class="geco-input" @bind="_pendingReason" placeholder="es. 150 contatti, zero interesse" />
+            </div>
+            <div class="geco-drawer-actions">
+                <Button Variant="@(_pendingAction == PendingAction.Archive ? "danger" : "primary")" Size="sm" OnClick="ConfirmPendingActionAsync">Conferma</Button>
+                <Button Variant="ghost" Size="sm" OnClick="() => { _pendingAction = PendingAction.None; _pendingReason = string.Empty; }">Annulla</Button>
+            </div>
+        }
+
+        @if (!string.IsNullOrEmpty(_error))
+        {
+            <p class="text-small geco-drawer-error">@_error</p>
+        }
+
+        <hr class="geco-drawer-separator" />
+        <div class="text-h3">Playbook</div>
+
+        <div class="geco-field">
+            <label class="geco-label">ContentJson @(_activePlaybook is not null ? $"(versione attiva: v{_activePlaybook.Version})" : "(nessuna versione ancora)")</label>
+            <textarea class="geco-textarea mono" rows="12" @bind="_playbookDraft"></textarea>
+        </div>
+        <div class="geco-field-row">
+            <div class="geco-field">
+                <label class="geco-label">Etichetta versione *</label>
+                <input class="geco-input" @bind="_playbookVersionLabel" placeholder="es. v2-angoli-rivisti" />
+            </div>
+            <div class="geco-field">
+                <label class="geco-label">Motivo del cambio *</label>
+                <input class="geco-input" @bind="_playbookChangeReason" placeholder="perché questa versione" />
+            </div>
+        </div>
+        <div class="geco-drawer-actions">
+            <Button Variant="secondary" Size="sm" OnClick="ValidatePlaybookDraftAsync">Valida</Button>
+            <Button Variant="primary" Size="sm" OnClick="SavePlaybookAsync">Salva nuova versione</Button>
+        </div>
+
+        @if (_validationResult is not null)
+        {
+            @if (_validationResult.Count == 0)
+            {
+                <p class="text-small geco-validation-ok">Pronto per l'attivazione: nessun prerequisito mancante.</p>
+            }
+            else
+            {
+                <ul class="geco-validation-missing">
+                    @foreach (var item in _validationResult)
+                    {
+                        <li class="text-small">@item</li>
+                    }
+                </ul>
+            }
+        }
+
+        @if (_versions.Count > 0)
+        {
+            <div class="text-h3 geco-drawer-separator-top">Storico versioni</div>
+            @foreach (var version in _versions)
+            {
+                <div class="geco-list-row">
+                    <div>
+                        <span class="text-small">v@(version.Version)</span>
+                        @if (!string.IsNullOrWhiteSpace(version.VersionLabel))
+                        {
+                            <span class="text-small text-muted-geco"> — @version.VersionLabel</span>
+                        }
+                        @if (!version.IsSuperseded)
+                        {
+                            <StatusChip Spec="@(new ChipSpec("attiva", "success"))" />
+                        }
+                    </div>
+                    <div class="text-xs text-muted-geco">@version.ChangeReason — @RelativeTime.Absolute(version.CreatedAt) — @version.CreatedBy</div>
+                    @if (version.PreviousVersionId is not null)
+                    {
+                        <button type="button" class="geco-link-button text-xs" @onclick="() => ToggleDiff(version.Id)">
+                            @(_expandedDiffVersionId == version.Id ? "Nascondi differenze" : "Vedi differenze con la versione precedente")
+                        </button>
+                        @if (_expandedDiffVersionId == version.Id)
+                        {
+                            var previous = _versions.FirstOrDefault(v => v.Id == version.PreviousVersionId);
+                            if (previous is not null)
+                            {
+                                <div class="geco-diff-block">
+                                    @foreach (var (text, kind) in DiffLines(previous.ContentJson, version.ContentJson))
+                                    {
+                                        <div class="geco-diff-line geco-diff-@kind">@(kind == "removed" ? "− " : "+ ")@text</div>
+                                    }
+                                </div>
+                            }
+                        }
+                    }
+                </div>
+            }
+        }
+    }
+</Drawer>
+
+@code {
+    private sealed record VerticalRow(Vertical Vertical, int AziendaCount, int ContactCount, int ContactedCount, double? ReplyRate, Playbook? ActivePlaybook);
+
+    private enum DrawerMode { None, Create, Detail }
+    private enum PendingAction { None, Pause, Archive }
+
+    private List<VerticalRow> _rows = [];
+    private bool _loading = true;
+    private bool _drawerOpen;
+    private DrawerMode _mode = DrawerMode.None;
+    private string _error = string.Empty;
+
+    private string _newKey = string.Empty;
+    private string _newName = string.Empty;
+
+    private Vertical? _selectedVertical;
+    private string _editName = string.Empty;
+    private Playbook? _activePlaybook;
+    private IReadOnlyList<Playbook> _versions = [];
+    private string _playbookDraft = string.Empty;
+    private string _playbookVersionLabel = string.Empty;
+    private string _playbookChangeReason = string.Empty;
+    private IReadOnlyList<string>? _validationResult;
+    private PendingAction _pendingAction = PendingAction.None;
+    private string _pendingReason = string.Empty;
+    private Guid? _expandedDiffVersionId;
+
+    private string DrawerTitle => _mode switch
+    {
+        DrawerMode.Create => "Nuovo verticale",
+        DrawerMode.Detail => _selectedVertical?.Name ?? string.Empty,
+        _ => string.Empty
+    };
+
+    private List<DataTableColumn<VerticalRow>> Columns =>
+    [
+        new()
+        {
+            Header = "Nome",
+            Cell = r => @<div>
+                <div class="geco-dt-name">@r.Vertical.Name</div>
+                <div class="text-xs text-muted-geco mono">@r.Vertical.Key</div>
+            </div>
+        },
+        new() { Header = "Stato", Cell = r => @<StatusChip Spec="StatusMaps.ForVerticalStatus(r.Vertical.Status)" /> },
+        new() { Header = "Aziende", Cell = r => @<text>@r.AziendaCount</text> },
+        new() { Header = "Contatti", Cell = r => @<text>@r.ContactCount</text> },
+        new() { Header = "Contattati", Cell = r => @<text>@r.ContactedCount</text> },
+        new()
+        {
+            Header = "Reply rate",
+            Cell = r => @<text>@(r.ReplyRate.HasValue ? r.ReplyRate.Value.ToString("P0") : "—")</text>
+        },
+        new()
+        {
+            Header = "Playbook attivo",
+            Cell = r => @<text>@(r.ActivePlaybook is not null ? $"v{r.ActivePlaybook.Version}" : "—")</text>
+        },
+        new()
+        {
+            Header = "Ultima modifica",
+            Cell = r => @<span title="@RelativeTime.Absolute(r.Vertical.UpdatedAt)">@RelativeTime.Format(r.Vertical.UpdatedAt)</span>
+        },
+    ];
+
+    protected override async Task OnInitializedAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        StateHasChanged();
+
+        var verticals = await VerticalRepository.ListAsync(includeArchived: true);
+        var rows = new List<VerticalRow>();
+        foreach (var vertical in verticals)
+        {
+            rows.Add(await BuildRowAsync(vertical));
+        }
+        _rows = rows.OrderBy(r => r.Vertical.Name).ToList();
+        _loading = false;
+    }
+
+    // Reply rate = contatti con Stage che implica una risposta ricevuta (Risposto/CallFissata/Vinto/
+    // Perso) sui contatti "contattati" (Stage != Nuovo). Approssimazione in-pagina sui campi Contact
+    // già caricati, non una nuova astrazione di analytics per verticale.
+    // Su >1000 contatti nello stesso verticale il conteggio userebbe solo la prima pagina
+    // (non un problema oggi, dataset nell'ordine delle centinaia).
+    private async Task<VerticalRow> BuildRowAsync(Vertical vertical)
+    {
+        var aziendaCount = (await AziendaRepository.SearchAsync(new AziendaSearchQuery(VerticalId: vertical.Id, PageSize: 1))).TotalCount;
+        var contactsResult = await ContactRepository.SearchAsync(new ContactSearchQuery(VerticalId: vertical.Id, PageSize: 1000));
+        var contactedCount = contactsResult.Items.Count(c => c.Stage != Stage.Nuovo);
+        var repliedCount = contactsResult.Items.Count(c => c.Stage is Stage.Risposto or Stage.CallFissata or Stage.Vinto or Stage.Perso);
+        double? replyRate = contactedCount > 0 ? (double)repliedCount / contactedCount : null;
+        var activePlaybook = await PlaybookRepository.GetActivePlaybookAsync(vertical.Id);
+
+        return new VerticalRow(vertical, aziendaCount, contactsResult.TotalCount, contactedCount, replyRate, activePlaybook);
+    }
+
+    private void OpenCreateDrawer()
+    {
+        _mode = DrawerMode.Create;
+        _newKey = string.Empty;
+        _newName = string.Empty;
+        _error = string.Empty;
+        _drawerOpen = true;
+    }
+
+    private async Task OpenDetailDrawerAsync(Guid verticalId)
+    {
+        _selectedVertical = await VerticalRepository.GetByIdAsync(verticalId);
+        if (_selectedVertical is null)
+        {
+            return;
+        }
+
+        _editName = _selectedVertical.Name;
+        _activePlaybook = await PlaybookRepository.GetActivePlaybookAsync(verticalId);
+        _versions = await PlaybookRepository.ListVersionsAsync(verticalId);
+        _playbookDraft = _activePlaybook?.ContentJson ?? string.Empty;
+        _playbookVersionLabel = string.Empty;
+        _playbookChangeReason = string.Empty;
+        _validationResult = null;
+        _pendingAction = PendingAction.None;
+        _pendingReason = string.Empty;
+        _expandedDiffVersionId = null;
+        _error = string.Empty;
+
+        _mode = DrawerMode.Detail;
+        _drawerOpen = true;
+    }
+
+    private async Task OnDrawerOpenChanged(bool open)
+    {
+        _drawerOpen = open;
+        if (!open)
+        {
+            _mode = DrawerMode.None;
+            _selectedVertical = null;
+            await LoadAsync();
+        }
+    }
+
+    private async Task CreateVerticalAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_newKey) || string.IsNullOrWhiteSpace(_newName))
+        {
+            _error = "Key e Nome sono obbligatori.";
+            return;
+        }
+
+        var normalizedKey = _newKey.Trim().ToLowerInvariant();
+        var existing = await VerticalRepository.GetByKeyAsync(normalizedKey);
+        if (existing is not null)
+        {
+            _error = $"Esiste già un verticale con key '{normalizedKey}'.";
+            return;
+        }
+
+        var vertical = Vertical.Create(_newKey, _newName);
+        await VerticalRepository.AddAsync(vertical);
+        await UnitOfWork.SaveChangesAsync();
+
+        Toast.Success($"Verticale '{vertical.Name}' creato.");
+        _drawerOpen = false;
+        _mode = DrawerMode.None;
+        await LoadAsync();
+    }
+
+    private async Task SaveNameAsync()
+    {
+        if (_selectedVertical is null || string.IsNullOrWhiteSpace(_editName))
+        {
+            return;
+        }
+
+        _selectedVertical.Rename(_editName);
+        await UnitOfWork.SaveChangesAsync();
+        Toast.Success("Nome aggiornato.");
+    }
+
+    private async Task ActivateAsync()
+    {
+        if (_selectedVertical is null)
+        {
+            return;
+        }
+
+        if (_activePlaybook is null)
+        {
+            _error = "Nessun playbook: salvane uno prima di attivare il verticale.";
+            return;
+        }
+
+        try
+        {
+            _selectedVertical.Activate(_activePlaybook);
+            await UnitOfWork.SaveChangesAsync();
+            _error = string.Empty;
+            Toast.Success($"Verticale '{_selectedVertical.Name}' attivato.");
+        }
+        catch (InvalidOperationException ex)
+        {
+            _error = ex.Message;
+        }
+    }
+
+    private async Task ConfirmPendingActionAsync()
+    {
+        if (_selectedVertical is null || string.IsNullOrWhiteSpace(_pendingReason))
+        {
+            _error = "Il motivo è obbligatorio.";
+            return;
+        }
+
+        if (_pendingAction == PendingAction.Pause)
+        {
+            _selectedVertical.Pause(_pendingReason);
+            Toast.Success($"Verticale '{_selectedVertical.Name}' messo in pausa.");
+        }
+        else if (_pendingAction == PendingAction.Archive)
+        {
+            _selectedVertical.Archive(_pendingReason);
+            Toast.Success($"Verticale '{_selectedVertical.Name}' archiviato.");
+        }
+
+        await UnitOfWork.SaveChangesAsync();
+        _pendingAction = PendingAction.None;
+        _pendingReason = string.Empty;
+        _error = string.Empty;
+    }
+
+    private Task ValidatePlaybookDraftAsync()
+    {
+        _validationResult = PlaybookValidator.ValidateForActivation(_playbookDraft);
+        return Task.CompletedTask;
+    }
+
+    private async Task SavePlaybookAsync()
+    {
+        if (_selectedVertical is null)
+        {
+            return;
+        }
+        if (string.IsNullOrWhiteSpace(_playbookDraft) || string.IsNullOrWhiteSpace(_playbookChangeReason) || string.IsNullOrWhiteSpace(_playbookVersionLabel))
+        {
+            _error = "ContentJson, motivo del cambio ed etichetta versione sono obbligatori.";
+            return;
+        }
+
+        try
+        {
+            var next = _activePlaybook is null
+                ? Playbook.Create(_selectedVertical.Id, _playbookDraft, _playbookChangeReason, "Alessandro", _playbookVersionLabel)
+                : _activePlaybook.CreateNextVersion(_playbookDraft, _playbookChangeReason, "Alessandro", versionLabel: _playbookVersionLabel);
+
+            await PlaybookRepository.AddAsync(next);
+            await UnitOfWork.SaveChangesAsync();
+
+            _activePlaybook = next;
+            _versions = await PlaybookRepository.ListVersionsAsync(_selectedVertical.Id);
+            _playbookChangeReason = string.Empty;
+            _playbookVersionLabel = string.Empty;
+            _error = string.Empty;
+            Toast.Success($"Playbook salvato — versione {next.Version}.");
+        }
+        catch (ArgumentException ex)
+        {
+            _error = ex.Message;
+        }
+    }
+
+    private void ToggleDiff(Guid versionId) =>
+        _expandedDiffVersionId = _expandedDiffVersionId == versionId ? null : versionId;
+
+    /// <summary>
+    /// Diff riga-per-riga per presenza/assenza (set-based), non un vero diff posizionale/LCS: righe
+    /// identiche riordinate non vengono segnalate come cambiate, ma ogni riga effettivamente diversa
+    /// tra le due versioni compare — sufficiente per un JSON di playbook (poche decine di righe),
+    /// non per rilevare uno spostamento di sezione. Nessuna dipendenza nuova.
+    /// </summary>
+    private static IEnumerable<(string Text, string Kind)> DiffLines(string oldContent, string newContent)
+    {
+        var oldLines = (oldContent ?? string.Empty).Split('\n');
+        var newLines = (newContent ?? string.Empty).Split('\n');
+        var oldSet = oldLines.ToHashSet();
+        var newSet = newLines.ToHashSet();
+
+        var result = new List<(string, string)>();
+        foreach (var line in oldLines.Where(line => !newSet.Contains(line)))
+        {
+            result.Add((line, "removed"));
+        }
+        foreach (var line in newLines.Where(line => !oldSet.Contains(line)))
+        {
+            result.Add((line, "added"));
+        }
+        return result;
+    }
+}

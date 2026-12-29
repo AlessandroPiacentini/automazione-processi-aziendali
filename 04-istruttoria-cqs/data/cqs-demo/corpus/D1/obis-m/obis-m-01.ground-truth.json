@@ -1,0 +1,22 @@
+{
+  "TipoDocumento": "ObisM",
+  "Variante": "obis-m-01",
+  "NomeFile": "obis-m-01.pdf",
+  "Layout": "letter",
+  "Persona": "Anna Bianchi",
+  "CampiAttesi": {
+    "CodiceFiscale": "BNCNNA60A41H501N",
+    "NumeroPensione": "IT1234567A",
+    "CategoriaPensione": "VO",
+    "Decorrenza": "2015-03-01",
+    "ImportoLordoMensile": "1200.00",
+    "NettoMensile": "950.00",
+    "Tredicesima": "950.00",
+    "RitenuteIrpef": "210.50",
+    "Addizionali": "15.30",
+    "Detrazioni": "40.00",
+    "QuotaCedibile": "190.00",
+    "QuotaPignorabile": "0.00",
+    "CessioniODelegheInCorso": "0.00"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "TipoDocumento": "AllegatoB1Noipa",
+  "Variante": "allegato-b1-noipa-04",
+  "NomeFile": "allegato-b1-noipa-04.pdf",
+  "Layout": "letter",
+  "Persona": "Paolo Galli",
+  "CampiAttesi": {
+    "RagioneSocialeFinanziaria": "Quinto Sereno SpA",
+    "ImportoFinanziamento": "18000.00",
+    "DurataMesi": "96",
+    "ImportoRata": "235.00",
+    "CodiceFiscale": "GLLPLA70A10L219D",
+    "StatoGiuridico": "Ruolo",
+    "Anzianita": "20 anni",
+    "Inquadramento": "Area Terza F6",
+    "CessioniODelegheInCorso": "60.00",
+    "QuotaCedibileAttestata": "300.00",
+    "ValiditaGiorni": "60"
+  }
+}

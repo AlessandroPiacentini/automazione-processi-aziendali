@@ -1,0 +1,24 @@
+{
+  "TipoDocumento": "Secci",
+  "Variante": "secci-04",
+  "NomeFile": "secci-04.pdf",
+  "Layout": "letter",
+  "Persona": "Paolo Galli",
+  "CampiAttesi": {
+    "Finanziatore": "Quinto Sereno SpA",
+    "Intermediario": "Mediazione Quinto Srl",
+    "NumeroIscrizioneOam": "D45678",
+    "ImportoTotaleCredito": "18000.00",
+    "ImportoTotaleDovuto": "22560.00",
+    "Tan": "7.10",
+    "TaegIsc": "7.90",
+    "NumeroRate": "96",
+    "ImportoRata": "235.00",
+    "DurataMesi": "96",
+    "Decorrenza": "2026-06-01",
+    "Scadenza": "2034-05-31",
+    "Spese": "180.00",
+    "CondizioniEstinzioneAnticipata": "Penale 0.5% del residuo",
+    "IbanErogazione": "IT49F0303209600010000012345"
+  }
+}

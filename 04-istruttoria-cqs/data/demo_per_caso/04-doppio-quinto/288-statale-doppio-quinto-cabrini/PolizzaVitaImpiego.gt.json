@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Cardif Assurance Vie",
+  "Contraente": "Compass Banca S.p.A.",
+  "Assicurato": "Cabrini Vanessa (CBRVSS73S60B354W)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 18042.57,
+  "DurataCoperturaMesi": 84,
+  "Premio": 721.7,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Compass Banca S.p.A."
+}

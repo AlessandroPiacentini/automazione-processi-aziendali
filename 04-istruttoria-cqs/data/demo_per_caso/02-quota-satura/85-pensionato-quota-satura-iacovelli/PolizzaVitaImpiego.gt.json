@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Generali Italia S.p.A.",
+  "Contraente": "Dynamica Retail S.p.A.",
+  "Assicurato": "Iacovelli Orazio (CVLRZO53M11A662P)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 12257.97,
+  "DurataCoperturaMesi": 96,
+  "Premio": 490.32,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Dynamica Retail S.p.A."
+}

@@ -1,0 +1,65 @@
+{
+  "id": "24-privato-incoerenza-anzianita-tfr-franzese",
+  "platea": "privato",
+  "variante": "incoerenza-anzianita-tfr",
+  "titolare": "Giampaolo Franzese",
+  "codice_fiscale": "FRNGPL95P01B354R",
+  "idoneo_atteso": true,
+  "note": "TFR maturato incompatibile con l'anzianità (~1 anno di servizio ma TFR da decenni): il judge deve rilevare l'incoerenza anzianità/TFR.",
+  "documenti": [
+    {
+      "tipo": "DocumentoIdentita",
+      "html": "DocumentoIdentita.html",
+      "ground_truth": "DocumentoIdentita.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "CodiceFiscale",
+      "html": "CodiceFiscale.html",
+      "ground_truth": "CodiceFiscale.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "BustaPaga",
+      "html": "BustaPaga.html",
+      "ground_truth": "BustaPaga.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "CertificatoStipendioQuotaCedibile",
+      "html": "CertificatoStipendioQuotaCedibile.html",
+      "ground_truth": "CertificatoStipendioQuotaCedibile.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "CertificazioneUnica",
+      "html": "CertificazioneUnica.html",
+      "ground_truth": "CertificazioneUnica.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "EstrattoConto",
+      "html": "EstrattoConto.html",
+      "ground_truth": "EstrattoConto.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "Secci",
+      "html": "Secci.html",
+      "ground_truth": "Secci.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "AttoCessioneBenestare",
+      "html": "AttoCessioneBenestare.html",
+      "ground_truth": "AttoCessioneBenestare.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "PolizzaVitaImpiego",
+      "html": "PolizzaVitaImpiego.html",
+      "ground_truth": "PolizzaVitaImpiego.gt.json",
+      "degrada_forte": false
+    }
+  ]
+}

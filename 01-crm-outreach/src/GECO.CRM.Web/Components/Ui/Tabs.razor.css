@@ -1,0 +1,27 @@
+.geco-tabs {
+    display: flex;
+    gap: var(--space-4);
+    border-bottom: 1px solid var(--border);
+    margin-bottom: var(--space-4);
+}
+
+.geco-tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    padding: var(--space-2) 0 var(--space-3);
+    font-family: var(--font-ui);
+    font-size: .875rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.geco-tab:hover {
+    color: var(--text-strong);
+}
+
+.geco-tab.is-active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+}

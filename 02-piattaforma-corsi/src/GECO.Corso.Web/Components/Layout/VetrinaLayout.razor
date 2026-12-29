@@ -1,0 +1,27 @@
+@inherits LayoutComponentBase
+
+<div class="shell">
+    <header class="topbar">
+        <div class="container">
+            <a class="brand" href="/acquista" data-enhance-nav="false">
+                <img class="brand-logo" src="@Assets["images/geco-logo.svg"]" alt="" width="27" height="30" />
+                Italian AI Specialist
+            </a>
+            <nav aria-label="Principale">
+                <a class="nav-link" href="/acquista#piani" data-enhance-nav="false">Piani</a>
+                <a class="btn small" href="/accedi" data-enhance-nav="false">Accedi</a>
+            </nav>
+        </div>
+    </header>
+    <main class="vetrina">
+        @Body
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <span>GE.CO. Group Sagl</span>
+            <span>Domande? Scrivi a <a href="mailto:info@example.com">info@example.com</a></span>
+            <a href="/privacy">Privacy</a>
+            <a href="/termini">Termini e recesso</a>
+        </div>
+    </footer>
+</div>

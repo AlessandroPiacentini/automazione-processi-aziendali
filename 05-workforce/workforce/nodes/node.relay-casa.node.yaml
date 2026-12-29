@@ -1,0 +1,12 @@
+apiVersion: workforce.geco/v1
+kind: Node
+id: node.relay-casa
+tipo: server
+os: linux
+sempre_acceso: true
+# Segnaposto: dispositivo sempre acceso sulla LAN di casa che invia il Wake-on-LAN. Non esiste ancora.
+capacita:
+  - claude-code
+limiti: { sessioni_parallele: 1, sessioni_browser_parallele: 0 }
+tenant_ammessi: [personale]
+stato: sospeso

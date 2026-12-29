@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Generali Italia S.p.A.",
+  "Contraente": "Compass Banca S.p.A.",
+  "Assicurato": "Tarantino Salvatore (TRNSVT55A11G273N)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 14540.75,
+  "DurataCoperturaMesi": 96,
+  "Premio": 581.63,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Compass Banca S.p.A."
+}

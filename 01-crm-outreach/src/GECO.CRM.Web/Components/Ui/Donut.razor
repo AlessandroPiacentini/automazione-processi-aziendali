@@ -1,0 +1,64 @@
+@* Donut chart via conic-gradient — nessuna libreria JS, tema-aware (i colori arrivano come var(--x)).
+   Sostituisce Blazor-ApexCharts. *@
+
+<div class="geco-donut-wrap">
+    <div class="geco-donut" style="width:@(Size)px;height:@(Size)px;background:conic-gradient(@GradientCss)">
+        <div class="geco-donut-hole" style="width:@(Size - HoleInset)px;height:@(Size - HoleInset)px">
+            @if (!string.IsNullOrEmpty(CenterLabel))
+            {
+                <div class="geco-donut-center">
+                    <b>@CenterLabel</b>
+                    @if (!string.IsNullOrEmpty(CenterSub))
+                    {
+                        <span>@CenterSub</span>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+    @if (ShowLegend)
+    {
+        <div class="geco-donut-legend">
+            @foreach (var segment in Segments)
+            {
+                <div class="geco-donut-legend-item">
+                    <span class="geco-donut-legend-dot" style="background:@segment.Color"></span>
+                    <span>@segment.Label</span>
+                    <b>@segment.Value.ToString("0")</b>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public List<(string Label, double Value, string Color)> Segments { get; set; } = [];
+    [Parameter] public int Size { get; set; } = 120;
+    [Parameter] public int HoleInset { get; set; } = 36;
+    [Parameter] public string? CenterLabel { get; set; }
+    [Parameter] public string? CenterSub { get; set; }
+    [Parameter] public bool ShowLegend { get; set; } = true;
+
+    private string GradientCss
+    {
+        get
+        {
+            var total = Segments.Sum(s => s.Value);
+            if (total <= 0)
+            {
+                return "var(--surface-2) 0deg 360deg";
+            }
+
+            var parts = new List<string>();
+            double cursor = 0;
+            foreach (var s in Segments)
+            {
+                var start = cursor / total * 360;
+                cursor += s.Value;
+                var end = cursor / total * 360;
+                parts.Add($"{s.Color} {start.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)}deg {end.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)}deg");
+            }
+            return string.Join(", ", parts);
+        }
+    }
+}

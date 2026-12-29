@@ -1,0 +1,76 @@
+# Definizione di fascicolo — Anticipo TFS/TFR
+#
+# Fase D — vedi delega-pagamento.yaml per le
+# semplificazioni deliberate comuni a tutti i 10 prodotti nuovi.
+
+schema: 1
+id: anticipo-tfs-tfr
+nome: "Anticipo TFS/TFR"
+descrizione: "Finanziamento che anticipa il Trattamento di Fine Servizio (pubblico) o di Fine Rapporto (privato) maturato ma non ancora erogato."
+icona: briefcase
+
+attendibilita:
+  livello: plausibile
+  fonti:
+    - "PensioniOggi — Anticipo del TFS: l'Accordo Quadro ABI-INPS/CDP — https://www.pensionioggi.it/notizie/previdenza/anticipo-del-tfs-ecco-l-accordo-quadro-che-regola-le-condizioni-economiche-56456456 (consultato 2026-08-27)"
+    - "lavoroediritti.com — Anticipo del TFR: guida completa (art. 2120 c.c.) — https://www.lavoroediritti.com/abclavoro/anticipo-tfr (consultato 2026-08-27)"
+  note: >
+    Confermati i due limiti normativi principali (TFS pubblico: tetto 45.000€, Accordo Quadro DL 4/2019
+    art. 23; TFR privato: max 70% del maturato, anzianità minima 8 anni, art. 2120 c.c.) — non
+    implementati come calcolo di dominio in questa sessione (calcoli: [] per uniformità con gli altri 9
+    prodotti). Il canale TFS bancario tipicamente si rivolge a chi ha già cessato il servizio, non a chi
+    è ancora in servizio come da varianti qui modellate (pubblico/privato) — scostamento segnalato,
+    andrebbe rivisto. Il documento 'attestazione-tfs-tfr' è una sintesi per analogia fra il Piano di
+    Liquidazione TFS INPS (reale) e la prassi di lettera del datore per il TFR privato (non
+    standardizzata). Non rivisto da un umano.
+
+varianti:
+  - {id: pubblico, nome: "Dipendente pubblico (TFS/INPS)", predefinita: true}
+  - {id: privato, nome: "Dipendente privato (TFR/datore)"}
+
+documenti:
+  - usa: documento-identita
+    solo_campi: [Nome, Cognome, DataNascita, NumeroDocumento, DataScadenza, CodiceFiscale]
+  - usa: codice-fiscale
+    solo_campi: [Nome, Cognome, CodiceFiscale]
+  - usa: busta-paga
+    solo_campi: [RagioneSocialeDatore, CodiceFiscale, TfrMaturato]
+  - usa: estratto-conto
+    solo_campi: [Intestatario, Iban, SaldoDisponibile]
+  - usa: secci
+  - usa: attestazione-tfs-tfr
+
+checklist:
+  comuni: [documento-identita, codice-fiscale, attestazione-tfs-tfr, estratto-conto, secci]
+  per_variante:
+    privato: [busta-paga]
+
+deduzione_variante:
+  regole:
+    - {se_presente: busta-paga, allora: privato}
+  predefinita: pubblico
+
+validatori:
+  - {campo: CodiceFiscale, tipo: codice-fiscale-it, gravita: bloccante}
+  - {campo: Iban, tipo: iban, gravita: bloccante}
+
+confronti: []
+
+esclusi_da_confronto_automatico: []
+
+aml: {attivo: false}
+
+calcoli: []
+
+fermate: []
+
+pipeline:
+  - {id: ingresso, nome: "Ingresso & qualità", capacita: ingresso}
+  - {id: lettura, nome: "Lettura documenti", capacita: estrazione}
+  - {id: formali, nome: "Controlli formali", capacita: validatori}
+  - {id: calcoli, nome: "Completezza", capacita: calcoli-completezza}
+  - {id: esito, nome: "Esito → umano", capacita: decisione}
+
+giudice: {attivo: false}
+
+stima_manuale: {minuti_per_pratica: 20, fonte: "stima per analogia con prestito personale, non misurata"}

@@ -1,0 +1,80 @@
+# Build output
+[Bb]in/
+[Oo]bj/
+out/
+publish/
+
+# Log di avanzamento degli harness Certification a lunga corsa (rigenerato ad ogni run, non un report)
+**/reports/progress.log
+
+# Log di avvio della demo (rigenerato a ogni esecuzione, non un artefatto del repo)
+/avvia-demo.log
+/avvia-demo.err.log
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+*.rsuser
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+!**/packages/build/
+project.lock.json
+project.fragment.lock.json
+artifacts/
+.nuget/
+
+# Whisper model (large binary, ~488 MB)
+**/Models/ggml-*.bin
+**/Models/ggml-*.bin.tmp
+
+# Secrets / vault files
+*.dpapi
+omni_settings.json
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# dotnet tool manifests local cache
+.dotnet/
+
+# Test results
+TestResults/
+*.trx
+*.coverage
+
+# Rider / JetBrains
+.idea/
+*.sln.iml
+
+# MCP project config (contains API keys)
+.mcp.json
+.mcp.local.json
+
+# Bundle di diagnostica (omni-diag)
+#
+# Un bundle e' la configurazione di debug di un cluster: percorsi della macchina di chi lo usa,
+# credenziali, DLL di plugin compilate, report PDF e stato delle esecuzioni. Nessuna di queste
+# cose appartiene a un repository condiviso, e le credenziali non ci sarebbero mai dovute
+# arrivare. I bundle restano sul disco e si scelgono a runtime.
+/bundles/
+
+# Artefatti locali (F1.1)
+.playwright-mcp/
+/*.log
+
+# --- Repository prodotto (F1.5) ---
+/*.log
+.playwright-mcp/
+# Modalita' "sorgenti locali" (GecoOmniSorgenti): file personale, mai versionato
+Directory.Build.user.props
+# Database di runtime della demo
+data/runtime/*.db

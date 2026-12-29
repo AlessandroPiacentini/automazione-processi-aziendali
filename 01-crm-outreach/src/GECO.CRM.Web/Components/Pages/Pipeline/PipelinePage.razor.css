@@ -1,0 +1,64 @@
+.geco-kanban-board {
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: auto;
+    padding-bottom: var(--space-4);
+    align-items: flex-start;
+}
+
+.geco-kanban-column {
+    flex: 0 0 280px;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface-2);
+    border-radius: var(--radius-lg);
+    max-height: calc(100vh - 220px);
+}
+
+.geco-kanban-column-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3);
+    border-top: 3px solid var(--border);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+
+.geco-kanban-column-body {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    padding: 0 var(--space-2) var(--space-2);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-height: 80px;
+}
+
+.geco-kanban-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+    padding: var(--space-3);
+    cursor: grab;
+}
+
+.geco-kanban-card:active {
+    cursor: grabbing;
+}
+
+.geco-kanban-card-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+}
+
+.geco-kanban-empty {
+    border: 1px dashed var(--border);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    text-align: center;
+    font-size: .75rem;
+    color: var(--text-muted);
+}

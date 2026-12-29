@@ -1,0 +1,62 @@
+@page "/admin/attivita"
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = "Admin")]
+@layout AdminLayout
+@inject AdminService Admin
+
+<PageTitle>Attività · Admin</PageTitle>
+<h1>Attività</h1>
+
+@if (_a is null)
+{
+    <p class="muted">Caricamento…</p>
+}
+else
+{
+    <h2>Fermi da 7 giorni o più</h2>
+    <div class="table-scroll">
+        <table class="data">
+            <thead><tr><th>Studente</th><th>Email</th><th>Ultima attività</th><th>Motivo</th></tr></thead>
+            <tbody>
+            @foreach (var f in _a.Fermi)
+            {
+                <tr><td>@f.Nome</td><td>@f.Email</td><td>@Fmt.Giorno(f.Ultimo)</td><td>@f.Motivo</td></tr>
+            }
+            @if (_a.Fermi.Count == 0) { <tr><td colspan="4" class="muted">Nessuno.</td></tr> }
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Lezioni più viste</h2>
+    <div class="table-scroll">
+        <table class="data">
+            <thead><tr><th>Lezione</th><th>Studenti che l'hanno aperta</th></tr></thead>
+            <tbody>
+            @foreach (var v in _a.PiuViste)
+            {
+                <tr><td>@v.Numero · @v.Titolo</td><td>@v.Studenti</td></tr>
+            }
+            @if (_a.PiuViste.Count == 0) { <tr><td colspan="2" class="muted">Nessun dato.</td></tr> }
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Abbandoni (iniziata e ferma da 7+ giorni)</h2>
+    <div class="table-scroll">
+        <table class="data">
+            <thead><tr><th>Studente</th><th>Lezione</th><th>Arrivato a</th><th>Ultimo aggiornamento</th></tr></thead>
+            <tbody>
+            @foreach (var b in _a.Abbandoni)
+            {
+                <tr><td>@b.Nome</td><td>@b.Numero · @b.Titolo</td><td>@Fmt.Minuti(b.Secondi)</td><td>@Fmt.Giorno(b.Aggiornato)</td></tr>
+            }
+            @if (_a.Abbandoni.Count == 0) { <tr><td colspan="4" class="muted">Nessuno.</td></tr> }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    private AttivitaVista? _a;
+    protected override async Task OnInitializedAsync() => _a = await Admin.AttivitaAsync();
+}

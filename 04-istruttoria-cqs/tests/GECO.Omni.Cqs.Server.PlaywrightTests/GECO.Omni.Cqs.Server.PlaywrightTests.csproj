@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="Microsoft.Playwright" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="coverlet.collector">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Solo per la password hasher (utenti POC dell'host reale) e le costanti di ruolo — nessun
+         riferimento a WebApplicationFactory/TestServer qui: il server è un processo standalone REALE
+         (Process.Start sul .dll compilato), stessa architettura delle demo (avvia-demo.ps1), non
+         l'host in-memory di Microsoft.AspNetCore.Mvc.Testing — bug reale trovato in questo WP
+         (F3.11): WebApplicationFactory+Kestrel su una porta reale si bloccava indefinitamente in
+         questo ambiente, causa non determinata dopo più tentativi (dichiarato, non risolto). Un
+         browser reale (Playwright) non può comunque parlare con il TestServer in-memory di default:
+         serve un processo reale su una porta reale in ogni caso. -->
+    <ProjectReference Include="..\..\src\GECO.Omni.Cqs.Server\GECO.Omni.Cqs.Server.csproj" />
+  </ItemGroup>
+
+</Project>

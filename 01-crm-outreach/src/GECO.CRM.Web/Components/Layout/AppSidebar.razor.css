@@ -1,0 +1,156 @@
+.app-sidebar {
+    width: 248px;
+    flex: 0 0 248px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    background: var(--surface);
+    border-right: 1px solid var(--border);
+    transition: width var(--transition), flex-basis var(--transition);
+    overflow-x: hidden;
+}
+
+.app-sidebar.is-collapsed {
+    width: 64px;
+    flex-basis: 64px;
+}
+
+/* .app-sidebar-logo/.app-nav-item sono applicate alla classe di un <NavLink> (componente Blazor,
+   non un elemento HTML letterale in questo file): il suo elemento <a> radice non riceve l'attributo
+   di scope di questo componente (solo il contenuto letterale annidato, es. le <span> figlie, lo
+   riceve) — serve ::deep, altrimenti la regola scoped non combacia mai col DOM reale. */
+::deep .app-sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 56px;
+    padding: 0 var(--space-4);
+    flex: 0 0 auto;
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-soft);
+}
+
+.app-logo-mark {
+    display: block;
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    object-fit: contain;
+}
+
+.app-logo-full {
+    font-weight: 700;
+    color: var(--text-strong);
+    font-size: .9375rem;
+    letter-spacing: .02em;
+    overflow: hidden;
+}
+
+.app-logo-full small {
+    display: block;
+    font-weight: 500;
+    font-size: .65625rem;
+    color: var(--text-muted);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.app-nav {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-3) var(--space-2);
+    gap: 2px;
+}
+
+::deep .app-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    height: 38px;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-sm);
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: .875rem;
+    font-weight: 500;
+    white-space: nowrap;
+    position: relative;
+    transition: background-color var(--transition), color var(--transition);
+}
+
+::deep .app-nav-item:hover {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+::deep .app-nav-item.active {
+    background: var(--accent-soft);
+    color: var(--text-strong);
+}
+
+::deep .app-nav-item.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 8px;
+    bottom: 8px;
+    width: 3px;
+    border-radius: 3px;
+    background: var(--accent);
+}
+
+::deep .app-nav-item.active .geco-icon {
+    color: var(--accent-ink);
+}
+
+.app-nav-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.app-nav-section-label {
+    margin: var(--space-4) var(--space-3) var(--space-1);
+    font-size: .6875rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+    color: var(--text-muted);
+}
+
+.app-nav-badge {
+    margin-left: auto;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--radius-pill);
+    background: var(--danger);
+    color: #fff;
+    font-size: .6875rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.app-sidebar-spacer {
+    flex: 1 1 auto;
+}
+
+.app-sidebar-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--border-soft);
+}
+
+.app-version {
+    color: var(--text-muted);
+}
+
+.is-collapsed .app-sidebar-footer {
+    justify-content: center;
+}

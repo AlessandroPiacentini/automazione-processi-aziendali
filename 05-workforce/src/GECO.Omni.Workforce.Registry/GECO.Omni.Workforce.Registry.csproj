@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <PackageId>GECO.Omni.Workforce.Registry</PackageId>
+    <Authors>Alessandro Piacentini</Authors>
+    <Company>GECO</Company>
+    <Description>Org Registry di GECO.Workforce: carica i manifest degli agenti (YAML validato dallo schema ufficiale), verifica le regole dell'organizzazione (permessi del figlio contenuti in quelli del padre, budget, gerarchia senza cicli, tenant) e carica il catalogo dei permessi.</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;workforce;registry;manifest;yaml</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Workforce.Registry-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" />
+    <PackageReference Include="JsonSchema.Net" />
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Workforce.Abstractions\GECO.Omni.Workforce.Abstractions.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Workforce.Domain\GECO.Omni.Workforce.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Una sola fonte di verità: lo schema della specifica. -->
+    <EmbeddedResource Include="..\..\docs\workforce\schemas\agent.schema.json" LogicalName="agent.schema.json" />
+    <EmbeddedResource Include="..\..\docs\workforce\schemas\node.schema.json" LogicalName="node.schema.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GECO.Omni.Workforce.Registry.Tests" />
+  </ItemGroup>
+
+</Project>

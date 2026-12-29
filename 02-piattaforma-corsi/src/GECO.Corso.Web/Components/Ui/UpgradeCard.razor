@@ -1,0 +1,54 @@
+@using GECO.Corso.Web.Billing
+@inject AuthenticationStateProvider Auth
+@inject GECO.Corso.Infrastructure.Services.AnalisiRegistro Registro
+
+@* Proposta di passaggio al piano successivo. Si mostra solo a chi non ha già il piano più alto e dice cosa si guadagna, non solo quanto costa. *@
+@if (Sblocco is { } s)
+{
+    var diff = Listino?.Differenza(Attuale, s.Prossimo);
+    var slug = PianoSlug.Of(s.Prossimo);
+    <aside class="upsell @(Compatta ? "compact" : "")" aria-label="Passa al piano @s.Prossimo" data-upsell>
+        <div class="upsell-text">
+            <h2>@Titolo(s)</h2>
+            <p>@Testo(s)</p>
+            @if (diff is not null)
+            {
+                <p class="upsell-price"><strong>Paghi solo la differenza: @Listino.Formatta(diff)</strong> <span class="muted">Non perdi quanto hai già pagato.</span></p>
+            }
+        </div>
+        <div class="upsell-actions">
+            <a class="btn" href="/passa-a/@slug" data-enhance-nav="false">Passa al piano @s.Prossimo</a>
+            @if (!Compatta) { <a class="btn secondary" href="/piano" data-enhance-nav="false">Vedi cosa cambia</a> }
+        </div>
+    </aside>
+}
+
+@code {
+    [Parameter] public Piano Attuale { get; set; }
+    [Parameter] public Sblocco? Sblocco { get; set; }
+    [Parameter] public Listino? Listino { get; set; }
+    [Parameter] public bool Compatta { get; set; }
+    /// <summary>Dove compare l'invito (home, piano, ...): serve alle statistiche.</summary>
+    [Parameter] public string Origine { get; set; } = "altro";
+
+    protected override async Task OnInitializedAsync()
+    {
+        if (Sblocco is null) return;
+        var u = (await Auth.GetAuthenticationStateAsync()).User;
+        if (LessonAccessService.UserId(u) is { } id) await Registro.UpsellVistoAsync(id, Origine);
+    }
+
+    private static string Titolo(Sblocco s)
+        => s.Prossimo == Piano.Pro ? "Lavora con noi, uno a uno"
+         : s.Lezioni > 0 ? $"Con l'Avanzato apri altre {s.Lezioni} lezioni"
+         : "Passa all'Avanzato";
+
+    private static string Testo(Sblocco s)
+    {
+        if (s.Prossimo == Piano.Pro)
+            return "Il piano Pro aggiunge le sessioni 1-to-1: un confronto diretto sul tuo caso, oltre a tutto quello che hai già nell'Avanzato.";
+        return s.Lezioni > 0
+            ? $"In {s.Moduli} {(s.Moduli == 1 ? "modulo" : "moduli")}, tra cui {string.Join(", ", s.Esempi)}. Il piano comprende anche le call di gruppo."
+            : "Aggiunge le lezioni del blocco Avanzato e le call di gruppo.";
+    }
+}

@@ -1,0 +1,30 @@
+@* Chip di stato — pill xs, sfondo *-soft, testo/pallino colore pieno. Unica sorgente di
+   verità visiva per Stage/StatoEmail/StatoLinkedIn/Sentiment/Segmento/StatoSendjob. *@
+
+<span class="geco-chip geco-chip-@Spec.Variant @(Spec.Strike ? "geco-chip-strike" : "") @CssClass" @attributes="OtherAttributes">
+    @if (AsDot)
+    {
+        <span class="geco-chip-dot"></span>
+    }
+    else
+    {
+        @Spec.Label
+    }
+</span>
+
+@code {
+    [Parameter, EditorRequired] public ChipSpec Spec { get; set; }
+
+    /// <summary>Se true renderizza solo un pallino colorato (uso in tabella, es. colonna Email).</summary>
+    [Parameter] public bool AsDot { get; set; }
+
+    [Parameter(CaptureUnmatchedValues = true)] public Dictionary<string, object>? AdditionalAttributes { get; set; }
+
+    private string CssClass => AdditionalAttributes is not null && AdditionalAttributes.TryGetValue("class", out var c)
+        ? c?.ToString() ?? string.Empty
+        : string.Empty;
+
+    private Dictionary<string, object>? OtherAttributes => AdditionalAttributes is null
+        ? null
+        : AdditionalAttributes.Where(kv => kv.Key != "class").ToDictionary(kv => kv.Key, kv => kv.Value);
+}

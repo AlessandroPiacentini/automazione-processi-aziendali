@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://workforce.geco/schemas/agent.schema.json",
+  "title": "Agent manifest",
+  "type": "object",
+  "required": ["apiVersion", "kind", "id", "tenant", "nome", "livello", "mansione", "modello", "runtime", "trigger", "tool", "permessi", "budget", "stato"],
+  "additionalProperties": false,
+  "properties": {
+    "apiVersion": { "const": "workforce.geco/v1" },
+    "kind": { "const": "Agent" },
+    "id": { "type": "string", "pattern": "^[a-z0-9]+(\\.[a-z0-9-]+)+$" },
+    "versione": { "type": "integer", "minimum": 1 },
+    "tenant": { "type": "string", "pattern": "^[a-z0-9-]+$" },
+    "nome": { "type": "string", "minLength": 3 },
+    "livello": { "enum": ["operativo", "manager", "area_manager", "direttore", "staff"] },
+    "riporta_a": { "type": "string" },
+    "ruolo_template": { "type": "string" },
+    "mansione": { "type": "string", "minLength": 20 },
+    "istruzioni_extra": { "type": "string" },
+    "modello": {
+      "type": "object",
+      "required": ["default"],
+      "properties": {
+        "default": { "enum": ["haiku", "sonnet", "opus"] },
+        "escalation": { "enum": ["haiku", "sonnet", "opus"] }
+      },
+      "additionalProperties": false
+    },
+    "runtime": {
+      "type": "object",
+      "properties": {
+        "modo": { "enum": ["task", "resident"], "default": "task" },
+        "solo_su_escalation": { "type": "boolean", "default": false },
+        "max_turni_per_task": { "type": "integer", "minimum": 1, "default": 30 },
+        "timeout_task": { "type": "string", "pattern": "^[0-9]+(m|h)$", "default": "20m" }
+      },
+      "additionalProperties": false
+    },
+    "trigger": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          { "type": "string", "pattern": "^(bus:task|event:[a-z0-9._-]+)$" },
+          { "type": "object", "required": ["cron"], "properties": { "cron": { "type": "string" }, "compito": { "type": "string", "minLength": 10 } }, "additionalProperties": false }
+        ]
+      }
+    },
+    "requisiti": { "type": "array", "items": { "type": "string" } },
+    "preferenze_nodo": { "type": "array", "items": { "type": "string" } },
+    "spazio_di_lavoro": {
+      "type": "object",
+      "required": ["repo"],
+      "properties": {
+        "repo": { "type": "string", "minLength": 1 },
+        "ramo_base": { "type": "string", "pattern": "^[A-Za-z0-9_./-]+$", "default": "HEAD" }
+      },
+      "additionalProperties": false
+    },
+    "se_offline": {
+      "type": "object",
+      "properties": {
+        "azione": { "enum": ["wake_or_queue", "queue", "ask_ceo"] },
+        "sla": { "type": "string", "pattern": "^[0-9]+(m|h|d)$" }
+      },
+      "additionalProperties": false
+    },
+    "tool": {
+      "type": "object",
+      "properties": {
+        "mcp": { "type": "array", "items": { "type": "string" } },
+        "connettori_claude_ai": { "type": "array", "items": { "type": "string" } },
+        "browser": {
+          "oneOf": [
+            { "const": false },
+            { "type": "object", "required": ["domini"], "properties": { "domini": { "type": "array", "items": { "type": "string" } }, "profilo": { "type": "string" } }, "additionalProperties": false }
+          ]
+        },
+        "web_search": { "type": "boolean" },
+        "file_system": { "type": "boolean" },
+        "bash": {
+          "oneOf": [
+            { "const": false },
+            { "type": "object", "properties": { "consentiti": { "type": "array", "items": { "type": "string" } } }, "additionalProperties": false }
+          ]
+        },
+        "skill": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "permessi": {
+      "type": "object",
+      "required": ["consentiti", "approvazione", "vietati"],
+      "properties": {
+        "consentiti": { "type": "array", "items": { "type": "string" } },
+        "approvazione": { "type": "array", "items": { "type": "string" } },
+        "vietati": { "type": "array", "items": { "type": "string" } }
+      },
+      "additionalProperties": false
+    },
+    "input_esterni": { "type": "boolean", "default": false },
+    "relazioni_laterali": { "type": "array", "items": { "type": "string" } },
+    "budget": {
+      "type": "object",
+      "required": ["token_giorno"],
+      "properties": {
+        "token_giorno": { "type": "integer", "minimum": 1000 },
+        "priorita": { "enum": ["bassa", "normale", "alta"], "default": "normale" }
+      },
+      "additionalProperties": false
+    },
+    "memoria": {
+      "type": "object",
+      "properties": {
+        "scope": { "type": "array", "items": { "type": "string" } },
+        "lezioni": { "type": "boolean", "default": true }
+      },
+      "additionalProperties": false
+    },
+    "escalation": {
+      "type": "object",
+      "properties": { "timeout": { "type": "string", "pattern": "^[0-9]+(m|h|d)$" } },
+      "additionalProperties": false
+    },
+    "kpi": { "type": "array", "items": { "type": "string" } },
+    "stato": { "enum": ["bozza", "prova", "attivo", "sospeso", "licenziato"] }
+  },
+  "allOf": [
+    { "if": { "properties": { "livello": { "not": { "const": "direttore" } } } }, "then": { "required": ["riporta_a"] } }
+  ]
+}

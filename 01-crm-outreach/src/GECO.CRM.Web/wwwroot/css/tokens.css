@@ -1,0 +1,147 @@
+/* Design system GECO — token colore, spazio, raggi, ombre, motion.
+   Tema = attributo [data-theme], non un CSS separato.
+
+   Ogni colore semantico ha 3 ruoli distinti (pattern preso dal target):
+   - base (--accent/--success/--warning/--danger/--brand): fondi pieni, icone, bordi, barre — mai testo diretto.
+   - *-soft: sfondo tenue per chip/badge/liste.
+   - *-ink: testo sopra il proprio *-soft — sempre AA (4.5:1+), calcolato a mano (formula
+     luminanza relativa W3C, nessun tool disponibile in questa sessione). *-ink è scuro in tema
+     chiaro (dove *-soft è chiaro) e chiaro in tema scuro (dove *-soft è scuro) — non lo stesso
+     valore nei due temi, a differenza di --accent/--success/... che restano fissi. */
+
+:root {
+  /* Brand — blu, dal target (era verde nel tentativo precedente, corretto su indicazione di Alessandro) */
+  --brand: #1E4E8C;
+  --brand-600: #17407A;
+  --brand-500: #2E6FB6;
+  --accent: #3B82F6;
+  --accent-600: #2563C7;
+  --accent-soft: #EAF2FE;
+  --accent-ink: #1D5FB8;
+
+  /* Neutrali (light, default) */
+  --bg: #F5F7FA;
+  --surface: #FFFFFF;
+  --surface-2: #EEF2F7;
+  --surface-3: #E3E9F1;
+  --border: #DCE3EC;
+  --border-soft: #E8EDF3;
+  --text-strong: #0E1726;
+  --text: #33415A;
+  --text-muted: #64748B; /* AA-verificato: 4.76:1 su --surface */
+
+  /* Semantici */
+  --success: #1BA672;
+  --success-soft: #E4F6EF;
+  --success-ink: #0A7A46; /* AA-verificato: 4.8:1 su --success-soft */
+  --warning: #E0A020;
+  --warning-soft: #FBF1DC;
+  --warning-ink: #8A5F00; /* AA-verificato: 5.3:1 su --warning-soft */
+  --danger: #E05656;
+  --danger-soft: #FBE7E7;
+  --danger-ink: #B23636; /* AA-verificato: 5.1:1 su --danger-soft */
+  --info: #3B82F6; /* = --accent: stessa famiglia blu, nessuna seconda tinta segnale nel target */
+  --info-soft: #EAF2FE;
+  --info-ink: #1D5FB8;
+
+  /* Spazio (scala 4px) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* Raggi */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  /* Ombre — leggere, registro "compliance" */
+  --shadow-sm: 0 1px 2px rgba(14, 23, 38, .06);
+  --shadow-md: 0 4px 12px rgba(14, 23, 38, .08);
+  --shadow-lg: 0 12px 32px rgba(14, 23, 38, .14);
+
+  --transition: 150ms cubic-bezier(.2, .6, .2, 1);
+}
+
+/* Dark — presa 1:1 dal target, non derivata. Segue
+   prefers-color-scheme quando il tema non è scelto esplicitamente. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0B111A;
+    --surface: #121A26;
+    --surface-2: #1A2432;
+    --surface-3: #212D3D;
+    --border: #263243;
+    --border-soft: #1E2836;
+    --text-strong: #EAF0F8;
+    --text: #C2CDDC;
+    --text-muted: #8494A8;
+
+    --brand: #2E6FB6;
+    --brand-600: #245A93;
+    --brand-500: #3B82F6;
+    --accent: #3B82F6;
+    --accent-600: #2F74E6;
+    --accent-soft: #152238;
+    --accent-ink: #8EC0FF;
+
+    --success: #22B07D;
+    --success-soft: #10241D;
+    --success-ink: #57D6A6;
+    --warning: #E0A020;
+    --warning-soft: #2A2110;
+    --warning-ink: #F0C24E;
+    --danger: #E05656;
+    --danger-soft: #2A1414;
+    --danger-ink: #F28A8A;
+    --info: #3B82F6;
+    --info-soft: #152238;
+    --info-ink: #8EC0FF;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+    --shadow-md: 0 6px 18px rgba(0, 0, 0, .35);
+    --shadow-lg: 0 12px 32px rgba(0, 0, 0, .45);
+  }
+}
+
+/* Dark — scelta esplicita (toggle), vince sempre */
+:root[data-theme="dark"] {
+  --bg: #0B111A;
+  --surface: #121A26;
+  --surface-2: #1A2432;
+  --surface-3: #212D3D;
+  --border: #263243;
+  --border-soft: #1E2836;
+  --text-strong: #EAF0F8;
+  --text: #C2CDDC;
+  --text-muted: #8494A8;
+
+  --brand: #2E6FB6;
+  --brand-600: #245A93;
+  --brand-500: #3B82F6;
+  --accent: #3B82F6;
+  --accent-600: #2F74E6;
+  --accent-soft: #152238;
+  --accent-ink: #8EC0FF;
+
+  --success: #22B07D;
+  --success-soft: #10241D;
+  --success-ink: #57D6A6;
+  --warning: #E0A020;
+  --warning-soft: #2A2110;
+  --warning-ink: #F0C24E;
+  --danger: #E05656;
+  --danger-soft: #2A1414;
+  --danger-ink: #F28A8A;
+  --info: #3B82F6;
+  --info-soft: #152238;
+  --info-ink: #8EC0FF;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .3);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, .35);
+  --shadow-lg: 0 12px 32px rgba(0, 0, 0, .45);
+}

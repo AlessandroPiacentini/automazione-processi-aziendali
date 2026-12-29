@@ -1,0 +1,129 @@
+@* Topbar GECO. Sticky, 56px. Isola InteractiveServer a sé — vedi nota in
+   AppSidebar.razor sul motivo per cui il collasso non è un parametro/EventCallback condiviso. *@
+@rendermode InteractiveServer
+@inject IReminderRepository ReminderRepository
+@inject ISendJobQueue SendJobQueue
+@inject IVerticalRepository VerticalRepository
+@inject VerticalContext VerticalContext
+@inject IJSRuntime JS
+@inject NavigationManager Nav
+
+<header class="app-topbar">
+    <button type="button" class="app-topbar-icon-btn" title="Comprimi/espandi sidebar" @onclick="ToggleSidebar">
+        <Icon Name="panel-left" Size="18" />
+    </button>
+
+    <span class="app-topbar-title">@Title</span>
+
+    @if (_verticals.Count > 0)
+    {
+        <Dropdown Align="start">
+            <Trigger>
+                <button type="button" class="app-topbar-vertical-trigger" title="Verticale">
+                    <Icon Name="layers" Size="16" />
+                    <span>@(VerticalContext.SelectedVerticalName ?? "Tutti")</span>
+                    <Icon Name="chevron-down" Size="14" />
+                </button>
+            </Trigger>
+            <ChildContent>
+                <button type="button" class="geco-dropdown-item" @onclick="() => SelectVerticalAsync(null)">Tutti</button>
+                <div class="geco-dropdown-separator"></div>
+                @foreach (var vertical in _verticals)
+                {
+                    <button type="button" class="geco-dropdown-item" @onclick="() => SelectVerticalAsync(vertical)">@vertical.Name</button>
+                }
+            </ChildContent>
+        </Dropdown>
+    }
+
+    <div class="app-topbar-search">
+        <div class="app-topbar-search-wrap">
+            <Icon Name="search" Size="16" class="app-topbar-search-icon" />
+            <input id="geco-global-search" type="search" placeholder="Cerca contatti, aziende, email…" @onkeydown="OnSearchKeyDown" />
+        </div>
+    </div>
+
+    <div class="app-topbar-actions">
+        <NavLink href="outreach" class="app-topbar-pill" title="Vai a Outreach">
+            Inviate oggi: <strong>@_sentToday</strong>
+        </NavLink>
+
+        <NavLink href="promemoria" class="app-topbar-icon-btn app-topbar-bell" title="@($"Promemoria — {_dueReminders} da oggi/scaduti")">
+            <Icon Name="bell" Size="18" />
+            @if (_dueReminders > 0)
+            {
+                <span class="app-topbar-dot"></span>
+            }
+        </NavLink>
+
+        <Button Variant="primary" IconName="plus" OnClick="GoToNewContact">Nuovo contatto</Button>
+
+        <AuthorizeView>
+            <Authorized>
+                <span class="app-topbar-user text-xs">@context.User.Identity?.Name</span>
+                <form action="/Account/Logout" method="post">
+                    <button type="submit" class="app-topbar-logout">Esci</button>
+                </form>
+            </Authorized>
+        </AuthorizeView>
+    </div>
+</header>
+
+@code {
+    [Parameter] public string Title { get; set; } = "GECO.CRM";
+
+    private int _sentToday;
+    private int _dueReminders;
+    private IReadOnlyList<Vertical> _verticals = [];
+
+    protected override async Task OnInitializedAsync()
+    {
+        var todayUtc = DateTime.UtcNow.Date;
+        _sentToday = await SendJobQueue.CountSentSinceAsync(todayUtc);
+        var dueTodayOrOverdue = await ReminderRepository.GetOpenAsync(todayUtc.AddDays(1));
+        _dueReminders = dueTodayOrOverdue.Count;
+
+        var all = await VerticalRepository.ListAsync(includeArchived: false);
+        _verticals = all.Where(v => v.Status == VerticalStatus.Attivo).OrderBy(v => v.Name).ToList();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await JS.InvokeVoidAsync("gecoSearch.bind", "geco-global-search");
+
+            // Ripristina la selezione persistita (localStorage) nel servizio Scoped condiviso con le
+            // pagine filtrabili — solo qui, non su ogni pagina: un solo punto di lettura JS.
+            var storedKey = await JS.InvokeAsync<string>("gecoVerticalContext.get");
+            if (!string.IsNullOrWhiteSpace(storedKey))
+            {
+                var stored = _verticals.FirstOrDefault(v => v.Key == storedKey);
+                if (stored is not null)
+                {
+                    VerticalContext.SetSelected(stored.Id, stored.Key, stored.Name);
+                    StateHasChanged();
+                }
+            }
+        }
+    }
+
+    private async Task SelectVerticalAsync(Vertical? vertical)
+    {
+        VerticalContext.SetSelected(vertical?.Id, vertical?.Key, vertical?.Name);
+        await JS.InvokeVoidAsync("gecoVerticalContext.set", vertical?.Key ?? "");
+    }
+
+    private async Task ToggleSidebar() => await JS.InvokeVoidAsync("gecoSidebar.toggle");
+
+    private void GoToNewContact() => Nav.NavigateTo($"contacts?new=1&t={DateTime.UtcNow.Ticks}"); // URL sempre nuovo: riapre il drawer anche se si è già qui
+
+    private void OnSearchKeyDown(KeyboardEventArgs e)
+    {
+        // Ricerca globale con dropdown risultati: F2 (richiede filtro `q` lato Contatti, non ancora presente).
+        if (e.Key == "Enter")
+        {
+            Nav.NavigateTo("contacts");
+        }
+    }
+}

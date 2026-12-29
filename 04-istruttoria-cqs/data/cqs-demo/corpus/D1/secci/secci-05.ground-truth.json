@@ -1,0 +1,24 @@
+{
+  "TipoDocumento": "Secci",
+  "Variante": "secci-05",
+  "NomeFile": "secci-05.pdf",
+  "Layout": "table",
+  "Persona": "Elena Ricci",
+  "CampiAttesi": {
+    "Finanziatore": "Nuova Cessione SpA",
+    "Intermediario": null,
+    "NumeroIscrizioneOam": "E56789",
+    "ImportoTotaleCredito": "10500.00",
+    "ImportoTotaleDovuto": "11700.00",
+    "Tan": "5.50",
+    "TaegIsc": "6.10",
+    "NumeroRate": "60",
+    "ImportoRata": "195.00",
+    "DurataMesi": "60",
+    "Decorrenza": "2026-07-15",
+    "Scadenza": "2031-06-30",
+    "Spese": "100.00",
+    "CondizioniEstinzioneAnticipata": "Nessuna penale",
+    "IbanErogazione": "IT98T0100503382000000123123"
+  }
+}

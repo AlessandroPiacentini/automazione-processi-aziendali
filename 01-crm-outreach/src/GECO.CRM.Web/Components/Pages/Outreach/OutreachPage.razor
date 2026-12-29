@@ -1,0 +1,708 @@
+@page "/outreach"
+@rendermode InteractiveServer
+@implements IDisposable
+@inject IContactRepository ContactRepository
+@inject ITemplateRepository TemplateRepository
+@inject ISendJobQueue Queue
+@inject IStatsService StatsService
+@inject IUnitOfWork UnitOfWork
+@using GECO.CRM.Infrastructure.Guardrails
+@inject IGuardrailService GuardrailSvc
+@inject GuardrailEvaluator GuardrailEval
+@using GECO.CRM.Domain.Verification
+@inject IEmailVerifier EmailVerifier
+@inject ISequenceRepository SequenceRepository
+@inject ToastService Toast
+@inject NavigationManager Nav
+@inject VerticalContext VerticalContext
+
+<PageTitle>Outreach — GECO.CRM</PageTitle>
+
+<div class="geco-page-header">
+    <h1 class="text-h1">Outreach</h1>
+    <Button Variant="danger" IconName="mail-x" OnClick="OpenDisableDrawer">Ferma invii</Button>
+</div>
+
+@foreach (var state in _disabledStates)
+{
+    <div class="geco-callout geco-callout-danger geco-detail-spaced">
+        <Icon Name="mail-x" Size="16" />
+        <span>
+            <strong>Invii fermi (@ScopeLabel(state.Scope)).</strong>
+            @state.DisabledReason — @state.DisabledBy, @(state.DisabledAt is not null ? RelativeTime.Absolute(state.DisabledAt.Value) : "—").
+        </span>
+        <Button Variant="secondary" Size="sm" OnClick="() => OpenEnableDrawer(state)">Riattiva</Button>
+    </div>
+}
+
+@if (_loading)
+{
+    <div class="geco-kpi-row">
+        <Skeleton Height="88px" />
+        <Skeleton Height="88px" />
+        <Skeleton Height="88px" />
+        <Skeleton Height="88px" />
+    </div>
+}
+else
+{
+    <div class="geco-kpi-row">
+        <KpiTile Label="Inviate oggi" Value="@_sentToday.ToString()" />
+        <KpiTile Label="In coda" Value="@_inQueue.ToString()" />
+        <KpiTile Label="Falliti (oggi)" Value="@_failedToday.ToString()" Variant="@(_failedToday > 0 ? "danger" : "accent")" />
+        <KpiTile Label="Da contattare" Value="@_neverContacted.ToString()" Variant="@(_neverContacted > 0 ? "warning" : "accent")" Subtitle="in target, email valida, ancora da scrivere" Href="/contacts?filter=DaScrivere" />
+    </div>
+}
+
+<div class="geco-callout geco-callout-info">
+    <Icon Name="mail" Size="16" />
+    <span>
+        Gli invii partono via SMTP dal Worker: <strong>non</strong> vengono copiati nella cartella
+        "Posta inviata" della casella. Il registro ufficiale di cosa è stato spedito è <strong>questo</strong>.
+    </span>
+</div>
+
+<Tabs TabNames="TabNames" Active="_activeTab" ActiveChanged="SelectTabAsync" />
+
+@if (_activeTab == "Coda invii")
+{
+    <div class="geco-page-header">
+        <select class="geco-select" @bind="_statusFilter">
+            <option value="">Stato — tutti</option>
+            @foreach (var s in Enum.GetValues<SendStatus>())
+            {
+                <option value="@s">@StatusMaps.ForSendStatus(s).Label</option>
+            }
+        </select>
+        <Button Variant="primary" IconName="plus" OnClick="ToggleQueueForm">+ Accoda invio</Button>
+    </div>
+
+    @if (_showQueueForm)
+    {
+        <div class="geco-card geco-detail-spaced">
+            <div class="geco-card-body geco-field-row">
+                <div class="geco-field" style="grid-column: span 2">
+                    <label class="geco-label">Contatto</label>
+                    <input class="geco-input" placeholder="Cerca per nome o azienda…"
+                           @bind="_contactSearchText" @bind:event="oninput"
+                           @onkeyup="@(async e => { if (e.Key == "Enter") { await SearchContactsAsync(); } })" />
+                    @if (_contactResults.Count > 0)
+                    {
+                        <div class="geco-autocomplete-list">
+                            @foreach (var c in _contactResults)
+                            {
+                                <button type="button" class="geco-menu-item-btn" @onclick="() => SelectContact(c)">
+                                    <strong>@c.FullName</strong> — @c.Company
+                                </button>
+                            }
+                        </div>
+                    }
+                    @if (_selectedContact is not null)
+                    {
+                        <div class="text-xs text-muted-geco">Selezionato: @_selectedContact.FullName — @_selectedContact.Company</div>
+                    }
+                </div>
+                <div class="geco-field">
+                    <label class="geco-label">Template</label>
+                    <select class="geco-select" @bind="_selectedTemplateKey">
+                        <option value="">Scegli…</option>
+                        @foreach (var t in _templates)
+                        {
+                            <option value="@t.Key">@t.Key</option>
+                        }
+                    </select>
+                </div>
+                <div class="geco-field">
+                    <label class="geco-label">Quando</label>
+                    <input type="datetime-local" class="geco-input" @bind="_scheduledAt" @bind:format="yyyy-MM-ddTHH:mm" />
+                </div>
+            </div>
+            <div class="geco-card-body">
+                <Button Variant="primary" Disabled="@(!CanQueue)" OnClick="QueueSendAsync">Accoda invio</Button>
+            </div>
+        </div>
+    }
+
+    <div class="geco-detail-spaced">
+        <DataTable TItem="SendJob" Items="FilteredJobs" Columns="QueueColumns" Loading="_loading">
+            <EmptyContent>
+                <EmptyState IconName="send" Title="Nessun invio in coda" Description="Accoda il primo invio da qui o dal dettaglio di un contatto." />
+            </EmptyContent>
+        </DataTable>
+    </div>
+}
+else if (_activeTab == "Bounce")
+{
+    <div class="geco-detail-spaced">
+        <Button Variant="secondary" Size="sm" OnClick="VerifyAllProbableAsync" Disabled="_verifyingAll">@(_verifyingAll ? "Verifica in corso…" : "Verifica tutti i Probabili")</Button>
+    </div>
+    @if (_quarantinedDomains.Count > 0)
+    {
+        <div class="geco-callout geco-callout-warning geco-detail-spaced">
+            <Icon Name="mail-x" Size="16" />
+            <span>
+                <strong>@_quarantinedDomains.Count domini in quarantena</strong> (più di 2 bounce hard negli ultimi 90 giorni — G15):
+                @string.Join(", ", _quarantinedDomains). Solo email Verificata passano verso questi domini.
+            </span>
+        </div>
+    }
+    <DataTable TItem="Contact" Items="_bounced" Columns="BounceColumns" Loading="_loading">
+        <EmptyContent>
+            <EmptyState IconName="mail-x" Title="Nessun bounce" Description="Tutti gli indirizzi email risultano consegnabili." />
+        </EmptyContent>
+    </DataTable>
+}
+else if (_activeTab == "Sequenze")
+{
+    @if (_sequences.Count == 0)
+    {
+        <EmptyState IconName="repeat" Title="Nessuna sequenza" Description="Definisci una sequenza via MCP (outreach_upsert_sequence) per iniziare a usare i follow-up automatici." />
+    }
+    else
+    {
+        <div class="geco-template-grid">
+            @foreach (var sequence in _sequences)
+            {
+                var counts = _sequenceEnrollmentCounts.GetValueOrDefault(sequence.Id);
+                var totalEver = counts.Active + counts.Completed + counts.Interrotta;
+                var completionRate = totalEver == 0 ? 0 : counts.Completed * 100.0 / totalEver;
+                <div class="geco-card">
+                    <div class="geco-card-header">@sequence.Name @(sequence.IsActive ? "" : "(inattiva)")</div>
+                    <div class="geco-card-body">
+                        <p class="text-xs text-muted-geco">@sequence.Key · @sequence.Steps.Count passi</p>
+                        <p class="text-small">Iscritti attivi: <strong>@counts.Active</strong></p>
+                        <p class="text-small">Tasso di completamento: <strong>@completionRate.ToString("0.#")%</strong> (@counts.Completed/@totalEver)</p>
+                        @if (_sequenceStepReplyStats.TryGetValue(sequence.Id, out var stepStats) && stepStats.Count > 0)
+                        {
+                            <table class="geco-mini-table geco-detail-spaced">
+                                <thead><tr><th>Passo</th><th>Inviati</th><th>Risposte</th></tr></thead>
+                                <tbody>
+                                    @foreach (var s in stepStats)
+                                    {
+                                        <tr>
+                                            <td>@s.Order</td>
+                                            <td>@s.Sent</td>
+                                            <td>@s.Replied @(s.Sent > 0 ? $"({(s.Replied * 100.0 / s.Sent):0.#}%)" : "")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        <h2 class="text-h2 geco-detail-spaced">Iscrizioni recenti</h2>
+        <DataTable TItem="SequenceEnrollment" Items="_recentEnrollments" Columns="EnrollmentColumns">
+            <EmptyContent>
+                <EmptyState IconName="repeat" Title="Nessuna iscrizione" Description="Le iscrizioni appariranno qui non appena un contatto entra in una sequenza." />
+            </EmptyContent>
+        </DataTable>
+    }
+}
+else
+{
+    <div class="geco-template-grid">
+        @foreach (var t in _templates)
+        {
+            <div class="geco-card">
+                <div class="geco-card-header">@t.Key</div>
+                <div class="geco-card-body">
+                    <div class="text-small">@t.Subject</div>
+                    <div class="text-xs text-muted-geco geco-detail-spaced">@t.Segment · @t.Variant</div>
+                    <div class="geco-detail-spaced">
+                        <Button Variant="secondary" Size="sm" OnClick="() => UseTemplateForQueue(t.Key)">Usa per accodare</Button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    <div class="geco-detail-spaced">
+        <Button Variant="ghost" OnClick='() => Nav.NavigateTo("/templates")'>Gestione completa template →</Button>
+    </div>
+}
+
+<Drawer Open="_guardrailDrawerOpen" OpenChanged="open => _guardrailDrawerOpen = open" Title="@(_guardrailDrawerMode == GuardrailDrawerMode.Disable ? "Ferma invii" : "Riattiva invii")" Width="420px">
+    @if (_guardrailDrawerMode == GuardrailDrawerMode.Disable)
+    {
+        <div class="geco-field">
+            <label class="geco-label">Ambito</label>
+            <select class="geco-select" @bind="_disableScope">
+                <option value="@GuardrailService.GlobalScope">Globale — ferma tutti i verticali</option>
+                @if (VerticalContext.SelectedVerticalId is not null && !string.IsNullOrWhiteSpace(VerticalContext.SelectedVerticalKey))
+                {
+                    <option value="@GuardrailService.VerticalScope(VerticalContext.SelectedVerticalKey!)">Solo verticale selezionato (@VerticalContext.SelectedVerticalKey)</option>
+                }
+            </select>
+        </div>
+        <div class="geco-field">
+            <label class="geco-label">Motivo (obbligatorio) *</label>
+            <input class="geco-input" @bind="_disableReason" placeholder="es. bounce rate anomalo su questo giro" />
+        </div>
+        <div class="geco-drawer-actions">
+            <Button Variant="danger" Disabled="@string.IsNullOrWhiteSpace(_disableReason)" OnClick="ConfirmDisableAsync">Ferma invii</Button>
+        </div>
+    }
+    else if (_guardrailDrawerTarget is not null)
+    {
+        <p class="text-small">
+            Stai per riattivare gli invii per <strong>@ScopeLabel(_guardrailDrawerTarget.Scope)</strong>,
+            fermati il @RelativeTime.Absolute(_guardrailDrawerTarget.DisabledAt ?? _guardrailDrawerTarget.UpdatedAt) da @_guardrailDrawerTarget.DisabledBy
+            con motivo "@_guardrailDrawerTarget.DisabledReason".
+        </p>
+        <div class="geco-drawer-actions">
+            <Button Variant="primary" OnClick="ConfirmEnableAsync">Conferma riattivazione</Button>
+        </div>
+    }
+</Drawer>
+
+@code {
+    private static readonly List<string> TabNames = ["Coda invii", "Bounce", "Sequenze", "Template"];
+    private string _activeTab = "Coda invii";
+
+    private bool _loading = true;
+    private int _sentToday;
+    private int _inQueue;
+    private int _failedToday;
+    private int _neverContacted;
+
+    private IReadOnlyList<SendJob> _recentJobs = [];
+    private Dictionary<Guid, string> _contactLabels = [];
+    private string _statusFilter = string.Empty;
+
+    private IReadOnlyList<Contact> _bounced = [];
+    private IReadOnlyList<string> _quarantinedDomains = [];
+    private IReadOnlyList<EmailTemplate> _templates = [];
+
+    private bool _showQueueForm;
+    private string _contactSearchText = string.Empty;
+    private IReadOnlyList<Contact> _contactResults = [];
+    private Contact? _selectedContact;
+    private string _selectedTemplateKey = string.Empty;
+    private DateTime _scheduledAt = DateTime.Now;
+
+    private bool CanQueue => _selectedContact is not null && !string.IsNullOrWhiteSpace(_selectedTemplateKey);
+
+    private IReadOnlyList<SendJob> FilteredJobs => string.IsNullOrEmpty(_statusFilter)
+        ? _recentJobs
+        : _recentJobs.Where(j => j.Status.ToString() == _statusFilter).ToList();
+
+    private List<DataTableColumn<SendJob>> QueueColumns => new()
+    {
+        new() { Header = "Contatto", Cell = job => @<text>@ResolveContactLabel(job.ContactId)</text> },
+        new() { Header = "Template", Cell = job => @<span class="mono text-small">@job.TemplateKey</span> },
+        new() { Header = "Stato", Cell = job => @<StatusChip Spec="StatusMaps.ForSendStatus(job.Status)" /> },
+        new()
+        {
+            Header = "Programmato",
+            Cell = job => @<text>
+                @if (job.Status == SendStatus.Inviata && job.SentAt is not null)
+                {
+                    @job.SentAt.Value.ToLocalTime().ToString("g")
+                }
+                else if (job.Status == SendStatus.Fallita)
+                {
+                    <span style="color:var(--danger)">@job.Error</span>
+                }
+                else
+                {
+                    @job.ScheduledAt.ToLocalTime().ToString("g")
+                }
+            </text>
+        },
+        new()
+        {
+            Header = "Azioni",
+            Cell = job => @<text>
+                @if (job.Status == SendStatus.InCoda)
+                {
+                    <Button Variant="ghost" Size="sm" OnClick="() => CancelJobAsync(job.Id)">Annulla</Button>
+                }
+                else if (job.Status == SendStatus.Fallita)
+                {
+                    <Button Variant="ghost" Size="sm" OnClick="() => RetryJobAsync(job)">Ritenta</Button>
+                }
+            </text>
+        },
+    };
+
+    private List<DataTableColumn<Contact>> BounceColumns => new()
+    {
+        new() { Header = "Contatto", Cell = c => @<a href="@($"/contacts/{c.Id}")">@c.FullName — @c.Company</a> },
+        new() { Header = "Email", Cell = c => @<span class="mono text-small">@c.Email</span> },
+        new()
+        {
+            Header = "Motivo",
+            Cell = c => @<text>
+                @{ var reason = LastBounceReason(c.Id); }
+                <span class="text-small text-muted-geco">@(reason ?? "—")</span>
+            </text>
+        },
+        new()
+        {
+            Header = "Azioni",
+            Cell = c => @<text>
+                @if (_fixingBounceId == c.Id)
+                {
+                    <div class="geco-bulk-inline">
+                        <input class="geco-input" placeholder="Nuovo indirizzo email" @bind="_fixedEmail" />
+                        <Button Variant="primary" Size="sm" Disabled="@string.IsNullOrWhiteSpace(_fixedEmail)" OnClick="() => FixAndRetryAsync(c)">Salva e ritenta</Button>
+                        <Button Variant="ghost" Size="sm" OnClick="() => _fixingBounceId = null">Annulla</Button>
+                    </div>
+                }
+                else
+                {
+                    <Button Variant="ghost" Size="sm" OnClick="() => StartFixBounce(c)">Correggi indirizzo &amp; ritenta</Button>
+                }
+            </text>
+        },
+    };
+
+    private Dictionary<Guid, string?> _bounceReasonCache = [];
+    private Guid? _fixingBounceId;
+    private string _fixedEmail = string.Empty;
+
+    private IReadOnlyList<Sequence> _sequences = [];
+    private Dictionary<Guid, (int Active, int Completed, int Interrotta)> _sequenceEnrollmentCounts = [];
+    private Dictionary<Guid, List<(int Order, int Sent, int Replied)>> _sequenceStepReplyStats = [];
+    private IReadOnlyList<SequenceEnrollment> _recentEnrollments = [];
+
+    private List<DataTableColumn<SequenceEnrollment>> EnrollmentColumns => new()
+    {
+        new()
+        {
+            Header = "Contatto",
+            Cell = e => @<a href="@($"/contacts/{e.ContactId}")">@_contactLabels.GetValueOrDefault(e.ContactId, e.ContactId.ToString())</a>
+        },
+        new() { Header = "Passo", Cell = e => @<span class="text-small">@e.CurrentStep</span> },
+        new() { Header = "Stato", Cell = e => @<StatusChip Spec='new ChipSpec(e.Status.ToString(), e.Status == EnrollmentStatus.Attiva ? "info" : e.Status == EnrollmentStatus.Completata ? "success" : "neutral")' /> },
+        new()
+        {
+            Header = "Prossimo invio",
+            Cell = e => @<span class="text-small">@(e.NextStepDueAt is not null ? RelativeTime.Absolute(e.NextStepDueAt.Value) : e.StopReason ?? "—")</span>
+        },
+        new()
+        {
+            Header = "Azioni",
+            Cell = e => @<text>
+                @if (e.Status == EnrollmentStatus.Attiva)
+                {
+                    <Button Variant="ghost" Size="sm" OnClick="() => StopEnrollmentAsync(e)">Interrompi</Button>
+                }
+            </text>
+        },
+    };
+
+    private enum GuardrailDrawerMode { Disable, Enable }
+
+    private IReadOnlyList<GuardrailState> _disabledStates = [];
+    private bool _guardrailDrawerOpen;
+    private GuardrailDrawerMode _guardrailDrawerMode = GuardrailDrawerMode.Disable;
+    private string _disableScope = string.Empty;
+    private string _disableReason = string.Empty;
+    private GuardrailState? _guardrailDrawerTarget;
+
+    protected override async Task OnInitializedAsync()
+    {
+        VerticalContext.Changed += OnVerticalChanged;
+        _templates = await TemplateRepository.GetAllAsync();
+        await LoadAsync();
+    }
+
+    private async void OnVerticalChanged() => await InvokeAsync(async () =>
+    {
+        await LoadAsync();
+        StateHasChanged();
+    });
+
+    public void Dispose() => VerticalContext.Changed -= OnVerticalChanged;
+
+    // Filtrata per verticale solo la lista Bounce (query diretta su Contact). La coda invii
+    // (SendJob non ha VerticalId, servirebbe un join) e l'autocomplete contatti per l'accodamento
+    // manuale (cercare/accodare a un contatto di un altro verticale è un caso d'uso legittimo, non un
+    // bug) restano intenzionalmente non filtrate.
+    private async Task LoadAsync()
+    {
+        var allStates = await GuardrailSvc.GetAllStatesAsync();
+        _disabledStates = allStates.Where(s => !s.SendingEnabled).ToList();
+
+        var todayUtc = DateTime.UtcNow.Date;
+        _sentToday = await Queue.CountSentSinceAsync(todayUtc);
+        _neverContacted = (await StatsService.GetStatsAsync()).ContactsWithEmailNeverSent;
+        _recentJobs = await Queue.GetRecentAsync(200);
+        _inQueue = _recentJobs.Count(j => j.Status == SendStatus.InCoda);
+        _failedToday = _recentJobs.Count(j => j.Status == SendStatus.Fallita && j.SentAt is null);
+
+        _contactLabels = [];
+        foreach (var contactId in _recentJobs.Select(j => j.ContactId).Distinct())
+        {
+            var contact = await ContactRepository.GetByIdAsync(contactId);
+            _contactLabels[contactId] = contact is null ? "(contatto eliminato)" : $"{contact.FullName} — {contact.Company}";
+        }
+
+        var bouncedResult = await ContactRepository.SearchAsync(new ContactSearchQuery(EmailStatus: EmailStatus.Bounced, PageSize: 100, VerticalId: VerticalContext.SelectedVerticalId));
+        _bounced = bouncedResult.Items;
+        _bounceReasonCache = bouncedResult.LastActivityByContact?.ToDictionary(kv => kv.Key, kv => kv.Value.Type == ActivityType.EmailBounce ? kv.Value.Text : null)
+            ?? [];
+        _quarantinedDomains = await GuardrailEval.GetQuarantinedDomainsAsync(DateTime.UtcNow);
+
+        await LoadSequencesAsync();
+
+        _loading = false;
+    }
+
+    /// <summary>
+    /// "Risposte per passo" calcolata dalle Activity di ogni contatto coinvolto, mai
+    /// da un contatore denormalizzato — un loop per contatto è accettabile alla
+    /// scala dichiarata di questo progetto (poche migliaia di contatti al massimo), stesso compromesso
+    /// già preso altrove in questa pagina/Analytics.razor.
+    /// </summary>
+    private async Task LoadSequencesAsync()
+    {
+        _sequences = await SequenceRepository.ListAsync(VerticalContext.SelectedVerticalId);
+        _sequenceEnrollmentCounts = [];
+        _sequenceStepReplyStats = [];
+
+        foreach (var sequence in _sequences)
+        {
+            var enrollments = await SequenceRepository.GetEnrollmentsBySequenceAsync(sequence.Id);
+            _sequenceEnrollmentCounts[sequence.Id] = (
+                enrollments.Count(e => e.Status == EnrollmentStatus.Attiva),
+                enrollments.Count(e => e.Status == EnrollmentStatus.Completata),
+                enrollments.Count(e => e.Status == EnrollmentStatus.Interrotta));
+
+            var sentJobs = await SequenceRepository.GetSentJobsForSequenceAsync(sequence.Id);
+            var stepStats = new List<(int Order, int Sent, int Replied)>();
+            foreach (var step in sequence.Steps.OrderBy(s => s.Order))
+            {
+                var jobsForStep = sentJobs.Where(j => j.SequenceStepOrder == step.Order).ToList();
+                var repliedCount = 0;
+                foreach (var job in jobsForStep)
+                {
+                    var contact = await ContactRepository.GetByIdAsync(job.ContactId, includeActivities: true);
+                    if (contact is not null && job.SentAt is not null && contact.Activities.Any(a =>
+                        (a.Type == ActivityType.EmailRisposta || a.Type == ActivityType.DmRisposta) && a.Timestamp > job.SentAt))
+                    {
+                        repliedCount++;
+                    }
+                }
+                stepStats.Add((step.Order, jobsForStep.Count, repliedCount));
+            }
+            _sequenceStepReplyStats[sequence.Id] = stepStats;
+        }
+
+        var enrollmentsPage = await SequenceRepository.SearchEnrollmentsAsync(new SequenceEnrollmentSearchQuery(VerticalContext.SelectedVerticalId, null, 1, 50));
+        _recentEnrollments = enrollmentsPage.Items;
+
+        foreach (var contactId in _recentEnrollments.Select(e => e.ContactId).Distinct())
+        {
+            if (_contactLabels.ContainsKey(contactId))
+            {
+                continue;
+            }
+            var contact = await ContactRepository.GetByIdAsync(contactId);
+            _contactLabels[contactId] = contact is null ? "(contatto eliminato)" : $"{contact.FullName} — {contact.Company}";
+        }
+    }
+
+    private async Task StopEnrollmentAsync(SequenceEnrollment enrollment)
+    {
+        // _recentEnrollments viene da una query AsNoTracking (SearchEnrollmentsAsync, per le liste di
+        // sola lettura): va ricaricata via GetEnrollmentByIdAsync (tracciata) prima di mutarla, altrimenti
+        // SaveChangesAsync non vede nulla da salvare.
+        var tracked = await SequenceRepository.GetEnrollmentByIdAsync(enrollment.Id);
+        if (tracked is null)
+        {
+            return;
+        }
+        tracked.Stop("Interrotta manualmente da /outreach");
+        await UnitOfWork.SaveChangesAsync();
+        Toast.Success("Iscrizione interrotta.");
+        await LoadSequencesAsync();
+    }
+
+    private async Task SelectTabAsync(string tab) => _activeTab = tab;
+
+    private string ResolveContactLabel(Guid contactId) => _contactLabels.GetValueOrDefault(contactId, contactId.ToString());
+
+    private string? LastBounceReason(Guid contactId) => _bounceReasonCache.GetValueOrDefault(contactId);
+
+    private void ToggleQueueForm() => _showQueueForm = !_showQueueForm;
+
+    private async Task SearchContactsAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_contactSearchText))
+        {
+            _contactResults = [];
+            return;
+        }
+
+        var result = await ContactRepository.SearchAsync(new ContactSearchQuery(SearchText: _contactSearchText, PageSize: 10));
+        _contactResults = result.Items;
+    }
+
+    private void SelectContact(Contact contact)
+    {
+        _selectedContact = contact;
+        _contactResults = [];
+        _contactSearchText = string.Empty;
+    }
+
+    private void UseTemplateForQueue(string key)
+    {
+        _selectedTemplateKey = key;
+        _showQueueForm = true;
+        _activeTab = "Coda invii";
+    }
+
+    private async Task QueueSendAsync()
+    {
+        if (_selectedContact is null || string.IsNullOrWhiteSpace(_selectedTemplateKey))
+        {
+            return;
+        }
+
+        if (_selectedContact.Unsubscribed)
+        {
+            Toast.Error("Contatto disiscritto: impossibile accodare un invio.");
+            return;
+        }
+
+        var job = SendJob.Create(_selectedContact.Id, _selectedTemplateKey, DateTime.SpecifyKind(_scheduledAt, DateTimeKind.Utc));
+        await Queue.EnqueueAsync(job);
+        await UnitOfWork.SaveChangesAsync();
+
+        Toast.Success($"Invio accodato per {_selectedContact.FullName}.");
+        _selectedContact = null;
+        _selectedTemplateKey = string.Empty;
+        _showQueueForm = false;
+        await LoadAsync();
+    }
+
+    private async Task CancelJobAsync(Guid jobId)
+    {
+        var job = await Queue.GetByIdAsync(jobId);
+        if (job is null)
+        {
+            return;
+        }
+
+        job.Cancel();
+        await UnitOfWork.SaveChangesAsync();
+        Toast.Success("Invio annullato.");
+        await LoadAsync();
+    }
+
+    private async Task RetryJobAsync(SendJob failedJob)
+    {
+        var retryJob = SendJob.Create(failedJob.ContactId, failedJob.TemplateKey);
+        await Queue.EnqueueAsync(retryJob);
+        await UnitOfWork.SaveChangesAsync();
+        Toast.Success("Invio ri-accodato.");
+        await LoadAsync();
+    }
+
+    private void StartFixBounce(Contact contact)
+    {
+        _fixingBounceId = contact.Id;
+        _fixedEmail = contact.Email ?? string.Empty;
+    }
+
+    private async Task FixAndRetryAsync(Contact contact)
+    {
+        if (string.IsNullOrWhiteSpace(_fixedEmail))
+        {
+            return;
+        }
+
+        contact.UpdateEmail(_fixedEmail, EmailSource.Manuale);
+        contact.SetEmailStatus(EmailStatus.Probabile);
+
+        var templateKey = contact.TemplateKey;
+        if (!string.IsNullOrWhiteSpace(templateKey))
+        {
+            await Queue.EnqueueAsync(SendJob.Create(contact.Id, templateKey));
+        }
+
+        await UnitOfWork.SaveChangesAsync();
+
+        _fixingBounceId = null;
+        _fixedEmail = string.Empty;
+        Toast.Success("Indirizzo corretto" + (string.IsNullOrWhiteSpace(templateKey) ? "." : " e invio ri-accodato."));
+        await LoadAsync();
+    }
+
+    private bool _verifyingAll;
+
+    private async Task VerifyAllProbableAsync()
+    {
+        _verifyingAll = true;
+        StateHasChanged();
+
+        var candidates = await ContactRepository.SearchAsync(
+            new ContactSearchQuery(EmailStatus: EmailStatus.Probabile, PageSize: 200, VerticalId: VerticalContext.SelectedVerticalId));
+
+        var verifiedCount = 0;
+        foreach (var contact in candidates.Items)
+        {
+            if (string.IsNullOrWhiteSpace(contact.Email))
+            {
+                continue;
+            }
+            var result = await EmailVerifier.VerifyAsync(contact.Email);
+            contact.SetEmailStatus(EmailVerificationStatusMapper.ToEmailStatus(result.Status, contact.EmailStatus));
+            verifiedCount++;
+        }
+
+        await UnitOfWork.SaveChangesAsync();
+        _verifyingAll = false;
+        Toast.Success($"{verifiedCount} indirizzi verificati.");
+        await LoadAsync();
+    }
+
+    private void OpenDisableDrawer()
+    {
+        _guardrailDrawerMode = GuardrailDrawerMode.Disable;
+        _disableScope = GuardrailService.GlobalScope;
+        _disableReason = string.Empty;
+        _guardrailDrawerOpen = true;
+    }
+
+    private void OpenEnableDrawer(GuardrailState state)
+    {
+        _guardrailDrawerMode = GuardrailDrawerMode.Enable;
+        _guardrailDrawerTarget = state;
+        _guardrailDrawerOpen = true;
+    }
+
+    private async Task ConfirmDisableAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_disableReason))
+        {
+            return;
+        }
+
+        await GuardrailSvc.DisableAsync(_disableScope, _disableReason, "Alessandro");
+        Toast.Success($"Invii fermati ({ScopeLabel(_disableScope)}).");
+        _guardrailDrawerOpen = false;
+        await LoadAsync();
+    }
+
+    private async Task ConfirmEnableAsync()
+    {
+        if (_guardrailDrawerTarget is null)
+        {
+            return;
+        }
+
+        await GuardrailSvc.EnableAsync(_guardrailDrawerTarget.Scope, "Alessandro");
+        Toast.Success($"Invii riattivati ({ScopeLabel(_guardrailDrawerTarget.Scope)}).");
+        _guardrailDrawerOpen = false;
+        _guardrailDrawerTarget = null;
+        await LoadAsync();
+    }
+
+    private static string ScopeLabel(string scope) =>
+        scope == GuardrailService.GlobalScope ? "globale" : scope.StartsWith("vertical:") ? $"verticale {scope["vertical:".Length..]}" : scope;
+}

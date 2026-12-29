@@ -1,0 +1,79 @@
+networks:
+  geco-net:
+    name: geco-net
+    external: true
+
+services:
+  geco-crm-web:
+    build:
+      context: ../
+      dockerfile: Dockerfile.Web
+    container_name: geco-crm-web
+    expose:
+      - "28040"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Production
+      - ASPNETCORE_HTTP_PORTS=28040
+      - ASPNETCORE_FORWARDEDHEADERS_ENABLED=true
+      - DATA_PROTECTION_KEY_PATH=/app/data-protection-keys
+      - ConnectionStrings__CrmDb=Data Source=/app/data/crm.db
+      - Database__AutoMigrate=true
+      - GecoAuth__Authority=https://auth.example.com
+      - GecoAuth__ClientId=geco-crm
+      - GecoAuth__ClientSecret=${OIDC_CLIENT_SECRET}
+      - CRM_MCP_TOKEN=${CRM_MCP_TOKEN}
+    volumes:
+      - data-protection-keys:/app/data-protection-keys
+      - crm-data:/app/data
+      - crm-web-logs:/app/logs
+    networks:
+      - geco-net
+    restart: unless-stopped
+    healthcheck:
+      # 302 verso il server OIDC è una risposta "sana" (portale su, routing ok) — curl -f
+      # fallisce solo su 4xx/5xx, non su redirect: non serve un endpoint pubblico dedicato.
+      test: ["CMD", "curl", "-f", "http://localhost:28040/"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+
+  geco-crm-worker:
+    build:
+      context: ../
+      dockerfile: Dockerfile.Worker
+    container_name: geco-crm-worker
+    environment:
+      - DOTNET_ENVIRONMENT=Production
+      - ConnectionStrings__CrmDb=Data Source=/app/data/crm.db
+      - Database__AutoMigrate=true
+      - Outreach__Email__Smtp__Host=mail.example.com
+      - Outreach__Email__Smtp__Port=587
+      - Outreach__Email__Smtp__UseStartTls=true
+      - Outreach__Email__Smtp__User=outreach@example.com
+      - Outreach__Email__Smtp__Password=${SMTP_PASSWORD}
+      - Outreach__Email__Smtp__FromAddress=outreach@example.com
+      - Outreach__Email__Smtp__FromName=Nome Cognome
+      - Outreach__Email__Smtp__ReplyToAddress=outreach@example.com
+      - Outreach__Email__Imap__Host=mail.example.com
+      - Outreach__Email__Imap__Port=993
+      - Outreach__Email__Imap__User=outreach@example.com
+      - Outreach__Email__Imap__Password=${SMTP_PASSWORD}
+      # DryRun=true finché non si è verificato manualmente il primo giro.
+      - Outreach__Worker__DryRun=${WORKER_DRY_RUN:-true}
+    volumes:
+      # Stesso volume del Web: un solo file SQLite, fonte di verità condivisa. Il journal mode WAL
+      # (attivo di default, vedi Persistence/CrmDbContextExtensions) regge lettura concorrente +
+      # un solo scrittore per volta; le migrazioni concorrenti sono già serializzate da EF Core
+      # tramite __EFMigrationsLock, non serve occuparsene qui.
+      - crm-data:/app/data
+      - crm-worker-logs:/app/logs
+    networks:
+      - geco-net
+    restart: unless-stopped
+
+volumes:
+  data-protection-keys:
+  crm-data:
+  crm-web-logs:
+  crm-worker-logs:

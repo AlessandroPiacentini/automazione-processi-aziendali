@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Cardif Assurance Vie",
+  "Contraente": "Dynamica Retail S.p.A.",
+  "Assicurato": "Canali Ramona (CNLRMN74E44A662J)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 9590.97,
+  "DurataCoperturaMesi": 84,
+  "Premio": 383.64,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Dynamica Retail S.p.A."
+}

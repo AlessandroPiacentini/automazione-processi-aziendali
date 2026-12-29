@@ -1,0 +1,1668 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="images/solo-logo.svg">
+<title>GECO.Omni — Istruttoria in diretta</title>
+<style>
+  :root{
+    --bg:#eef1f5; --surface:#ffffff; --surface-2:#f5f7fa; --line:#e4e9ef;
+    --navy:#0a2740; --navy-2:#0f3a5c; --ink:#0c1116; --ink-2:#48566a; --ink-3:#8592a2;
+    --blue:#2a78d6; --blue-d:#1c5cab; --green:#0a8a3f; --amber:#cf8500; --red:#d64541; --aqua:#1baf7a;
+    --shadow:0 1px 2px rgba(10,30,50,.05),0 10px 34px rgba(10,30,50,.07);
+    --font-body:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    --font-display:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);
+    font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased}
+  h1,h2,.brand,.kick,.eyebrow,.pt,.col h3,.tile .n,.tile .l b,.oc .ttl,.card .big,.card .ct,.portgrid .pn,.tm .v{font-family:var(--font-display)}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+  .i{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+
+  .brandbar{background:var(--navy);color:#fff}
+  .brandbar .wrap{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:600;letter-spacing:.2px;font-size:16px}
+  .brand .logo{height:26px;width:auto;display:block}
+  .brand small{font-weight:400;color:#a7c6e4;margin-left:2px;font-family:var(--font-body)}
+  .brandbar .tag{font-size:12px;color:#bcd3ea;border:1px solid #234e6d;border-radius:999px;padding:5px 13px}
+
+  .hero{background:radial-gradient(120% 120% at 85% -10%,#14486f 0%,var(--navy) 55%);color:#fff;padding:54px 0 128px;position:relative;overflow:hidden}
+  .hero .motif{position:absolute;right:-40px;top:-20px;width:520px;opacity:.14;pointer-events:none}
+  .kick{color:#7fc0ff;font-weight:600;font-size:12px;letter-spacing:.18em;text-transform:uppercase}
+  h1{font-size:41px;line-height:1.07;margin:14px 0 12px;letter-spacing:-.02em;font-weight:600;max-width:16ch}
+  h1 .hl{background:linear-gradient(120deg,#5aa6f2,#37d99a);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:#c7d8e8;font-size:17px;max-width:60ch;margin:0;line-height:1.55}
+  .tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:-88px;position:relative;z-index:2}
+  .tile{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:19px 19px 16px;box-shadow:var(--shadow)}
+  .tile .n{font-size:33px;font-weight:600;letter-spacing:-.02em;color:var(--navy);line-height:1}
+  .tile .n .u{font-size:16px;font-weight:500;color:var(--ink-2);margin-left:1px}
+  .tile .l{color:var(--ink-2);font-size:12.5px;margin-top:8px;line-height:1.35}
+  .tile .s{color:var(--ink-3);font-size:11px;margin-top:8px}
+  .tile.accent .n{color:var(--green)}
+
+  section.block{padding:48px 0}
+  .eyebrow{color:var(--blue-d);font-weight:600;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+  h2{font-size:26px;letter-spacing:-.015em;margin:9px 0 7px;font-weight:600}
+  .lead{color:var(--ink-2);font-size:15.5px;max-width:70ch;margin:0}
+
+  .sim{background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden;margin-top:22px}
+  .sim-head{padding:15px 20px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--surface-2)}
+  .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 13px;cursor:pointer;font-size:12.5px;font-weight:500;color:var(--ink-2);
+    display:flex;align-items:center;gap:8px;transition:.15s;white-space:nowrap}
+  .chip:hover{border-color:#bcd0e6}
+  .chip .dot{width:7px;height:7px;border-radius:50%;background:#c3ccd6}
+  .chip.ok .dot{background:var(--green)} .chip.red .dot{background:var(--red)} .chip.amber .dot{background:var(--amber)}
+  .chip[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600}
+  .runbar{display:flex;align-items:center;gap:12px;margin-left:auto}
+  .btn{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:10px 17px;font-weight:600;font-size:13.5px;cursor:pointer;display:flex;align-items:center;gap:8px;transition:.15s;font-family:var(--font-body)}
+  .btn:hover{background:var(--blue-d)} .btn:disabled{opacity:.5;cursor:default}
+  .btn .i{width:15px;height:15px}
+  .btn.ghost{background:#fff;color:var(--ink-2);border:1px solid var(--line);padding:10px 12px}
+
+  .timers{display:flex;gap:10px}
+  .tm{border:1px solid var(--line);border-radius:10px;padding:6px 13px;min-width:120px;background:#fff}
+  .tm .k{font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-3);font-weight:600}
+  .tm .v{font-size:18px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+  .tm.macchina .v{color:var(--blue-d)} .tm.manuale .v{color:var(--ink-3)}
+  .tm .bar{height:4px;border-radius:3px;background:var(--surface-2);margin-top:5px;overflow:hidden}
+  .tm .bar i{display:block;height:100%;width:0;border-radius:3px}
+  .tm.macchina .bar i{background:var(--blue)} .tm.manuale .bar i{background:#c3ccd6}
+  .tm .src{font-size:9.5px;color:var(--ink-3);margin-top:3px}
+
+  .stage{display:grid;grid-template-columns:1.15fr 1fr 1fr;gap:0}
+  .col{padding:18px 20px;min-height:436px}
+  .col+.col{border-left:1px solid var(--line)}
+  .col h3{font-size:11px;text-transform:uppercase;letter-spacing:.11em;color:var(--ink-3);margin:0 0 13px;font-weight:600}
+
+  .doc{border:1px solid var(--line);border-radius:12px;padding:11px 13px;margin-bottom:10px;background:#fff;position:relative;overflow:hidden;opacity:.38;transform:translateY(6px);transition:.4s}
+  .doc.in{opacity:1;transform:none}
+  .doc.flagged{border-color:#f2c4c2;box-shadow:0 0 0 3px rgba(214,69,65,.08)}
+  .doc .scan{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(42,120,214,.15),transparent);transform:translateX(-100%)}
+  .doc.scanning .scan{animation:scan 1s ease}
+  @keyframes scan{to{transform:translateX(100%)}}
+  .doc .dh{display:flex;align-items:center;gap:9px;font-weight:600;font-size:13px}
+  .doc .ic{width:27px;height:27px;border-radius:7px;background:#eef4fb;display:flex;align-items:center;justify-content:center}
+  .doc .ic .i{width:15px;height:15px;stroke:var(--blue-d)}
+  .doc.miss .ic{background:#fdeceb}.doc.miss .ic .i{stroke:var(--red)}
+  .doc .kind{color:var(--ink-3);font-size:10.5px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;margin-top:2px;margin-left:36px;margin-top:-16px;padding-left:0}
+  .doc .kind{margin:2px 0 0 36px}
+  .fields{margin-top:10px;display:grid;gap:7px}
+  .fld{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;font-size:12px}
+  .fld .fk{color:var(--ink-2)}
+  .fld .fv{font-weight:600;font-variant-numeric:tabular-nums}
+  .fld .fv.clic{cursor:pointer;text-decoration:underline dashed var(--ink-3);text-underline-offset:2px}
+  .fld .fv.clic:hover{color:var(--blue-d);text-decoration-color:var(--blue-d)}
+  .fld .conf{grid-column:1/3;height:3px;border-radius:2px;background:var(--surface-2);overflow:hidden}
+  .fld .conf i{display:block;height:100%;width:0;background:var(--green);transition:.6s}
+  .fld.warn .fv{color:var(--red)} .fld.warn .conf i{background:var(--red)}
+  .flag{margin-top:9px;font-size:11px;font-weight:600;color:var(--red);display:none;align-items:center;gap:6px}
+  .flag .i{width:13px;height:13px}
+  .doc.flagged .flag{display:flex}
+
+  .pipe{display:flex;flex-direction:column;gap:2px}
+  .node{display:flex;gap:11px;align-items:flex-start;padding:8px 6px;border-radius:9px;opacity:.4;transition:.3s}
+  .node.active{opacity:1;background:var(--surface-2)}
+  .node .mk{width:23px;height:23px;border-radius:50%;border:2px solid var(--line);flex:0 0 auto;display:flex;align-items:center;justify-content:center;background:#fff;transition:.3s}
+  .node .mk .i{width:13px;height:13px;stroke:#fff;stroke-width:2.4;opacity:0}
+  .node.pass .mk{background:var(--green);border-color:var(--green)} .node.pass .mk .i{opacity:1}
+  .node.block .mk{background:var(--red);border-color:var(--red)} .node.block .mk .i{opacity:1}
+  .node.work .mk{border-color:var(--blue);border-top-color:transparent;animation:spin .7s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .node .nt{font-weight:600;font-size:12.5px} .node .nd{color:var(--ink-3);font-size:11px}
+  .node.block .nt{color:var(--red)}
+
+  .audit{font-family:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;color:var(--ink-2)}
+  .auditfilt{display:flex;gap:6px;margin-bottom:9px}
+  .auditfilt button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;font-size:10.5px;font-weight:600;color:var(--ink-2);cursor:pointer;font-family:var(--font-body)}
+  .auditfilt button[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .aln{padding:5px 0;border-bottom:1px dashed var(--line);display:flex;gap:8px;opacity:0;transform:translateY(4px);transition:.3s}
+  .aln.in{opacity:1;transform:none}
+  .aln.hide{display:none}
+  .aln .t{color:var(--ink-3)} .aln .ok{color:var(--green);font-weight:700} .aln .no{color:var(--red);font-weight:700}
+  .gov{display:flex;gap:6px;flex-wrap:wrap;margin-top:15px}
+  .gov span{font-size:10.5px;font-weight:600;color:var(--navy-2);background:#eaf2fb;border:1px solid #d3e4f6;border-radius:999px;padding:4px 10px;display:flex;align-items:center;gap:5px}
+  .gov .i{width:12px;height:12px;stroke:var(--green);stroke-width:2.2}
+
+  .checklist{border-top:1px solid var(--line);padding:19px 20px;display:none;background:#fff}
+  .checklist.show{display:block;animation:rise .45s ease}
+  .checklist h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);font-weight:700;margin:0 0 10px}
+  .clvariante{font-size:12.5px;color:var(--ink-2);margin-bottom:13px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .clvariante b{color:var(--ink)}
+  .clrows{display:flex;flex-direction:column;gap:1px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .clrow{display:flex;align-items:center;gap:10px;padding:8px 12px;background:#fff;font-size:12.5px}
+  .clrow+.clrow{border-top:1px dashed var(--line)}
+  .clrow .cldot{flex:0 0 auto;width:9px;height:9px;border-radius:999px}
+  .clrow.presente .cldot{background:var(--green)}
+  .clrow.mancante .cldot,.clrow.scaduto .cldot{background:var(--red)}
+  .clrow.in-scadenza .cldot,.clrow.inatteso .cldot{background:var(--amber)}
+  .clrow .clnome{flex:0 0 auto;min-width:220px;font-weight:600;color:var(--ink)}
+  .clrow .clstato{flex:0 0 auto;font-weight:700;text-transform:uppercase;font-size:10.5px;letter-spacing:.04em}
+  .clrow.presente .clstato{color:var(--green)}
+  .clrow.mancante .clstato,.clrow.scaduto .clstato{color:var(--red)}
+  .clrow.in-scadenza .clstato,.clrow.inatteso .clstato{color:var(--amber)}
+  .clrow .cldett{color:var(--ink-3);font-size:11.5px}
+  .clinattesi{margin-top:13px}
+  .clinattesi h5{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);font-weight:700;margin:0 0 8px}
+
+  .calcolo{border-top:1px solid var(--line);padding:19px 20px;display:none;background:#fff}
+  .calcolo.show{display:block;animation:rise .45s ease}
+  .calcolo h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);font-weight:700;margin:0 0 10px}
+  .calcrows{display:flex;flex-direction:column;gap:1px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .calcrow{display:grid;grid-template-columns:1.4fr auto 1fr;gap:10px;align-items:baseline;padding:9px 12px;background:#fff;font-size:12.5px}
+  .calcrow+.calcrow{border-top:1px dashed var(--line)}
+  .calcrow .cr-nome{font-weight:600;color:var(--ink)}
+  .calcrow .cr-desc{grid-column:1 / span 3;color:var(--ink-3);font-size:11.5px;margin-top:2px;line-height:1.4}
+  .calcrow .cr-valore{font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy-2);text-align:right}
+  .calcrow .cr-origine{font-size:11px;color:var(--ink-3);text-align:right}
+  .calcrow.input .cr-origine{color:var(--navy-2);font-weight:600}
+  .calcrow.input{background:#f7fafd}
+  .calcuscite{margin-top:13px;display:flex;gap:8px;flex-wrap:wrap}
+  .calcuscite span{font-size:11.5px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-weight:500;color:var(--ink-2)}
+  .calcuscite span b{color:var(--ink);font-weight:600}
+  .calcmotivo{margin-top:13px;font-size:12.5px;color:var(--red);background:#fdf1f0;border:1px solid #f3d6d4;border-radius:10px;padding:10px 13px;line-height:1.45}
+
+  .requisiti{border-top:1px solid var(--line);padding:19px 20px;display:none;background:#fff}
+  .requisiti.show{display:block;animation:rise .45s ease}
+  .requisiti h4{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-3);font-weight:700;margin:0 0 10px}
+  .reqrows{display:flex;flex-direction:column;gap:1px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  .reqrow{padding:9px 12px;background:#fff;font-size:12.5px}
+  .reqrow+.reqrow{border-top:1px dashed var(--line)}
+  .reqrow .rr-head{display:flex;align-items:center;gap:10px}
+  .reqrow .rr-dot{flex:0 0 auto;width:9px;height:9px;border-radius:999px}
+  .reqrow.superato .rr-dot{background:var(--green)}
+  .reqrow.violato .rr-dot{background:var(--red)}
+  .reqrow.non-applicabile .rr-dot,.reqrow.non-valutabile .rr-dot,.reqrow.non-concluso .rr-dot{background:var(--ink-3)}
+  .reqrow .rr-nome{font-weight:600;color:var(--ink);flex:1}
+  .reqrow .rr-rif{font-size:10.5px;color:var(--navy-2);background:#eaf2fb;border-radius:6px;padding:2px 7px;font-weight:600}
+  .reqrow .rr-stato{font-weight:700;text-transform:uppercase;font-size:10.5px;letter-spacing:.04em}
+  .reqrow.superato .rr-stato{color:var(--green)}
+  .reqrow.violato .rr-stato{color:var(--red)}
+  .reqrow.non-applicabile .rr-stato,.reqrow.non-valutabile .rr-stato,.reqrow.non-concluso .rr-stato{color:var(--ink-3)}
+  .reqrow .rr-dett{color:var(--ink-3);font-size:11.5px;margin-top:4px;margin-left:19px;line-height:1.4}
+
+  .outcome{border-top:1px solid var(--line);padding:19px 20px;display:none;background:var(--surface-2)}
+  .outcome.show{display:block;animation:rise .45s ease}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .oc{display:flex;gap:16px;align-items:flex-start}
+  .oc .badge{flex:0 0 auto;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center}
+  .oc .badge .i{width:26px;height:26px;stroke:#fff;stroke-width:2.1}
+  .oc.green .badge{background:var(--green)} .oc.red .badge{background:var(--red)} .oc.amber .badge{background:var(--amber)}
+  .oc .ttl{font-size:18px;font-weight:600}
+  .oc.green .ttl{color:var(--green)} .oc.red .ttl{color:var(--red)} .oc.amber .ttl{color:var(--amber)}
+  .oc .rs{color:var(--ink-2);font-size:13.5px;margin-top:4px;max-width:72ch;line-height:1.5}
+  .ev{display:flex;gap:8px;flex-wrap:wrap;margin-top:11px}
+  .ev span{font-size:11.5px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font-weight:500;color:var(--ink-2)}
+  .ev span b{color:var(--ink);font-weight:600}
+  .hil{margin-top:13px;font-size:12.5px;color:var(--navy-2);background:#eaf2fb;border:1px solid #d3e4f6;border-radius:10px;padding:10px 13px;display:flex;gap:9px;align-items:center;line-height:1.45}
+  .hil .i{width:16px;height:16px;stroke:var(--navy-2);stroke-width:1.8}
+
+  .cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:15px;padding:19px 21px;box-shadow:var(--shadow)}
+  .card.man{background:#fbfbfc}
+  .card .ct{font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-3);font-weight:600;display:flex;align-items:center;gap:8px}
+  .card .ct .i{width:15px;height:15px}
+  .card.man .ct .i{stroke:var(--ink-3)} .card.omni .ct .i{stroke:var(--blue)}
+  .card .big{font-size:31px;font-weight:600;letter-spacing:-.02em;margin:9px 0 3px}
+  .card.man .big{color:var(--ink-3)} .card.omni .big{color:var(--green)}
+  .card .line{display:flex;justify-content:space-between;gap:16px;font-size:13px;padding:8px 0;border-bottom:1px solid var(--line)}
+  .card .line:last-child{border:0}
+  .card .line .v{font-weight:600;text-align:right}
+  .miss{color:var(--red)} .catch{color:var(--green)}
+  .port{margin-top:16px;background:radial-gradient(120% 160% at 100% 0%,#124061 0%,var(--navy) 60%);color:#fff;border-radius:16px;padding:24px 26px}
+  .port .pt{color:#8fc4f5;font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+  .portgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+  .portgrid .pn{font-size:28px;font-weight:600;letter-spacing:-.02em}
+  .portgrid .pl{color:#bcd3ea;font-size:12px;margin-top:3px;line-height:1.4}
+  .note{color:var(--ink-3);font-size:11.5px;margin-top:24px;border-top:1px solid var(--line);padding-top:15px;line-height:1.55}
+
+  @media(max-width:900px){.tiles,.portgrid{grid-template-columns:repeat(2,1fr)}.stage{grid-template-columns:1fr}.col+.col{border-left:0;border-top:1px solid var(--line)}.cmp{grid-template-columns:1fr}h1{font-size:32px}.runbar{margin-left:0;width:100%;flex-wrap:wrap}.hero .motif{display:none}}
+
+  /* --- Aggiunte per la demo dal vivo --- */
+  .modebadge{font-size:10.5px;font-weight:600;border-radius:999px;padding:4px 10px;display:none;align-items:center;gap:6px;white-space:nowrap}
+  .modebadge.show{display:inline-flex}
+  .modebadge.live{color:var(--green);background:#e8f6ee;border:1px solid #bfe6cf}
+  .modebadge.replay{color:var(--ink-2);background:#eef1f5;border:1px solid var(--line)}
+  .modebadge i{width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
+  .errbar{display:none;margin:0;padding:11px 20px;background:#fdeceb;border-bottom:1px solid #f2c4c2;color:#8a2622;font-size:12.5px;align-items:center;gap:10px;justify-content:space-between}
+  .errbar.show{display:flex}
+  .errbar .msg{display:flex;align-items:center;gap:8px}
+  .errbar .i{width:15px;height:15px;stroke:#8a2622;flex:0 0 auto}
+  .errbar button{background:#fff;border:1px solid #f2c4c2;color:#8a2622;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:600;cursor:pointer;font-family:var(--font-body)}
+  .doc .empty{color:var(--ink-3);font-size:12px;padding:6px 0}
+  .prevwrap{margin-top:9px;border-radius:8px;overflow:hidden;border:1px solid var(--line);height:170px;background:#f3f5f8}
+  .prevwrap .prevfile{display:block;width:100%;height:100%;object-fit:cover;border:0}
+  .prevopen{display:inline-block;margin-top:8px;font-size:11.5px;color:var(--blue-d);font-weight:600;text-decoration:none}
+  .prevopen:hover{text-decoration:underline}
+
+  /* --- Caricamento libero --- */
+  .hidden{display:none !important}
+  .dropzone{border:2px dashed var(--line);border-radius:14px;padding:52px 24px;text-align:center;cursor:pointer;transition:.15s;background:#fbfcfd;margin:18px 20px}
+  .dropzone:hover,.dropzone.drag{border-color:var(--blue);background:#eef6ff}
+  .dropzone .dzicon{width:38px;height:38px;stroke:var(--blue-d);stroke-width:1.6;margin-bottom:10px}
+  .dropzone .dztitle{font-weight:600;font-size:15px;color:var(--ink)}
+  .dropzone .dzsub{color:var(--ink-3);font-size:12.5px;margin-top:5px;max-width:46ch;margin-left:auto;margin-right:auto}
+  .dropzone .dzbtn{margin-top:14px;display:inline-flex}
+  .dzhead{padding:15px 20px 0}
+  .dzhead .lead{margin:0}
+
+  .doc.anteprima .dh{justify-content:space-between}
+  .docrm{background:none;border:0;color:var(--ink-3);cursor:pointer;font-size:16px;line-height:1;padding:2px 6px;border-radius:6px;flex:0 0 auto}
+  .docrm:hover{background:#fdeceb;color:var(--red)}
+  .docsel{width:100%;margin-top:8px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font-size:12px;font-family:var(--font-body);background:#fff;color:var(--ink)}
+  .docsel.unrec{border-color:#f2c4c2;background:#fdeceb}
+  .docmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;font-size:10.5px;color:var(--ink-3)}
+  .docmeta .badge2{border-radius:999px;padding:2px 8px;font-weight:600;background:var(--surface-2);white-space:nowrap}
+  .docmeta .badge2.nomefile{color:var(--green)}
+  .docmeta .badge2.contenuto{color:var(--blue-d)}
+  .docmeta .badge2.nessuno{color:var(--red);background:#fdeceb}
+
+  .plateasel{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .plateasel .lbl{font-size:11px;color:var(--ink-3);font-weight:600;text-transform:uppercase;letter-spacing:.08em;margin-right:2px}
+  .plateasel .chip[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600}
+
+  /* --- Selettore modalità: caricamento libero vs galleria guidata --- */
+  .srcsel{display:flex;gap:8px;flex-wrap:wrap;padding:16px 20px 0}
+  .srcsel .chip[aria-selected="true"]{background:var(--navy);color:#fff;border-color:var(--navy);font-weight:600}
+  .galleria{padding:6px 20px 20px}
+  .galleria .lead{margin:8px 0 14px}
+  .casigrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+  .caso{border:1px solid var(--line);border-radius:12px;padding:13px 15px;background:#fff;cursor:pointer;transition:.15s}
+  .caso:hover{border-color:#bcd0e6}
+  .caso[aria-expanded="true"]{border-color:var(--blue);background:#f7fafd}
+  .caso .ct{font-weight:600;font-size:13px}
+  .caso .cd{color:var(--ink-3);font-size:11.5px;margin-top:4px;line-height:1.4}
+  .fasclist{margin-top:11px;display:none;flex-direction:column;gap:6px}
+  .caso[aria-expanded="true"] .fasclist{display:flex}
+  .fasc{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--line);border-radius:8px;padding:7px 10px;background:var(--surface-2);font-size:12px;cursor:pointer}
+  .fasc:hover{border-color:var(--blue)}
+  .fasc .fn{font-weight:600;color:var(--ink)}
+  .fasc .fp{color:var(--ink-3);font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;margin-top:1px}
+  .fasc .fd{color:var(--ink-3);font-size:11px;white-space:nowrap}
+  .galleria .empty{color:var(--ink-3);font-size:12.5px}
+
+  /* --- Chip definizione attiva (U3) --- */
+  .defchip{font-size:11.5px;font-weight:600;color:#cfe4fa;border:1px solid #2a5478;border-radius:999px;padding:5px 12px;background:#0f3a5c;cursor:pointer;font-family:var(--font-body)}
+  .defchip:hover{background:#134266}
+
+  /* --- Banner onestà H3 (spec §4.8) --- */
+  .honestybar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:11px;color:var(--ink-3);background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-top:14px}
+  .honestybar b{color:var(--ink-2);font-weight:600}
+
+  /* --- Modalità presentatore (U9, spec §4.7): leggibilità, non finzione — non altera tempi né precarica esiti --- */
+  body.presenter{font-size:16.1px}
+  body.presenter .shadow-off,
+  body.presenter .tile, body.presenter .sim, body.presenter .card{box-shadow:none}
+  body.presenter .brandbar .tag, body.presenter #defChip, body.presenter .note, body.presenter .port{display:none}
+  body.presenter{--ink-2:#2c3644;--ink-3:#5a6674}
+  .presenternote{position:fixed;bottom:14px;right:14px;background:var(--navy);color:#fff;font-size:12px;padding:9px 14px;border-radius:10px;box-shadow:var(--shadow);display:none;align-items:center;gap:8px;z-index:60}
+  .presenternote.show{display:flex}
+
+  /* --- Pannello definizione (Fase 7) --- */
+  .modalveil{position:fixed;inset:0;background:rgba(10,20,30,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:24px}
+  .modalveil.show{display:flex}
+  .modalbox{background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(10,30,50,.3);max-width:920px;width:100%;max-height:88vh;display:flex;flex-direction:column;overflow:hidden}
+  .modalbox .mh{padding:16px 20px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}
+  .modalbox .mh h3{margin:0;font-size:15px;font-family:var(--font-display)}
+  .modalbox .mb{padding:18px 20px;overflow:auto;flex:1}
+  .modalbox .mf{padding:14px 20px;border-top:1px solid var(--line);display:flex;align-items:center;gap:10px;justify-content:flex-end;background:var(--surface-2)}
+  .mclose{background:none;border:0;font-size:20px;line-height:1;color:var(--ink-3);cursor:pointer;padding:2px 6px;border-radius:6px}
+  .mclose:hover{background:var(--surface-2);color:var(--ink)}
+  .defgrid{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+  .defgrid textarea{width:100%;min-height:420px;font-family:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;font-size:12px;border:1px solid var(--line);border-radius:10px;padding:12px;resize:vertical;color:var(--ink)}
+  .defriep{border:1px solid var(--line);border-radius:10px;padding:14px}
+  .defriep .rline{display:flex;justify-content:space-between;font-size:12.5px;padding:6px 0;border-bottom:1px dashed var(--line)}
+  .defriep .rline:last-child{border:0}
+  .deferr{margin-top:10px;font-size:11.5px}
+  .deferr .ok{color:var(--green);font-weight:600}
+  .deferr ul{margin:6px 0 0;padding-left:18px;color:var(--red)}
+  .deferr li{margin-bottom:4px}
+  @media(max-width:760px){.defgrid{grid-template-columns:1fr}}
+
+  /* --- Visualizzatore documento con riquadro: rendering reale su <canvas> con pdf.js vendorizzato in wwwroot/lib/pdfjs/, nessuna CDN --- */
+  .viewerbox{max-width:820px}
+  .viewerpage{position:relative;background:#f3f5f8;border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:70vh;display:flex;justify-content:center;padding:10px}
+  .viewerpage .viewersurface{position:relative;flex:0 0 auto}
+  .viewerpage canvas, .viewerpage img{display:block;max-width:100%;border:0}
+  .viewerhi{position:absolute;border:2px solid var(--red);background:rgba(214,69,65,.16);border-radius:2px;pointer-events:none}
+  .viewernote{font-size:11px;color:var(--ink-3);margin-top:9px;line-height:1.4}
+
+  /* --- Selettore prodotto (Fase C, istruttoria-libreria-prodotti-spec.md §5.1) --- */
+  .prodsearch{width:100%;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font-size:13.5px;margin-bottom:14px;color:var(--ink)}
+  .prodgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+  .prodcard{border:1px solid var(--line);border-radius:12px;padding:14px;cursor:pointer;text-align:left;background:#fff;display:flex;flex-direction:column;gap:6px;font-family:var(--font-body)}
+  .prodcard:hover{border-color:var(--blue);box-shadow:0 4px 14px rgba(10,30,50,.08)}
+  .pico{font-size:26px;line-height:1;color:var(--blue-d);display:inline-flex}
+  .prodcard .pnome{font-weight:600;font-size:13.5px;color:var(--ink);font-family:var(--font-display)}
+  .prodcard .pdesc{font-size:11.5px;color:var(--ink-2);line-height:1.35;flex:1}
+  .prodcard .pmeta{font-size:11px;color:var(--ink-3);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+  .patt{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 auto}
+  .patt.bozza{background:var(--ink-3)}
+  .patt.plausibile{background:var(--amber)}
+  .patt.verificato{background:var(--green)}
+  .prodvuoto{font-size:12.5px;color:var(--ink-3);padding:20px 4px;text-align:center}
+  .prodcompositore{width:100%;margin-top:14px;padding:13px;border:1px dashed var(--line);border-radius:10px;background:none;color:var(--blue-d);font-weight:600;font-size:13px;cursor:pointer;text-align:center}
+  .prodcompositore:hover{background:var(--surface-2)}
+
+  /* --- Compositore guidato (Fase E) --- */
+  .compfield{margin-bottom:14px}
+  .compfield label{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+  .compfield input[type=text], .compfield textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;font-size:13px;color:var(--ink);font-family:var(--font-body)}
+  .compvarrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px dashed var(--line)}
+  .compvarrow input[type=text]{flex:1;padding:6px 9px;font-size:12.5px;border:1px solid var(--line);border-radius:7px}
+  .compfamiglia{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-3);font-weight:600;margin:14px 0 6px}
+  .compdocrow{border:1px solid var(--line);border-radius:9px;padding:10px 12px;margin-bottom:8px}
+  .compdocrow .cdhead{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+  .compdocrow .cdopz{display:flex;gap:14px;margin-top:8px;padding-left:24px;font-size:12px;color:var(--ink-2)}
+  .compdocrow .cdvar{margin-top:6px;padding-left:24px;display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;color:var(--ink-3)}
+  .compconfrow{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px dashed var(--line);font-size:12.5px}
+  .compconfrow .ccmeta{color:var(--ink-3);font-size:11px}
+  .compyaml{width:100%;min-height:260px;font-family:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;font-size:11.5px;border:1px solid var(--line);border-radius:9px;padding:10px;color:var(--ink);background:var(--surface-2)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path d="M4 15l5-9 4 6 3-4 4 7"/></symbol>
+  <symbol id="i-id" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2.2"/><circle cx="8" cy="11" r="2.2"/><path d="M4.9 16.4c.7-1.7 4.5-1.7 5.2 0"/><path d="M14 10h4M14 13.5h3"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M6.5 2.5h6.5l4.5 4.5V21a1 1 0 0 1-1 1H6.5a1 1 0 0 1-1-1V3.5a1 1 0 0 1 1-1Z"/><path d="M12.8 2.6V8h5"/><path d="M8.5 12.5h7M8.5 15.5h7M8.5 18.5h4"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 2.6h12v18.8l-2-1.2-2 1.2-2-1.2-2 1.2-2-1.2-2 1.2Z"/><path d="M9 8h6M9 11.5h6M9 15h4"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3.2 7.6h2.9L7.5 5.5h9l1.4 2.1h2.9a1 1 0 0 1 1 1V18a1 1 0 0 1-1 1H3.2a1 1 0 0 1-1-1V8.6a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.3"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.2"/><path d="M9.4 9.3a2.7 2.7 0 0 1 5.3.8c0 1.8-2.6 2.3-2.6 3.9"/><circle cx="12" cy="16.8" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.4" r="3.5"/><path d="M5.2 20c1.1-3.7 12.5-3.7 13.6 0"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 5 13h5l-1 8.5L19 10.5h-5Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.6 4.6 5.4v6c0 4.6 3.1 8.1 7.4 9.8 4.3-1.7 7.4-5.2 7.4-9.8v-6Z"/><path d="M8.7 12.2l2.3 2.3 4.3-4.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.4l4.6 4.6L19 7"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 5v9"/><circle cx="12" cy="18.4" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3.5 22.5 21H1.5Z"/><path d="M12 10v5"/><circle cx="12" cy="18" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-tri" viewBox="0 0 24 24"><path d="M12 3.5 22.5 21H1.5Z"/><path d="M12 10v4.5"/><circle cx="12" cy="17.6" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 5.2 18.5 12 7 18.8Z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 1 1-2.2-5.7"/><path d="M19 3.2V6.6h-3.4"/></symbol>
+  <!-- Fase D (istruttoria-libreria-prodotti-spec.md): icone di prodotto, mai emoji — stesso stile a
+       tratto delle icone documento sopra. Se aggiungi un id qui, tienilo sincronizzato con l'elenco in
+       Demo/DocumentoDefinitoUi.cs se mai diventa anche un'icona di documento. -->
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M4 16 5.5 10.5A2 2 0 0 1 7.4 9h9.2a2 2 0 0 1 1.9 1.5L20 16"/><rect x="3" y="16" width="18" height="3.5" rx="1"/><circle cx="7.5" cy="19.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="16.5" cy="19.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7"/><path d="M6 10v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V10"/><rect x="10" y="15" width="4" height="6"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="5" y="3.5" width="10" height="17.5" rx="0.8"/><path d="M9 7.5h2M13 7.5h2M9 11h2M13 11h2M9 14.5h2M13 14.5h2"/><path d="M15 21v-4a1 1 0 0 1 1-1h3v5"/></symbol>
+  <symbol id="i-coins" viewBox="0 0 24 24"><circle cx="9" cy="9.5" r="5.3"/><circle cx="15.5" cy="15" r="5.3"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2.5" y="5.5" width="19" height="13" rx="1.6"/><path d="M2.5 9.5h19"/><path d="M5.5 14.5h5"/></symbol>
+  <symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="12" rx="1.4"/><path d="M9 8V6.5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1V8"/><path d="M3 13.5h18"/></symbol>
+  <symbol id="i-seed" viewBox="0 0 24 24"><path d="M12 21V10"/><path d="M12 10c-5 0-8-3-8-7 5 0 8 2.5 8 7Z"/><path d="M12 13c4 0 7-2.5 7-6.5-4 0-7 2-7 6.5Z"/></symbol>
+</defs></svg>
+
+<div class="brandbar"><div class="wrap">
+  <div class="brand"><img class="logo" src="images/solo-logo.svg" alt="GECO"><span id="brandName">GECO.Omni</span> <small id="brandTagline">· Istruttoria documentale configurabile</small></div>
+  <div style="display:flex;align-items:center;gap:10px">
+    <button type="button" class="defchip" id="prodChip" title="Cambia prodotto">Prodotto: …</button>
+    <button type="button" class="defchip" id="defChip" title="Apri il pannello della definizione di fascicolo attiva (YAML)">YAML</button>
+    <div class="tag" id="brandSectionTag">Istruttoria documentale — motore configurabile</div>
+  </div>
+</div></div>
+
+<header class="hero"><div class="wrap">
+  <svg class="motif" viewBox="0 0 400 300" aria-hidden="true"><g stroke="#8fc4f5" stroke-width="1" fill="none">
+    <path d="M40 60H180M40 60V200M180 60V150M180 150H320M320 150V60M180 150V240"/>
+  </g><g fill="#8fc4f5"><circle cx="40" cy="60" r="4"/><circle cx="180" cy="60" r="4"/><circle cx="180" cy="150" r="4"/><circle cx="320" cy="150" r="4"/><circle cx="320" cy="60" r="4"/><circle cx="180" cy="240" r="4"/><circle cx="40" cy="200" r="4"/></g></svg>
+  <div class="kick">Istruttoria assistita di una pratica</div>
+  <h1>Ogni pratica letta, controllata e <span class="hl">messa in sicurezza</span>.</h1>
+  <p class="sub">GECO.Omni legge i documenti di una pratica — buste paga, cedolini, certificazioni, contratti — ne
+  verifica ogni numero, incrocia i documenti tra loro, e si ferma da solo quando qualcosa non torna. La decisione
+  resta all'uomo; il lavoro meccanico, no. Il motore è guidato da una <b>definizione di fascicolo</b>: cambiando
+  definizione cambia il dominio (cessione del quinto, prestito personale, ...), senza ricompilare nulla.</p>
+</div></header>
+
+<div class="wrap">
+  <div class="tiles">
+    <div class="tile"><div class="n" data-count="99.6" data-suffix="%"></div><div class="l">accuratezza estrazione (PDF)</div><div class="s">99,6 / 98,0 / 75,8% su pdf, scansioni e foto · misurato su 25 fascicoli sintetici con l’estrattore precedente (stesso schema dei campi)</div></div>
+    <div class="tile"><div class="n">0</div><div class="l">decisioni prese senza l'uomo</div><div class="s">rete di sicurezza a monte</div></div>
+  </div>
+</div>
+
+<section class="block"><div class="wrap">
+  <div class="eyebrow">Guarda una pratica in diretta</div>
+  <h2>Trascina una cartella di documenti e premi Esegui.</h2>
+  <p class="lead">Non un caso preconfezionato: la <b>tua</b> cartella, qualunque essa sia. Il sistema riconosce da
+  solo che documento è ciascun file (dal nome e, se serve, dal contenuto), te lo mostra in anteprima, e poi il
+  motore gira <b>dal vivo</b> — guarda cosa legge, dove si ferma e perché, con i tempi reali dell'istruttoria.</p>
+
+  <div class="sim">
+    <div class="errbar" id="errBar">
+      <span class="msg"><svg class="i"><use href="#i-alert"/></svg><span id="errMsg"></span></span>
+      <button id="btnRetry" type="button">Riprova</button>
+    </div>
+
+    <div class="srcsel" id="srcSel">
+      <button type="button" class="chip" id="srcLibera" aria-selected="true"><span class="dot"></span>Carica la tua cartella</button>
+      <button type="button" class="chip" id="srcGuidata" aria-selected="false"><span class="dot"></span>Prova con un esempio</button>
+    </div>
+
+    <div id="dropzoneWrap">
+      <div class="dzhead"><p class="lead">Trascina qui la cartella di una pratica (PDF, foto/scansioni, DOCX,
+        TXT/MD/HTML) — anche in sottocartelle, tutti i file confluiscono in un'unica pratica.</p></div>
+      <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Carica una cartella di documenti">
+        <svg class="dzicon"><use href="#i-doc"/></svg>
+        <div class="dztitle">Trascina qui la cartella, oppure</div>
+        <div class="dzsub">i documenti restano solo in questa sessione, non vengono salvati</div>
+        <span class="btn dzbtn" id="btnSfoglia"><svg class="i"><use href="#i-doc"/></svg>Sfoglia i file</span>
+      </div>
+      <input type="file" id="fileInput" webkitdirectory multiple hidden>
+    </div>
+
+    <div class="galleria hidden" id="galleriaWrap">
+      <p class="lead">Fascicoli reali, pronti da eseguire: scegli un caso, poi un fascicolo — il motore gira dal
+        vivo esattamente come con la tua cartella.</p>
+      <div class="casigrid" id="casiGrid"><div class="empty">Carico gli esempi…</div></div>
+    </div>
+
+    <div class="sim-head hidden" id="simHead">
+      <div class="plateasel" id="varianteSel"></div>
+      <div class="runbar">
+        <span class="modebadge" id="modeBadge"><i></i><span id="modeBadgeText"></span></span>
+        <div class="timers">
+          <div class="tm macchina"><div class="k">GECO.Omni</div><div class="v" id="tmMac">0,0 s</div><div class="bar"><i id="barMac"></i></div></div>
+          <div class="tm manuale"><div class="k">A mano (stima)</div><div class="v" id="tmMan">—</div><div class="bar"><i id="barMan"></i></div><div class="src" id="tmManSrc">fonte: stima generica</div></div>
+        </div>
+        <button class="btn ghost" id="btnReset" title="Nuovo caricamento"><svg class="i"><use href="#i-refresh"/></svg><span class="lbl">Nuovo caricamento</span></button>
+        <button class="btn" id="btnRun"><svg class="i"><use href="#i-play"/></svg><span class="lbl">Esegui</span></button>
+      </div>
+    </div>
+
+    <div class="stage hidden" id="stage">
+      <div class="col">
+        <h3>Documenti in ingresso</h3>
+        <div id="docs"></div>
+      </div>
+      <div class="col">
+        <h3>Motore d'istruttoria</h3>
+        <div class="pipe" id="pipe"></div>
+      </div>
+      <div class="col">
+        <h3>Traccia d'audit · governance</h3>
+        <div class="auditfilt" id="auditFilt">
+          <button type="button" data-f="tutto" aria-selected="true">Tutto</button>
+          <button type="button" data-f="decisioni">Decisioni</button>
+          <button type="button" data-f="problemi">Problemi</button>
+        </div>
+        <div class="audit" id="audit"></div>
+        <div class="gov">
+          <span><svg class="i"><use href="#i-check"/></svg>Registro delle decisioni</span>
+          <span><svg class="i"><use href="#i-check"/></svg>Umano in controllo</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="checklist" id="checklist"></div>
+
+    <div class="requisiti" id="requisiti"></div>
+
+    <div class="calcolo" id="calcolo"></div>
+
+    <div class="outcome" id="outcome"></div>
+  </div>
+</div></section>
+
+<section class="block" style="padding-top:6px"><div class="wrap">
+  <div class="eyebrow">L'impatto, su questa pratica</div>
+  <h2 id="impTitle">A mano contro GECO.Omni.</h2>
+  <div class="cmp">
+    <div class="card man">
+      <div class="ct"><svg class="i"><use href="#i-user"/></svg>Istruttore, a mano</div>
+      <div class="big" id="manTime">—</div>
+      <div class="line"><span>Tempo per la pratica (stima)</span><span class="v" id="manTime2">—</span></div>
+      <div class="line"><span>Esito</span><span class="v" id="manOut">—</span></div>
+      <div class="line"><span>Rischio</span><span class="v miss" id="manRisk">—</span></div>
+    </div>
+    <div class="card omni">
+      <div class="ct"><svg class="i"><use href="#i-bolt"/></svg>Con GECO.Omni</div>
+      <div class="big" id="omniTime">—</div>
+      <div class="line"><span>Tempo macchina (reale)</span><span class="v" id="omniTime2">—</span></div>
+      <div class="line"><span>Esito</span><span class="v" id="omniOut">—</span></div>
+      <div class="line"><span>Errore evitato</span><span class="v catch" id="omniCatch">—</span></div>
+    </div>
+  </div>
+
+
+  <p class="note">Prototipo di presentazione. I documenti sono quelli che carichi tu — nessun dataset
+  preconfezionato — e i comportamenti mostrati — riconoscimento del tipo documento, estrazione, riscontro
+  cross‑documento, gate qualità, completezza — sono quelli del motore GECO.Omni <b>dal vivo</b>, guidato dalla
+  definizione di fascicolo attiva, con metriche misurate. I tempi "a mano" sono stime di riferimento generiche,
+  affinabili sui dati reali del cliente. L'istruttoria dal vivo richiede una chiave OpenAI valida configurata
+  sul server: senza, il caricamento riconosce comunque i file dal nome ma l'esecuzione non può partire.</p>
+
+  <div class="honestybar" id="honestyBar"></div>
+</div></section>
+
+<!-- Selettore prodotto (Fase C, istruttoria-libreria-prodotti-spec.md §5.1): il percorso principale — tre clic dall'avvio al caricamento documenti, nessun YAML sul percorso -->
+<div class="modalveil" id="prodottiVeil">
+  <div class="modalbox">
+    <div class="mh"><h3>Che pratica vuoi istruire?</h3><button type="button" class="mclose" id="prodClose" aria-label="Chiudi">✕</button></div>
+    <div class="mb">
+      <input type="text" class="prodsearch" id="prodSearch" placeholder="Cerca un prodotto per nome…" autocomplete="off">
+      <div class="prodgrid" id="prodGrid"></div>
+      <button type="button" class="prodcompositore" id="btnCompositore">+ Componi un prodotto che non è in elenco</button>
+    </div>
+  </div>
+</div>
+
+<!-- Compositore guidato (Fase E, istruttoria-libreria-prodotti-spec.md §5.2): 4 passi, nessuna sintassi da imparare. Solo i passi 1 e 3 sono obbligatori (C3); il YAML generato resta sempre visibile in sola lettura (C4). -->
+<div class="modalveil" id="compositoreVeil">
+  <div class="modalbox" style="max-width:760px">
+    <div class="mh"><h3 id="compTitle">Componi un prodotto</h3><button type="button" class="mclose" id="compClose" aria-label="Chiudi">✕</button></div>
+    <div class="mb" id="compBody"></div>
+    <div class="mf">
+      <span id="compHint" style="font-size:11.5px;color:var(--ink-3);margin-right:auto"></span>
+      <button class="btn ghost" type="button" id="compIndietro">Indietro</button>
+      <button class="btn" type="button" id="compAvanti">Avanti</button>
+    </div>
+  </div>
+</div>
+
+<!-- Pannello definizione (Fase 7, spec §5): riepilogo + sorgente YAML, validazione live, attivazione senza ricaricare la pagina -->
+<div class="modalveil" id="defVeil">
+  <div class="modalbox">
+    <div class="mh"><h3>Definizione di fascicolo</h3><button type="button" class="mclose" id="defClose" aria-label="Chiudi">✕</button></div>
+    <div class="mb">
+      <div class="defgrid">
+        <div>
+          <textarea id="defYaml" spellcheck="false"></textarea>
+          <div class="deferr" id="defErr"></div>
+        </div>
+        <div class="defriep" id="defRiep"></div>
+      </div>
+    </div>
+    <div class="mf">
+      <span style="font-size:11.5px;color:var(--ink-3);margin-right:auto">Le modifiche valgono per l'intera sessione demo (nessun'autenticazione multi-utente).</span>
+      <button class="btn ghost" type="button" id="defAnnulla">Annulla</button>
+      <button class="btn" type="button" id="defApplica" disabled>Applica</button>
+    </div>
+  </div>
+</div>
+
+<!-- Visualizzatore documento con riquadro (U5/Fase 7) -->
+<div class="modalveil" id="viewerVeil">
+  <div class="modalbox viewerbox">
+    <div class="mh"><h3 id="viewerTitle">Documento</h3><button type="button" class="mclose" id="viewerClose" aria-label="Chiudi">✕</button></div>
+    <div class="mb">
+      <div class="viewerpage" id="viewerPage"></div>
+      <div class="viewernote" id="viewerNote">Riquadro posizionato sul rendering reale della pagina (pdf.js locale, nessuna CDN). Assente quando la posizione non è disponibile (D4) — vale ancora il documento originale.</div>
+    </div>
+  </div>
+</div>
+
+<div class="presenternote" id="presenterNote"><svg class="i" style="width:14px;height:14px"><use href="#i-alert"/></svg><span>Sto ancora lavorando — nessuna barra di progresso finta, solo il tempo reale.</span></div>
+
+<script type="module">
+// pdf.js vendorizzato in locale — nessuna CDN,
+// nessun riferimento a unpkg/jsdelivr/googleapis: i due file sotto sono committati in wwwroot/lib/pdfjs/.
+import * as pdfjsLib from './lib/pdfjs/pdf.min.mjs';
+pdfjsLib.GlobalWorkerOptions.workerSrc = './lib/pdfjs/pdf.worker.min.mjs';
+
+let PIPELINE = [];         // popolato da /api/config: pipeline[] della definizione attiva (spec U4)
+let VARIANTI = [];         // popolato da /api/config: varianti[] della definizione attiva (spec U2)
+let DEFINIZIONE_ID = null; // popolato da /api/config: id della definizione attiva (Fase 7, pannello)
+let defValidazioneTimer = null;
+let defUltimaValida = false;
+let TIPI_DOCUMENTO = [];   // popolato da /api/tipi-documento: i documenti della definizione attiva
+let ESEMPI = [];           // popolato da /api/esempi: la galleria guidata, letta dal disco lato server
+let MODALITA = 'libera';   // 'libera' (dropzone) o 'guidata' (galleria) — quale sorgente è attiva
+let STATO = null;          // { uploadId, variante, documenti:[{id,nome,formato,tipo,tipoLabel,icona,metodo,confidence,url}] }
+let running = false;
+let source = null;
+let macchinaTimer = null;
+let t0 = 0;
+let auditRighe = [];       // { el, classe: 'decisione'|'problema'|'altro' } — per il filtro U6
+let auditFiltro = 'tutto';
+
+const $ = s => document.querySelector(s);
+const icon = k => `<svg class="i"><use href="#${k}"/></svg>`;
+const fmtSec = s => s.toFixed(1).replace('.', ',') + ' s';
+
+async function caricaConfig(){
+  try{
+    const r = await fetch('/api/config');
+    if(!r.ok) return;
+    const b = await r.json();
+    if(b.productName){ $('#brandName').textContent = b.productName; }
+    if(b.productTagline) $('#brandTagline').textContent = '· ' + b.productTagline;
+    if(b.definizione){
+      document.title = `${b.productName || 'GECO.Omni'} — ${b.definizione.nome} in diretta`;
+      $('#brandSectionTag').textContent = b.definizione.descrizione || b.definizione.nome;
+      $('#prodChip').textContent = 'Prodotto: ' + b.definizione.nome;
+      DEFINIZIONE_ID = b.definizione.id;
+    }
+    PIPELINE = b.pipeline || [];
+    VARIANTI = (b.varianti || []).map(v => ({ value: v.value, label: v.label }));
+    if(b.banner) renderHonestyBar(b.banner);
+  }catch(e){ /* branding di default già nel markup, nessun blocco se l'endpoint non risponde */ }
+}
+
+/* --- Banner onestà fisso (H3, spec §4.8): "fascicolo campione anonimizzato · regione · zero-retention", da configurazione.
+   Nessun riferimento al modello LLM in uso — su richiesta esplicita, il demo non espone il dettaglio
+   tecnico del provider a chi lo guarda. */
+function renderHonestyBar(banner){
+  $('#honestyBar').innerHTML =
+    `<span>${icon('i-shield')} Fascicolo campione anonimizzato</span> · ` +
+    `<span>regione <b>${banner.regione}</b></span> · <span>zero-retention <b>${banner.zeroRetention ? 'sì' : 'no'}</b></span>`;
+}
+
+async function caricaTipiDocumento(){
+  try{
+    const r = await fetch('/api/tipi-documento');
+    if(r.ok) TIPI_DOCUMENTO = await r.json();
+  }catch(e){ /* il menu di correzione resta vuoto, non blocca il resto */ }
+}
+
+/* --- Galleria guidata: fascicoli reali letti dal server, stesso motore dal vivo --- */
+
+async function caricaEsempi(){
+  try{
+    const r = await fetch('/api/esempi');
+    ESEMPI = r.ok ? await r.json() : [];
+  }catch(e){ ESEMPI = []; }
+  renderGalleria();
+}
+
+function renderGalleria(){
+  const grid = $('#casiGrid');
+  if(!ESEMPI.length){ grid.innerHTML = '<div class="empty">Nessun esempio disponibile su questo server.</div>'; return; }
+  grid.innerHTML = '';
+  ESEMPI.forEach(caso => {
+    const el = document.createElement('div');
+    // P2: il gestore di apertura era agganciato solo a '.ct' (il
+    // titolo) — cliccare la descrizione, il bordo o lo spazio bianco della card non produceva nulla.
+    // Ora sull'intera card, con ruolo/tastiera/focus visibile — aria-expanded resta lo stesso toggle.
+    el.className = 'caso'; el.setAttribute('aria-expanded', 'false');
+    el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+    el.innerHTML = `<div class="ct">${caso.titolo}</div><div class="cd">${caso.descrizione || ''}</div>
+      <div class="fasclist">${caso.fascicoli.map(f => `
+        <div class="fasc" data-caso="${caso.id}" data-fascicolo="${f.id}">
+          <span><span class="fn">${f.titolare}</span><div class="fp">${f.variante}</div></span>
+          <span class="fd">${f.documenti} documenti</span>
+        </div>`).join('')}</div>`;
+    const apriChiudi = () => el.setAttribute('aria-expanded', el.getAttribute('aria-expanded') !== 'true');
+    el.onclick = apriChiudi;
+    el.addEventListener('keydown', e => {
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); apriChiudi(); }
+    });
+    el.querySelectorAll('.fasc').forEach(f => f.onclick = e => {
+      e.stopPropagation();
+      avviaEsempio(f.dataset.caso, f.dataset.fascicolo);
+    });
+    grid.appendChild(el);
+  });
+}
+
+async function avviaEsempio(casoId, fascicoloId){
+  hideError();
+  try{
+    const r = await fetch(`/api/esempi/${encodeURIComponent(casoId)}/${encodeURIComponent(fascicoloId)}`, { method: 'POST' });
+    const body = await r.json();
+    if(!r.ok){ showError(body.error || 'Impossibile caricare il fascicolo d\'esempio.'); return; }
+    STATO = { uploadId: body.uploadId, variante: body.variante, documenti: body.documenti };
+    if(body.avvisi && body.avvisi.length) showError(body.avvisi.join(' · '));
+    mostraAnteprima();
+  }catch(e){
+    showError('Impossibile caricare il fascicolo d\'esempio: connessione al server interrotta.');
+  }
+}
+
+function impostaSrcSel(){
+  $('#srcLibera').onclick = () => mostraModalita('libera');
+  $('#srcGuidata').onclick = () => mostraModalita('guidata');
+}
+
+function mostraModalita(modo){
+  if(running) return;
+  MODALITA = modo;
+  $('#srcLibera').setAttribute('aria-selected', modo === 'libera');
+  $('#srcGuidata').setAttribute('aria-selected', modo === 'guidata');
+  if(!STATO) mostraCaricamento();
+}
+
+/* --- Caricamento: drag&drop di una cartella intera, lettura ricorsiva delle sottocartelle --- */
+
+function leggiEntry(entry, files){
+  return new Promise(resolve => {
+    if(entry.isFile){
+      entry.file(f => { files.push(f); resolve(); }, () => resolve());
+    }else if(entry.isDirectory){
+      const reader = entry.createReader();
+      const leggiBatch = () => new Promise(res => reader.readEntries(res, () => res([])));
+      (async () => {
+        let batch;
+        do{
+          batch = await leggiBatch();
+          for(const e of batch) await leggiEntry(e, files);
+        }while(batch.length > 0);
+        resolve();
+      })();
+    }else resolve();
+  });
+}
+
+async function estraiFileDaDrop(dataTransfer){
+  const items = dataTransfer.items;
+  const files = [];
+  if(items && items.length && items[0].webkitGetAsEntry){
+    const entries = [...items].map(it => it.webkitGetAsEntry()).filter(Boolean);
+    for(const entry of entries) await leggiEntry(entry, files);
+  }else{
+    files.push(...dataTransfer.files);
+  }
+  return files;
+}
+
+function impostaDropzone(){
+  const dz = $('#dropzone');
+  dz.addEventListener('click', () => $('#fileInput').click());
+  dz.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); $('#fileInput').click(); } });
+  dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+  dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+  dz.addEventListener('drop', async e => {
+    e.preventDefault(); dz.classList.remove('drag');
+    const files = await estraiFileDaDrop(e.dataTransfer);
+    if(files.length) avviaCaricamento(files);
+  });
+  $('#fileInput').addEventListener('change', e => {
+    const files = [...e.target.files];
+    if(files.length) avviaCaricamento(files);
+    e.target.value = '';
+  });
+}
+
+async function avviaCaricamento(files){
+  hideError();
+  $('#dropzone .dztitle').textContent = 'Carico e riconosco i documenti…';
+  const form = new FormData();
+  files.forEach(f => form.append('file', f, f.name));
+  try{
+    const r = await fetch('/api/upload', { method: 'POST', body: form });
+    const body = await r.json();
+    if(!r.ok){
+      showError(body.error || 'Caricamento non riuscito.');
+      $('#dropzone .dztitle').textContent = 'Trascina qui la cartella, oppure';
+      return;
+    }
+    STATO = { uploadId: body.uploadId, variante: body.variante, documenti: body.documenti };
+    if(body.avvisi && body.avvisi.length) showError(body.avvisi.join(' · '));
+    mostraAnteprima();
+  }catch(e){
+    showError('Caricamento non riuscito: connessione al server interrotta.');
+    $('#dropzone .dztitle').textContent = 'Trascina qui la cartella, oppure';
+  }
+}
+
+/* --- Anteprima editabile: tipo riconosciuto (correggibile a mano), variante, rimozione file --- */
+
+function mostraCaricamento(){
+  $('#srcSel').classList.remove('hidden');
+  $('#dropzoneWrap').classList.toggle('hidden', MODALITA !== 'libera');
+  $('#galleriaWrap').classList.toggle('hidden', MODALITA !== 'guidata');
+  $('#simHead').classList.add('hidden');
+  $('#stage').classList.add('hidden');
+  $('#dropzone .dztitle').textContent = 'Trascina qui la cartella, oppure';
+  $('#docs').innerHTML = ''; $('#pipe').innerHTML = ''; $('#audit').innerHTML = ''; auditRighe = [];
+  $('#outcome').className = 'outcome'; $('#outcome').innerHTML = '';
+  $('#checklist').className = 'checklist'; $('#checklist').innerHTML = '';
+  $('#requisiti').className = 'requisiti'; $('#requisiti').innerHTML = '';
+  $('#calcolo').className = 'calcolo'; $('#calcolo').innerHTML = '';
+  hideError();
+  fillImpact(true);
+}
+
+function mostraAnteprima(){
+  $('#srcSel').classList.add('hidden');
+  $('#dropzoneWrap').classList.add('hidden');
+  $('#galleriaWrap').classList.add('hidden');
+  $('#simHead').classList.remove('hidden');
+  $('#stage').classList.remove('hidden');
+  renderVarianteSelettore();
+  buildStatic();
+  renderAnteprimaDocumenti();
+}
+
+function nuovoCaricamento(){
+  if(running) return;
+  if(source){ source.close(); source = null; }
+  STATO = null;
+  mostraCaricamento();
+}
+
+function renderVarianteSelettore(){
+  const c = $('#varianteSel'); c.innerHTML = '<span class="lbl">Variante</span>';
+  VARIANTI.forEach(v => {
+    const el = document.createElement('button');
+    el.type = 'button'; el.className = 'chip'; el.setAttribute('aria-selected', v.value === STATO.variante);
+    el.textContent = v.label;
+    el.onclick = () => { if(running) return; STATO.variante = v.value; renderVarianteSelettore(); };
+    c.appendChild(el);
+  });
+}
+
+function opzioniTipo(selezionato){
+  const opts = TIPI_DOCUMENTO.map(t => `<option value="${t.value}" ${t.value === selezionato ? 'selected' : ''}>${t.label}</option>`).join('');
+  return `<option value="" ${selezionato ? '' : 'selected'}>— non riconosciuto, scegli —</option>` + opts;
+}
+
+function renderAnteprimaDocumenti(){
+  const docs = $('#docs'); docs.innerHTML = '';
+  if(!STATO.documenti.length){ docs.innerHTML = '<div class="empty">Nessun documento caricato.</div>'; return; }
+  STATO.documenti.forEach(d => docs.appendChild(costruisciCardAnteprima(d)));
+}
+
+function costruisciCardAnteprima(d){
+  const el = document.createElement('div');
+  el.className = 'doc in anteprima'; el.dataset.id = d.id;
+  const isImg = ['jpg', 'jpeg', 'png', 'webp'].includes(d.formato);
+  const isPdf = d.formato === 'pdf';
+  const anteprima = isImg
+    ? `<img class="prevfile" src="${d.url}" alt="${d.nome}" loading="lazy">`
+    : isPdf
+      ? `<embed class="prevfile" src="${d.url}#toolbar=0&navpanes=0&view=FitH" type="application/pdf">`
+      : `<div class="prevfile" style="display:flex;align-items:center;justify-content:center;color:var(--ink-3);font-size:11.5px">.${d.formato.toUpperCase()} — vedi originale ↓</div>`;
+  const metodoLabel = d.metodo === 'nome file' ? 'riconosciuto dal nome' : (d.metodo === 'contenuto' ? 'riconosciuto dal contenuto' : 'da classificare a mano');
+  const metodoClasse = d.metodo === 'nome file' ? 'nomefile' : (d.metodo === 'contenuto' ? 'contenuto' : 'nessuno');
+  el.innerHTML = `<div class="dh"><span style="display:flex;align-items:center;gap:9px;overflow:hidden;min-width:0">
+      <span class="ic">${icon('i-' + (d.icona || 'doc'))}</span><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${d.nome}</span></span>
+      <button type="button" class="docrm" title="Escludi questo file">✕</button></div>
+    <select class="docsel ${d.tipo ? '' : 'unrec'}">${opzioniTipo(d.tipo)}</select>
+    <div class="docmeta"><span class="badge2 ${metodoClasse}">${metodoLabel}</span>${d.tipo ? `<span>${Math.round((d.confidence || 0) * 100)}% confidenza</span>` : ''}</div>
+    <div class="prevwrap">${anteprima}</div>
+    <a class="prevopen" href="${d.url}" target="_blank" rel="noopener">Apri documento originale ↗</a>`;
+
+  el.querySelector('.docrm').onclick = () => {
+    if(running) return;
+    STATO.documenti = STATO.documenti.filter(x => x.id !== d.id);
+    el.remove();
+    if(!STATO.documenti.length) $('#docs').innerHTML = '<div class="empty">Nessun documento caricato.</div>';
+  };
+  el.querySelector('.docsel').onchange = e => {
+    d.tipo = e.target.value || null;
+    e.target.classList.toggle('unrec', !d.tipo);
+  };
+  return el;
+}
+
+function buildStatic(){
+  const p = $('#pipe'); p.innerHTML = '';
+  PIPELINE.forEach(nodo => {
+    const el = document.createElement('div'); el.className = 'node'; el.dataset.nodeId = nodo.id;
+    el.innerHTML = `<span class="mk">${icon('i-check')}</span><span><span class="nt">${nodo.nome}</span><br><span class="nd">${nodo.nota || ''}</span></span>`;
+    p.appendChild(el);
+  });
+  $('#audit').innerHTML = ''; auditRighe = [];
+  $('#outcome').className = 'outcome'; $('#outcome').innerHTML = '';
+  $('#checklist').className = 'checklist'; $('#checklist').innerHTML = '';
+  $('#requisiti').className = 'requisiti'; $('#requisiti').innerHTML = '';
+  $('#calcolo').className = 'calcolo'; $('#calcolo').innerHTML = '';
+  $('#tmMac').textContent = '0,0 s'; $('#barMac').style.width = '0';
+  $('#tmMan').textContent = '—'; $('#barMan').style.width = '0';
+  setModeBadge(null);
+  hideError();
+  fillImpact(true);
+}
+
+function fillImpact(blank){
+  $('#impTitle').textContent = 'A mano contro GECO.Omni — la tua pratica.';
+  const n = STATO ? STATO.documenti.length : 0;
+  const minutiStima = Math.max(15, n * 4);
+  $('#manTime').textContent = blank ? '—' : (`~${minutiStima} min`);
+  $('#manTime2').textContent = `~${minutiStima} min (stima)`;
+  $('#manOut').textContent = blank ? '—' : 'vedi esito reale sopra';
+  $('#manRisk').textContent = blank ? '—' : 'tempo/attenzione umana sull\'intera pratica';
+  $('#omniTime').textContent = blank ? '—' : $('#tmMac').textContent;
+  $('#omniTime2').textContent = blank ? '—' : $('#tmMac').textContent;
+  $('#omniOut').textContent = blank ? '—' : 'vedi esito reale sopra';
+  $('#omniCatch').textContent = blank ? '—' : 'vedi motivo del blocco sopra (se presente)';
+}
+
+function setModeBadge(mode){
+  const b = $('#modeBadge');
+  if(!mode){ b.classList.remove('show', 'live', 'replay'); return; }
+  b.classList.add('show');
+  b.classList.toggle('live', mode === 'live');
+  b.classList.toggle('replay', mode === 'replay');
+  $('#modeBadgeText').textContent = mode === 'live' ? 'Dal vivo' : 'Riserva registrata';
+}
+
+function showError(message){
+  $('#errMsg').textContent = message;
+  $('#errBar').classList.add('show');
+}
+function hideError(){ $('#errBar').classList.remove('show'); }
+
+function avviaTimerMacchina(){
+  t0 = Date.now();
+  macchinaTimer = setInterval(() => {
+    const s = (Date.now() - t0) / 1000;
+    $('#tmMac').textContent = fmtSec(s);
+    $('#barMac').style.width = Math.min(100, (s / 60) * 100) + '%';
+  }, 100);
+}
+function fermaTimerMacchina(){
+  if(macchinaTimer){ clearInterval(macchinaTimer); macchinaTimer = null; }
+}
+
+function renderDoc(payload){
+  const docs = $('#docs');
+  if(docs.querySelector('.empty')) docs.innerHTML = '';
+
+  const el = document.createElement('div');
+  el.className = 'doc' + (payload.illeggibile ? ' flagged' : '');
+  const campiHtml = (payload.campi || []).map(c => `
+    <div class="fld ${c.warn ? 'warn' : ''}">
+      <span class="fk">${c.k}</span><span class="fv${c.prov ? ' clic' : ''}"${c.prov ? ` role="button" tabindex="0" aria-label="apri il documento"` : ''}>${c.v}</span>
+      <span class="conf"><i style="width:${Math.round((c.confidence || 0) * 100)}%"></i></span>
+    </div>`).join('');
+  el.innerHTML = `<div class="scan"></div>
+    <div class="dh"><span class="ic">${icon('i-' + (payload.icona || 'doc'))}</span><span>${payload.nome}</span></div>
+    <div class="kind">${payload.tipo}</div>
+    <div class="fields">${campiHtml}</div>
+    <div class="flag">${icon('i-tri')} segnalato al motore</div>`;
+  docs.appendChild(el);
+  requestAnimationFrame(() => { el.classList.add('scanning'); requestAnimationFrame(() => el.classList.add('in')); });
+  setTimeout(() => el.classList.remove('scanning'), 900);
+
+  el.querySelectorAll('.fields > .fld').forEach((fld, i) => {
+    const c = (payload.campi || [])[i];
+    const fv = fld.querySelector('.fv.clic');
+    if(!c || !c.prov || !fv) return;
+    const apri = () => apriViewer(c.prov, payload.nome);
+    fv.addEventListener('click', apri);
+    fv.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); apri(); } });
+  });
+}
+
+function renderStage(payload){
+  const n = document.querySelector(`.node[data-node-id="${CSS.escape(payload.stageId)}"]`);
+  if(!n) return;
+  n.classList.add('active');
+  n.classList.remove('work', 'pass', 'block');
+  if(payload.status === 'work') n.classList.add('work');
+  else if(payload.status === 'pass') n.classList.add('pass');
+  else if(payload.status === 'block') n.classList.add('block');
+}
+
+/* --- Filtro traccia d'audit (U6): tutto / decisioni / problemi --- */
+
+function classificaRigaAudit(payload){
+  if(!payload.ok) return 'problemi';
+  if(/completa|violato|fonte unica|calcolo|esito tracciato/i.test(payload.azione)) return 'decisioni';
+  return 'tutto';
+}
+
+function applicaFiltroAudit(){
+  auditRighe.forEach(r => r.el.classList.toggle('hide', auditFiltro !== 'tutto' && r.classe !== auditFiltro));
+}
+
+function impostaFiltroAudit(){
+  $('#auditFilt').querySelectorAll('button').forEach(b => b.onclick = () => {
+    auditFiltro = b.dataset.f;
+    $('#auditFilt').querySelectorAll('button').forEach(x => x.setAttribute('aria-selected', x === b));
+    applicaFiltroAudit();
+  });
+}
+
+function renderAudit(payload){
+  const a = $('#audit');
+  const row = document.createElement('div'); row.className = 'aln';
+  row.innerHTML = `<span class="t">${payload.time}</span><span>${payload.azione} <span class="${payload.ok ? 'ok' : 'no'}">${payload.ok ? '✓' : '✕ stop'} ${payload.esito || ''}</span></span>`;
+  a.appendChild(row);
+  auditRighe.push({ el: row, classe: classificaRigaAudit(payload) });
+  applicaFiltroAudit();
+  requestAnimationFrame(() => row.classList.add('in'));
+}
+
+const ETICHETTA_STATO_CHECKLIST = { presente: 'Presente', mancante: 'Mancante', scaduto: 'Scaduto', 'in-scadenza': 'In scadenza', inatteso: 'Inatteso' };
+
+function renderChecklist(c){
+  const el = $('#checklist'); el.classList.add('show');
+  const varianteRiga = `<div class="clvariante">Variante dedotta: <b>${c.varianteNome}</b>` +
+    (c.varianteDedottaDa ? ` — da <b>${c.varianteDedottaDa}</b>` : ' — variante predefinita del prodotto') + `</div>`;
+  const righe = (c.richiesti || []).map(r => `<div class="clrow ${r.stato}">
+      <span class="cldot"></span><span class="clnome">${r.nome}</span>
+      <span class="clstato">${ETICHETTA_STATO_CHECKLIST[r.stato] || r.stato}</span>
+      ${r.dettaglio ? `<span class="cldett">${r.dettaglio}</span>` : ''}
+    </div>`).join('');
+  const inattesiHtml = (c.inattesi || []).length ? `<div class="clinattesi"><h5>Documenti fuori checklist</h5>
+    <div class="clrows">${c.inattesi.map(r => `<div class="clrow inatteso">
+      <span class="cldot"></span><span class="clnome">${r.nome}</span><span class="clstato">Inatteso</span>
+    </div>`).join('')}</div></div>` : '';
+  el.innerHTML = `<h4>Checklist documentale</h4>${varianteRiga}<div class="clrows">${righe}</div>${inattesiHtml}`;
+}
+
+const ETICHETTA_STATO_REQUISITO = { superato: 'Superato', violato: 'Violato', 'non-applicabile': 'Non applicabile', 'non-valutabile': 'Non valutabile', 'non-concluso': 'Non concluso' };
+
+function renderRequisitiAssicurativi(r){
+  const el = $('#requisiti'); el.classList.add('show');
+  const righe = (r.righe || []).map(x => `<div class="reqrow ${x.stato}">
+      <div class="rr-head"><span class="rr-dot"></span><span class="rr-nome">${x.nome}</span>
+        ${x.riferimento ? `<span class="rr-rif">${x.riferimento}</span>` : ''}
+        <span class="rr-stato">${ETICHETTA_STATO_REQUISITO[x.stato] || x.stato}</span></div>
+      ${x.dettaglio ? `<div class="rr-dett">${x.dettaglio}</div>` : ''}
+    </div>`).join('');
+  el.innerHTML = `<h4>Requisiti assicurativi</h4><div class="reqrows">${righe}</div>`;
+}
+
+function renderCalcolo(c){
+  const el = $('#calcolo'); el.classList.add('show');
+  const righe = (c.passaggi || []).map(p => {
+    const isInput = p.origine !== 'calcolato';
+    return `<div class="calcrow ${isInput ? 'input' : ''}">
+      <span class="cr-nome">${p.nome}</span>
+      <span class="cr-valore">${p.valore}</span>
+      <span class="cr-origine">${isInput ? p.origine : 'calcolato'}</span>
+      <span class="cr-desc">${p.descrizione}</span>
+    </div>`;
+  }).join('');
+  const uscite = Object.entries(c.uscite || {}).map(([k, v]) => `<span>${k}: <b>${v}</b></span>`).join('');
+  const motivoHtml = c.motivo ? `<div class="calcmotivo">${c.motivo}</div>` : '';
+  el.innerHTML = `<h4>Catena di calcolo — ${c.calcoloId}</h4><div class="calcrows">${righe}</div>
+    <div class="calcuscite">${uscite}</div>${motivoHtml}`;
+}
+
+function renderOutcome(o){
+  const iconPerClasse = { green: 'i-check', red: 'i-alert', amber: 'i-warn' };
+  const el = $('#outcome'); el.className = 'outcome show';
+  el.innerHTML = `<div class="oc ${o.cls}"><div class="badge">${icon(iconPerClasse[o.cls] || 'i-warn')}</div><div style="flex:1">
+    <div class="ttl">${o.title}</div><div class="rs">${o.reason}</div>
+    <div class="ev">${(o.evidence || []).map(e => `<span>${e.k}: <b>${e.v}</b></span>`).join('')}</div>
+    <div class="hil">${icon('i-shield')}<span>La decisione finale resta all'istruttore. Il motore non delibera mai da solo — prepara, verifica, e si ferma qui.</span></div>
+  </div></div>`;
+}
+
+function terminaRun(){
+  running = false;
+  fermaTimerMacchina();
+  fermaAvvisoLavoroLungo();
+  $('#btnRun').disabled = false; $('#btnRun').querySelector('.lbl').textContent = 'Riesegui';
+  fillImpact(false);
+  if(source){ source.close(); source = null; }
+}
+
+async function run(){
+  if(running || !STATO || !STATO.documenti.length) return;
+
+  running = true;
+  const btn = $('#btnRun'); btn.disabled = true; btn.querySelector('.lbl').textContent = 'In corso…';
+  buildStatic();
+  hideError();
+
+  try{
+    const corpo = {
+      variante: STATO.variante,
+      documenti: STATO.documenti.filter(d => d.tipo).map(d => ({ id: d.id, tipo: d.tipo })),
+    };
+    const r = await fetch('/api/upload/' + encodeURIComponent(STATO.uploadId) + '/conferma', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo),
+    });
+    if(!r.ok){
+      const body = await r.json().catch(() => ({}));
+      showError(body.error || 'Impossibile confermare il caricamento.');
+      running = false; btn.disabled = false; btn.querySelector('.lbl').textContent = 'Esegui';
+      return;
+    }
+  }catch(e){
+    showError('Connessione al server interrotta.');
+    running = false; btn.disabled = false; btn.querySelector('.lbl').textContent = 'Esegui';
+    return;
+  }
+
+  $('#docs').innerHTML = '';
+  avviaTimerMacchina();
+  avviaAvvisoLavoroLungo();
+
+  source = new EventSource('/api/istruisci?upload=' + encodeURIComponent(STATO.uploadId));
+
+  source.addEventListener('mode', e => setModeBadge(JSON.parse(e.data).mode));
+  source.addEventListener('doc', e => renderDoc(JSON.parse(e.data)));
+  source.addEventListener('stage', e => renderStage(JSON.parse(e.data)));
+  source.addEventListener('audit', e => renderAudit(JSON.parse(e.data)));
+  source.addEventListener('checklist', e => renderChecklist(JSON.parse(e.data)));
+  source.addEventListener('requisiti_assicurativi', e => renderRequisitiAssicurativi(JSON.parse(e.data)));
+  source.addEventListener('calcolo', e => renderCalcolo(JSON.parse(e.data)));
+  source.addEventListener('outcome', e => { renderOutcome(JSON.parse(e.data)); terminaRun(); });
+  source.addEventListener('notice', e => {
+    try{ showError(JSON.parse(e.data).message); }
+    catch(_){ showError('Connessione allo stream interrotta.'); }
+  });
+  source.addEventListener('done', () => terminaRun());
+  source.onerror = () => {
+    if(running){ showError('Connessione allo stream interrotta.'); terminaRun(); }
+  };
+}
+
+/* --- Pannello definizione (Fase 7): riepilogo + sorgente, validazione live (debounce 400ms), attivazione senza ricaricare la pagina --- */
+
+function renderRiepilogoDef(riepilogo){
+  const r = $('#defRiep');
+  if(!riepilogo){ r.innerHTML = '<div class="empty">Nessun riepilogo disponibile (YAML non parsabile).</div>'; return; }
+  r.innerHTML = [
+    ['Id', riepilogo.id], ['Nome', riepilogo.nome], ['Descrizione', riepilogo.descrizione || '—'],
+    ['Documenti', riepilogo.nDocumenti], ['Varianti', riepilogo.nVarianti], ['Confronti', riepilogo.nConfronti],
+  ].map(([k, v]) => `<div class="rline"><span>${k}</span><span class="v">${v}</span></div>`).join('');
+}
+
+function renderErroriDef(valida, errori){
+  const box = $('#defErr');
+  if(valida){ box.innerHTML = '<span class="ok">✓ Definizione valida.</span>'; return; }
+  box.innerHTML = '<span style="color:var(--red);font-weight:600">✕ ' + (errori.length) + ' error' + (errori.length === 1 ? 'e' : 'i') + ':</span>' +
+    '<ul>' + errori.map(e => `<li>${e.regola ? `[${e.regola}] ` : ''}riga ${e.riga}, colonna ${e.colonna}: ${e.messaggio}</li>`).join('') + '</ul>';
+}
+
+async function validaDefinizionePanel(){
+  const yaml = $('#defYaml').value;
+  try{
+    const r = await fetch('/api/definizioni/valida', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ yaml }),
+    });
+    const body = await r.json();
+    defUltimaValida = !!body.valida;
+    renderErroriDef(body.valida, body.errori || []);
+    renderRiepilogoDef(body.riepilogo);
+  }catch(e){
+    defUltimaValida = false;
+    $('#defErr').innerHTML = '<span style="color:var(--red)">Impossibile validare: connessione al server interrotta.</span>';
+  }
+  $('#defApplica').disabled = !defUltimaValida;
+}
+
+function suInputDefYaml(){
+  if(defValidazioneTimer) clearTimeout(defValidazioneTimer);
+  defValidazioneTimer = setTimeout(validaDefinizionePanel, 400);
+}
+
+async function apriDefinizionePanel(){
+  $('#defVeil').classList.add('show');
+  $('#defYaml').value = 'Carico…';
+  $('#defRiep').innerHTML = '';
+  $('#defErr').innerHTML = '';
+  $('#defApplica').disabled = true;
+  try{
+    const r = await fetch('/api/definizioni/' + encodeURIComponent(DEFINIZIONE_ID || ''));
+    if(!r.ok){ $('#defYaml').value = ''; $('#defErr').innerHTML = '<span style="color:var(--red)">Definizione non trovata.</span>'; return; }
+    const body = await r.json();
+    $('#defYaml').value = body.yaml || '';
+    renderRiepilogoDef(body.riepilogo);
+    await validaDefinizionePanel();
+  }catch(e){
+    $('#defYaml').value = '';
+    $('#defErr').innerHTML = '<span style="color:var(--red)">Impossibile caricare la definizione: connessione al server interrotta.</span>';
+  }
+}
+
+function chiudiDefinizionePanel(){ $('#defVeil').classList.remove('show'); }
+
+async function applicaDefinizione(){
+  if(!defUltimaValida) return;
+  const yaml = $('#defYaml').value;
+  const btn = $('#defApplica'); btn.disabled = true; btn.textContent = 'Applico…';
+  try{
+    const r = await fetch('/api/definizioni/attiva', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ yaml }),
+    });
+    const body = await r.json();
+    if(!r.ok){ $('#defErr').innerHTML = '<span style="color:var(--red)">' + (body.error || 'Attivazione non riuscita.') + '</span>'; btn.disabled = false; btn.textContent = 'Applica'; return; }
+    if(body.id) ricordaUltimoProdotto(body.id);
+    chiudiDefinizionePanel();
+    nuovoCaricamento();
+    await caricaConfig();
+    await caricaTipiDocumento();
+    await caricaEsempi();
+  }catch(e){
+    $('#defErr').innerHTML = '<span style="color:var(--red)">Connessione al server interrotta.</span>';
+  }
+  btn.disabled = false; btn.textContent = 'Applica';
+}
+
+/* --- Selettore prodotto (Fase C, istruttoria-libreria-prodotti-spec.md §5.1) ---
+   Punto d'ingresso principale: tre clic dall'avvio al caricamento documenti, nessun YAML sul percorso
+   (S4). Si apre da solo all'avvio se nessun prodotto è mai stato scelto (localStorage, S6) — il pannello
+   YAML (#defVeil) resta comunque raggiungibile per chi lo vuole (S5), invariato. */
+
+let DEFINIZIONI = []; // popolato da /api/definizioni: id, nome, descrizione, icona, nDocumenti, nVarianti, attendibilita
+
+async function caricaDefinizioni(){
+  try{
+    const r = await fetch('/api/definizioni');
+    if(!r.ok) return;
+    DEFINIZIONI = await r.json();
+  }catch(e){ /* il selettore resta vuoto, non blocca il resto della demo */ }
+}
+
+function apriSelettoreProdotti(){
+  if(running) return;
+  $('#prodSearch').value = '';
+  renderProdotti('');
+  $('#prodottiVeil').classList.add('show');
+  $('#prodSearch').focus();
+}
+function chiudiSelettoreProdotti(){ $('#prodottiVeil').classList.remove('show'); }
+
+function renderProdotti(filtro){
+  const f = (filtro || '').trim().toLowerCase();
+  const elenco = !f ? DEFINIZIONI : DEFINIZIONI.filter(d =>
+    (d.nome || '').toLowerCase().includes(f) || (d.descrizione || '').toLowerCase().includes(f));
+  const grid = $('#prodGrid');
+  if(elenco.length === 0){ grid.innerHTML = '<div class="prodvuoto">Nessun prodotto trovato.</div>'; return; }
+  grid.innerHTML = elenco.map(d => {
+    const att = d.attendibilita || { livello: 'bozza', fonti: [], note: null };
+    const dettaglio = [att.note, ...(att.fonti || [])].filter(Boolean).join(' — ');
+    const tooltip = (att.livello + (dettaglio ? ' — ' + dettaglio : '')).replace(/"/g, '&quot;');
+    return `<button type="button" class="prodcard" data-id="${d.id}">
+      <span class="pico">${icon('i-' + (d.icona || 'doc'))}</span>
+      <span class="pnome">${d.nome}</span>
+      <span class="pdesc">${d.descrizione || ''}</span>
+      <span class="pmeta">
+        <span>${d.nDocumenti} documenti</span> · <span>${d.nVarianti} varianti</span>
+        <span class="patt ${att.livello}" title="${tooltip}"></span>
+      </span>
+    </button>`;
+  }).join('');
+  grid.querySelectorAll('.prodcard').forEach(el => { el.onclick = () => sceglieProdotto(el.dataset.id); });
+}
+
+// S6: ricordato SOLO quando l'utente sceglie attivamente un prodotto (qui o dal pannello YAML) — mai
+// come effetto collaterale di un semplice /api/config, che risponde con QUALUNQUE prodotto sia attivo
+// sul server a ogni caricamento di pagina, scelto dall'utente o no (bug trovato e corretto: prima
+// caricaConfig() scriveva su localStorage a ogni avvio, rendendo il rilevamento "prima visita" un'incognita).
+function ricordaUltimoProdotto(id){
+  try{ localStorage.setItem('ultimoProdotto', id); }catch(e){ /* storage non disponibile, non blocca */ }
+}
+
+async function sceglieProdotto(id){
+  if(running) return;
+  if(id === DEFINIZIONE_ID){ ricordaUltimoProdotto(id); chiudiSelettoreProdotti(); return; }
+  try{
+    const r = await fetch('/api/definizioni/attiva', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id }),
+    });
+    if(!r.ok) return;
+    ricordaUltimoProdotto(id);
+    chiudiSelettoreProdotti();
+    nuovoCaricamento();
+    await caricaConfig();
+    await caricaTipiDocumento();
+    await caricaEsempi();
+  }catch(e){ /* il selettore resta aperto, l'utente può riprovare */ }
+}
+
+/* --- Compositore guidato (Fase E, istruttoria-libreria-prodotti-spec.md §5.2) ---
+   4 passi, nessuna sintassi da imparare (C1: produce solo YAML, passa dallo stesso loader/validatore).
+   Solo i passi 1 e 3 sono obbligatori (C3); il YAML resta sempre visibile in sola lettura (C4). */
+
+let COMP = null;
+let CATALOGO_COMP = [];
+
+async function apriCompositore(){
+  if(running) return;
+  chiudiSelettoreProdotti();
+  COMP = { passo: 1, id: '', nome: '', descrizione: '', icona: 'doc', varianti: [], documenti: {}, confrontiProposti: [], confrontiScelti: {} };
+  if(CATALOGO_COMP.length === 0){
+    try{ const r = await fetch('/api/catalogo'); if(r.ok){ const b = await r.json(); CATALOGO_COMP = b.documenti || []; } }catch(e){ /* passo 3 mostra un elenco vuoto, non blocca */ }
+  }
+  $('#compositoreVeil').classList.add('show');
+  renderCompositore();
+}
+function chiudiCompositore(){ $('#compositoreVeil').classList.remove('show'); }
+
+function slugify(s){
+  return (s || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+
+function renderCompositore(){
+  $('#compTitle').textContent = `Componi un prodotto — passo ${COMP.passo} di 4`;
+  $('#compIndietro').style.visibility = COMP.passo === 1 ? 'hidden' : 'visible';
+  $('#compAvanti').textContent = COMP.passo === 4 ? 'Salva' : 'Avanti';
+  const body = $('#compBody');
+  if(COMP.passo === 1) body.innerHTML = renderCompPasso1();
+  else if(COMP.passo === 2) body.innerHTML = renderCompPasso2();
+  else if(COMP.passo === 3) body.innerHTML = renderCompPasso3();
+  else { renderCompPasso4(); return; } // asincrono, popola #compBody da sé e poi wireCompPasso4Interni()
+  wireCompPasso();
+}
+
+// Icone di prodotto — mai emoji, solo lo sprite SVG già usato per i documenti (index.html <defs>).
+const ICONE_PRODOTTO = ['doc', 'id', 'receipt', 'coins', 'card', 'car', 'home', 'building', 'briefcase', 'seed', 'shield', 'check', 'refresh'];
+
+function renderCompPasso1(){
+  const opzioniIcona = ICONE_PRODOTTO.map(k => `<option value="${k}" ${COMP.icona === k ? 'selected' : ''}>${k}</option>`).join('');
+  return `
+    <div class="compfield"><label>Nome del prodotto</label><input type="text" id="cNome" value="${COMP.nome}" placeholder="Es. Prestito auto convenzionato"></div>
+    <div class="compfield"><label>Descrizione (una riga)</label><input type="text" id="cDescr" value="${COMP.descrizione}" placeholder="Una riga che spiega il prodotto"></div>
+    <div class="compfield"><label>Icona</label>
+      <div style="display:flex;align-items:center;gap:10px">
+        <select id="cIcona" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;font-size:13px">${opzioniIcona}</select>
+        <span class="pico" id="cIconaAnteprima">${icon('i-' + COMP.icona)}</span>
+      </div>
+    </div>
+    <div class="compfield"><label>Id (generato dal nome, modificabile)</label><input type="text" id="cId" value="${COMP.id}" placeholder="generato-dal-nome"></div>`;
+}
+
+function renderCompPasso2(){
+  if(COMP.varianti.length === 0)
+    COMP.varianti = [
+      { id: 'dipendente', nome: 'Lavoratore dipendente', predefinita: true, _spunta: true },
+      { id: 'pensionato', nome: 'Pensionato', predefinita: false, _spunta: true },
+      { id: 'autonomo', nome: 'Lavoratore autonomo', predefinita: false, _spunta: false },
+    ];
+  const righe = COMP.varianti.map((v, i) => `
+    <div class="compvarrow">
+      <input type="checkbox" data-vidx="${i}" class="cVarSpunta" ${v._spunta !== false ? 'checked' : ''}>
+      <input type="text" data-vidx="${i}" class="cVarNome" value="${v.nome}">
+      <label style="display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--ink-3)"><input type="radio" name="cVarPred" data-vidx="${i}" class="cVarPred" ${v.predefinita ? 'checked' : ''}> predefinita</label>
+    </div>`).join('');
+  return `<p style="font-size:12.5px;color:var(--ink-2);margin-top:0">Chi è il richiedente? Tre suggerimenti pronti, spunta quelli che ti servono o aggiungine altri.</p>
+    <div id="cVarianti">${righe}</div>
+    <button type="button" class="btn ghost" id="cVarAggiungi" style="margin-top:10px">+ Aggiungi variante</button>`;
+}
+
+function renderCompPasso3(){
+  const famiglie = {};
+  for(const d of CATALOGO_COMP){ const f = d.famiglia || 'altro'; (famiglie[f] = famiglie[f] || []).push(d); }
+  const varAttive = COMP.varianti.filter(v => v._spunta !== false);
+  let html = '<p style="font-size:12.5px;color:var(--ink-2);margin-top:0">Quali documenti servono? Per ciascuno: sempre obbligatorio, obbligatorio solo per alcune varianti, o facoltativo.</p>';
+  for(const [famiglia, docs] of Object.entries(famiglie)){
+    html += `<div class="compfamiglia">${famiglia}</div>`;
+    for(const d of docs){
+      const stato = COMP.documenti[d.id] || { incluso: false, applicabilita: 'sempre', varianti: [] };
+      html += `<div class="compdocrow" data-docid="${d.id}">
+        <div class="cdhead"><input type="checkbox" class="cDocIncludi" data-docid="${d.id}" ${stato.incluso ? 'checked' : ''}> ${icon('i-' + (d.icona || 'doc'))} ${d.nome}</div>
+        <div class="cdopz" ${stato.incluso ? '' : 'style="display:none"'}>
+          <label><input type="radio" name="cApp-${d.id}" class="cDocApp" data-docid="${d.id}" value="sempre" ${stato.applicabilita === 'sempre' ? 'checked' : ''}> sempre</label>
+          <label><input type="radio" name="cApp-${d.id}" class="cDocApp" data-docid="${d.id}" value="variante" ${stato.applicabilita === 'variante' ? 'checked' : ''}> per alcune varianti</label>
+          <label><input type="radio" name="cApp-${d.id}" class="cDocApp" data-docid="${d.id}" value="facoltativo" ${stato.applicabilita === 'facoltativo' ? 'checked' : ''}> facoltativo</label>
+        </div>
+        <div class="cdvar" ${stato.incluso && stato.applicabilita === 'variante' ? '' : 'style="display:none"'}>
+          ${varAttive.map(v => `<label><input type="checkbox" class="cDocVar" data-docid="${d.id}" data-vid="${v.id}" ${(stato.varianti || []).includes(v.id) ? 'checked' : ''}> ${v.nome}</label>`).join('')}
+        </div>
+      </div>`;
+    }
+  }
+  return html;
+}
+
+async function renderCompPasso4(){
+  const body = $('#compBody');
+  body.innerHTML = '<div class="empty">Analizzo i documenti selezionati…</div>';
+  const documentiIds = Object.entries(COMP.documenti).filter(([, s]) => s.incluso).map(([id]) => id);
+  if(COMP.confrontiProposti.length === 0 && documentiIds.length > 0){
+    try{
+      const r = await fetch('/api/definizioni/proponi-confronti', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ documentiIds }) });
+      if(r.ok) COMP.confrontiProposti = await r.json();
+    }catch(e){ /* nessuna proposta, l'utente procede comunque (C3: solo i passi 1 e 3 sono obbligatori) */ }
+    COMP.confrontiProposti.forEach(p => { if(p.precompilato) COMP.confrontiScelti[p.nomeCampo] = true; });
+  }
+  const righeProposte = COMP.confrontiProposti.map(p => `
+    <div class="compconfrow">
+      <input type="checkbox" class="cConfSpunta" data-nome="${p.nomeCampo}" ${COMP.confrontiScelti[p.nomeCampo] ? 'checked' : ''}>
+      <div><b>${p.nomeCampo}</b><br><span class="ccmeta">${p.documenti.join(' · ')} — ${p.tipo}${p.tolleranzaRelativa != null ? ' (tolleranza ' + Math.round(p.tolleranzaRelativa * 100) + '%)' : ''}</span></div>
+    </div>`).join('') || '<p style="font-size:12.5px;color:var(--ink-3)">Nessun campo condiviso fra almeno due documenti selezionati: nessun confronto da proporre.</p>';
+
+  body.innerHTML = `
+    <p style="font-size:12.5px;color:var(--ink-2);margin-top:0">Ho notato questi valori su più documenti che hai scelto. Vuoi che il sistema controlli che siano coerenti fra loro?</p>
+    <div id="cConfronti">${righeProposte}</div>
+    <div class="compfield" style="margin-top:16px"><label>YAML generato (sola lettura)</label><textarea class="compyaml" id="cYamlAnteprima" readonly>Genero l'anteprima…</textarea></div>
+    <div id="cCompEsito" style="font-size:12px;margin-top:6px"></div>`;
+  wireCompPasso4Interni();
+  await aggiornaAnteprimaYaml();
+}
+
+async function aggiornaAnteprimaYaml(){
+  const richiesta = costruisciRichiestaComposizione();
+  try{
+    const r = await fetch('/api/definizioni/componi', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(richiesta) });
+    const b = await r.json();
+    $('#cYamlAnteprima').value = b.yaml || '';
+    const esito = $('#cCompEsito');
+    if(b.valida){ esito.innerHTML = '<span style="color:var(--green);font-weight:600">✓ Definizione valida.</span>'; }
+    else{ esito.innerHTML = '<span style="color:var(--red)">' + (b.errori || []).map(e => `${e.regola}: ${e.messaggio}`).join('<br>') + '</span>'; }
+    COMP._ultimoValido = !!b.valida;
+    COMP._ultimoYaml = b.yaml;
+  }catch(e){
+    $('#cYamlAnteprima').value = '';
+    $('#cCompEsito').innerHTML = '<span style="color:var(--red)">Connessione al server interrotta.</span>';
+    COMP._ultimoValido = false;
+  }
+}
+
+function costruisciRichiestaComposizione(){
+  const varAttive = COMP.varianti.filter(v => v._spunta !== false);
+  const documenti = Object.entries(COMP.documenti).filter(([, s]) => s.incluso).map(([id, s]) => ({ id, applicabilita: s.applicabilita, varianti: s.varianti || [] }));
+  const confronti = COMP.confrontiProposti.filter(p => COMP.confrontiScelti[p.nomeCampo]).map(p => ({ nomeCampo: p.nomeCampo, documenti: p.documenti, tipo: p.tipo, tolleranzaRelativa: p.tolleranzaRelativa, normalizza: p.normalizza }));
+  return {
+    id: COMP.id || slugify(COMP.nome), nome: COMP.nome, descrizione: COMP.descrizione, icona: COMP.icona,
+    varianti: varAttive.map(v => ({ id: v.id, nome: v.nome, predefinita: !!v.predefinita })),
+    documenti, confronti,
+  };
+}
+
+function wireCompPasso(){
+  if(COMP.passo === 1){
+    $('#cNome').oninput = () => { COMP.nome = $('#cNome').value; if(!COMP._idModificatoAMano){ COMP.id = slugify(COMP.nome); $('#cId').value = COMP.id; } };
+    $('#cDescr').oninput = () => { COMP.descrizione = $('#cDescr').value; };
+    $('#cIcona').onchange = () => { COMP.icona = $('#cIcona').value; $('#cIconaAnteprima').innerHTML = icon('i-' + COMP.icona); };
+    $('#cId').oninput = () => { COMP.id = $('#cId').value; COMP._idModificatoAMano = true; };
+  }else if(COMP.passo === 2){
+    $('#compBody').querySelectorAll('.cVarSpunta').forEach(el => { el.onchange = () => { COMP.varianti[+el.dataset.vidx]._spunta = el.checked; }; });
+    $('#compBody').querySelectorAll('.cVarNome').forEach(el => { el.oninput = () => { COMP.varianti[+el.dataset.vidx].nome = el.value; }; });
+    $('#compBody').querySelectorAll('.cVarPred').forEach(el => { el.onchange = () => { COMP.varianti.forEach((v, i) => { v.predefinita = (i === +el.dataset.vidx); }); }; });
+    const btnAggiungi = $('#cVarAggiungi');
+    if(btnAggiungi) btnAggiungi.onclick = () => {
+      COMP.varianti.push({ id: 'variante-' + (COMP.varianti.length + 1), nome: 'Nuova variante', predefinita: false, _spunta: true });
+      renderCompositore();
+    };
+  }else if(COMP.passo === 3){
+    $('#compBody').querySelectorAll('.cDocIncludi').forEach(el => { el.onchange = () => {
+      const id = el.dataset.docid;
+      COMP.documenti[id] = COMP.documenti[id] || { incluso: false, applicabilita: 'sempre', varianti: [] };
+      COMP.documenti[id].incluso = el.checked;
+      renderCompositore();
+    }; });
+    $('#compBody').querySelectorAll('.cDocApp').forEach(el => { el.onchange = () => { COMP.documenti[el.dataset.docid].applicabilita = el.value; renderCompositore(); }; });
+    $('#compBody').querySelectorAll('.cDocVar').forEach(el => { el.onchange = () => {
+      const s = COMP.documenti[el.dataset.docid];
+      s.varianti = s.varianti || [];
+      if(el.checked){ if(!s.varianti.includes(el.dataset.vid)) s.varianti.push(el.dataset.vid); }
+      else{ s.varianti = s.varianti.filter(v => v !== el.dataset.vid); }
+    }; });
+  }
+}
+
+function wireCompPasso4Interni(){
+  $('#compBody').querySelectorAll('.cConfSpunta').forEach(el => { el.onchange = () => { COMP.confrontiScelti[el.dataset.nome] = el.checked; aggiornaAnteprimaYaml(); }; });
+}
+
+async function avanzaCompositore(){
+  if(COMP.passo === 1 && (!COMP.nome || !COMP.id)){ alert('Nome e id sono obbligatori (passo 1).'); return; }
+  if(COMP.passo === 3 && !Object.values(COMP.documenti).some(s => s.incluso)){ alert('Seleziona almeno un documento (passo 3).'); return; }
+
+  if(COMP.passo < 4){ COMP.passo++; renderCompositore(); return; }
+
+  if(!COMP._ultimoValido){ alert('La definizione non è ancora valida: correggi prima di salvare.'); return; }
+  try{
+    const r = await fetch('/api/definizioni/salva', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: COMP.id, yaml: COMP._ultimoYaml }) });
+    const b = await r.json();
+    if(!r.ok){ alert('Salvataggio non riuscito: ' + (b.error || '')); return; }
+    chiudiCompositore();
+    await caricaDefinizioni();
+    apriSelettoreProdotti();
+  }catch(e){ alert('Connessione al server interrotta.'); }
+}
+
+function indietroCompositore(){
+  if(COMP.passo > 1){ COMP.passo--; renderCompositore(); }
+}
+
+/* --- Visualizzatore documento con riquadro (U5/Fase 7, P4: rendering reale pdf.js) ---
+   Il riquadro è posizionato in pixel reali sul canvas renderizzato (viewport.width/height), non più
+   approssimato su un contenitore di proporzioni fisse — le coordinate normalizzate 0-1 vengono da
+   PdfPigRiquadroLocator, che applica già il flip dell'asse Y (PdfPig ha origine in basso a sinistra,
+   il canvas in alto a sinistra come il browser): nessuna trasformazione aggiuntiva serve qui. */
+
+let viewerToken = 0; // invalidato ad ogni apertura, per non lasciare che un rendering lento sovrascriva una vista aperta più di recente
+
+async function apriViewer(prov, nomeDoc){
+  const mioToken = ++viewerToken;
+  const doc = STATO && STATO.documenti.find(d => d.id === prov.docId);
+  const formato = doc ? doc.formato : 'pdf';
+  const isImg = ['jpg', 'jpeg', 'png', 'webp'].includes(formato);
+  const url = `/api/upload/${encodeURIComponent(STATO.uploadId)}/file/${encodeURIComponent(prov.docId)}`;
+
+  $('#viewerTitle').textContent = nomeDoc || 'Documento';
+  const page = $('#viewerPage');
+  page.innerHTML = '<div class="empty">Carico il documento…</div>';
+  $('#viewerNote').textContent = '';
+  $('#viewerVeil').classList.add('show');
+
+  if(isImg){
+    // D4: IRiquadroLocator non produce mai un riquadro per una foto/scansione — nessuna sovrapposizione da disegnare.
+    const wrap = document.createElement('div'); wrap.className = 'viewersurface';
+    wrap.innerHTML = `<img src="${url}" alt="${nomeDoc || ''}">`;
+    if(mioToken === viewerToken){
+      page.innerHTML = ''; page.appendChild(wrap);
+      $('#viewerNote').textContent = 'Foto/scansione: nessun riquadro di posizione disponibile per questo formato (D4).';
+    }
+    return;
+  }
+
+  try{
+    const pdf = await pdfjsLib.getDocument(url).promise;
+    if(mioToken !== viewerToken) return; // l'utente ha aperto un altro valore nel frattempo
+    const numeroPagina = Math.min(Math.max(1, prov.pagina || 1), pdf.numPages);
+    const pagina = await pdf.getPage(numeroPagina);
+    const scala = Math.min(2, 760 / pagina.getViewport({ scale: 1 }).width);
+    const viewport = pagina.getViewport({ scale: Math.max(scala, 0.5) });
+
+    const canvas = document.createElement('canvas');
+    canvas.width = viewport.width; canvas.height = viewport.height;
+    await pagina.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+    if(mioToken !== viewerToken) return;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'viewersurface';
+    wrap.style.width = viewport.width + 'px';
+    wrap.style.height = viewport.height + 'px';
+    wrap.appendChild(canvas);
+
+    if(prov.x != null && prov.y != null && prov.w != null && prov.h != null){
+      const hi = document.createElement('div');
+      hi.className = 'viewerhi';
+      hi.style.left = (prov.x * viewport.width) + 'px';
+      hi.style.top = (prov.y * viewport.height) + 'px';
+      hi.style.width = (prov.w * viewport.width) + 'px';
+      hi.style.height = (prov.h * viewport.height) + 'px';
+      wrap.appendChild(hi);
+      $('#viewerNote').textContent = `Riquadro posizionato sul rendering reale della pagina ${numeroPagina}.`;
+    }else{
+      $('#viewerNote').textContent = `Posizione non disponibile per questo valore (D4) — pagina ${numeroPagina} aperta comunque.`;
+    }
+
+    page.innerHTML = '';
+    page.appendChild(wrap);
+  }catch(e){
+    if(mioToken !== viewerToken) return;
+    page.innerHTML = '<div class="empty">Impossibile visualizzare il documento (formato non riconosciuto dal rendering PDF).</div>';
+  }
+}
+
+function chiudiViewer(){ viewerToken++; $('#viewerVeil').classList.remove('show'); $('#viewerPage').innerHTML = ''; }
+
+$('#defChip').onclick = apriDefinizionePanel;
+$('#defClose').onclick = chiudiDefinizionePanel;
+$('#defAnnulla').onclick = chiudiDefinizionePanel;
+$('#defVeil').addEventListener('click', e => { if(e.target.id === 'defVeil') chiudiDefinizionePanel(); });
+$('#defYaml').addEventListener('input', suInputDefYaml);
+$('#defApplica').onclick = applicaDefinizione;
+
+$('#prodChip').onclick = apriSelettoreProdotti;
+$('#prodClose').onclick = chiudiSelettoreProdotti;
+$('#prodottiVeil').addEventListener('click', e => { if(e.target.id === 'prodottiVeil') chiudiSelettoreProdotti(); });
+$('#prodSearch').addEventListener('input', () => renderProdotti($('#prodSearch').value));
+$('#btnCompositore').onclick = apriCompositore;
+
+$('#compClose').onclick = chiudiCompositore;
+$('#compositoreVeil').addEventListener('click', e => { if(e.target.id === 'compositoreVeil') chiudiCompositore(); });
+$('#compAvanti').onclick = avanzaCompositore;
+$('#compIndietro').onclick = indietroCompositore;
+
+$('#viewerClose').onclick = chiudiViewer;
+$('#viewerVeil').addEventListener('click', e => { if(e.target.id === 'viewerVeil') chiudiViewer(); });
+
+$('#btnRun').onclick = run;
+$('#btnReset').onclick = nuovoCaricamento;
+$('#btnRetry').onclick = () => { if(!running){ hideError(); run(); } };
+
+/* --- Modalità presentatore (U9, spec §4.7): ?presenter=1 o Ctrl+P — leggibilità, non finzione --- */
+
+function impostaPresentatore(){
+  const attivo = new URLSearchParams(location.search).get('presenter') === '1';
+  document.body.classList.toggle('presenter', attivo);
+
+  document.addEventListener('keydown', e => {
+    if(e.ctrlKey && (e.key === 'p' || e.key === 'P')){
+      e.preventDefault();
+      document.body.classList.toggle('presenter');
+      return;
+    }
+    // R/1-9 solo in modalità presentatore, e mai dentro un campo di testo/textarea.
+    if(!document.body.classList.contains('presenter')) return;
+    const tag = (e.target && e.target.tagName || '').toLowerCase();
+    if(tag === 'textarea' || tag === 'input') return;
+
+    if(e.key === 'r' || e.key === 'R'){
+      nuovoCaricamento();
+      return;
+    }
+    const n = parseInt(e.key, 10);
+    if(n >= 1 && n <= 9){
+      const tutti = ESEMPI.flatMap(c => c.fascicoli.map(f => ({ casoId: c.id, fascicoloId: f.id })));
+      const scelto = tutti[n - 1];
+      if(scelto) avviaEsempio(scelto.casoId, scelto.fascicoloId);
+    }
+  });
+}
+
+/* Nessuna barra di progresso finta (spec §4.7): solo un avviso testuale se una fase impiega più di 10s. */
+let presenterLavoroTimer = null;
+function avviaAvvisoLavoroLungo(){
+  if(presenterLavoroTimer) clearTimeout(presenterLavoroTimer);
+  presenterLavoroTimer = setTimeout(() => { if(running) $('#presenterNote').classList.add('show'); }, 10000);
+}
+function fermaAvvisoLavoroLungo(){
+  if(presenterLavoroTimer){ clearTimeout(presenterLavoroTimer); presenterLavoroTimer = null; }
+  $('#presenterNote').classList.remove('show');
+}
+
+impostaDropzone();
+impostaSrcSel();
+impostaFiltroAudit();
+impostaPresentatore();
+mostraCaricamento();
+caricaConfig().then(() => { if(STATO) renderVarianteSelettore(); });
+caricaTipiDocumento();
+caricaEsempi();
+caricaDefinizioni().then(() => {
+  // S6: ultimo prodotto scelto ricordato in localStorage, preselezionato al riavvio — il selettore si
+  // apre da solo solo la prima volta (nessuna scelta salvata ancora).
+  let ultimo = null;
+  try{ ultimo = localStorage.getItem('ultimoProdotto'); }catch(e){ /* storage non disponibile */ }
+  if(!ultimo) apriSelettoreProdotti();
+});
+
+function countUp(el){
+  if(el.dataset.done) return; el.dataset.done = '1';
+  const target = parseFloat(el.dataset.count), dec = (el.dataset.count.indexOf('.') > -1) ? 1 : 0;
+  const pre = el.dataset.prefix || '', suf = el.dataset.suffix || '', ts = Date.now(), dur = 1100;
+  (function step(){ const p = Math.min(1, (Date.now() - ts) / dur), e = 1 - Math.pow(1 - p, 3);
+    el.innerHTML = pre + (target * e).toFixed(dec).replace('.', ',') + (suf ? `<span class="u">${suf}</span>` : ''); if(p < 1) requestAnimationFrame(step); })();
+}
+const io = new IntersectionObserver(es => { es.forEach(e => { if(e.isIntersecting){ countUp(e.target); io.unobserve(e.target); } }); }, { threshold: .5 });
+document.querySelectorAll('[data-count]').forEach(el => io.observe(el));
+setTimeout(() => document.querySelectorAll('[data-count]:not([data-done])').forEach(countUp), 1800);
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Generali Italia S.p.A.",
+  "Contraente": "Pitagora S.p.A.",
+  "Assicurato": "Ferrazzi Ronaldo (FRRRLD69C16B354Z)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 13149.03,
+  "DurataCoperturaMesi": 108,
+  "Premio": 525.96,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Pitagora S.p.A."
+}

@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <base href="/" />
+    <ResourcePreloader />
+    <link rel="stylesheet" href="@Assets["lib/bootstrap/dist/css/bootstrap.min.css"]" />
+    <link rel="stylesheet" href="@Assets["app.css"]" />
+    <link rel="stylesheet" href="@Assets["css/tokens.css"]" />
+    <link rel="stylesheet" href="@Assets["css/fonts.css"]" />
+    <link rel="stylesheet" href="@Assets["css/base.css"]" />
+    <link rel="stylesheet" href="@Assets["css/forms.css"]" />
+    <link rel="stylesheet" href="@Assets["GECO.CRM.Web.styles.css"]" />
+    <ImportMap />
+    <link rel="icon" type="image/svg+xml" href="images/solo-logo.svg" />
+    <script>
+        (function () {
+            // 'auto' (default): nessun attributo data-theme — tokens.css segue la media query prefers-color-scheme.
+            var mode = localStorage.getItem('geco-crm-theme') || 'auto';
+            if (mode === 'auto') {
+                document.documentElement.setAttribute('data-bs-theme', window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            } else {
+                document.documentElement.setAttribute('data-bs-theme', mode);
+                document.documentElement.setAttribute('data-theme', mode);
+            }
+        })();
+    </script>
+    <script src="js/theme.js"></script>
+    <script src="js/sidebar.js"></script>
+    <script src="js/verticalContext.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/download.js"></script>
+    <script src="js/clipboard.js"></script>
+    <script src="js/scroll.js"></script>
+    <script src="js/density.js"></script>
+    <script src="js/keys.js"></script>
+    <HeadOutlet @rendermode="PageRenderMode" />
+</head>
+
+<body>
+    <Routes @rendermode="PageRenderMode" />
+    <ReconnectModal />
+    <script src="@Assets["_framework/blazor.web.js"]"></script>
+</body>
+
+</html>
+
+@code {
+    [CascadingParameter]
+    private HttpContext HttpContext { get; set; } = default!;
+
+    // Navigazione sul circuito gia' aperto (una sola renderizzazione per pagina, niente richiesta HTTP
+    // + prerender + secondo caricamento a ogni click). Il primo caricamento resta prerenderizzato.
+    // Le pagine con [ExcludeFromInteractiveRouting] (Error) restano statiche.
+    private IComponentRenderMode? PageRenderMode =>
+        HttpContext.AcceptsInteractiveRouting() ? InteractiveServer : null;
+}

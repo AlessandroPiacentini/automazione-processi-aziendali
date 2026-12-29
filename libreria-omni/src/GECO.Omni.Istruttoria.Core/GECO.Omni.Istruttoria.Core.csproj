@@ -1,0 +1,54 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!-- NuGet metadata -->
+    <PackageId>GECO.Omni.Istruttoria.Core</PackageId>
+    <Authors>Alessandro Piacentini</Authors>
+    <Company>GECO</Company>
+    <Description>Generic engines for the GECO.Omni dossier-instruction demo: YAML definition loader/validator, expression evaluator, completeness/classification/comparison/calculation engines guided by a runtime-loaded definizione di fascicolo.</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;istruttoria;ai;agent</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Istruttoria.Core-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Istruttoria.Abstractions\GECO.Omni.Istruttoria.Abstractions.csproj" />
+    <!-- Solo per il classificatore documentale generico (Fase 3) e l'estrattore vision (D3, ordine di
+         lavoro Demo 1): IAiResponsesClient (chiamata LLM strutturata) e IDocumentParser (parsing
+         PDF/DOCX/testo esistente) — stesso principio del motore cablato del prodotto CQS, che dipende dagli stessi due
+         pacchetti per lo stesso motivo. -->
+    <ProjectReference Include="..\GECO.Omni.Abstractions\GECO.Omni.Abstractions.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Memory.Abstractions\GECO.Omni.Memory.Abstractions.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <!-- CA1416: le API SkiaSharp usate dal gate di qualità immagine (SKBitmap.Decode/Resize/Pixels)
+         sono annotate piattaforma-specifiche — non rilevante qui, stesso NoWarn del motore cablato del prodotto CQS
+         (porta invariata di Validazione/QualitaImmagine.cs, D3 dell'ordine di lavoro Demo 1). -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="YamlDotNet" />
+    <!-- Solo per IRiquadroLocator (Fase 5): localizza il riquadro di un valore estratto in un PDF con
+         testo nativo. Stessa versione già in uso da Memory.Documents.Parsers/PdfDocumentParser. -->
+    <PackageReference Include="PdfPig" />
+    <!-- Solo per il gate di qualità immagine (Validazione/QualitaImmagine.cs, D3 dell'ordine di lavoro
+         Demo 1): decodifica e analisi (varianza laplaciana, skew) di foto/scansioni prima di
+         interrogare il modello. Stessa versione del motore cablato del prodotto CQS. -->
+    <PackageReference Include="SkiaSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GECO.Omni.Istruttoria.Core.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,330 @@
+@page "/templates"
+@rendermode InteractiveServer
+@using GECO.CRM.Infrastructure.Mailing
+@inject ITemplateRepository TemplateRepository
+@inject IContactRepository ContactRepository
+@inject IUnitOfWork UnitOfWork
+@inject IConfiguration Configuration
+@inject ToastService Toast
+
+<PageTitle>Template email — GECO.CRM</PageTitle>
+
+<h1 class="text-h1 geco-page-title">Template</h1>
+
+<div class="geco-template-editor-grid">
+    <div class="geco-template-list">
+        <div class="geco-page-header">
+            <span class="text-h3">Elenco</span>
+            <Button Variant="primary" Size="sm" IconName="plus" OnClick="NewTemplate">Nuovo</Button>
+        </div>
+
+        @if (_loading)
+        {
+            <Skeleton Height="72px" />
+            <Skeleton Height="72px" />
+            <Skeleton Height="72px" />
+        }
+        else
+        {
+            @foreach (var template in _templates)
+            {
+                <button type="button" class="geco-template-card @(template.Key == _editingKey ? "is-active" : "")" @onclick="() => EditTemplate(template)">
+                    <div class="geco-page-header">
+                        <span class="text-small geco-dt-name">@template.Key</span>
+                        <StatusChip Spec="StatusMaps.ForSegmento(template.Segment)" />
+                    </div>
+                    <div class="text-xs text-muted-geco geco-template-card-subject">@template.Subject</div>
+                    <div class="text-xs text-muted-geco geco-detail-spaced">@template.Variant · aggiornato @RelativeTime.Format(template.UpdatedAt)</div>
+                </button>
+            }
+            @if (_templates.Count == 0)
+            {
+                <EmptyState IconName="file-text" Title="Nessun template ancora" Description="Crea il primo template per iniziare a inviare." />
+            }
+        }
+    </div>
+
+    <div class="geco-template-detail">
+        @if (_editModel is null)
+        {
+            <EmptyState IconName="file-text" Title="Seleziona un template" Description="Oppure creane uno nuovo dall'elenco a sinistra." />
+        }
+        else
+        {
+            <div class="geco-card">
+                <div class="geco-card-header">@(_isNew ? "Nuovo template" : $"Modifica: {_editModel.Key}")</div>
+                <div class="geco-card-body">
+                    <div class="geco-field">
+                        <label class="geco-label">Key</label>
+                        <input class="geco-input" @bind="_editModel.Key" disabled="@(!_isNew)" />
+                    </div>
+                    <div class="geco-field">
+                        <label class="geco-label">Oggetto</label>
+                        <input class="geco-input" @bind="_editModel.Subject" />
+                    </div>
+                    <div class="geco-field-row">
+                        <div class="geco-field">
+                            <label class="geco-label">Segmento</label>
+                            <input class="geco-input" @bind="_editModel.Segment" placeholder="vertici / operations" />
+                        </div>
+                        <div class="geco-field">
+                            <label class="geco-label">Variante</label>
+                            <select class="geco-select" @bind="_editModel.Variant">
+                                @foreach (var variant in Enum.GetValues<TemplateVariant>())
+                                {
+                                    <option value="@variant">@variant</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    <div class="geco-field">
+                        <label class="geco-label">Corpo HTML</label>
+                        <textarea class="geco-textarea mono" rows="12" @bind="_editModel.HtmlBody"></textarea>
+                    </div>
+                    <div class="geco-placeholder-panel">
+                        <span class="text-xs text-muted-geco">Segnaposto:</span>
+                        @foreach (var placeholder in Placeholders)
+                        {
+                            <button type="button" class="geco-menu-item-btn geco-placeholder-btn mono" @onclick="() => InsertPlaceholder(placeholder)">@placeholder</button>
+                        }
+                    </div>
+                    @if (!string.IsNullOrEmpty(_error))
+                    {
+                        <p class="geco-drawer-error">@_error</p>
+                    }
+                    <div class="geco-drawer-actions">
+                        <Button Variant="primary" OnClick="SaveTemplateAsync">Salva</Button>
+                        @if (!_isNew)
+                        {
+                            <Button Variant="secondary" OnClick="DuplicateTemplateAsync">Duplica</Button>
+                            @if (_confirmDelete)
+                            {
+                                <Button Variant="danger" OnClick="DeleteTemplateAsync">Conferma eliminazione</Button>
+                                <Button Variant="ghost" OnClick="() => _confirmDelete = false">Annulla</Button>
+                            }
+                            else
+                            {
+                                <Button Variant="danger" OnClick="() => _confirmDelete = true">Elimina</Button>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+
+            <div class="geco-card geco-detail-spaced">
+                <div class="geco-card-header">Anteprima live</div>
+                <div class="geco-card-body">
+                    <div class="geco-field">
+                        <label class="geco-label">Contatto campione</label>
+                        <select class="geco-select" @bind="_previewContactId" @bind:after="RefreshPreviewAsync">
+                            <option value="">Scegli un contatto…</option>
+                            @foreach (var c in _sampleContacts)
+                            {
+                                <option value="@c.Id">@c.FullName — @c.Company</option>
+                            }
+                        </select>
+                    </div>
+                    @if (_preview is not null)
+                    {
+                        <div class="geco-preview geco-detail-spaced">
+                            <div class="text-small geco-preview-subject"><strong>Oggetto:</strong> @_preview.Subject</div>
+                            <iframe class="geco-preview-frame" srcdoc="@_preview.HtmlBody" title="Anteprima email"></iframe>
+                        </div>
+                    }
+                    else
+                    {
+                        <p class="text-small text-muted-geco geco-detail-spaced">Seleziona un contatto campione per vedere oggetto, corpo renderizzato e footer di disiscrizione.</p>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@code {
+    private static readonly string[] Placeholders = ["{{Saluto}}", "{{FullName}}", "{{Company}}", "{{Role}}"];
+
+    private bool _loading = true;
+    private List<EmailTemplate> _templates = [];
+    private EditModel? _editModel;
+    private string? _editingKey;
+    private bool _isNew;
+    private bool _confirmDelete;
+    private string? _error;
+
+    private IReadOnlyList<Contact> _sampleContacts = [];
+    private string _previewContactId = string.Empty;
+    private TemplateRenderer.RenderedEmail? _preview;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await LoadAsync();
+        var result = await ContactRepository.SearchAsync(new ContactSearchQuery(PageSize: 30));
+        _sampleContacts = result.Items;
+        _loading = false;
+    }
+
+    private async Task LoadAsync()
+    {
+        _templates = (await TemplateRepository.GetAllAsync()).ToList();
+    }
+
+    private void NewTemplate()
+    {
+        _editModel = new EditModel();
+        _editingKey = null;
+        _isNew = true;
+        _error = null;
+        _confirmDelete = false;
+        _preview = null;
+    }
+
+    private void EditTemplate(EmailTemplate template)
+    {
+        _editModel = new EditModel
+        {
+            Key = template.Key,
+            Subject = template.Subject,
+            HtmlBody = template.HtmlBody,
+            Segment = template.Segment,
+            Variant = template.Variant
+        };
+        _editingKey = template.Key;
+        _isNew = false;
+        _error = null;
+        _confirmDelete = false;
+        _preview = null;
+    }
+
+    private void InsertPlaceholder(string placeholder)
+    {
+        if (_editModel is not null)
+        {
+            _editModel.HtmlBody += placeholder;
+        }
+    }
+
+    private async Task SaveTemplateAsync()
+    {
+        if (_editModel is null)
+        {
+            return;
+        }
+
+        if (string.IsNullOrWhiteSpace(_editModel.Key) || string.IsNullOrWhiteSpace(_editModel.Subject) || string.IsNullOrWhiteSpace(_editModel.HtmlBody))
+        {
+            _error = "Key, oggetto e corpo HTML sono obbligatori.";
+            return;
+        }
+
+        if (_isNew)
+        {
+            var existing = await TemplateRepository.GetByKeyAsync(_editModel.Key);
+            if (existing is not null)
+            {
+                _error = $"Esiste già un template con key '{_editModel.Key}'.";
+                return;
+            }
+
+            var template = EmailTemplate.Create(_editModel.Key, _editModel.Subject, _editModel.HtmlBody, _editModel.Segment ?? string.Empty, _editModel.Variant);
+            await TemplateRepository.AddAsync(template);
+            _isNew = false;
+            _editingKey = template.Key;
+        }
+        else
+        {
+            var template = await TemplateRepository.GetByKeyAsync(_editModel.Key);
+            if (template is null)
+            {
+                _error = "Template non trovato.";
+                return;
+            }
+
+            template.Update(_editModel.Subject, _editModel.HtmlBody, _editModel.Segment ?? string.Empty, _editModel.Variant);
+        }
+
+        await UnitOfWork.SaveChangesAsync();
+        _error = null;
+        Toast.Success("Template salvato.");
+        await LoadAsync();
+        await RefreshPreviewAsync();
+    }
+
+    private async Task DuplicateTemplateAsync()
+    {
+        if (_editModel is null)
+        {
+            return;
+        }
+
+        var newKey = $"{_editModel.Key}-copy";
+        var suffix = 2;
+        while (await TemplateRepository.GetByKeyAsync(newKey) is not null)
+        {
+            newKey = $"{_editModel.Key}-copy{suffix++}";
+        }
+
+        var duplicate = EmailTemplate.Create(newKey, _editModel.Subject, _editModel.HtmlBody, _editModel.Segment ?? string.Empty, _editModel.Variant);
+        await TemplateRepository.AddAsync(duplicate);
+        await UnitOfWork.SaveChangesAsync();
+
+        Toast.Success($"Template duplicato come '{newKey}'.");
+        await LoadAsync();
+        EditTemplate(duplicate);
+    }
+
+    private async Task DeleteTemplateAsync()
+    {
+        if (_editModel is null || _isNew)
+        {
+            return;
+        }
+
+        var template = await TemplateRepository.GetByKeyAsync(_editModel.Key);
+        if (template is null)
+        {
+            return;
+        }
+
+        TemplateRepository.Remove(template);
+        await UnitOfWork.SaveChangesAsync();
+
+        Toast.Success("Template eliminato.");
+        _editModel = null;
+        _confirmDelete = false;
+        await LoadAsync();
+    }
+
+    private async Task RefreshPreviewAsync()
+    {
+        if (_editModel is null || string.IsNullOrWhiteSpace(_previewContactId) || !Guid.TryParse(_previewContactId, out var contactId))
+        {
+            _preview = null;
+            return;
+        }
+
+        var contact = await ContactRepository.GetByIdAsync(contactId);
+        if (contact is null || string.IsNullOrWhiteSpace(_editModel.Subject) || string.IsNullOrWhiteSpace(_editModel.HtmlBody))
+        {
+            _preview = null;
+            return;
+        }
+
+        var transientTemplate = EmailTemplate.Create(
+            string.IsNullOrWhiteSpace(_editModel.Key) ? "preview" : _editModel.Key,
+            _editModel.Subject, _editModel.HtmlBody, _editModel.Segment ?? string.Empty, _editModel.Variant);
+
+        var publicBaseUrl = (Configuration["Outreach:Worker:PublicBaseUrl"] ?? "https://crm.example.com").TrimEnd('/');
+        var unsubscribeUrl = $"{publicBaseUrl}/unsubscribe/{contact.Id}";
+        _preview = TemplateRenderer.Render(transientTemplate, contact, unsubscribeUrl);
+    }
+
+    private sealed class EditModel
+    {
+        public string Key { get; set; } = string.Empty;
+        public string Subject { get; set; } = string.Empty;
+        public string HtmlBody { get; set; } = string.Empty;
+        public string? Segment { get; set; }
+        public TemplateVariant Variant { get; set; } = TemplateVariant.Vertici;
+    }
+}

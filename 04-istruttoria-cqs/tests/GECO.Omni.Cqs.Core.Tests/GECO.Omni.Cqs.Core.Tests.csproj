@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Configuration" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <!-- Solo per generare un PDF nativo reale (text-layer) come fixture del test di routing MIME (G2) -->
+    <PackageReference Include="QuestPDF" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="coverlet.collector">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\GECO.Omni.Cqs.Abstractions\GECO.Omni.Cqs.Abstractions.csproj" />
+    <ProjectReference Include="..\..\src\GECO.Omni.Cqs.Core\GECO.Omni.Cqs.Core.csproj" />
+    <!-- Solo per il test di routing MIME (G2): CompositeDocumentParser + PdfDocumentParser reali, non fake -->
+    <PackageReference Include="GECO.Omni.Memory.Documents.Parsers" />
+  </ItemGroup>
+
+</Project>

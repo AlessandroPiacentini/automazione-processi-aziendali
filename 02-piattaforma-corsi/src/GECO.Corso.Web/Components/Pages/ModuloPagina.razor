@@ -1,0 +1,94 @@
+@page "/modulo/{Codice}"
+@inject AuthenticationStateProvider Auth
+@inject CatalogService Catalogo
+@inject GECO.Corso.Infrastructure.Services.AnalisiRegistro Registro
+
+<PageTitle>@(_modulo?.Titolo ?? "Modulo") · Italian AI Specialist</PageTitle>
+
+@if (_modulo is null)
+{
+    <div class="service">
+        <h1>Modulo non trovato</h1>
+        <p>Questo modulo non esiste o non è ancora pubblicato.</p>
+        <a class="btn" href="/" data-enhance-nav="false">Torna al corso</a>
+    </div>
+}
+else
+{
+    <a class="crumb" href="/" data-enhance-nav="false"><Icon Name="arrow-left" /> Tutti i moduli</a>
+    <header class="module-head">
+        <span class="entry-num" aria-hidden="true">@_modulo.Codice</span>
+        <div>
+            <h1>@_modulo.Titolo</h1>
+            @if (_modulo.Accessibili > 0)
+            {
+                <p class="meta"><Ticks Lezioni="_modulo.Lezioni" /> @_modulo.Completate di @_modulo.Accessibili lezioni completate</p>
+            }
+        </div>
+    </header>
+
+    @if (_modulo.Lezioni.Any(l => l.Stato == StatoAccesso.Bloccata) && !_admin)
+    {
+        var fuori = _modulo.Lezioni.Count(l => l.Stato == StatoAccesso.Bloccata);
+        <div class="notice-upgrade" data-upsell-modulo>
+            <span><strong>@fuori @(fuori == 1 ? "lezione di questo modulo è" : "lezioni di questo modulo sono") in un piano superiore.</strong> Le vedi qui sotto con il lucchetto.</span>
+            <a class="btn small" href="/piano" data-enhance-nav="false">Come sbloccarle</a>
+        </div>
+    }
+
+    @if (_modulo.Lezioni.Any(l => l.Stato == StatoAccesso.InAttesaRate) && !_admin)
+    {
+        var inAttesa = _modulo.Lezioni.Count(l => l.Stato == StatoAccesso.InAttesaRate);
+        <div class="notice-upgrade" data-rate-modulo>
+            <span><strong>@inAttesa @(inAttesa == 1 ? "lezione di questo modulo si sblocca" : "lezioni di questo modulo si sbloccano") con le prossime rate.</strong> Le vedi qui sotto con il lucchetto.</span>
+        </div>
+    }
+
+    <ul class="lessons">
+        @foreach (var l in _modulo.Lezioni)
+        {
+            var bloccata = l.Lucchetto;
+            <li class="@(bloccata ? "locked" : "")">
+                <a class="lesson-row" href="/lezione/@l.Numero" data-enhance-nav="false">
+                    <span class="thumb" aria-hidden="true">
+                        @if (l.Poster is not null) { <img src="@l.Poster" alt="" loading="lazy" /> }
+                        else { <span class="ph">@l.Numero</span> }
+                        @if (l.Completata) { <span class="badge done"><Icon Name="check" /></span> }
+                        else if (bloccata) { <span class="badge"><Icon Name="lock" /></span> }
+                        @if (l.InCorso && l.DurataSecondi is > 0) { <span class="edge" style="--p:@(Math.Min(100, l.SecondiVisti * 100 / l.DurataSecondi.Value))%"></span> }
+                    </span>
+                    <span class="lesson-text">
+                        <span class="title"><span class="num">@l.Numero</span> @l.Titolo @if (!l.Pubblicata) { <span class="chip warn">Anteprima</span> }</span>
+                        <span class="sub">@Riga(l, bloccata)</span>
+                    </span>
+                </a>
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    [Parameter] public string Codice { get; set; } = "";
+    private ModuloVista? _modulo;
+    private bool _admin;
+
+    private static string Riga(LezioneRiga l, bool bloccata)
+    {
+        if (l.Stato == StatoAccesso.InAttesaRate) return "Si sblocca con le prossime rate";
+        if (bloccata) return $"Incluso nel piano {l.PianoMinimo}";
+        if (l.InArrivo) return "In arrivo";
+        if (l.Completata) return $"Completata, {CatalogService.Durata(l.DurataSecondi)}";
+        if (l.InCorso && l.DurataSecondi is > 0) return $"Sei a {CatalogService.Durata(l.SecondiVisti)} su {CatalogService.Durata(l.DurataSecondi)}";
+        return l.DurataSecondi is > 0 ? CatalogService.Durata(l.DurataSecondi) : "";
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        var u = (await Auth.GetAuthenticationStateAsync()).User;
+        if (LessonAccessService.UserId(u) is not { } id) return;
+        _admin = u.IsInRole("Admin");
+        var tutti = await Catalogo.CatalogoAsync(id, _admin);
+        _modulo = tutti.FirstOrDefault(m => string.Equals(m.Codice, Codice, StringComparison.OrdinalIgnoreCase));
+        if (!_admin && _modulo is not null && _modulo.Lezioni.Any(l => l.Stato == StatoAccesso.Bloccata)) await Registro.UpsellVistoAsync(id, "modulo");
+    }
+}

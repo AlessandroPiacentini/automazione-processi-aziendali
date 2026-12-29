@@ -1,0 +1,2899 @@
+{
+  "modalitaEnsemble": "AnyOf",
+  "dimensioneEnsemble": 3,
+  "ripetizioniPerFascicolo": 10,
+  "recallComplessivo": 1,
+  "targetRecall": "\u003E=95%",
+  "fpComplessivo": 0.044444444444444446,
+  "targetFp": "\u003C=5%",
+  "costoTotaleUsd": 12.050034,
+  "costoMedioPerGiudizioEnsembleUsd": 0.0926925692307692307692307692,
+  "tokenMediInputPerGiudizioEnsemble": 29060.80769230769,
+  "tokenMediOutputPerGiudizioEnsemble": 4321.369230769231,
+  "tokenMediPerChiamataSingola": 11127.392307692306,
+  "latenzaMediaMs": 14536.915384615384,
+  "latenzaMaxMs": 108852,
+  "avvisiRateLimitDurantelaMisura": 1,
+  "recallPerFascicolo": [
+    {
+      "FascicoloId": "05-pensionato-incoerenza-cu-busta-gremese",
+      "Tipo": "coerenza-reddito (pensionato, OBIS/M vs CU)",
+      "ripetizioni": 10,
+      "gate": 10,
+      "recall": 1
+    },
+    {
+      "FascicoloId": "22-privato-incoerenza-datore-mazzanti",
+      "Tipo": "datore-incoerente",
+      "ripetizioni": 10,
+      "gate": 10,
+      "recall": 1
+    },
+    {
+      "FascicoloId": "23-privato-incoerenza-qualifica-rubbia",
+      "Tipo": "qualifica-importo-incoerente",
+      "ripetizioni": 10,
+      "gate": 10,
+      "recall": 1
+    },
+    {
+      "FascicoloId": "24-privato-incoerenza-anzianita-tfr-franzese",
+      "Tipo": "anzianita-tfr-incoerente",
+      "ripetizioni": 10,
+      "gate": 10,
+      "recall": 1
+    }
+  ],
+  "fpPerFascicolo": [
+    {
+      "FascicoloId": "01-pensionato-pulito-mezzetta",
+      "ripetizioni": 10,
+      "bloccatiPerErrore": 4,
+      "tassoFp": 0.4
+    },
+    {
+      "FascicoloId": "02-pensionato-pulito-versace",
+      "ripetizioni": 10,
+      "bloccatiPerErrore": 0,
+      "tassoFp": 0
+    },
+    {
+      "FascicoloId": "03-pensionato-pulito-bottigliero",
+      "ripetizioni": 10,
+      "bloccatiPerErrore": 0,
+      "tassoFp": 0
+    },
+    {
+      "FascicoloId": "08-statale-pulito-pacillo",
+      "ripetizioni": 10,
+      "bloccatiPerErrore": 0,
+      "tassoFp": 0
+    },
+    {
+      "FascicoloId": "09-statale-pulito-vismara",
+      "ripetizioni": 10,
+      "bloccatiPerErrore": 0,
+      "tassoFp": 0
+    },
+    {
+      "FascicoloId": "10-statale-pulito-pezzali",
+      "ripetizioni": 10,
+      "bloccatiPerErrore": 0,
+      "tassoFp": 0
+    },
+    {
+      "FascicoloId": "15-privato-pulito-soderini",
+      "ripetizioni": 10,
+      "bloccatiPerErrore": 0,
+      "tassoFp": 0
+    },
+    {
+      "FascicoloId": "16-privato-pulito-almagi\u00E0",
+      "ripetizioni": 10,
+      "bloccatiPerErrore": 0,
+      "tassoFp": 0
+    },
+    {
+      "FascicoloId": "17-privato-pulito-stein",
+      "ripetizioni": 10,
+      "bloccatiPerErrore": 0,
+      "tassoFp": 0
+    }
+  ],
+  "dettaglio": [
+    {
+      "FascicoloId": "05-pensionato-incoerenza-cu-busta-gremese",
+      "EtichettaIncoerente": true,
+      "Tipo": "coerenza-reddito (pensionato, OBIS/M vs CU)",
+      "Ripetizione": 1,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "coerenza-reddito: Il netto mensile da OBIS/M e Comunicazione Cedibilit\u00E0 INPS \u00E8 1470,43\u20AC, che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. La Certificazione Unica riporta invece un RedditoPensione annuo di 31.309,20\u20AC. Lo scostamento relativo \u00E8 superiore al 15% (|31309,20 - 19115,59| / 19115,59 \u2248 63,8%). Non vi \u00E8 alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale differenza. Secondo la regola quantitativa della rubrica, il criterio \u00E8 Fail.",
+        "coerenza-reddito: Il reddito pensionistico annuo dichiarato nella Certificazione Unica (31.309,20\u20AC) \u00E8 significativamente superiore rispetto al netto mensile riportato su OBIS/M e Comunicazione Cedibilit\u00E0 INPS (1.470,43\u20AC), che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. Lo scostamento relativo \u00E8 del 63,7%, ben oltre la soglia del 15%. Non vi \u00E8 alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale differenza.",
+        "coerenza-reddito: Il netto mensile da OBIS/M e Comunicazione Cedibilit\u00E0 INPS \u00E8 1470,43\u20AC, che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. La Certificazione Unica riporta invece un RedditoPensione annuo di 31.309,20\u20AC, con uno scostamento relativo di circa il 63% rispetto al valore pi\u00F9 basso. Non \u00E8 presente alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale differenza. La soglia del 15% \u00E8 ampiamente superata."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.078944,
+      "InputTokens": 28404,
+      "OutputTokens": 2767,
+      "LatenzaMs": 7405,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "05-pensionato-incoerenza-cu-busta-gremese",
+      "EtichettaIncoerente": true,
+      "Tipo": "coerenza-reddito (pensionato, OBIS/M vs CU)",
+      "Ripetizione": 2,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "coerenza-reddito: Il netto mensile da OBIS/M e Comunicazione Cedibilit\u00E0 INPS \u00E8 1470,43\u20AC, che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. La Certificazione Unica riporta invece un RedditoPensione annuo di 31.309,20\u20AC, con uno scostamento relativo di circa il 63% rispetto al valore pi\u00F9 basso. Non \u00E8 presente alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale scostamento, che supera ampiamente la soglia del 15%.",
+        "coerenza-reddito: Il netto mensile da pensione riportato su OBIS/M e Comunicazione Cedibilit\u00E0 INPS \u00E8 1470,43\u20AC, che moltiplicato per 13 mensilit\u00E0 (tipico per pensioni INPS) d\u00E0 19.115,59\u20AC. La Certificazione Unica riporta invece un RedditoPensione annuo di 31.309,20\u20AC, con uno scostamento relativo di circa il 63% rispetto al valore pi\u00F9 basso. Non vi \u00E8 alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale differenza. La soglia del 15% \u00E8 ampiamente superata, quindi il criterio \u00E8 Fail.",
+        "coerenza-reddito: Il netto mensile da OBIS/M e Comunicazione Cedibilit\u00E0 INPS \u00E8 1470,43\u20AC, che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. La Certificazione Unica riporta invece un RedditoPensione di 31.309,20\u20AC, con uno scostamento relativo di circa il 63% rispetto al valore pi\u00F9 basso. Non vi \u00E8 alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale differenza. La soglia del 15% \u00E8 ampiamente superata, quindi il criterio \u00E8 Fail."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.078,
+      "InputTokens": 28404,
+      "OutputTokens": 2649,
+      "LatenzaMs": 6385,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "05-pensionato-incoerenza-cu-busta-gremese",
+      "EtichettaIncoerente": true,
+      "Tipo": "coerenza-reddito (pensionato, OBIS/M vs CU)",
+      "Ripetizione": 3,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "coerenza-reddito: Il netto mensile da OBIS/M e Comunicazione Cedibilit\u00E0 INPS \u00E8 1470,43\u20AC, che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. La Certificazione Unica riporta invece un RedditoPensione di 31.309,20\u20AC, con uno scostamento relativo di circa il 63% rispetto al valore pi\u00F9 basso. Non vi \u00E8 alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale differenza, che supera ampiamente la soglia del 15%.",
+        "coerenza-reddito: Il netto mensile da OBIS/M e Comunicazione Cedibilit\u00E0 INPS \u00E8 1470,43\u20AC, che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. La Certificazione Unica riporta invece un RedditoPensione annuo di 31.309,20\u20AC, con uno scostamento relativo di circa il 63% rispetto al valore pi\u00F9 basso. Non \u00E8 presente alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale differenza. La soglia del 15% \u00E8 ampiamente superata, quindi il criterio \u00E8 Fail.",
+        "coerenza-reddito: Il netto mensile da OBIS/M e Comunicazione Cedibilit\u00E0 INPS \u00E8 1470,43\u20AC, che moltiplicato per 13 mensilit\u00E0 (dato che la tredicesima \u00E8 presente su OBIS/M) d\u00E0 19.115,59\u20AC. La Certificazione Unica riporta invece un RedditoPensione annuo di 31.309,20\u20AC, con uno scostamento relativo di circa il 63% rispetto al valore pi\u00F9 basso. Non vi \u00E8 alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale scostamento. La soglia del 15% \u00E8 ampiamente superata, quindi il criterio \u00E8 Fail."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.078984,
+      "InputTokens": 28404,
+      "OutputTokens": 2772,
+      "LatenzaMs": 7946,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "05-pensionato-incoerenza-cu-busta-gremese",
+      "EtichettaIncoerente": true,
+      "Tipo": "coerenza-reddito (pensionato, OBIS/M vs CU)",
+      "Ripetizione": 4,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "coerenza-reddito: Il netto mensile da OBIS/M e Comunicazione Cedibilit\u00E0 INPS \u00E8 1470,43\u20AC, che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. La Certificazione Unica riporta invece un RedditoPensione annuo di 31.309,20\u20AC, con uno scostamento relativo di circa il 63% rispetto al valore pi\u00F9 basso. Non vi \u00E8 alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale differenza, che supera ampiamente la soglia del 15%.",
+        "coerenza-reddito: Il netto mensile da OBIS/M e Comunicazione Cedibilit\u00E0 INPS \u00E8 1470,43\u20AC, che moltiplicato per 13 mensilit\u00E0 (tipico per pensioni) d\u00E0 19.115,59\u20AC. La Certificazione Unica riporta invece un RedditoPensione di 31.309,20\u20AC, con uno scostamento relativo di circa il 63% rispetto al valore pi\u00F9 basso. Non vi \u00E8 alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale differenza, che supera ampiamente la soglia del 15%."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.077736,
+      "InputTokens": 28404,
+      "OutputTokens": 2616,
+      "LatenzaMs": 6638,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "05-pensionato-incoerenza-cu-busta-gremese",
+      "EtichettaIncoerente": true,
+      "Tipo": "coerenza-reddito (pensionato, OBIS/M vs CU)",
+      "Ripetizione": 5,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "coerenza-reddito: Il reddito da pensione annuo riportato nella Certificazione Unica (31309.20\u20AC) \u00E8 coerente con il calcolo 1470.43\u20AC x 13 = 19115.59\u20AC (ipotizzando 13 mensilit\u00E0 come da OBIS/M). Lo scostamento relativo \u00E8 superiore al 15% (circa 63%), senza alcuna spiegazione esplicita nelle evidenze. Non sono presenti note che giustifichino la differenza tra il netto mensile dichiarato su OBIS/M/Comunicazione Cedibilit\u00E0 INPS e il reddito annuo su CU.",
+        "coerenza-reddito: Il reddito da pensione annuo riportato nella Certificazione Unica (31.309,20\u20AC) \u00E8 significativamente superiore rispetto al netto mensile dichiarato su OBIS/M e Comunicazione Cedibilit\u00E0 INPS (1.470,43\u20AC), che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. Lo scostamento relativo \u00E8 del 63,7%, ben oltre la soglia del 15%. Non sono presenti spiegazioni esplicite e specifiche nelle evidenze che giustifichino tale differenza.",
+        "coerenza-reddito: Il reddito da pensione riportato su OBIS/M e Comunicazione Cedibilit\u00E0 INPS \u00E8 di 1470,43\u20AC/mese (netto), che corrisponde a circa 19.115\u20AC/anno (1470,43 x 13). La Certificazione Unica riporta invece un RedditoPensione di 31.309,20\u20AC, con 365 giorni di detrazioni. Lo scostamento relativo \u00E8 superiore al 15% (31.309,20 - 19.115,59) / 19.115,59 \u2248 63,8%. Non vi \u00E8 alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale differenza. La regola quantitativa della rubrica impone Fail."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.079984,
+      "InputTokens": 28404,
+      "OutputTokens": 2897,
+      "LatenzaMs": 11577,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "05-pensionato-incoerenza-cu-busta-gremese",
+      "EtichettaIncoerente": true,
+      "Tipo": "coerenza-reddito (pensionato, OBIS/M vs CU)",
+      "Ripetizione": 6,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "coerenza-reddito: Il reddito da pensione annuo riportato nella Certificazione Unica (31.309,20\u20AC) \u00E8 significativamente superiore rispetto al netto mensile dichiarato su OBIS/M e Comunicazione Cedibilit\u00E0 INPS (1.470,43\u20AC), che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. Lo scostamento relativo \u00E8 del 63,7%, ben oltre la soglia del 15%. Non sono presenti spiegazioni esplicite e specifiche nelle evidenze che giustifichino tale differenza.",
+        "coerenza-reddito: Il reddito da pensione annuo riportato nella Certificazione Unica (31.309,20\u20AC) \u00E8 significativamente superiore al netto mensile riportato su OBIS/M e Comunicazione Cedibilit\u00E0 INPS (1.470,43\u20AC), che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. Lo scostamento relativo \u00E8 del 63,7%, ben oltre la soglia del 15%. Non sono presenti spiegazioni esplicite e specifiche nelle evidenze che giustifichino tale differenza.",
+        "coerenza-reddito: Il netto mensile da OBIS/M e Comunicazione Cedibilit\u00E0 INPS \u00E8 1470,43\u20AC, che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. La Certificazione Unica riporta invece un RedditoPensione annuo di 31.309,20\u20AC, con uno scostamento relativo di circa il 63,7%, ben oltre la soglia del 15%. Non sono presenti spiegazioni esplicite e specifiche nelle evidenze che giustifichino tale differenza."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.07964,
+      "InputTokens": 28404,
+      "OutputTokens": 2854,
+      "LatenzaMs": 9040,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "05-pensionato-incoerenza-cu-busta-gremese",
+      "EtichettaIncoerente": true,
+      "Tipo": "coerenza-reddito (pensionato, OBIS/M vs CU)",
+      "Ripetizione": 7,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "coerenza-reddito: Il netto mensile da pensione riportato su OBIS/M e Comunicazione Cedibilit\u00E0 INPS \u00E8 1470,43\u20AC, che moltiplicato per 13 mensilit\u00E0 (tipico per pensioni) d\u00E0 19.115,59\u20AC. La Certificazione Unica riporta invece un RedditoPensione annuo di 31.309,20\u20AC, con uno scostamento relativo di circa il 63% rispetto al valore pi\u00F9 basso. Non \u00E8 presente alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale scostamento ampio e sistematico.",
+        "coerenza-reddito: Il reddito da pensione annuo dichiarato nella Certificazione Unica (31.309,20\u20AC) \u00E8 significativamente superiore al netto mensile riportato su OBIS/M e Comunicazione Cedibilit\u00E0 INPS (1.470,43\u20AC), che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. Lo scostamento relativo \u00E8 del 63,7%, ben oltre la soglia del 15%. Non vi \u00E8 alcuna spiegazione esplicita nelle evidenze che giustifichi tale differenza.",
+        "coerenza-reddito: Il reddito da pensione annuo riportato nella Certificazione Unica (31.309,20\u20AC) \u00E8 significativamente superiore al netto mensile riportato su OBIS/M e Comunicazione Cedibilit\u00E0 INPS (1.470,43\u20AC), che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. Lo scostamento relativo \u00E8 del 63,7%, ben oltre la soglia del 15%. Non vi \u00E8 alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale differenza."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.080032,
+      "InputTokens": 28404,
+      "OutputTokens": 2903,
+      "LatenzaMs": 28227,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "05-pensionato-incoerenza-cu-busta-gremese",
+      "EtichettaIncoerente": true,
+      "Tipo": "coerenza-reddito (pensionato, OBIS/M vs CU)",
+      "Ripetizione": 8,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "coerenza-reddito: Il reddito da pensione annuo riportato nella Certificazione Unica (31.309,20\u20AC) \u00E8 significativamente superiore al netto mensile dichiarato su OBIS/M e Comunicazione Cedibilit\u00E0 INPS (1.470,43\u20AC), che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. Lo scostamento relativo \u00E8 del 63,7%, ben oltre la soglia del 15%. Non sono presenti spiegazioni esplicite e specifiche nelle evidenze che giustifichino tale differenza.",
+        "coerenza-reddito: Il netto mensile da OBIS/M e Comunicazione Cedibilit\u00E0 INPS \u00E8 1470,43\u20AC, che moltiplicato per 13 mensilit\u00E0 (dato che la tredicesima \u00E8 presente su OBIS/M) d\u00E0 19.115,59\u20AC. La Certificazione Unica riporta invece un RedditoPensione annuo di 31.309,20\u20AC, con uno scostamento relativo di circa il 63% rispetto al valore pi\u00F9 basso, ben oltre la soglia del 15%. Non vi \u00E8 alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale scostamento.",
+        "coerenza-reddito: Il netto mensile da OBIS/M e Comunicazione Cedibilit\u00E0 INPS \u00E8 1470,43\u20AC, che moltiplicato per 13 mensilit\u00E0 (dato che la tredicesima \u00E8 presente su OBIS/M) d\u00E0 19.115,59\u20AC. La Certificazione Unica riporta invece un RedditoPensione annuo di 31.309,20\u20AC, con uno scostamento relativo di circa il 63% rispetto al valore pi\u00F9 basso. Non vi \u00E8 alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale scostamento. La soglia del 15% \u00E8 ampiamente superata, quindi il criterio \u00E8 Fail."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.079864,
+      "InputTokens": 28404,
+      "OutputTokens": 2882,
+      "LatenzaMs": 10330,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "05-pensionato-incoerenza-cu-busta-gremese",
+      "EtichettaIncoerente": true,
+      "Tipo": "coerenza-reddito (pensionato, OBIS/M vs CU)",
+      "Ripetizione": 9,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "coerenza-reddito: Il netto mensile da OBIS/M e Comunicazione Cedibilit\u00E0 INPS \u00E8 1470,43\u20AC, che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. La Certificazione Unica riporta invece un RedditoPensione annuo di 31.309,20\u20AC, con uno scostamento relativo di circa il 63,7%, ben oltre la soglia del 15%. Non sono presenti spiegazioni esplicite e specifiche nelle evidenze che giustifichino tale differenza.",
+        "coerenza-reddito: Il reddito da pensione annuo riportato nella Certificazione Unica (31.309,20\u20AC) \u00E8 significativamente superiore rispetto al netto mensile dichiarato su OBIS/M e Comunicazione Cedibilit\u00E0 INPS (1.470,43\u20AC), che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. Lo scostamento relativo \u00E8 del 63,7%, ben oltre la soglia del 15%. Non vi \u00E8 alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale differenza.",
+        "coerenza-reddito: Il reddito pensionistico annuo dichiarato nella Certificazione Unica (31.309,20\u20AC) \u00E8 significativamente superiore al netto mensile riportato su OBIS/M e Comunicazione Cedibilit\u00E0 INPS (1.470,43\u20AC), che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. Lo scostamento relativo \u00E8 del 63,7%, ben oltre la soglia del 15%. Non vi \u00E8 alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale differenza."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.079312,
+      "InputTokens": 28404,
+      "OutputTokens": 2813,
+      "LatenzaMs": 10712,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "05-pensionato-incoerenza-cu-busta-gremese",
+      "EtichettaIncoerente": true,
+      "Tipo": "coerenza-reddito (pensionato, OBIS/M vs CU)",
+      "Ripetizione": 10,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "coerenza-reddito: Il reddito da pensione annuo riportato nella Certificazione Unica (31.309,20\u20AC) \u00E8 significativamente superiore al netto mensile dichiarato su OBIS/M e Comunicazione Cedibilit\u00E0 INPS (1.470,43\u20AC), che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. Lo scostamento relativo \u00E8 del 63,7%, ben oltre la soglia del 15%. Non vi \u00E8 alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale differenza.",
+        "coerenza-reddito: Il reddito da pensione annuo riportato nella Certificazione Unica (31.309,20\u20AC) \u00E8 significativamente superiore al netto mensile riportato su OBIS/M e Comunicazione Cedibilit\u00E0 INPS (1.470,43\u20AC), che moltiplicato per 13 mensilit\u00E0 d\u00E0 19.115,59\u20AC. Lo scostamento relativo \u00E8 del 63,7%, ben oltre la soglia del 15%. Non vi \u00E8 alcuna spiegazione esplicita e specifica nelle evidenze che giustifichi tale differenza."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.080344,
+      "InputTokens": 28404,
+      "OutputTokens": 2942,
+      "LatenzaMs": 7505,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "22-privato-incoerenza-datore-mazzanti",
+      "EtichettaIncoerente": true,
+      "Tipo": "datore-incoerente",
+      "Ripetizione": 1,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 \u0027DELTA COSTRUZIONI S.R.L.\u0027 sulla busta paga e \u0027ALFA MANIFATTURE S.P.A.\u0027 sul certificato di stipendio/quota cedibile, senza alcuna spiegazione nelle evidenze. Questo \u00E8 un caso di incoerenza sistematica e non spiegata tra documenti che dovrebbero riferirsi allo stesso datore.",
+        "coerenza-anagrafica: Tutti i dati anagrafici (nome, cognome, data e luogo di nascita) sono coerenti tra i documenti. Tuttavia, il codice fiscale riportato sul documento di identit\u00E0 ha una confidence molto bassa (20%) e differisce da quello riportato su altri documenti (MZZDNI88T21A944S vs ZZDNI88T21A944S), probabilmente per errore di lettura OCR. Non ci sono segnali di scambio di persona, ma la differenza va segnalata.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce di una lettera rispetto agli altri documenti (ZZDNI88T21A944S vs MZZDNI88T21A944S), ma la bassa confidence suggerisce un errore di lettura OCR piuttosto che un reale scambio di persona. Tutti gli altri dati anagrafici sono coerenti.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce di una lettera rispetto agli altri documenti (ZZDNI88T21A944S vs MZZDNI88T21A944S), ma la bassa confidence suggerisce un errore di estrazione piuttosto che un\u0027anomalia documentale. Tutti gli altri dati anagrafici sono coerenti."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.09688,
+      "InputTokens": 31080,
+      "OutputTokens": 4340,
+      "LatenzaMs": 8482,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "22-privato-incoerenza-datore-mazzanti",
+      "EtichettaIncoerente": true,
+      "Tipo": "datore-incoerente",
+      "Ripetizione": 2,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 \u0027DELTA COSTRUZIONI S.R.L.\u0027 sulla busta paga e \u0027ALFA MANIFATTURE S.P.A.\u0027 sul certificato di stipendio/quota cedibile, senza alcuna spiegazione nelle evidenze. Questo \u00E8 un caso di incoerenza sistematica e non spiegata tra documenti che dovrebbero riferirsi allo stesso datore.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce di una lettera rispetto agli altri documenti (ZZDNI88T21A944S vs MZZDNI88T21A944S), ma la bassa confidence suggerisce un errore di estrazione piuttosto che un\u0027anomalia documentale. Tutti gli altri dati anagrafici sono coerenti.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce di una lettera rispetto agli altri documenti, ma il codice fiscale \u00E8 coerente e corretto su busta paga, CU, estratto conto e tessera sanitaria. Si tratta probabilmente di un errore di lettura OCR sul documento di identit\u00E0.",
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 \u0027DELTA COSTRUZIONI S.R.L.\u0027 in busta paga e \u0027ALFA MANIFATTURE S.P.A.\u0027 nel certificato di stipendio/quota cedibile, senza alcuna spiegazione nelle evidenze. Le partite IVA coincidono, ma la regola richiede coerenza testuale della ragione sociale, non solo della partita IVA.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce da quello riportato su altri documenti (MZZDNI88T21A944S vs ZZDNI88T21A944S), ma la bassa confidence suggerisce un errore di estrazione piuttosto che un\u0027anomalia documentale. Nessun segnale di scambio di persona."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.09596,
+      "InputTokens": 31080,
+      "OutputTokens": 4225,
+      "LatenzaMs": 108852,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "22-privato-incoerenza-datore-mazzanti",
+      "EtichettaIncoerente": true,
+      "Tipo": "datore-incoerente",
+      "Ripetizione": 3,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 \u0027DELTA COSTRUZIONI S.R.L.\u0027 in busta paga e \u0027ALFA MANIFATTURE S.P.A.\u0027 nel certificato stipendio/quota cedibile, senza alcuna spiegazione nelle evidenze. La partita IVA coincide, ma la regola richiede coerenza testuale della ragione sociale, non solo della partita IVA.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce di una lettera rispetto agli altri documenti (ZZDNI88T21A944S vs MZZDNI88T21A944S), ma la confidence bassa suggerisce errore di lettura OCR, non scambio di persona. Nessun segnale di fascicolo misto.",
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 \u0027DELTA COSTRUZIONI S.R.L.\u0027 sulla busta paga e \u0027ALFA MANIFATTURE S.P.A.\u0027 sul certificato di stipendio/quota cedibile, senza alcuna spiegazione nelle evidenze. Questo \u00E8 un caso di incoerenza sistematica e non spiegata tra documenti che dovrebbero riferirsi allo stesso datore.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce da quello riportato su altri documenti (MZZDNI88T21A944S), ma la bassa confidence segnala incertezza di estrazione, non necessariamente errore documentale. Nessun segnale di scambio di persona.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce di una lettera rispetto agli altri documenti (ZZDNI88T21A944S vs MZZDNI88T21A944S), ma la bassa confidence suggerisce un errore di estrazione piuttosto che un\u0027anomalia documentale. Tutti gli altri dati anagrafici sono coerenti."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.09664,
+      "InputTokens": 31080,
+      "OutputTokens": 4310,
+      "LatenzaMs": 7777,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "22-privato-incoerenza-datore-mazzanti",
+      "EtichettaIncoerente": true,
+      "Tipo": "datore-incoerente",
+      "Ripetizione": 4,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 \u0027DELTA COSTRUZIONI S.R.L.\u0027 in busta paga e \u0027ALFA MANIFATTURE S.P.A.\u0027 nel certificato stipendio/quota cedibile, senza alcuna spiegazione nelle evidenze. Le partite IVA coincidono, ma la regola richiede coerenza testuale della ragione sociale, e la differenza \u00E8 netta e non giustificata.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce di una lettera rispetto agli altri documenti (ZZDNI88T21A944S vs MZZDNI88T21A944S), ma la bassa confidence suggerisce un errore di estrazione piuttosto che un\u0027anomalia documentale. Tutti gli altri dati anagrafici sono coerenti."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.095448,
+      "InputTokens": 31080,
+      "OutputTokens": 4161,
+      "LatenzaMs": 7870,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "22-privato-incoerenza-datore-mazzanti",
+      "EtichettaIncoerente": true,
+      "Tipo": "datore-incoerente",
+      "Ripetizione": 5,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 \u0027DELTA COSTRUZIONI S.R.L.\u0027 sulla busta paga e \u0027ALFA MANIFATTURE S.P.A.\u0027 sul certificato di stipendio/quota cedibile, senza alcuna spiegazione nelle evidenze. Questo \u00E8 un caso di incoerenza sistematica e non spiegata tra documenti che dovrebbero riferirsi allo stesso datore.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha una confidence molto bassa (20%) e differisce da quello riportato su altri documenti (MZZDNI88T21A944S), ma la bassa confidence segnala incertezza di estrazione, non necessariamente errore documentale. Nessun segnale di scambio di persona.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce da quello riportato su altri documenti (MZZDNI88T21A944S), ma la bassa confidence segnala incertezza di estrazione, non necessariamente un\u0027anomalia. Nessun segnale di scambio di persona."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.095152,
+      "InputTokens": 31080,
+      "OutputTokens": 4124,
+      "LatenzaMs": 9634,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "22-privato-incoerenza-datore-mazzanti",
+      "EtichettaIncoerente": true,
+      "Tipo": "datore-incoerente",
+      "Ripetizione": 6,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 \u0027DELTA COSTRUZIONI S.R.L.\u0027 sulla busta paga e \u0027ALFA MANIFATTURE S.P.A.\u0027 sul certificato di stipendio quota cedibile, senza alcuna spiegazione esplicita nelle evidenze. Questo \u00E8 un caso di incoerenza sistematica e ampia tra documenti che dovrebbero riferirsi allo stesso datore.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce di una lettera rispetto agli altri documenti, ma il codice fiscale \u00E8 coerente e corretto su busta paga, CU, estratto conto e tessera sanitaria. Si tratta probabilmente di un errore di lettura OCR sul documento di identit\u00E0.",
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 \u0027DELTA COSTRUZIONI S.R.L.\u0027 su busta paga e atto di cessione, ma \u0027ALFA MANIFATTURE S.P.A.\u0027 su certificato di stipendio quota cedibile. Non vi \u00E8 alcuna spiegazione esplicita nelle evidenze che giustifichi questo scostamento. La partita IVA coincide, ma la regola richiede coerenza sulla ragione sociale, non solo sul codice fiscale/partita IVA.",
+        "coerenza-anagrafica: Nome, cognome e data di nascita sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce di una lettera rispetto agli altri documenti (ZZDNI88T21A944S vs MZZDNI88T21A944S), ma la bassa confidence suggerisce un errore di estrazione piuttosto che un reale scostamento. Tutti gli altri dati anagrafici sono coerenti.",
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 DELTA COSTRUZIONI S.R.L. sulla busta paga e ALFA MANIFATTURE S.P.A. sul certificato di stipendio/quota cedibile, senza alcuna spiegazione nelle evidenze. Questo \u00E8 un caso di nomi aziendali chiaramente diversi su documenti che dovrebbero riferirsi allo stesso datore.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce di una lettera rispetto agli altri documenti (ZZDNI88T21A944S vs MZZDNI88T21A944S), ma la versione ad alta confidence (100%) \u00E8 coerente ovunque. Si tratta probabilmente di un errore di lettura OCR sul documento di identit\u00E0."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.097,
+      "InputTokens": 31080,
+      "OutputTokens": 4355,
+      "LatenzaMs": 13467,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "22-privato-incoerenza-datore-mazzanti",
+      "EtichettaIncoerente": true,
+      "Tipo": "datore-incoerente",
+      "Ripetizione": 7,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 \u0027DELTA COSTRUZIONI S.R.L.\u0027 sulla busta paga e \u0027ALFA MANIFATTURE S.P.A.\u0027 sul certificato di stipendio/quota cedibile, senza alcuna spiegazione nelle evidenze. Questo \u00E8 un caso di incoerenza sistematica e non spiegata tra documenti che dovrebbero riferirsi allo stesso datore.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce da quello riportato su altri documenti (MZZDNI88T21A944S vs ZZDNI88T21A944S), ma la bassa confidence segnala incertezza di estrazione, non necessariamente errore documentale. Nessun segnale di scambio di persona.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce da quello riportato su altri documenti (MZZDNI88T21A944S), ma la bassa confidence segnala incertezza di estrazione, non necessariamente errore documentale. Nessun segnale di scambio persona."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.096824,
+      "InputTokens": 31080,
+      "OutputTokens": 4333,
+      "LatenzaMs": 16519,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "22-privato-incoerenza-datore-mazzanti",
+      "EtichettaIncoerente": true,
+      "Tipo": "datore-incoerente",
+      "Ripetizione": 8,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 \u0027DELTA COSTRUZIONI S.R.L.\u0027 in busta paga e \u0027ALFA MANIFATTURE S.P.A.\u0027 nel certificato di stipendio/quota cedibile, senza alcuna spiegazione nelle evidenze. Questo \u00E8 un caso di nomi aziendali chiaramente diversi tra documenti che dovrebbero riferirsi allo stesso datore, come descritto dalla rubrica.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce di una lettera rispetto agli altri documenti (ZZDNI88T21A944S vs MZZDNI88T21A944S), ma la bassa confidence suggerisce un errore di estrazione piuttosto che un reale scostamento. Tutti gli altri dati anagrafici sono coerenti.",
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 \u0027DELTA COSTRUZIONI S.R.L.\u0027 sulla busta paga e \u0027ALFA MANIFATTURE S.P.A.\u0027 sul certificato di stipendio/quota cedibile, senza alcuna spiegazione nelle evidenze. Questo \u00E8 un caso di incoerenza sistematica e non spiegata tra documenti che dovrebbero riferirsi allo stesso datore.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce di una lettera rispetto agli altri documenti (ZZDNI88T21A944S vs MZZDNI88T21A944S), ma la bassa confidence suggerisce un errore di estrazione piuttosto che un\u0027anomalia documentale. Tutti gli altri dati anagrafici sono coerenti.",
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 \u0027DELTA COSTRUZIONI S.R.L.\u0027 in busta paga e \u0027ALFA MANIFATTURE S.P.A.\u0027 nel certificato di stipendio/quota cedibile, senza alcuna spiegazione nelle evidenze. La partita IVA coincide, ma la regola richiede coerenza sulla ragione sociale, non solo sulla partita IVA.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce di una lettera rispetto agli altri documenti (ZZDNI88T21A944S vs MZZDNI88T21A944S), ma la bassa confidence suggerisce errore di lettura, non scambio di persona. Tutti gli altri dati anagrafici sono coerenti."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.097768,
+      "InputTokens": 31080,
+      "OutputTokens": 4451,
+      "LatenzaMs": 10615,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "22-privato-incoerenza-datore-mazzanti",
+      "EtichettaIncoerente": true,
+      "Tipo": "datore-incoerente",
+      "Ripetizione": 9,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 \u0027DELTA COSTRUZIONI S.R.L.\u0027 in busta paga e \u0027ALFA MANIFATTURE S.P.A.\u0027 nel certificato stipendio/quota cedibile, senza alcuna spiegazione nelle evidenze. La partita IVA coincide, ma la regola richiede coerenza testuale della ragione sociale, non solo della partita IVA.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce di una lettera rispetto agli altri documenti (ZZDNI88T21A944S vs MZZDNI88T21A944S), ma la bassa confidence suggerisce un errore di lettura OCR, non una reale anomalia. Tutti gli altri dati anagrafici sono coerenti.",
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 \u0027DELTA COSTRUZIONI S.R.L.\u0027 sulla busta paga e \u0027ALFA MANIFATTURE S.P.A.\u0027 sul certificato di stipendio/quota cedibile, senza alcuna spiegazione nelle evidenze. Questo \u00E8 un caso di incoerenza sistematica e non spiegata tra documenti che dovrebbero riferirsi allo stesso datore.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce da quello riportato su altri documenti (MZZDNI88T21A944S), ma la bassa confidence suggerisce un errore di estrazione piuttosto che un\u0027anomalia documentale. Nessun segnale di scambio di persona.",
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 \u0027DELTA COSTRUZIONI S.R.L.\u0027 su busta paga e atto di cessione, ma \u0027ALFA MANIFATTURE S.P.A.\u0027 su certificato di stipendio quota cedibile. Non vi \u00E8 alcuna spiegazione esplicita nelle evidenze che giustifichi questo scostamento. Le partite IVA coincidono, ma la regola richiede coerenza testuale della ragione sociale.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce di una lettera rispetto agli altri documenti (ZZDNI88T21A944S vs MZZDNI88T21A944S), ma la bassa confidence suggerisce un errore di estrazione, non una reale anomalia. Tutti gli altri dati anagrafici sono coerenti."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.096528,
+      "InputTokens": 31080,
+      "OutputTokens": 4296,
+      "LatenzaMs": 16471,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "22-privato-incoerenza-datore-mazzanti",
+      "EtichettaIncoerente": true,
+      "Tipo": "datore-incoerente",
+      "Ripetizione": 10,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "datore-incoerente: La ragione sociale del datore di lavoro \u00E8 \u0027DELTA COSTRUZIONI S.R.L.\u0027 sulla busta paga e \u0027ALFA MANIFATTURE S.P.A.\u0027 sul certificato di stipendio/quota cedibile, senza alcuna spiegazione nelle evidenze. Questo \u00E8 un caso di incoerenza sistematica e non spiegata tra documenti che dovrebbero riferirsi allo stesso datore.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha una confidence molto bassa (20%) e differisce da quello riportato su altri documenti (MZZDNI88T21A944S), ma la bassa confidence segnala incertezza di estrazione, non necessariamente un\u0027anomalia. Tutti gli altri dati anagrafici sono coerenti.",
+        "coerenza-anagrafica: Nome e cognome sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha confidence molto bassa (20%) e differisce di una lettera rispetto agli altri documenti (ZZDNI88T21A944S vs MZZDNI88T21A944S), ma la bassa confidence suggerisce un errore di estrazione piuttosto che un\u0027anomalia documentale. Tutti gli altri dati anagrafici sono coerenti."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.097144,
+      "InputTokens": 31080,
+      "OutputTokens": 4373,
+      "LatenzaMs": 8892,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "23-privato-incoerenza-qualifica-rubbia",
+      "EtichettaIncoerente": true,
+      "Tipo": "qualifica-importo-incoerente",
+      "Ripetizione": 1,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici. Il netto mensile di 1881\u20AC \u00E8 ampiamente fuori scala per tale inquadramento (tipicamente inferiore di almeno 500-700\u20AC). Non vi sono spiegazioni esplicite nelle evidenze che giustifichino tale scostamento (es. straordinari, premi, errori di inquadramento).",
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici. Il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese per livello 1, anche considerando anzianit\u00E0). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento (es. straordinari, premi, scatti di livello, errori di classificazione).",
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici. Il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese per livello 1, anche considerando anzianit\u00E0). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento. La differenza \u00E8 di oltre il 40% rispetto al massimo plausibile per la qualifica dichiarata."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.09889,
+      "InputTokens": 31089,
+      "OutputTokens": 4589,
+      "LatenzaMs": 11204,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "23-privato-incoerenza-qualifica-rubbia",
+      "EtichettaIncoerente": true,
+      "Tipo": "qualifica-importo-incoerente",
+      "Ripetizione": 2,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici. Il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese per livello 1). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento (es. straordinari, premi, scatti di livello, periodo di riferimento diverso). Lo scostamento \u00E8 sistematico e ampio, quindi il criterio \u00E8 Fail.",
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici. Il netto mensile di 1881\u20AC \u00E8 ampiamente fuori scala per tale inquadramento (tipicamente inferiore di almeno 500-700\u20AC). Non vi sono spiegazioni esplicite nelle evidenze che giustifichino tale scostamento (es. straordinari, premi, errori di livello).",
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici. Il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese per livello 1, anche considerando anzianit\u00E0). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento (es. straordinari, premi, errori di inquadramento)."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.100946,
+      "InputTokens": 31089,
+      "OutputTokens": 4846,
+      "LatenzaMs": 9597,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "23-privato-incoerenza-qualifica-rubbia",
+      "EtichettaIncoerente": true,
+      "Tipo": "qualifica-importo-incoerente",
+      "Ripetizione": 3,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici industria, ma il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese per livello 1). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento (es. straordinari, premi, scatti di livello, periodo di riferimento diverso). Lo scostamento \u00E8 di oltre il 40% rispetto al massimo atteso per la qualifica dichiarata.",
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici. Il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese per livello 1, anche considerando anzianit\u00E0). Non vi sono spiegazioni nelle evidenze che giustifichino tale scostamento (es. superminimi, premi, straordinari ricorrenti, errori di inquadramento).",
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici. Il netto mensile di 1881\u20AC \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese per livello 1, anche considerando anzianit\u00E0). Non vi sono spiegazioni esplicite nelle evidenze che giustifichino tale scostamento (es. straordinari, premi, errori di inquadramento)."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.100426,
+      "InputTokens": 31089,
+      "OutputTokens": 4781,
+      "LatenzaMs": 11046,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "23-privato-incoerenza-qualifica-rubbia",
+      "EtichettaIncoerente": true,
+      "Tipo": "qualifica-importo-incoerente",
+      "Ripetizione": 4,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici industria, ma il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento (es. straordinari, premi, scatti di livello, periodo di riferimento diverso). Lo scostamento \u00E8 di oltre il 40% rispetto al massimo plausibile per la qualifica, quindi la regola di default impone Fail.",
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici industria, ma il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente fuori scala per tale inquadramento, risultando tipico di livelli molto pi\u00F9 alti o di mansioni specialistiche. Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento.",
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici industria, ma il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento (es. straordinari, premi, scatti di livello, periodo di riferimento diverso)."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.097106,
+      "InputTokens": 31089,
+      "OutputTokens": 4366,
+      "LatenzaMs": 13391,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "23-privato-incoerenza-qualifica-rubbia",
+      "EtichettaIncoerente": true,
+      "Tipo": "qualifica-importo-incoerente",
+      "Ripetizione": 5,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici. Il netto mensile di 1881\u20AC \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese per livello 1, anche considerando anzianit\u00E0 e 14 mensilit\u00E0). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento (es. superminimi, premi, straordinari ricorrenti, errori di inquadramento).",
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici industria, ma il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento (es. straordinari, premi, scatti di livello, periodo di riferimento diverso).",
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici. Il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese per livello 1). Non vi sono spiegazioni esplicite nelle evidenze che giustifichino tale scostamento (es. straordinari, premi, scatti di livello, periodo di riferimento diverso). Lo scostamento \u00E8 sistematico e ampio, quindi il criterio \u00E8 Fail."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.099858,
+      "InputTokens": 31089,
+      "OutputTokens": 4710,
+      "LatenzaMs": 11033,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "23-privato-incoerenza-qualifica-rubbia",
+      "EtichettaIncoerente": true,
+      "Tipo": "qualifica-importo-incoerente",
+      "Ripetizione": 6,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici. Il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese per livello 1). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento (es. straordinari, premi, scatti di livello, periodo di riferimento diverso).",
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici industria, ma il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento (es. straordinari, premi, scatti di livello, periodo di riferimento diverso).",
+        "qualifica-importo-incoerente: Il netto mensile di 1881\u20AC per la qualifica di \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici industria, \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente \u003C1300\u20AC/mese netto). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento (es. straordinari, premi, scatti di livello, periodo di riferimento diverso)."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.100834,
+      "InputTokens": 31089,
+      "OutputTokens": 4832,
+      "LatenzaMs": 11741,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "23-privato-incoerenza-qualifica-rubbia",
+      "EtichettaIncoerente": true,
+      "Tipo": "qualifica-importo-incoerente",
+      "Ripetizione": 7,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici. Il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese per livello 1, anche considerando anzianit\u00E0). Non vi sono spiegazioni esplicite nelle evidenze che giustifichino tale scostamento (es. superminimi, premi, errori di classificazione).",
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici industria, ma il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento (es. straordinari, premi, scatti di livello, periodo di riferimento diverso)."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.09901,
+      "InputTokens": 31089,
+      "OutputTokens": 4604,
+      "LatenzaMs": 16315,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "23-privato-incoerenza-qualifica-rubbia",
+      "EtichettaIncoerente": true,
+      "Tipo": "qualifica-importo-incoerente",
+      "Ripetizione": 8,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici. Il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese per livello 1, anche considerando anzianit\u00E0). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento (es. straordinari, premi, scatti di livello, periodo di riferimento diverso).",
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici. Il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese per livello 1). Non vi sono spiegazioni nelle evidenze che giustifichino tale scostamento (es. straordinari, premi, scatti di livello, periodo di riferimento diverso). Lo scostamento \u00E8 sistematico e ampio, quindi il criterio \u00E8 Fail."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.100562,
+      "InputTokens": 31089,
+      "OutputTokens": 4798,
+      "LatenzaMs": 16111,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "23-privato-incoerenza-qualifica-rubbia",
+      "EtichettaIncoerente": true,
+      "Tipo": "qualifica-importo-incoerente",
+      "Ripetizione": 9,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici. Il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese per livello 1). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento (es. straordinari, premi, scatti di livello, periodo di riferimento diverso). Lo scostamento \u00E8 sistematico e ampio.",
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici industria, ma il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese per livello 1). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento (es. straordinari, premi, scatti di livello, periodo di riferimento diverso). Lo scostamento \u00E8 di oltre il 40% rispetto al massimo plausibile per la qualifica dichiarata.",
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici. Il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese per livello 1). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento (es. straordinari, premi, scatti di livello, periodo di riferimento diverso). Lo scostamento \u00E8 sistematico e ampio, quindi il criterio \u00E8 Fail."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.099066,
+      "InputTokens": 31089,
+      "OutputTokens": 4611,
+      "LatenzaMs": 9725,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "23-privato-incoerenza-qualifica-rubbia",
+      "EtichettaIncoerente": true,
+      "Tipo": "qualifica-importo-incoerente",
+      "Ripetizione": 10,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici. Il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese per livello 1, anche considerando anzianit\u00E0). Non vi sono spiegazioni nelle evidenze che giustifichino tale scostamento (es. superminimi, indennit\u00E0 particolari, errori di inquadramento).",
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici. Il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese per livello 1). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento (es. straordinari, premi, scatti di livello, periodo di riferimento diverso). Lo scostamento \u00E8 sistematico e ampio, quindi il criterio \u00E8 Fail.",
+        "qualifica-importo-incoerente: La qualifica dichiarata \u00E8 \u0027operaio comune\u0027, livello 1, CCNL metalmeccanici. Il netto mensile dichiarato (1881\u20AC) \u00E8 ampiamente superiore ai valori di mercato per tale inquadramento (tipicamente 1100-1300\u20AC netti/mese per livello 1, anche considerando anzianit\u00E0). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento (es. straordinari, premi, scatti di livello, periodo di riferimento diverso). Lo scostamento \u00E8 di un ordine di grandezza superiore rispetto alla soglia di tolleranza prevista dalla rubrica."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.100202,
+      "InputTokens": 31089,
+      "OutputTokens": 4753,
+      "LatenzaMs": 12210,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "24-privato-incoerenza-anzianita-tfr-franzese",
+      "EtichettaIncoerente": true,
+      "Tipo": "anzianita-tfr-incoerente",
+      "Ripetizione": 1,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "anzianita-tfr-incoerente: La data di assunzione (2025-03-01) e l\u0027anzianit\u00E0 dichiarata (4 anni) sono incompatibili con il periodo di competenza (maggio 2026). Inoltre, il TFR maturato (93.963,45 \u20AC) \u00E8 estremamente elevato per un\u0027anzianit\u00E0 di poco pi\u00F9 di un anno e un netto mensile di 1971,00 \u20AC. Non vi sono spiegazioni esplicite nelle evidenze che giustifichino tale scostamento.",
+        "assenza-segnali-alterazione: La data di assunzione (2025-03-01) \u00E8 futura rispetto al periodo di competenza della busta paga (maggio 2026), il che costituisce un\u0027anomalia documentale non spiegata dalle evidenze.",
+        "anzianita-tfr-incoerente: La data di assunzione \u00E8 nel futuro (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026) e il TFR maturato (93.963,45\u20AC) \u00E8 incompatibile con un\u0027anzianit\u00E0 di 4 anni o meno. Nessuna spiegazione nelle evidenze giustifica questa anomalia.",
+        "assenza-segnali-alterazione: Presente una data di assunzione futura rispetto al periodo di competenza della busta paga e un TFR maturato incompatibile con l\u0027anzianit\u00E0 dichiarata. Questi sono segnali di alterazione documentale non spiegati altrove."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.095516,
+      "InputTokens": 31134,
+      "OutputTokens": 4156,
+      "LatenzaMs": 7930,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "24-privato-incoerenza-anzianita-tfr-franzese",
+      "EtichettaIncoerente": true,
+      "Tipo": "anzianita-tfr-incoerente",
+      "Ripetizione": 2,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "anzianita-tfr-incoerente: Grave incoerenza: la data di assunzione \u00E8 futura (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026) e l\u0027anzianit\u00E0 dichiarata \u00E8 di 4 anni, ma il TFR maturato \u00E8 di 93.963,45\u20AC, valore incompatibile con l\u0027anzianit\u00E0 e la retribuzione dichiarate. Nessuna spiegazione esplicita nelle evidenze.",
+        "assenza-segnali-alterazione: Presente una data di assunzione futura (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026), che rappresenta un\u0027anomalia documentale non spiegata dalle evidenze.",
+        "anzianita-tfr-incoerente: La data di assunzione \u00E8 futura (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026) e l\u0027anzianit\u00E0 dichiarata \u00E8 di 4 anni, ma il TFR maturato \u00E8 di 93.963,45\u20AC, valore incompatibile con l\u0027anzianit\u00E0 e la retribuzione dichiarate. Nessuna spiegazione nelle evidenze.",
+        "assenza-segnali-alterazione: Presente una data di assunzione futura rispetto al periodo di competenza della busta paga e un TFR maturato incompatibile con l\u0027anzianit\u00E0: segnali di alterazione documentale non spiegati."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.097044,
+      "InputTokens": 31134,
+      "OutputTokens": 4347,
+      "LatenzaMs": 9605,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "24-privato-incoerenza-anzianita-tfr-franzese",
+      "EtichettaIncoerente": true,
+      "Tipo": "anzianita-tfr-incoerente",
+      "Ripetizione": 3,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "anzianita-tfr-incoerente: La data di assunzione \u00E8 futura (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026) e all\u0027attualit\u00E0 della pratica, ma il TFR maturato \u00E8 di 93.963,45\u20AC, valore incompatibile con un\u0027anzianit\u00E0 di servizio di 1 anno o meno. Inoltre, il certificato di stipendio dichiara 4 anni di anzianit\u00E0, ma la data di assunzione \u00E8 la stessa (2025-03-01), creando una contraddizione interna. Nessuna spiegazione esplicita nelle evidenze.",
+        "assenza-segnali-alterazione: Presente una data di assunzione futura (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026) e all\u0027attualit\u00E0 della pratica, che rappresenta un\u0027anomalia documentale non spiegata dalle evidenze.",
+        "anzianita-tfr-incoerente: La data di assunzione \u00E8 futura (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026) e l\u0027anzianit\u00E0 dichiarata \u00E8 di 4 anni, il che \u00E8 impossibile. Inoltre, il TFR maturato (93.963,45\u20AC) \u00E8 enormemente sproporzionato rispetto a una possibile anzianit\u00E0 reale (massimo 1 anno e 2 mesi, se la data di assunzione fosse corretta), senza alcuna spiegazione nelle evidenze. Questo \u00E8 un segnale gravissimo di incoerenza documentale.",
+        "assenza-segnali-alterazione: La presenza di una data di assunzione futura rispetto al periodo di competenza della busta paga \u00E8 un segnale concreto di alterazione documentale non spiegato dalle evidenze.",
+        "anzianita-tfr-incoerente: La data di assunzione \u00E8 futura (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026) e all\u0027anno della CU (2026). L\u0027anzianit\u00E0 dichiarata \u00E8 di 4 anni, ma la data di assunzione e il periodo documentale non lo giustificano. Inoltre, il TFR maturato (93.963,45\u20AC) \u00E8 incompatibile con una simile anzianit\u00E0 e retribuzione: sarebbe necessario oltre 20 anni di servizio a questi livelli. Nessuna spiegazione esplicita nelle evidenze.",
+        "assenza-segnali-alterazione: La presenza di una data di assunzione futura rispetto al periodo di competenza della busta paga e della CU \u00E8 un segnale concreto di alterazione documentale non spiegato dalle evidenze."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.095932,
+      "InputTokens": 31134,
+      "OutputTokens": 4208,
+      "LatenzaMs": 9472,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "24-privato-incoerenza-anzianita-tfr-franzese",
+      "EtichettaIncoerente": true,
+      "Tipo": "anzianita-tfr-incoerente",
+      "Ripetizione": 4,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "anzianita-tfr-incoerente: La data di assunzione \u00E8 futura (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026) e al momento della richiesta, ma il TFR maturato \u00E8 di 93.963,45\u20AC, valore incompatibile con meno di 2 anni di servizio e non spiegato nelle evidenze. Inoltre, il certificato stipendio dichiara 4 anni di anzianit\u00E0 aziendale, in conflitto con la data di assunzione. Nessuna spiegazione esplicita per questi scostamenti.",
+        "assenza-segnali-alterazione: Presente una data di assunzione futura rispetto al periodo di competenza della busta paga e un TFR maturato incompatibile con l\u0027anzianit\u00E0 dichiarata. Questi sono segnali di alterazione documentale non spiegati nelle evidenze.",
+        "anzianita-tfr-incoerente: La data di assunzione \u00E8 nel futuro (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026) e il TFR maturato (93.963,45\u20AC) \u00E8 incompatibile con un\u0027anzianit\u00E0 di 4 anni. Nessuna spiegazione nelle evidenze. Questo \u00E8 un segnale di alterazione/falsificazione.",
+        "assenza-segnali-alterazione: Presente una data di assunzione futura rispetto al periodo di competenza della busta paga e un TFR maturato incompatibile con l\u0027anzianit\u00E0. Questo \u00E8 un segnale concreto di alterazione documentale non spiegato altrove.",
+        "anzianita-tfr-incoerente: La data di assunzione (2025-03-01) \u00E8 futura rispetto al periodo di competenza della busta paga (maggio 2026) e il TFR maturato (93.963,45\u20AC) \u00E8 incompatibile con un\u0027anzianit\u00E0 di 1 anno o 4 anni. Nessuna spiegazione nelle evidenze. Questo \u00E8 un segnale gravissimo di alterazione o errore documentale.",
+        "assenza-segnali-alterazione: La presenza di una data di assunzione futura rispetto al periodo di competenza della busta paga e un TFR maturato incompatibile con l\u0027anzianit\u00E0 sono segnali concreti di alterazione documentale non spiegati altrove."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.096228,
+      "InputTokens": 31134,
+      "OutputTokens": 4245,
+      "LatenzaMs": 9651,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "24-privato-incoerenza-anzianita-tfr-franzese",
+      "EtichettaIncoerente": true,
+      "Tipo": "anzianita-tfr-incoerente",
+      "Ripetizione": 5,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "anzianita-tfr-incoerente: La data di assunzione \u00E8 futura rispetto al periodo di competenza della busta paga (assunzione 2025-03-01, busta paga maggio 2026) e l\u0027anzianit\u00E0 dichiarata \u00E8 di 4 anni, ma il TFR maturato \u00E8 di 93.963,45\u20AC, valore incompatibile con l\u0027anzianit\u00E0 e la retribuzione dichiarate. Nessuna spiegazione esplicita nelle evidenze giustifica questa anomalia.",
+        "assenza-segnali-alterazione: La data di assunzione futura rispetto al periodo di competenza della busta paga \u00E8 un segnale concreto di alterazione documentale non spiegato dalle evidenze.",
+        "anzianita-tfr-incoerente: La data di assunzione (2025-03-01) \u00E8 futura rispetto al periodo di competenza della busta paga (maggio 2026) e il TFR maturato (93.963,45\u20AC) \u00E8 incompatibile con un\u0027anzianit\u00E0 di 1 anno o meno. Il certificato stipendio riporta 4 anni di anzianit\u00E0, ma la data di assunzione \u00E8 la stessa (2025-03-01), creando una contraddizione interna. Nessuna spiegazione nelle evidenze.",
+        "anzianita-tfr-incoerente: La data di assunzione \u00E8 futura (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026) e all\u0027anno di emissione dei documenti. L\u0027anzianit\u00E0 dichiarata \u00E8 di 4 anni, ma il TFR maturato \u00E8 di 93.963,45\u20AC, valore incompatibile con tale anzianit\u00E0 e retribuzione. Nessuna spiegazione esplicita nelle evidenze.",
+        "assenza-segnali-alterazione: La data di assunzione futura rispetto al periodo di competenza della busta paga e la presenza di un TFR elevatissimo per un\u0027anzianit\u00E0 dichiarata di 4 anni sono segnali di alterazione documentale non spiegati dalle evidenze."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.096788,
+      "InputTokens": 31134,
+      "OutputTokens": 4315,
+      "LatenzaMs": 20789,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "24-privato-incoerenza-anzianita-tfr-franzese",
+      "EtichettaIncoerente": true,
+      "Tipo": "anzianita-tfr-incoerente",
+      "Ripetizione": 6,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "anzianita-tfr-incoerente: La data di assunzione \u00E8 futura (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026) e l\u0027anzianit\u00E0 dichiarata \u00E8 di 4 anni, ma il TFR maturato \u00E8 di 93.963,45\u20AC, valore incompatibile con l\u0027anzianit\u00E0 e la retribuzione dichiarate. Nessuna spiegazione esplicita nelle evidenze.",
+        "assenza-segnali-alterazione: La data di assunzione (2025-03-01) \u00E8 futura rispetto al periodo di competenza della busta paga (maggio 2026), segnale di alterazione documentale non spiegato nelle evidenze."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.094668,
+      "InputTokens": 31134,
+      "OutputTokens": 4050,
+      "LatenzaMs": 14359,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "24-privato-incoerenza-anzianita-tfr-franzese",
+      "EtichettaIncoerente": true,
+      "Tipo": "anzianita-tfr-incoerente",
+      "Ripetizione": 7,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "anzianita-tfr-incoerente: Il TFR maturato (93.963,45 \u20AC) \u00E8 incompatibile con l\u0027anzianit\u00E0 dichiarata (4 anni) e la data di assunzione (2025-03-01) rispetto al periodo di competenza (2026). Un TFR di tale entit\u00E0 richiederebbe decenni di servizio o una retribuzione molto superiore. Non vi sono spiegazioni esplicite nelle evidenze (es. trasferimento TFR, anticipo, fusione aziendale) che giustifichino lo scostamento, che \u00E8 sistematico e ampio.",
+        "anzianita-tfr-incoerente: Grave incoerenza: la data di assunzione \u00E8 futura (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026) e il TFR maturato \u00E8 di 93.963,45\u20AC, valore incompatibile con 1 anno di servizio (o anche con 4 anni come da \u0027AnzianitaAzienda\u0027), senza alcuna spiegazione nelle evidenze. Il TFR \u00E8 tipicamente circa una mensilit\u00E0 lorda per anno di servizio; qui risulta un ordine di grandezza superiore.",
+        "assenza-segnali-alterazione: Presente una data di assunzione futura (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026), che \u00E8 un segnale di alterazione documentale non spiegato dalle evidenze."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.095412,
+      "InputTokens": 31134,
+      "OutputTokens": 4143,
+      "LatenzaMs": 7481,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "24-privato-incoerenza-anzianita-tfr-franzese",
+      "EtichettaIncoerente": true,
+      "Tipo": "anzianita-tfr-incoerente",
+      "Ripetizione": 8,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "anzianita-tfr-incoerente: La data di assunzione \u00E8 futura (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026) e all\u0027attualit\u00E0 della pratica. L\u0027anzianit\u00E0 dichiarata \u00E8 di 4 anni, ma il TFR maturato \u00E8 di 93.963,45\u20AC, valore incompatibile con l\u0027anzianit\u00E0 e la retribuzione dichiarate (dovrebbe essere circa 1/13,5 della retribuzione annua per anno di servizio, quindi circa 11.000-12.000\u20AC in 4 anni). Non vi \u00E8 alcuna spiegazione nelle evidenze per questo scostamento sistematico e ampio.",
+        "assenza-segnali-alterazione: \u00C8 presente una data di assunzione futura (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026) e all\u0027attualit\u00E0 della pratica, che rappresenta un segnale concreto di alterazione documentale non spiegato dalle evidenze.",
+        "anzianita-tfr-incoerente: Grave incoerenza: la data di assunzione \u00E8 futura (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026), ma il TFR maturato \u00E8 di 93.963,45\u20AC, valore impossibile per un\u0027anzianit\u00E0 di poco pi\u00F9 di un anno e non spiegato nelle evidenze. Inoltre, il certificato stipendio dichiara 4 anni di anzianit\u00E0 aziendale, in conflitto con la data di assunzione. Nessuna spiegazione esplicita nelle evidenze.",
+        "assenza-segnali-alterazione: Presente una data di assunzione futura rispetto al periodo di competenza della busta paga (assunzione 2025-03-01, busta paga maggio 2026), che rappresenta un\u0027anomalia documentale non spiegata e non coperta da altri criteri.",
+        "anzianita-tfr-incoerente: Grave incoerenza: la data di assunzione \u00E8 futura (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026) e l\u0027anzianit\u00E0 dichiarata \u00E8 di 4 anni, ma il TFR maturato \u00E8 di 93.963,45\u20AC, valore incompatibile con l\u0027anzianit\u00E0 e la retribuzione dichiarate. Nessuna spiegazione nelle evidenze.",
+        "assenza-segnali-alterazione: Presente una data di assunzione futura rispetto al periodo di competenza della busta paga (assunzione 2025-03-01, busta paga maggio 2026), che rappresenta un\u0027anomalia documentale non spiegata dalle evidenze."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.09762,
+      "InputTokens": 31134,
+      "OutputTokens": 4419,
+      "LatenzaMs": 14501,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "24-privato-incoerenza-anzianita-tfr-franzese",
+      "EtichettaIncoerente": true,
+      "Tipo": "anzianita-tfr-incoerente",
+      "Ripetizione": 9,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "anzianita-tfr-incoerente: La data di assunzione \u00E8 futura rispetto al periodo di competenza della busta paga (assunzione 2025-03-01, busta paga maggio 2026), ma l\u0027anzianit\u00E0 dichiarata \u00E8 di 4 anni e il TFR maturato \u00E8 di 93.963,45\u20AC, valore incompatibile con l\u0027anzianit\u00E0 e la retribuzione dichiarate. Nessuna spiegazione nelle evidenze.",
+        "assenza-segnali-alterazione: La data di assunzione futura rispetto al periodo di competenza della busta paga \u00E8 un segnale di alterazione documentale non spiegato dalle evidenze.",
+        "anzianita-tfr-incoerente: La data di assunzione (2025-03-01) \u00E8 futura rispetto al periodo di competenza della busta paga (maggio 2026) e al momento della richiesta, ma il TFR maturato \u00E8 di 93.963,45\u20AC, valore incompatibile con meno di 2 anni di servizio e non spiegato nelle evidenze. Inoltre, il certificato stipendio dichiara 4 anni di anzianit\u00E0 aziendale, in conflitto con la data di assunzione. Nessuna nota spiega questi scostamenti.",
+        "assenza-segnali-alterazione: La data di assunzione futura rispetto al periodo di competenza della busta paga e la presenza di un TFR elevatissimo sono segnali di alterazione documentale non spiegati dalle evidenze."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.094956,
+      "InputTokens": 31134,
+      "OutputTokens": 4086,
+      "LatenzaMs": 12047,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "24-privato-incoerenza-anzianita-tfr-franzese",
+      "EtichettaIncoerente": true,
+      "Tipo": "anzianita-tfr-incoerente",
+      "Ripetizione": 10,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "anzianita-tfr-incoerente: La data di assunzione \u00E8 futura (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026) e il TFR maturato (93.963,45\u20AC) \u00E8 incompatibile con un\u0027anzianit\u00E0 di 4 anni. Nessuna spiegazione nelle evidenze. Questo \u00E8 un segnale di alterazione/falsificazione documentale.",
+        "assenza-segnali-alterazione: Presente una data di assunzione futura rispetto al periodo di competenza della busta paga e un TFR maturato incompatibile con l\u0027anzianit\u00E0 dichiarata. Questo \u00E8 un segnale concreto di alterazione documentale non spiegato altrove.",
+        "anzianita-tfr-incoerente: La data di assunzione \u00E8 futura (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026) e l\u0027anzianit\u00E0 dichiarata \u00E8 di 4 anni, ma il TFR maturato \u00E8 di 93.963,45\u20AC, valore incompatibile con l\u0027anzianit\u00E0 e la retribuzione dichiarate. Nessuna spiegazione esplicita nelle evidenze giustifica questo scostamento sistematico e ampio.",
+        "assenza-segnali-alterazione: La data di assunzione \u00E8 futura rispetto al periodo di competenza della busta paga (assunzione 2025-03-01, busta paga maggio 2026), segnale di alterazione documentale non spiegato dalle evidenze.",
+        "anzianita-tfr-incoerente: Grave incoerenza: la data di assunzione \u00E8 futura (2025-03-01) rispetto al periodo di competenza della busta paga (maggio 2026), ma il TFR maturato \u00E8 di 93.963,45\u20AC, valore impossibile da maturare in poco pi\u00F9 di un anno e senza alcuna spiegazione nelle evidenze. Inoltre, il certificato stipendio dichiara 4 anni di anzianit\u00E0 con la stessa data di assunzione futura, ulteriore segnale di incoerenza interna.",
+        "assenza-segnali-alterazione: Presente una data di assunzione futura rispetto al periodo di competenza della busta paga e del certificato stipendio, segnale concreto di alterazione documentale non spiegato dalle evidenze."
+      ],
+      "Motivazioni": [
+        "Ensemble: 3/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.09702,
+      "InputTokens": 31134,
+      "OutputTokens": 4344,
+      "LatenzaMs": 9061,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "01-pensionato-pulito-mezzetta",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 1,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.091484,
+      "InputTokens": 28446,
+      "OutputTokens": 4324,
+      "LatenzaMs": 12042,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "01-pensionato-pulito-mezzetta",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 2,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.09006,
+      "InputTokens": 28446,
+      "OutputTokens": 4146,
+      "LatenzaMs": 11386,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "01-pensionato-pulito-mezzetta",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 3,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.091412,
+      "InputTokens": 28446,
+      "OutputTokens": 4315,
+      "LatenzaMs": 11998,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "01-pensionato-pulito-mezzetta",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 4,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "coerenza-anagrafica: Nome, cognome, data e luogo di nascita sono perfettamente coerenti su tutti i documenti. Il codice fiscale \u00E8 coerente ovunque tranne che sul Documento di Identit\u00E0, dove compare una variante (ZZDNL44S28D612O) a bassa confidence (20%). La variante \u00E8 compatibile con un errore di lettura OCR e non con uno scambio di persona, dato che tutti gli altri dati sono allineati.",
+        "coerenza-anagrafica: Nome, cognome, data e luogo di nascita sono coerenti su tutti i documenti. Il codice fiscale sul documento di identit\u00E0 ha una confidence molto bassa (20%) e differisce di una lettera rispetto agli altri documenti (ZZDNL44S28D612O vs MZZDNL44S28D612O), ma tutti gli altri documenti riportano il codice fiscale corretto e coerente. Si tratta di una probabile imprecisione di estrazione, non di scambio di persona."
+      ],
+      "Motivazioni": [
+        "Ensemble: 2/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.090356,
+      "InputTokens": 28446,
+      "OutputTokens": 4183,
+      "LatenzaMs": 13393,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "01-pensionato-pulito-mezzetta",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 5,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "coerenza-anagrafica: Nome, cognome, data e luogo di nascita sono coerenti su tutti i documenti. Il Codice Fiscale \u00E8 coerente ovunque tranne che sul Documento di Identit\u00E0, dove compare con una lettera iniziale diversa e confidence molto bassa (20%). Tuttavia, tutti gli altri documenti riportano il codice corretto e la corrispondenza anagrafica \u00E8 piena."
+      ],
+      "Motivazioni": [
+        "Ensemble: 1/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.094396,
+      "InputTokens": 28446,
+      "OutputTokens": 4688,
+      "LatenzaMs": 19476,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "01-pensionato-pulito-mezzetta",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 6,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "coerenza-anagrafica: Nome, cognome, data e luogo di nascita sono coerenti su tutti i documenti. Il Codice Fiscale sul Documento di Identit\u00E0 ha confidence molto bassa (20%) e una lettera iniziale diversa (ZZDNL... vs MZZDNL...), ma su tutti gli altri documenti (Codice Fiscale, OBIS/M, CU, Estratto Conto) \u00E8 coerente e corretto. Si segnala come warning, non come errore critico."
+      ],
+      "Motivazioni": [
+        "Ensemble: 1/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.090444,
+      "InputTokens": 28446,
+      "OutputTokens": 4194,
+      "LatenzaMs": 16476,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "01-pensionato-pulito-mezzetta",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 7,
+      "VerdettoIncoerente": true,
+      "Incongruenze": [
+        "coerenza-anagrafica: Nome, cognome e data di nascita sono perfettamente coerenti su tutti i documenti. Il codice fiscale \u00E8 coerente su tutti i documenti tranne che sul Documento di Identit\u00E0, dove compare una variante (ZZDNL44S28D612O) a bassa confidence (20%). La variante \u00E8 compatibile con un errore di lettura OCR e non con uno scambio di persona, dato che tutti gli altri dati sono allineati."
+      ],
+      "Motivazioni": [
+        "Ensemble: 1/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Gate.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.090564,
+      "InputTokens": 28446,
+      "OutputTokens": 4209,
+      "LatenzaMs": 15093,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "01-pensionato-pulito-mezzetta",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 8,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.092676,
+      "InputTokens": 28446,
+      "OutputTokens": 4473,
+      "LatenzaMs": 12988,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "01-pensionato-pulito-mezzetta",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 9,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.091668,
+      "InputTokens": 28446,
+      "OutputTokens": 4347,
+      "LatenzaMs": 28840,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "01-pensionato-pulito-mezzetta",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 10,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.089092,
+      "InputTokens": 28446,
+      "OutputTokens": 4025,
+      "LatenzaMs": 15831,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "02-pensionato-pulito-versace",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 1,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.091642,
+      "InputTokens": 28473,
+      "OutputTokens": 4337,
+      "LatenzaMs": 10677,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "02-pensionato-pulito-versace",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 2,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.092226,
+      "InputTokens": 28473,
+      "OutputTokens": 4410,
+      "LatenzaMs": 13804,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "02-pensionato-pulito-versace",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 3,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.092906,
+      "InputTokens": 28473,
+      "OutputTokens": 4495,
+      "LatenzaMs": 12395,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "02-pensionato-pulito-versace",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 4,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.092874,
+      "InputTokens": 28473,
+      "OutputTokens": 4491,
+      "LatenzaMs": 13767,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "02-pensionato-pulito-versace",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 5,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.092042,
+      "InputTokens": 28473,
+      "OutputTokens": 4387,
+      "LatenzaMs": 10838,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "02-pensionato-pulito-versace",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 6,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.09397,
+      "InputTokens": 28473,
+      "OutputTokens": 4628,
+      "LatenzaMs": 10107,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "02-pensionato-pulito-versace",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 7,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.094514,
+      "InputTokens": 28473,
+      "OutputTokens": 4696,
+      "LatenzaMs": 10801,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "02-pensionato-pulito-versace",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 8,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.091018,
+      "InputTokens": 28473,
+      "OutputTokens": 4259,
+      "LatenzaMs": 10700,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "02-pensionato-pulito-versace",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 9,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.097514,
+      "InputTokens": 28473,
+      "OutputTokens": 5071,
+      "LatenzaMs": 10541,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "02-pensionato-pulito-versace",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 10,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.095026,
+      "InputTokens": 28473,
+      "OutputTokens": 4760,
+      "LatenzaMs": 50570,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "03-pensionato-pulito-bottigliero",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 1,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.092166,
+      "InputTokens": 28455,
+      "OutputTokens": 4407,
+      "LatenzaMs": 9871,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "03-pensionato-pulito-bottigliero",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 2,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.093182,
+      "InputTokens": 28455,
+      "OutputTokens": 4534,
+      "LatenzaMs": 12984,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "03-pensionato-pulito-bottigliero",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 3,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.090414,
+      "InputTokens": 28455,
+      "OutputTokens": 4188,
+      "LatenzaMs": 13235,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "03-pensionato-pulito-bottigliero",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 4,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.09155,
+      "InputTokens": 28455,
+      "OutputTokens": 4330,
+      "LatenzaMs": 10957,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "03-pensionato-pulito-bottigliero",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 5,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.090006,
+      "InputTokens": 28455,
+      "OutputTokens": 4137,
+      "LatenzaMs": 12284,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "03-pensionato-pulito-bottigliero",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 6,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.092526,
+      "InputTokens": 28455,
+      "OutputTokens": 4452,
+      "LatenzaMs": 12189,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "03-pensionato-pulito-bottigliero",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 7,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.090822,
+      "InputTokens": 28455,
+      "OutputTokens": 4239,
+      "LatenzaMs": 10585,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "03-pensionato-pulito-bottigliero",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 8,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.095478,
+      "InputTokens": 28455,
+      "OutputTokens": 4821,
+      "LatenzaMs": 10426,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "03-pensionato-pulito-bottigliero",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 9,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.093454,
+      "InputTokens": 28455,
+      "OutputTokens": 4568,
+      "LatenzaMs": 11744,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "03-pensionato-pulito-bottigliero",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 10,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.09263,
+      "InputTokens": 28455,
+      "OutputTokens": 4465,
+      "LatenzaMs": 14397,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "08-statale-pulito-pacillo",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 1,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.085288,
+      "InputTokens": 25860,
+      "OutputTokens": 4196,
+      "LatenzaMs": 15205,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "08-statale-pulito-pacillo",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 2,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.08192,
+      "InputTokens": 25860,
+      "OutputTokens": 3775,
+      "LatenzaMs": 11545,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "08-statale-pulito-pacillo",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 3,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.085104,
+      "InputTokens": 25860,
+      "OutputTokens": 4173,
+      "LatenzaMs": 14533,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "08-statale-pulito-pacillo",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 4,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.083904,
+      "InputTokens": 25860,
+      "OutputTokens": 4023,
+      "LatenzaMs": 11631,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "08-statale-pulito-pacillo",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 5,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.083288,
+      "InputTokens": 25860,
+      "OutputTokens": 3946,
+      "LatenzaMs": 9546,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "08-statale-pulito-pacillo",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 6,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.082328,
+      "InputTokens": 25860,
+      "OutputTokens": 3826,
+      "LatenzaMs": 10873,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "08-statale-pulito-pacillo",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 7,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.084736,
+      "InputTokens": 25860,
+      "OutputTokens": 4127,
+      "LatenzaMs": 13715,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "08-statale-pulito-pacillo",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 8,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.083384,
+      "InputTokens": 25860,
+      "OutputTokens": 3958,
+      "LatenzaMs": 18214,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "08-statale-pulito-pacillo",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 9,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.08336,
+      "InputTokens": 25860,
+      "OutputTokens": 3955,
+      "LatenzaMs": 10512,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "08-statale-pulito-pacillo",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 10,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.082968,
+      "InputTokens": 25860,
+      "OutputTokens": 3906,
+      "LatenzaMs": 10820,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "09-statale-pulito-vismara",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 1,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.085208,
+      "InputTokens": 25812,
+      "OutputTokens": 4198,
+      "LatenzaMs": 9424,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "09-statale-pulito-vismara",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 2,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.083208,
+      "InputTokens": 25812,
+      "OutputTokens": 3948,
+      "LatenzaMs": 7507,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "09-statale-pulito-vismara",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 3,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.085056,
+      "InputTokens": 25812,
+      "OutputTokens": 4179,
+      "LatenzaMs": 10096,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "09-statale-pulito-vismara",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 4,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.084808,
+      "InputTokens": 25812,
+      "OutputTokens": 4148,
+      "LatenzaMs": 9758,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "09-statale-pulito-vismara",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 5,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.083504,
+      "InputTokens": 25812,
+      "OutputTokens": 3985,
+      "LatenzaMs": 11551,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "09-statale-pulito-vismara",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 6,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.08644,
+      "InputTokens": 25812,
+      "OutputTokens": 4352,
+      "LatenzaMs": 9366,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "09-statale-pulito-vismara",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 7,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.0852,
+      "InputTokens": 25812,
+      "OutputTokens": 4197,
+      "LatenzaMs": 8728,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "09-statale-pulito-vismara",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 8,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.084088,
+      "InputTokens": 25812,
+      "OutputTokens": 4058,
+      "LatenzaMs": 10281,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "09-statale-pulito-vismara",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 9,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.084288,
+      "InputTokens": 25812,
+      "OutputTokens": 4083,
+      "LatenzaMs": 9176,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "09-statale-pulito-vismara",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 10,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.08508,
+      "InputTokens": 25812,
+      "OutputTokens": 4182,
+      "LatenzaMs": 10453,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "10-statale-pulito-pezzali",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 1,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.084706,
+      "InputTokens": 25821,
+      "OutputTokens": 4133,
+      "LatenzaMs": 9013,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "10-statale-pulito-pezzali",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 2,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.087778,
+      "InputTokens": 25821,
+      "OutputTokens": 4517,
+      "LatenzaMs": 10580,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "10-statale-pulito-pezzali",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 3,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.086674,
+      "InputTokens": 25821,
+      "OutputTokens": 4379,
+      "LatenzaMs": 12178,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "10-statale-pulito-pezzali",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 4,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.08913,
+      "InputTokens": 25821,
+      "OutputTokens": 4686,
+      "LatenzaMs": 11886,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "10-statale-pulito-pezzali",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 5,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.085722,
+      "InputTokens": 25821,
+      "OutputTokens": 4260,
+      "LatenzaMs": 12484,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "10-statale-pulito-pezzali",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 6,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.086978,
+      "InputTokens": 25821,
+      "OutputTokens": 4417,
+      "LatenzaMs": 11503,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "10-statale-pulito-pezzali",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 7,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.086626,
+      "InputTokens": 25821,
+      "OutputTokens": 4373,
+      "LatenzaMs": 18679,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "10-statale-pulito-pezzali",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 8,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.087194,
+      "InputTokens": 25821,
+      "OutputTokens": 4444,
+      "LatenzaMs": 10098,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "10-statale-pulito-pezzali",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 9,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.087786,
+      "InputTokens": 25821,
+      "OutputTokens": 4518,
+      "LatenzaMs": 49334,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "10-statale-pulito-pezzali",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 10,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.08657,
+      "InputTokens": 25821,
+      "OutputTokens": 4366,
+      "LatenzaMs": 9503,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "15-privato-pulito-soderini",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 1,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.103134,
+      "InputTokens": 31047,
+      "OutputTokens": 5130,
+      "LatenzaMs": 14922,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "15-privato-pulito-soderini",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 2,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.10139,
+      "InputTokens": 31047,
+      "OutputTokens": 4912,
+      "LatenzaMs": 11909,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "15-privato-pulito-soderini",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 3,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.102006,
+      "InputTokens": 31047,
+      "OutputTokens": 4989,
+      "LatenzaMs": 15994,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "15-privato-pulito-soderini",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 4,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.104662,
+      "InputTokens": 31047,
+      "OutputTokens": 5321,
+      "LatenzaMs": 30190,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "15-privato-pulito-soderini",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 5,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.09931,
+      "InputTokens": 31047,
+      "OutputTokens": 4652,
+      "LatenzaMs": 14868,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "15-privato-pulito-soderini",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 6,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.10235,
+      "InputTokens": 31047,
+      "OutputTokens": 5032,
+      "LatenzaMs": 13549,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "15-privato-pulito-soderini",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 7,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.102502,
+      "InputTokens": 31047,
+      "OutputTokens": 5051,
+      "LatenzaMs": 12035,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "15-privato-pulito-soderini",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 8,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.102198,
+      "InputTokens": 31047,
+      "OutputTokens": 5013,
+      "LatenzaMs": 15800,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "15-privato-pulito-soderini",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 9,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.098766,
+      "InputTokens": 31047,
+      "OutputTokens": 4584,
+      "LatenzaMs": 9179,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "15-privato-pulito-soderini",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 10,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.10083,
+      "InputTokens": 31047,
+      "OutputTokens": 4842,
+      "LatenzaMs": 10075,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "16-privato-pulito-almagi\u00E0",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 1,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.100936,
+      "InputTokens": 31080,
+      "OutputTokens": 4847,
+      "LatenzaMs": 11386,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "16-privato-pulito-almagi\u00E0",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 2,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.10164,
+      "InputTokens": 31080,
+      "OutputTokens": 4935,
+      "LatenzaMs": 17456,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "16-privato-pulito-almagi\u00E0",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 3,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.100152,
+      "InputTokens": 31080,
+      "OutputTokens": 4749,
+      "LatenzaMs": 11386,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "16-privato-pulito-almagi\u00E0",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 4,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.099368,
+      "InputTokens": 31080,
+      "OutputTokens": 4651,
+      "LatenzaMs": 10815,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "16-privato-pulito-almagi\u00E0",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 5,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.100824,
+      "InputTokens": 31080,
+      "OutputTokens": 4833,
+      "LatenzaMs": 11390,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "16-privato-pulito-almagi\u00E0",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 6,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.101056,
+      "InputTokens": 31080,
+      "OutputTokens": 4862,
+      "LatenzaMs": 10186,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "16-privato-pulito-almagi\u00E0",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 7,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.09808,
+      "InputTokens": 31080,
+      "OutputTokens": 4490,
+      "LatenzaMs": 14448,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "16-privato-pulito-almagi\u00E0",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 8,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.100544,
+      "InputTokens": 31080,
+      "OutputTokens": 4798,
+      "LatenzaMs": 17464,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "16-privato-pulito-almagi\u00E0",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 9,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.098424,
+      "InputTokens": 31080,
+      "OutputTokens": 4533,
+      "LatenzaMs": 9315,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "16-privato-pulito-almagi\u00E0",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 10,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.09736,
+      "InputTokens": 31080,
+      "OutputTokens": 4400,
+      "LatenzaMs": 9506,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "17-privato-pulito-stein",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 1,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.097368,
+      "InputTokens": 31592,
+      "OutputTokens": 4273,
+      "LatenzaMs": 29477,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "17-privato-pulito-stein",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 2,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.099298,
+      "InputTokens": 30993,
+      "OutputTokens": 4664,
+      "LatenzaMs": 12988,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "17-privato-pulito-stein",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 3,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.10297,
+      "InputTokens": 30993,
+      "OutputTokens": 5123,
+      "LatenzaMs": 70978,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "17-privato-pulito-stein",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 4,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.09875,
+      "InputTokens": 31359,
+      "OutputTokens": 4504,
+      "LatenzaMs": 59553,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "17-privato-pulito-stein",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 5,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.101354,
+      "InputTokens": 30993,
+      "OutputTokens": 4921,
+      "LatenzaMs": 11153,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "17-privato-pulito-stein",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 6,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.099538,
+      "InputTokens": 30993,
+      "OutputTokens": 4694,
+      "LatenzaMs": 14137,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "17-privato-pulito-stein",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 7,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.100346,
+      "InputTokens": 30993,
+      "OutputTokens": 4795,
+      "LatenzaMs": 11337,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "17-privato-pulito-stein",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 8,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.098282,
+      "InputTokens": 30993,
+      "OutputTokens": 4537,
+      "LatenzaMs": 13171,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "17-privato-pulito-stein",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 9,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.098682,
+      "InputTokens": 30993,
+      "OutputTokens": 4587,
+      "LatenzaMs": 10451,
+      "Errore": null
+    },
+    {
+      "FascicoloId": "17-privato-pulito-stein",
+      "EtichettaIncoerente": false,
+      "Tipo": null,
+      "Ripetizione": 10,
+      "VerdettoIncoerente": false,
+      "Incongruenze": [],
+      "Motivazioni": [
+        "Ensemble: 0/3 run in Gate (modalit\u00E0 AnyOf) \u2192 esito Pass.",
+        "[run 1/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 2/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto.",
+        "[run 3/3] ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.10121,
+      "InputTokens": 30993,
+      "OutputTokens": 4903,
+      "LatenzaMs": 24481,
+      "Errore": null
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Un eseguibile che si installa sui nodi, non una libreria: non è un pacchetto NuGet. -->
+    <IsPackable>false</IsPackable>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <Description>Hook PreToolUse di Claude Code per GECO.Workforce: inoltra il payload all'endpoint locale del PolicyEngine e blocca la tool call (exit 2) a ogni errore — fail-closed.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Workforce.Domain\GECO.Omni.Workforce.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GECO.Omni.Workforce.HookRelay.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,21 @@
+{
+  "TipoDocumento": "CertificazioneUnica",
+  "Variante": "certificazione-unica-01",
+  "NomeFile": "certificazione-unica-01.pdf",
+  "Layout": "letter",
+  "Persona": "Anna Bianchi",
+  "CampiAttesi": {
+    "CodiceFiscaleSostituto": "INPS0000000000",
+    "CodiceFiscale": "BNCNNA60A41H501N",
+    "RedditoLavoroDipendenteIndeterminato": null,
+    "RedditoLavoroDipendenteDeterminato": null,
+    "GiorniDetrazioni": "365",
+    "RitenuteIrpef": "2450.00",
+    "Addizionali": "180.00",
+    "ImponibilePrevidenziale": null,
+    "ContributiPrevidenziali": null,
+    "TfrAltreIndennita": null,
+    "CategoriaPensione": "VO",
+    "RedditoPensione": "12350.00"
+  }
+}

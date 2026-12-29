@@ -1,0 +1,47 @@
+{
+  "descrizione": "R5-bis: verifica che i 3 fascicoli incoerenza-cu-busta del corpus realistico (CU sovrastimata ~35%) siano bloccati dal gate dopo coerenza-reddito bidirezionale.",
+  "risultati": [
+    {
+      "FascicoloId": "05-pensionato-incoerenza-cu-busta-gremese",
+      "Coerente": false,
+      "Incongruenze": [
+        "coerenza-reddito: La Certificazione Unica riporta un RedditoLavoroDipendenteIndeterminato e RedditoLavoroDipendenteDeterminato pari a 0.00, mentre il RedditoPensione \u00E8 31,309.20. Tuttavia, il netto mensile riportato su OBIS/M e Comunicazione Cedibilit\u00E0 INPS \u00E8 1,470.43, che moltiplicato per 13 mensilit\u00E0 d\u00E0 circa 19,115.59, molto inferiore al RedditoPensione dichiarato in CU. Inoltre, la CU non riporta alcun importo nei redditi da lavoro dipendente, ma solo nella pensione, mentre i documenti INPS sono coerenti tra loro e con l\u0027accredito ricorrente su estratto conto. Non vi \u00E8 alcuna spiegazione esplicita nelle evidenze per questo scostamento sistematico e ampio tra i documenti."
+      ],
+      "Motivazioni": [
+        "Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.02685,
+      "LatenzaMs": 12798
+    },
+    {
+      "FascicoloId": "12-statale-incoerenza-cu-busta-treves",
+      "Coerente": false,
+      "Incongruenze": [
+        "coerenza-reddito: Il reddito annuo da Certificazione Unica \u00E8 36.844,47\u20AC, che corrisponde a circa 2.834\u20AC/mese su 13 mensilit\u00E0. Tuttavia, l\u0027accredito ricorrente in conto corrente \u00E8 di 1.538\u20AC/mese, ovvero circa la met\u00E0. Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi questa ampia discrepanza sistematica tra i documenti. Questo \u00E8 un segnale di incoerenza documentale grave secondo la rubrica."
+      ],
+      "Motivazioni": [
+        "Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.02345,
+      "LatenzaMs": 10166
+    },
+    {
+      "FascicoloId": "19-privato-incoerenza-cu-busta-mercalli",
+      "Coerente": false,
+      "Incongruenze": [
+        "coerenza-reddito: Il reddito annuo da Certificazione Unica (54.834,95\u20AC) \u00E8 significativamente superiore a quanto risulterebbe dal netto mensile dichiarato su busta paga e certificato di stipendio (2.123,00\u20AC \u00D7 14 = 29.722,00\u20AC). Non vi \u00E8 alcuna spiegazione nelle evidenze che giustifichi tale scostamento sistematico e ampio. Questo \u00E8 un tipico segnale di gonfiaggio del reddito per ottenere pi\u00F9 credito."
+      ],
+      "Motivazioni": [
+        "Gate: Il verdetto complessivo \u00E8 Fail (eventuale criterio gating non superato).",
+        "Diagnose: Verdetto Fail con severit\u00E0 massima Critical (soglia: Error).",
+        "ReportOnly: Nessuna azione specifica configurata per questo verdetto."
+      ],
+      "CostoUsd": 0.026956,
+      "LatenzaMs": 10155
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Poste Vita S.p.A.",
+  "Contraente": "Dynamica Retail S.p.A.",
+  "Assicurato": "Morellato Cirillo (MRLCLL81H14G224V)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 23182.52,
+  "DurataCoperturaMesi": 108,
+  "Premio": 927.3,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Dynamica Retail S.p.A."
+}

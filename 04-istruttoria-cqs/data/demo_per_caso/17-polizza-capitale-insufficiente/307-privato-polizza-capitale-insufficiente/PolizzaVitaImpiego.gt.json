@@ -1,0 +1,13 @@
+{
+  "Compagnia": "AXA Assicurazioni S.p.A.",
+  "Contraente": "Pitagora S.p.A.",
+  "Assicurato": "Zanichelli Rossana (ZNCRSN81R62D612Q)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 22323.92,
+  "DurataCoperturaMesi": 108,
+  "Premio": 1275.65,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Pitagora S.p.A."
+}

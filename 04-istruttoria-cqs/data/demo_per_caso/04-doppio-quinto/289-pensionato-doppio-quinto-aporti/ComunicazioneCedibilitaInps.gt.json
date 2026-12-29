@@ -1,0 +1,17 @@
+{
+  "CodiceFiscale": "PRTMTN60D57L781X",
+  "NumeroPensione": "33466403",
+  "CategoriaPensione": "IN - Assegno ordinario di invalidità",
+  "Decorrenza": "2014-02-01",
+  "ImportoLordoMensile": 1158.0,
+  "NettoMensile": 959.04,
+  "Tredicesima": null,
+  "RitenuteIrpef": null,
+  "Addizionali": null,
+  "Detrazioni": null,
+  "QuotaCedibile": 191.81,
+  "QuotaPignorabile": null,
+  "CessioniODelegheInCorso": 191.81,
+  "DataEmissioneComunicazione": "2026-10-01",
+  "ValiditaGiorniComunicazione": 60
+}

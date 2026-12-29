@@ -1,0 +1,206 @@
+@page "/admin/analisi"
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = "Admin")]
+@layout AdminLayout
+@using GECO.Corso.Infrastructure.Services
+@inject AnalisiService Servizio
+
+<PageTitle>Analisi · Admin</PageTitle>
+<div class="page-head">
+    <h1>Analisi</h1>
+    <div class="an-controls">
+        <div class="seg" role="group" aria-label="Periodo">
+            @foreach (var g in new[] { 7, 30, 90 })
+            {
+                var gg = g;
+                <button type="button" class="@(_giorni == gg ? "on" : "")" aria-pressed="@(_giorni == gg)" @onclick="() => ImpostaAsync(gg, _interni)">@gg giorni</button>
+            }
+        </div>
+        <label class="check"><input type="checkbox" checked="@_interni" @onchange="e => ImpostaAsync(_giorni, (bool)(e.Value ?? false))" /> Includi account di prova e admin</label>
+    </div>
+</div>
+
+@if (_p is null)
+{
+    <p class="muted">Caricamento…</p>
+}
+else
+{
+    <section aria-labelledby="ins-h" class="an-sec">
+        <h2 id="ins-h">Cosa migliorare</h2>
+        <ul class="insights">
+            @foreach (var i in _p.Insight)
+            {
+                <li class="insight @i.Gravita">
+                    <strong>@i.Titolo</strong>
+                    <span>@i.Testo</span>
+                    @if (i.Numero is not null) { <a href="/admin/analisi/@i.Numero" data-enhance-nav="false">Apri la lezione</a> }
+                </li>
+            }
+        </ul>
+    </section>
+
+    <div class="kpis">
+        <div class="kpi"><div class="label-geco">Studenti attivi</div><div class="v">@_p.StudentiAttivi <span class="kpi-sub">su @_p.StudentiTotali</span></div></div>
+        <div class="kpi"><div class="label-geco">Ore guardate</div><div class="v">@_p.OreGuardate.ToString("0.#")</div></div>
+        <div class="kpi"><div class="label-geco">Visioni di video</div><div class="v">@_p.Sessioni</div></div>
+        <div class="kpi"><div class="label-geco">Lezioni completate</div><div class="v">@_p.LezioniCompletate</div></div>
+        <div class="kpi"><div class="label-geco">Piano completato (media)</div><div class="v">@_p.CompletamentoMedio.ToString("0")%</div></div>
+        <div class="kpi"><div class="label-geco">Nuovi studenti</div><div class="v">@_p.NuoviStudenti</div></div>
+    </div>
+
+    <div class="an-grid">
+        <section class="panel" aria-labelledby="g-h">
+            <h2 id="g-h">Studenti attivi per giorno</h2>
+            @Barre(_p.PerGiorno.Select(x => (double)x.Studenti).ToArray(), _p.PerGiorno.Select(x => x.Giorno[5..].Replace('-', '/')).ToArray(), "studenti")
+        </section>
+        <section class="panel" aria-labelledby="o-h">
+            <h2 id="o-h">Quando guardano (minuti per ora)</h2>
+            @Barre(_p.MinutiPerOra, Enumerable.Range(0, 24).Select(h => h.ToString()).ToArray(), "minuti")
+        </section>
+        <section class="panel" aria-labelledby="d-h">
+            <h2 id="d-h">Da che dispositivo</h2>
+            @{ var totD = Math.Max(1, _p.Dispositivi.Values.Sum()); }
+            @if (_p.Dispositivi.Count == 0) { <p class="muted small">Nessuna visione nel periodo.</p> }
+            else
+            {
+                <div class="stackbar" role="img" aria-label="Ripartizione per dispositivo">
+                    @foreach (var d in _p.Dispositivi.OrderByDescending(x => x.Value))
+                    {
+                        <span class="seg-@d.Key" style="flex:@d.Value" title="@d.Key: @d.Value"></span>
+                    }
+                </div>
+                <ul class="legend">
+                    @foreach (var d in _p.Dispositivi.OrderByDescending(x => x.Value)) { <li><i class="dot seg-@d.Key"></i> @Nome(d.Key): <strong>@(100 * d.Value / totD)%</strong> (@d.Value)</li> }
+                </ul>
+            }
+            <h3 style="margin-top:18px">Qualità della riproduzione</h3>
+            <ul class="plain">
+                <li>Visioni con blocchi: <strong>@_p.Qualita.PercStalli.ToString("0")%</strong>@(_p.Qualita.PercStalli > 0 ? $" (in media {_p.Qualita.SecondiStalloMedi:0} s)" : "")</li>
+                <li>Visioni con errori: <strong>@_p.Qualita.PercErrori.ToString("0")%</strong></li>
+                <li>Qualità media: <strong>@(_p.Qualita.AltezzaMedia is { } h ? h + "p" : "-")</strong></li>
+                <li>Velocità media: <strong>@_p.Qualita.VelocitaMedia.ToString("0.0")x</strong></li>
+            </ul>
+        </section>
+        <section class="panel" aria-labelledby="v-h">
+            <h2 id="v-h">Vendita</h2>
+            <ol class="funnel">
+                <li><span>Visite alla vetrina</span><strong>@_p.Vendita.VisiteVetrina</strong></li>
+                <li><span>Clic su un piano (Base / Avanzato / Pro)</span><strong>@_p.Vendita.ClicBase / @_p.Vendita.ClicAvanzato / @_p.Vendita.ClicPro</strong></li>
+                <li><span>Pagamenti completati (Base / Avanzato / Pro)</span><strong>@_p.Vendita.PagamentiBase / @_p.Vendita.PagamentiAvanzato / @_p.Vendita.PagamentiPro</strong></li>
+                <li><span>Inviti a passare di piano mostrati</span><strong>@_p.Vendita.UpsellVisti</strong></li>
+                <li><span>Clic sul passaggio di piano</span><strong>@_p.Vendita.UpsellClic</strong></li>
+                <li><span>Passaggi di piano riusciti</span><strong>@_p.Vendita.PassaggiPiano</strong></li>
+            </ol>
+        </section>
+    </div>
+
+    <section class="an-sec" aria-labelledby="lez-h">
+        <h2 id="lez-h">Lezioni</h2>
+        <p class="muted small">Da sempre, non solo nel periodo scelto. Clicca una lezione per vedere dove il pubblico rallenta, rivede o se ne va.</p>
+        <label class="check" style="margin-bottom:10px"><input type="checkbox" checked="@_tutte" @onchange="e => _tutte = (bool)(e.Value ?? false)" /> Mostra anche le lezioni senza spettatori (@_lezioni.Count(l => l.Spettatori == 0))</label>
+        <div class="table-scroll">
+            <table class="data an-table">
+                <thead><tr>
+                    @Th("numero", "Lezione")@Th("spett", "Spettatori")@Th("compl", "La completa")@Th("perc", "Guardato (media)")@Th("abb", "Calo maggiore")@Th("riv", "Rivisto")@Th("stalli", "Blocchi")@Th("ore", "Ore")
+                </tr></thead>
+                <tbody>
+                @foreach (var l in Ordinate().Where(l => _tutte || l.Spettatori > 0))
+                {
+                    <tr>
+                        <td><a href="/admin/analisi/@l.Numero" data-enhance-nav="false"><span class="mono">@l.Numero</span> @l.Titolo</a>@if (l.Segnalazioni > 0) { <span class="chip warn" title="Indicazioni da leggere" style="margin-left:6px">@l.Segnalazioni</span> }</td>
+                        <td>@l.Spettatori</td>
+                        <td>@(l.Spettatori == 0 ? "-" : l.Completamento.ToString("0") + "%")</td>
+                        <td>@(l.Spettatori == 0 ? "-" : l.PercGuardata.ToString("0") + "%")</td>
+                        <td>@(l.AbbandonoSec is { } a ? AnalisiService.Tempo(a) : "-")</td>
+                        <td>@(l.Spettatori == 0 ? "-" : l.Riviste.ToString("0.00") + "x")</td>
+                        <td>@(l.Sessioni == 0 ? "-" : l.PercStalli.ToString("0") + "%")</td>
+                        <td>@(l.Ore == 0 ? "-" : l.Ore.ToString("0.0"))</td>
+                    </tr>
+                }
+                @if (!_lezioni.Any(l => _tutte || l.Spettatori > 0)) { <tr><td colspan="8" class="muted">Nessuna lezione ha ancora spettatori.</td></tr> }
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <section class="an-sec" aria-labelledby="st-h">
+        <h2 id="st-h">Studenti</h2>
+        <div class="table-scroll">
+            <table class="data an-table">
+                <thead><tr><th>Studente</th><th>Piano</th><th>Stato</th><th>Ultima attività</th><th>Lezioni</th><th>Ore</th><th>Visioni (30 gg)</th></tr></thead>
+                <tbody>
+                @foreach (var s in _studenti)
+                {
+                    <tr>
+                        <td><a href="/admin/studenti/@s.Id" data-enhance-nav="false">@s.Nome</a><div class="muted small">@s.Email</div></td>
+                        <td>@s.Piano</td>
+                        <td><span class="chip @ClasseStato(s.Stato)">@s.Stato</span></td>
+                        <td>@Fmt.Data(s.UltimaAttivita)</td>
+                        <td>@s.Completate / @s.Disponibili</td>
+                        <td>@s.Ore.ToString("0.#")</td>
+                        <td>@s.Sessioni30</td>
+                    </tr>
+                }
+                @if (_studenti.Count == 0) { <tr><td colspan="7" class="muted">Nessuno studente.</td></tr> }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}
+
+@code {
+    private Panoramica? _p;
+    private List<RigaLezioneAnalisi> _lezioni = [];
+    private List<RigaStudente> _studenti = [];
+    private int _giorni = 30;
+    private bool _interni, _tutte;
+    private string _ordine = "numero";
+    private bool _discendente;
+
+    protected override Task OnInitializedAsync() => CaricaAsync();
+
+    private async Task ImpostaAsync(int giorni, bool interni) { _giorni = giorni; _interni = interni; await CaricaAsync(); }
+
+    private async Task CaricaAsync()
+    {
+        _p = await Servizio.PanoramicaAsync(_giorni, _interni);
+        _lezioni = await Servizio.LezioniAsync(_interni);
+        _studenti = await Servizio.StudentiAsync(_interni);
+    }
+
+    private IEnumerable<RigaLezioneAnalisi> Ordinate()
+    {
+        IEnumerable<RigaLezioneAnalisi> q = _lezioni;
+        if (_ordine == "numero") return q;
+        Func<RigaLezioneAnalisi, double> k = _ordine switch
+        {
+            "spett" => l => l.Spettatori, "compl" => l => l.Spettatori == 0 ? -1 : l.Completamento, "perc" => l => l.Spettatori == 0 ? -1 : l.PercGuardata,
+            "abb" => l => l.AbbandonoSec ?? -1, "riv" => l => l.Riviste, "stalli" => l => l.PercStalli, _ => l => l.Ore,
+        };
+        return _discendente ? q.OrderByDescending(k) : q.OrderBy(k);
+    }
+
+    private RenderFragment Th(string chiave, string testo) => @<th aria-sort="@(_ordine == chiave ? (_discendente ? "descending" : "ascending") : "none")">
+        <button type="button" class="linklike" @onclick="() => { _discendente = _ordine == chiave ? !_discendente : true; _ordine = chiave; }">@testo@(_ordine == chiave ? (_discendente ? " ▾" : " ▴") : "")</button></th>;
+
+    private static string Nome(string d) => d switch { "mobile" => "Telefono", "tablet" => "Tablet", _ => "Computer" };
+    private static string ClasseStato(string s) => s switch { "Attivo" => "ok", "Ha finito" => "ok", "A rischio" => "warn", "Mai iniziato" => "off", _ => "" };
+
+    /// <summary>Istogramma semplice in SVG: si adatta alla larghezza, con il valore in un suggerimento su ogni barra.</summary>
+    private static RenderFragment Barre(double[] valori, string[] etichette, string unita) => @<div class="chart">
+        @{
+            var max = Math.Max(1, valori.Max());
+            var n = valori.Length;
+            var w = 600.0; var h = 150.0; var gap = 3.0; var bw = (w - gap * (n - 1)) / n;
+        }
+        <svg viewBox="0 0 @w.ToString("0") @(h + 22)" role="img" aria-label="@unita" preserveAspectRatio="none">
+            @for (var i = 0; i < n; i++)
+            {
+                var bh = valori[i] / max * h;
+                <rect x="@((i * (bw + gap)).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))" y="@((h - bh).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture))" width="@bw.ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)" height="@Math.Max(valori[i] > 0 ? 2 : 0, bh).ToString("0.##", System.Globalization.CultureInfo.InvariantCulture)" rx="2" class="bar"><title>@etichette[i]: @valori[i].ToString("0.#") @unita</title></rect>
+            }
+        </svg>
+        <div class="axis"><span>@etichette[0]</span><span>@etichette[n / 2]</span><span>@etichette[n - 1]</span></div>
+    </div>;
+}

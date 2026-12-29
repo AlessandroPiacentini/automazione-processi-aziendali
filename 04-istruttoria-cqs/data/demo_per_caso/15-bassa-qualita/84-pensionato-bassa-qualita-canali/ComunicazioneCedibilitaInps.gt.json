@@ -1,0 +1,17 @@
+{
+  "CodiceFiscale": "CNLDNI48M13A662S",
+  "NumeroPensione": "72574936",
+  "CategoriaPensione": "VO - Pensione di vecchiaia",
+  "Decorrenza": "2014-08-01",
+  "ImportoLordoMensile": 1781.0,
+  "NettoMensile": 1465.3,
+  "Tredicesima": null,
+  "RitenuteIrpef": null,
+  "Addizionali": null,
+  "Detrazioni": null,
+  "QuotaCedibile": 293.06,
+  "QuotaPignorabile": null,
+  "CessioniODelegheInCorso": 0.0,
+  "DataEmissioneComunicazione": "2026-01-01",
+  "ValiditaGiorniComunicazione": 60
+}

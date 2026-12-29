@@ -1,0 +1,81 @@
+# Definizione di fascicolo — Microcredito
+#
+# Fase D — vedi delega-pagamento.yaml per le
+# semplificazioni deliberate comuni a tutti i 10 prodotti nuovi.
+
+schema: 1
+id: microcredito
+nome: "Microcredito"
+descrizione: "Finanziamento di piccolo importo ex art. 111 TUB, senza garanzie reali, con servizi di tutoraggio obbligatori."
+icona: seed
+
+attendibilita:
+  livello: plausibile
+  fonti:
+    - "Ente Nazionale per il Microcredito — Finanziamenti — https://www.microcredito.gov.it/finanziamenti.html (consultato 2026-08-27)"
+    - "LeggiOggi — DM 176/2014, attuazione art. 111 TUB — https://www.leggioggi.it/decreto-ministero-delleconomia-n-176-2014-attua-larticolo-111-testo-unico-bancario-microcredito/ (consultato 2026-08-27)"
+  note: >
+    Confermata la distinzione normativa fra microcredito imprenditoriale (art. 1 DM 176/2014, per
+    imprese/lavoro autonomo, tutoraggio obbligatorio) e microcredito sociale (art. 5, persone fisiche
+    vulnerabili, bisogni primari). Limiti di importo in transizione: la riforma 2023/2024 (DM 211/2023)
+    ha alzato il tetto imprenditoriale a 75.000-100.000€ (dai precedenti 25.000/35.000€) — non
+    implementato come calcolo di dominio in questa sessione (calcoli: []). Non confermato se la stessa
+    riforma abbia toccato anche il tetto sociale (10.000€). I documenti 'piano-impresa',
+    'attestazione-isee' e 'scheda-tutoraggio-microcredito' sono dedotti per analogia, non da un
+    fac-simile ufficiale ENM. Non rivisto da un umano.
+
+varianti:
+  - {id: imprenditoriale, nome: "Microcredito imprenditoriale", predefinita: true}
+  - {id: sociale, nome: "Microcredito sociale"}
+
+documenti:
+  - usa: documento-identita
+    solo_campi: [Nome, Cognome, DataNascita, NumeroDocumento, DataScadenza, CodiceFiscale]
+  - usa: codice-fiscale
+    solo_campi: [Nome, Cognome, CodiceFiscale]
+  - usa: secci
+  - usa: richiesta-prestito
+  - usa: estratto-conto
+    solo_campi: [Intestatario, Iban, Saldo]
+  - usa: visura-camerale
+  - usa: piano-impresa
+  - usa: attestazione-isee
+  - usa: scheda-tutoraggio-microcredito
+
+checklist:
+  comuni: [documento-identita, codice-fiscale, secci, richiesta-prestito, estratto-conto, scheda-tutoraggio-microcredito]
+  per_variante:
+    imprenditoriale: [visura-camerale, piano-impresa]
+    sociale: [attestazione-isee]
+
+deduzione_variante:
+  regole:
+    - {se_presente: visura-camerale, allora: imprenditoriale}
+    - {se_presente: attestazione-isee, allora: sociale}
+  predefinita: imprenditoriale
+
+validatori:
+  - {campo: CodiceFiscale, tipo: codice-fiscale-it, gravita: bloccante}
+  - {campo: PartitaIva, tipo: partita-iva-it, gravita: bloccante}
+  - {campo: Iban, tipo: iban, gravita: bloccante}
+
+confronti: []
+
+esclusi_da_confronto_automatico: []
+
+aml: {attivo: false}
+
+calcoli: []
+
+fermate: []
+
+pipeline:
+  - {id: ingresso, nome: "Ingresso & qualità", capacita: ingresso}
+  - {id: lettura, nome: "Lettura documenti", capacita: estrazione}
+  - {id: formali, nome: "Controlli formali", capacita: validatori}
+  - {id: calcoli, nome: "Completezza", capacita: calcoli-completezza}
+  - {id: esito, nome: "Esito → umano", capacita: decisione}
+
+giudice: {attivo: false}
+
+stima_manuale: {minuti_per_pratica: 45, fonte: "stima per la componente di tutoraggio, non misurata"}

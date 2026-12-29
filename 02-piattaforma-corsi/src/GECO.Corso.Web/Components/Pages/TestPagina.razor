@@ -1,0 +1,115 @@
+@page "/lezione/{Numero}/test"
+@using GECO.Corso.Infrastructure.Persistence
+@using Microsoft.AspNetCore.Antiforgery
+@using Microsoft.EntityFrameworkCore
+@inject AuthenticationStateProvider Auth
+@inject CorsoDbContext Db
+@inject TestService Test
+@inject IAntiforgery Antiforgery
+
+<PageTitle>Test della lezione · Italian AI Specialist</PageTitle>
+
+<div class="narrow">
+    @if (_lezione is null || _stato == StatoTest.NonDisponibile)
+    {
+        <h1>Test non disponibile</h1>
+        <p>Per questa lezione non c'è un test che puoi fare.</p>
+        <a class="btn" href="/" data-enhance-nav="false">Torna al corso</a>
+    }
+    else
+    {
+        <a class="crumb" href="/lezione/@_lezione.Numero" data-enhance-nav="false"><Icon Name="arrow-left" /> Lezione @_lezione.Numero, @_lezione.Titolo</a>
+        <h1>Test della lezione</h1>
+
+        @if (_stato == StatoTest.LezioneDaCompletare)
+        {
+            <div class="card" data-test-chiuso>
+                <p style="margin:0">Il test si apre quando completi la lezione: guardala fino in fondo o premi «Segna come completata».</p>
+            </div>
+        }
+        else if (_prova is not null)
+        {
+            <div class="card" data-esito>
+                <h2 style="margin-top:0">@_prova.Giuste @(_prova.Giuste == 1 ? "risposta giusta" : "risposte giuste") su @_prova.Totale (@_prova.Percentuale%)</h2>
+                <p class="muted small" style="margin:0">Fatto il @Fmt.Data(_prova.SvoltaIl)</p>
+                <p style="margin-bottom:0"><a class="btn" href="/lezione/@_lezione.Numero/test" data-enhance-nav="false">Rifai il test</a></p>
+            </div>
+            <Correzione Risposte="_prova.Risposte" />
+        }
+        else
+        {
+            <p class="muted">@_domande.Count domande, una sola risposta giusta ciascuna. Vedi subito la correzione e puoi rifarlo quando vuoi.</p>
+            <form method="post" action="/test/@_lezione.Id" data-form-test>
+                <input type="hidden" name="__RequestVerificationToken" value="@_csrf" />
+                @for (var n = 0; n < _domande.Count; n++)
+                {
+                    var d = _domande[n];
+                    <fieldset class="card" style="margin-bottom:14px">
+                        <legend><strong>@(n + 1). @d.Testo</strong></legend>
+                        @for (var i = 0; i < d.Opzioni.Count; i++)
+                        {
+                            <label style="display:flex;gap:10px;align-items:flex-start;margin-top:10px">
+                                <input type="radio" name="d_@d.Id" value="@i" required />
+                                <span>@d.Opzioni[i]</span>
+                            </label>
+                        }
+                    </fieldset>
+                }
+                <button class="btn" type="submit">Consegna e vedi la correzione</button>
+            </form>
+        }
+
+        @if (_storico.Count > 0)
+        {
+            <h2>I tuoi tentativi</h2>
+            <div class="table-scroll">
+                <table class="data" data-storico>
+                    <thead><tr><th>Quando</th><th>Risultato</th><th></th></tr></thead>
+                    <tbody>
+                    @foreach (var p in _storico)
+                    {
+                        <tr>
+                            <td>@Fmt.Data(p.SvoltaIl)</td>
+                            <td>@p.Giuste / @p.Totale (@p.Percentuale%)</td>
+                            <td><a href="/lezione/@_lezione.Numero/test?prova=@p.Id" data-enhance-nav="false">Rivedi</a></td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        }
+    }
+</div>
+
+@code {
+    [Parameter] public string Numero { get; set; } = "";
+    [SupplyParameterFromQuery(Name = "prova")] private Guid? ProvaId { get; set; }
+    [CascadingParameter] private HttpContext? Http { get; set; }
+
+    private Lezione? _lezione;
+    private StatoTest _stato;
+    private List<DomandaTest> _domande = [];
+    private List<ProvaTest> _storico = [];
+    private ProvaTest? _prova;
+    private string _csrf = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        var u = (await Auth.GetAuthenticationStateAsync()).User;
+        if (LessonAccessService.UserId(u) is not { } uid) return;
+        _lezione = await Db.Lezioni.AsNoTracking().FirstOrDefaultAsync(l => l.Numero == Numero);
+        if (_lezione is not null) _stato = await Test.StatoAsync(u, _lezione.Id);
+        if (_lezione is null || _stato == StatoTest.NonDisponibile)
+        {
+            if (Http is not null) Http.Response.StatusCode = StatusCodes.Status404NotFound;
+            return;
+        }
+        _storico = await Test.StoricoAsync(uid, _lezione.Id);   // solo i propri: un id altrui nell'indirizzo non trova nulla
+        _prova = ProvaId is { } id ? _storico.FirstOrDefault(p => p.Id == id) : null;
+        if (_stato == StatoTest.Pronto && _prova is null)
+        {
+            _domande = await Test.DomandeAsync(_lezione.Id);
+            if (Http is not null) _csrf = Antiforgery.GetAndStoreTokens(Http).RequestToken ?? "";
+        }
+    }
+}

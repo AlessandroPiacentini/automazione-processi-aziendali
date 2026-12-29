@@ -1,0 +1,13 @@
+{
+  "Compagnia": "AXA Assicurazioni S.p.A.",
+  "Contraente": "Prestitalia S.p.A.",
+  "Assicurato": "Ramazzotti Annetta (RMZNTT82C43Z112B)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 24148.24,
+  "DurataCoperturaMesi": 84,
+  "Premio": 965.93,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Prestitalia S.p.A."
+}

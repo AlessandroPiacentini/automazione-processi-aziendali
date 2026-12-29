@@ -1,0 +1,85 @@
+@page "/accedi"
+@attribute [AllowAnonymous]
+@layout AuthLayout
+@using System.ComponentModel.DataAnnotations
+@using GECO.Corso.Infrastructure.Persistence
+@inject SignInManager<Studente> SignIn
+@inject UserManager<Studente> Users
+@inject CorsoDbContext Db
+@inject TimeProvider Time
+@inject NavigationManager Nav
+
+<PageTitle>Accedi · Italian AI Specialist</PageTitle>
+<h1>Bentornato</h1>
+<p class="lead">Accedi per riprendere le lezioni.</p>
+
+@if (_errore is not null)
+{
+    <div class="alert error" role="alert">@_errore</div>
+}
+
+<EditForm Model="Input" FormName="accedi" OnValidSubmit="AccediAsync" method="post">
+    <DataAnnotationsValidator />
+    <div class="field">
+        <label for="email">Email</label>
+        <InputText id="email" type="email" @bind-Value="Input.Email" autocomplete="username" />
+    </div>
+    <div class="field">
+        <label for="password">Password</label>
+        <InputText id="password" type="password" @bind-Value="Input.Password" autocomplete="current-password" />
+    </div>
+    <ValidationSummary />
+    <button class="btn" type="submit">Accedi</button>
+</EditForm>
+<p class="auth-foot"><a href="/password-dimenticata">Hai dimenticato la password?</a></p>
+
+@code {
+    [CascadingParameter] private HttpContext HttpContext { get; set; } = default!;
+    [SupplyParameterFromQuery] private string? ReturnUrl { get; set; }
+    [SupplyParameterFromForm] private LoginInput Input { get; set; } = new();
+    private string? _errore;
+
+    private async Task AccediAsync()
+    {
+        const string generico = "Email o password non corretti.";
+        var ora = Time.GetUtcNow().UtcDateTime;
+        var utente = await Users.FindByEmailAsync(Input.Email.Trim());
+
+        if (utente is not null && utente.Stato == StatoStudente.Sospeso)
+        {
+            Db.Eventi.Add(Evento.Create(TipoEvento.LoginFallito, ora, utente.Id, dettaglio: "sospeso"));
+            await Db.SaveChangesAsync();
+            _errore = generico;
+            return;
+        }
+
+        var esito = await SignIn.PasswordSignInAsync(utente?.UserName ?? Input.Email.Trim(), Input.Password,
+            isPersistent: true, lockoutOnFailure: true);
+
+        if (esito.Succeeded && utente is not null)
+        {
+            utente.UltimoAccesso = ora;
+            await Users.UpdateAsync(utente);
+            Db.Eventi.Add(Evento.Create(TipoEvento.Login, ora, utente.Id));
+            await Db.SaveChangesAsync();
+            Nav.NavigateTo(UrlLocale(ReturnUrl), forceLoad: true);
+            return;
+        }
+
+        Db.Eventi.Add(Evento.Create(TipoEvento.LoginFallito, ora, utente?.Id, dettaglio: esito.IsLockedOut ? "bloccato" : null));
+        await Db.SaveChangesAsync();
+        _errore = esito.IsLockedOut ? "Troppi tentativi. Riprova tra 15 minuti." : generico;
+    }
+
+    // Solo percorsi locali: niente redirect aperti.
+    private static string UrlLocale(string? url)
+        => !string.IsNullOrEmpty(url) && url.StartsWith('/') && !url.StartsWith("//") && !url.StartsWith("/\\") ? url : "/";
+
+    private class LoginInput
+    {
+        [Required(ErrorMessage = "Inserisci l'email.")] [EmailAddress(ErrorMessage = "Email non valida.")]
+        public string Email { get; set; } = "";
+        [Required(ErrorMessage = "Inserisci la password.")]
+        public string Password { get; set; } = "";
+    }
+}

@@ -1,0 +1,412 @@
+@page "/impostazioni"
+@rendermode InteractiveServer
+@using System.Text
+@using GECO.CRM.Infrastructure.Health
+@using GECO.CRM.Infrastructure.Verification
+@using Microsoft.Extensions.Options
+@inject IConfiguration Configuration
+@inject IContactRepository ContactRepository
+@inject IJSRuntime JS
+@inject ToastService Toast
+@inject IAgentDecisionRepository AgentDecisionRepository
+@inject IForbiddenPhraseRepository ForbiddenPhraseRepository
+@inject IWorkerHealthService WorkerHealthService
+@inject IEmailVerificationCacheRepository EmailVerificationCacheRepository
+@inject IOptions<EmailVerificationOptions> EmailVerificationOptions
+@inject IUnitOfWork UnitOfWork
+@inject AuthenticationStateProvider AuthenticationStateProvider
+
+<PageTitle>Impostazioni — GECO.CRM</PageTitle>
+
+<h1 class="text-h1 geco-page-title">Impostazioni</h1>
+
+<div class="geco-settings-grid">
+    <div class="geco-card">
+        <div class="geco-card-header">Mittente</div>
+        <div class="geco-card-body geco-field-list">
+            <div class="geco-detail-row">
+                <span class="geco-label">Nome</span>
+                <span class="text-small">@ValueOrUnavailable(_fromName)</span>
+            </div>
+            <div class="geco-detail-row">
+                <span class="geco-label">Email</span>
+                <span class="text-small mono">@ValueOrUnavailable(_fromAddress)</span>
+            </div>
+            <div class="geco-detail-row">
+                <span class="geco-label">Reply-to</span>
+                <span class="text-small mono">@ValueOrUnavailable(_replyTo)</span>
+            </div>
+            <p class="text-xs text-muted-geco geco-detail-spaced">
+                Configurato via variabili d'ambiente del container Worker — non visibile/modificabile da qui se vuoto.
+            </p>
+        </div>
+    </div>
+
+    <div class="geco-card">
+        <div class="geco-card-header">Invii</div>
+        <div class="geco-card-body geco-field-list">
+            <div class="geco-detail-row">
+                <span class="geco-label">Tetto giornaliero</span>
+                <span class="text-small">@ValueOrUnavailable(_dailyCap)</span>
+            </div>
+            <div class="geco-detail-row">
+                <span class="geco-label">Delay warm-up</span>
+                <span class="text-small">@_delayRange</span>
+            </div>
+            <div class="geco-detail-row">
+                <span class="geco-label">Modalità</span>
+                <span class="text-small">@ValueOrUnavailable(_dryRun)</span>
+            </div>
+            <p class="text-xs text-muted-geco geco-detail-spaced">
+                Sola lettura, curati dal Worker (<code class="mono">Outreach:Worker:*</code>).
+            </p>
+        </div>
+    </div>
+
+    <div class="geco-card">
+        <div class="geco-card-header">Verifica email</div>
+        <div class="geco-card-body geco-field-list">
+            <div class="geco-detail-row">
+                <span class="geco-label">Verifiche oggi</span>
+                <span class="text-small">@_emailVerificationsToday / @_emailVerificationDailyCap</span>
+            </div>
+            <div class="geco-detail-row">
+                <span class="geco-label">Provider esterno</span>
+                <span class="text-small">@(_externalEmailVerifierConfigured ? "configurato" : "non configurato — solo sintassi+MX")</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="geco-card">
+        <div class="geco-card-header">Aspetto</div>
+        <div class="geco-card-body geco-field-list">
+            <div class="geco-field">
+                <label class="geco-label">Tema</label>
+                <select class="geco-select" @bind="_theme" @bind:after="ApplyThemeAsync">
+                    <option value="auto">Automatico (segue il sistema)</option>
+                    <option value="light">Chiaro</option>
+                    <option value="dark">Scuro</option>
+                </select>
+            </div>
+            <div class="geco-field">
+                <label class="geco-label">Densità di default (Contatti)</label>
+                <select class="geco-select" @bind="_density" @bind:after="ApplyDensityAsync">
+                    <option value="compact">Compact</option>
+                    <option value="comfortable">Comfortable</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="geco-card">
+        <div class="geco-card-header">Integrità audit trail</div>
+        <div class="geco-card-body geco-field-list">
+            <p class="text-xs text-muted-geco">
+                Ricalcola l'intera catena di hash delle decisioni degli agenti (<a href="/audit" class="geco-link-button">/audit</a>) e segnala il primo record eventualmente rotto.
+            </p>
+            <div class="geco-detail-spaced">
+                <Button Variant="secondary" Size="sm" OnClick="VerifyChainAsync" Disabled="_verifying">Verifica</Button>
+            </div>
+            @if (_verificationResult is not null)
+            {
+                @if (_verificationResult.Ok)
+                {
+                    <p class="text-small geco-integrity-ok">✅ Catena integra — @_verificationResult.CheckedCount decisioni verificate.</p>
+                }
+                else
+                {
+                    <p class="text-small geco-integrity-broken">❌ Catena rotta al record @_verificationResult.FirstBrokenId (su @_verificationResult.CheckedCount verificate).</p>
+                }
+            }
+        </div>
+    </div>
+
+    <div class="geco-card">
+        <div class="geco-card-header">Blacklist di frasi</div>
+        <div class="geco-card-body geco-field-list">
+            <p class="text-xs text-muted-geco">
+                Nessun messaggio con una di queste formulazioni (verificate sul testo renderizzato finale) parte — il Worker lo blocca e apre un'escalation. Solo qui si disattiva una voce: nessun tool MCP può farlo.
+            </p>
+
+            <div class="geco-field">
+                <label class="geco-label">Nuova frase *</label>
+                <input class="geco-input" @bind="_newPhrase" placeholder="es. una formulazione da evitare" />
+            </div>
+            <div class="geco-field">
+                <label class="geco-label">Motivo *</label>
+                <input class="geco-input" @bind="_newPhraseReason" placeholder="perché è dannosa" />
+            </div>
+            @if (!string.IsNullOrEmpty(_phraseError))
+            {
+                <p class="text-small geco-drawer-error">@_phraseError</p>
+            }
+            <div class="geco-detail-spaced">
+                <Button Variant="secondary" Size="sm" OnClick="AddForbiddenPhraseAsync">Aggiungi alla blacklist</Button>
+            </div>
+
+            <hr class="geco-drawer-separator" />
+
+            @if (_forbiddenPhrases.Count == 0)
+            {
+                <p class="text-small text-muted-geco">Nessuna voce ancora.</p>
+            }
+            else
+            {
+                @foreach (var phrase in _forbiddenPhrases)
+                {
+                    <div class="geco-list-row">
+                        <div>
+                            <span class="text-small @(phrase.IsActive ? "" : "geco-phrase-inactive")">"@phrase.Phrase"</span>
+                            @if (!phrase.IsActive)
+                            {
+                                <span class="text-xs text-muted-geco"> — disattivata</span>
+                            }
+                        </div>
+                        <div class="text-xs text-muted-geco">@phrase.Reason — aggiunta da @phrase.AddedBy il @RelativeTime.Absolute(phrase.AddedAt)</div>
+                        @if (!phrase.IsActive && !string.IsNullOrWhiteSpace(phrase.DeactivationReason))
+                        {
+                            <div class="text-xs text-muted-geco">Disattivata da @phrase.DeactivatedBy: @phrase.DeactivationReason</div>
+                        }
+                        @if (phrase.IsActive)
+                        {
+                            @if (_deactivatingPhraseId == phrase.Id)
+                            {
+                                <div class="geco-bulk-inline geco-detail-spaced">
+                                    <input class="geco-input" placeholder="Motivo della disattivazione" @bind="_deactivationReason" />
+                                    <Button Variant="danger" Size="sm" Disabled="@string.IsNullOrWhiteSpace(_deactivationReason)" OnClick="() => ConfirmDeactivatePhraseAsync(phrase.Id)">Conferma</Button>
+                                    <Button Variant="ghost" Size="sm" OnClick="() => _deactivatingPhraseId = null">Annulla</Button>
+                                </div>
+                            }
+                            else
+                            {
+                                <button type="button" class="geco-link-button" @onclick="() => StartDeactivatePhrase(phrase.Id)">Disattiva</button>
+                            }
+                        }
+                    </div>
+                }
+            }
+        </div>
+    </div>
+
+    <div class="geco-card">
+        <div class="geco-card-header">Sistema</div>
+        <div class="geco-card-body geco-field-list">
+            <div class="geco-detail-row">
+                <span class="geco-label">Versione</span>
+                <span class="text-small">v1.0</span>
+            </div>
+            <div class="geco-detail-row">
+                <span class="geco-label">Endpoint MCP</span>
+                <span class="text-small mono">@_mcpEndpoint</span>
+            </div>
+            <div class="geco-detail-spaced">
+                <Button Variant="secondary" Size="sm" OnClick="ExportAllContactsAsync">Esporta dati (CSV contatti)</Button>
+            </div>
+        </div>
+    </div>
+
+    <div class="geco-card">
+        <div class="geco-card-header">Stato Worker</div>
+        <div class="geco-card-body geco-field-list">
+            @if (_workerHealth.Count == 0)
+            {
+                <p class="text-small text-muted-geco">Nessun battito registrato finora — il Worker non ha ancora completato un ciclo.</p>
+            }
+            else
+            {
+                @foreach (var worker in _workerHealth)
+                {
+                    <div class="geco-detail-row">
+                        <span class="geco-label">@worker.WorkerName</span>
+                        <span class="text-small">
+                            @if (worker.IsHealthy)
+                            {
+                                <span class="geco-integrity-ok">Sano</span>
+                            }
+                            else
+                            {
+                                <span class="geco-integrity-broken">Non sano</span>
+                            }
+                            — ultimo battito @FormatAge((long)worker.Age.TotalSeconds) fa (@worker.LastBeatAt.ToLocalTime().ToString("g"))
+                        </span>
+                        @if (!string.IsNullOrWhiteSpace(worker.LastTickSummary))
+                        {
+                            <span class="text-xs text-muted-geco">@worker.LastTickSummary</span>
+                        }
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</div>
+
+@code {
+    private string? _fromName;
+    private string? _fromAddress;
+    private string? _replyTo;
+    private string? _dailyCap;
+    private string _delayRange = "—";
+    private string? _dryRun;
+    private string _mcpEndpoint = string.Empty;
+    private IReadOnlyList<WorkerHealthStatus> _workerHealth = [];
+    private int _emailVerificationsToday;
+    private int _emailVerificationDailyCap;
+    private bool _externalEmailVerifierConfigured;
+
+    private string _theme = "auto";
+    private string _density = "compact";
+
+    private bool _verifying;
+    private AgentDecisionChainVerification? _verificationResult;
+
+    private IReadOnlyList<ForbiddenPhrase> _forbiddenPhrases = [];
+    private string _newPhrase = string.Empty;
+    private string _newPhraseReason = string.Empty;
+    private string _phraseError = string.Empty;
+    private Guid? _deactivatingPhraseId;
+    private string _deactivationReason = string.Empty;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _fromName = Configuration["Outreach:Email:Smtp:FromName"];
+        _fromAddress = Configuration["Outreach:Email:Smtp:FromAddress"];
+        _replyTo = Configuration["Outreach:Email:Smtp:ReplyToAddress"];
+        _dailyCap = Configuration["Outreach:Worker:DailyCap"];
+        _dryRun = Configuration["Outreach:Worker:DryRun"];
+
+        var min = Configuration["Outreach:Worker:MinDelayMs"];
+        var max = Configuration["Outreach:Worker:MaxDelayMs"];
+        _delayRange = min is null && max is null ? "non disponibile da qui" : $"{min ?? "?"}–{max ?? "?"} ms";
+
+        var publicBaseUrl = (Configuration["Outreach:Worker:PublicBaseUrl"] ?? "https://crm.example.com").TrimEnd('/');
+        _mcpEndpoint = $"{publicBaseUrl}/mcp";
+
+        _workerHealth = await WorkerHealthService.GetHealthAsync();
+
+        _emailVerificationDailyCap = EmailVerificationOptions.Value.MaxVerificationsPerDay;
+        _emailVerificationsToday = await EmailVerificationCacheRepository.CountCheckedSinceAsync(DateTime.UtcNow.Date);
+        _externalEmailVerifierConfigured = ExternalApiEmailVerifier.IsConfigured(Configuration);
+
+        _forbiddenPhrases = await ForbiddenPhraseRepository.ListAsync();
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _theme = await JS.InvokeAsync<string>("gecoTheme.current");
+            _density = await JS.InvokeAsync<string>("gecoDensity.get");
+            StateHasChanged();
+        }
+    }
+
+    private async Task ApplyThemeAsync()
+    {
+        await JS.InvokeVoidAsync("gecoTheme.apply", _theme);
+        Toast.Success("Tema aggiornato.");
+    }
+
+    private async Task ApplyDensityAsync()
+    {
+        await JS.InvokeVoidAsync("gecoDensity.set", _density);
+        Toast.Success("Densità di default aggiornata.");
+    }
+
+    private async Task ExportAllContactsAsync()
+    {
+        var result = await ContactRepository.SearchAsync(new ContactSearchQuery(PageSize: 2000));
+
+        var sb = new StringBuilder();
+        sb.AppendLine("Nome,Azienda,Ruolo,Email,Stage,Segmento,StatoEmail,StatoLinkedIn,Fonte");
+        foreach (var c in result.Items)
+        {
+            sb.AppendLine($"\"{c.FullName}\",\"{c.Company}\",\"{c.Role}\",\"{c.Email}\",\"{c.Stage}\",\"{c.Segment}\",\"{c.EmailStatus}\",\"{c.LinkedInStatus}\",\"{c.Source}\"");
+        }
+
+        await JS.InvokeVoidAsync("gecoDownload.text", $"geco-crm-contatti-{DateTime.Now:yyyyMMdd-HHmm}.csv", sb.ToString(), "text/csv");
+        Toast.Success($"Esportati {result.Items.Count} contatti.");
+    }
+
+    private static string ValueOrUnavailable(string? value) => string.IsNullOrWhiteSpace(value) ? "non disponibile da qui" : value;
+
+    private static string FormatAge(long ageSeconds) => ageSeconds switch
+    {
+        < 60 => $"{ageSeconds}s",
+        < 3600 => $"{ageSeconds / 60}min",
+        _ => $"{ageSeconds / 3600}h"
+    };
+
+    private async Task VerifyChainAsync()
+    {
+        _verifying = true;
+        StateHasChanged();
+
+        _verificationResult = await AgentDecisionRepository.VerifyChainAsync();
+
+        _verifying = false;
+        if (_verificationResult.Ok)
+        {
+            Toast.Success($"Catena integra — {_verificationResult.CheckedCount} decisioni verificate.");
+        }
+        else
+        {
+            Toast.Error($"Catena rotta al record {_verificationResult.FirstBrokenId}.");
+        }
+    }
+
+    private async Task AddForbiddenPhraseAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_newPhrase) || string.IsNullOrWhiteSpace(_newPhraseReason))
+        {
+            _phraseError = "Frase e motivo sono obbligatori.";
+            return;
+        }
+
+        var addedBy = await CurrentUserNameAsync();
+        var phrase = ForbiddenPhrase.Create(_newPhrase, _newPhraseReason, addedBy);
+        await ForbiddenPhraseRepository.AddAsync(phrase);
+        await UnitOfWork.SaveChangesAsync();
+
+        _newPhrase = string.Empty;
+        _newPhraseReason = string.Empty;
+        _phraseError = string.Empty;
+        Toast.Success("Frase aggiunta alla blacklist.");
+        _forbiddenPhrases = await ForbiddenPhraseRepository.ListAsync();
+    }
+
+    private void StartDeactivatePhrase(Guid id)
+    {
+        _deactivatingPhraseId = id;
+        _deactivationReason = string.Empty;
+    }
+
+    /// <summary>Solo qui (UI autenticata) una voce si disattiva: nessun tool MCP lo fa. DeactivatedBy viene dall'identità OIDC reale, non da un valore passato dal chiamante.</summary>
+    private async Task ConfirmDeactivatePhraseAsync(Guid id)
+    {
+        if (string.IsNullOrWhiteSpace(_deactivationReason))
+        {
+            return;
+        }
+
+        var phrase = await ForbiddenPhraseRepository.GetByIdAsync(id);
+        if (phrase is null)
+        {
+            return;
+        }
+
+        var deactivatedBy = await CurrentUserNameAsync();
+        phrase.Deactivate(deactivatedBy, _deactivationReason);
+        await UnitOfWork.SaveChangesAsync();
+
+        _deactivatingPhraseId = null;
+        _deactivationReason = string.Empty;
+        Toast.Success("Frase disattivata.");
+        _forbiddenPhrases = await ForbiddenPhraseRepository.ListAsync();
+    }
+
+    private async Task<string> CurrentUserNameAsync()
+    {
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        return authState.User.Identity?.Name ?? "Alessandro";
+    }
+}

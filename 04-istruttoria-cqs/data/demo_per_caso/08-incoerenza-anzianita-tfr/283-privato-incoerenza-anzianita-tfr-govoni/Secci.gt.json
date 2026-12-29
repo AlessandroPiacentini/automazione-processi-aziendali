@@ -1,0 +1,17 @@
+{
+  "Finanziatore": "IBL Banca S.p.A.",
+  "Intermediario": "Mediazione Creditizia GE.CO. S.r.l.",
+  "NumeroIscrizioneOam": "M845",
+  "ImportoTotaleCredito": 24340.1,
+  "ImportoTotaleDovuto": 31755.24,
+  "Tan": 6.15,
+  "TaegIsc": 8.34,
+  "NumeroRate": 108,
+  "ImportoRata": 294.03,
+  "DurataMesi": 108,
+  "Decorrenza": "2026-02-01",
+  "Scadenza": null,
+  "Spese": 390.18,
+  "CondizioniEstinzioneAnticipata": "Art. 125-sexies TUB, quote non maturate rimborsabili",
+  "IbanErogazione": "IT95Z8434050998259876116077"
+}

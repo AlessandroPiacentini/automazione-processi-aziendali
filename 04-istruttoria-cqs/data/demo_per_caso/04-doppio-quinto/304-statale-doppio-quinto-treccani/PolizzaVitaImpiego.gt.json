@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Cardif Assurance Vie",
+  "Contraente": "Pitagora S.p.A.",
+  "Assicurato": "Treccani Olga (TRCLGO83M54L219M)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 18954.57,
+  "DurataCoperturaMesi": 84,
+  "Premio": 758.18,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Pitagora S.p.A."
+}

@@ -1,0 +1,15 @@
+<div class="d-flex align-items-center mb-2">
+    <span class="text-muted small" style="width: 90px;">@Label</span>
+    <div class="progress flex-grow-1" style="height: 1.25rem;">
+        <div class="progress-bar @(CssClass ?? "bg-primary")" style="width: @Percent%;">@Count</div>
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public string Label { get; set; } = string.Empty;
+    [Parameter] public int Count { get; set; }
+    [Parameter] public int Max { get; set; }
+    [Parameter] public string? CssClass { get; set; }
+
+    private int Percent => Max <= 0 ? 0 : Math.Clamp(Count * 100 / Max, 0, 100);
+}

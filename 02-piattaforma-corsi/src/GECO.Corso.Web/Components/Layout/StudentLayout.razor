@@ -1,0 +1,53 @@
+@inherits LayoutComponentBase
+@inject AuthenticationStateProvider Auth
+
+<div class="shell">
+    <header class="topbar">
+        <div class="container">
+            <a class="brand" href="/" data-enhance-nav="false">
+                <img class="brand-logo" src="@Assets["images/geco-logo.svg"]" alt="" width="27" height="30" />
+                Italian AI Specialist
+            </a>
+            <nav aria-label="Principale">
+                <NavLink class="nav-link" href="/" Match="NavLinkMatch.All" data-enhance-nav="false">Corso</NavLink>
+                <NavLink class="nav-link" href="/piano" data-enhance-nav="false">Piano</NavLink>
+                <NavLink class="nav-link" href="/profilo" data-enhance-nav="false">Profilo</NavLink>
+                @if (_admin)
+                {
+                    <a class="nav-link" href="/admin" data-enhance-nav="false">Admin</a>
+                }
+                <form class="logout-form" method="post" action="/esci">
+                    <input type="hidden" name="__RequestVerificationToken" value="@_csrf" />
+                    <button class="linkish" type="submit">Esci</button>
+                </form>
+            </nav>
+        </div>
+    </header>
+    <main class="page">
+        <div class="container">
+            @Body
+        </div>
+    </main>
+    <footer class="footer">
+        <div class="container">
+            <span>GE.CO. Group Sagl</span>
+            <span>Serve aiuto? Scrivi a <a href="mailto:info@example.com">info@example.com</a></span>
+            <a href="/privacy">Privacy</a>
+            <a href="/termini">Termini e recesso</a>
+        </div>
+    </footer>
+</div>
+
+@code {
+    [CascadingParameter] private HttpContext? Http { get; set; }
+    [Inject] private Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery { get; set; } = default!;
+    private bool _admin;
+    private string _csrf = "";
+
+    protected override async Task OnInitializedAsync()
+    {
+        var st = await Auth.GetAuthenticationStateAsync();
+        _admin = st.User.IsInRole("Admin");
+        if (Http is not null) _csrf = Antiforgery.GetAndStoreTokens(Http).RequestToken ?? "";
+    }
+}

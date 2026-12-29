@@ -1,0 +1,286 @@
+@page "/audit/{RunId:guid}"
+@rendermode InteractiveServer
+@using System.Text.Json
+@using GECO.CRM.Domain.Enums
+@inject IAgentRunRepository AgentRunRepository
+@inject IAgentDecisionRepository AgentDecisionRepository
+@inject IPredictionRepository PredictionRepository
+@inject IVerticalRepository VerticalRepository
+
+<PageTitle>Run — Audit — GECO.CRM</PageTitle>
+
+<a href="/audit" class="geco-back-link">« Torna all'audit</a>
+
+@if (_notFound)
+{
+    <EmptyState IconName="calendar-clock" Title="Run non trovato" Description="Potrebbe essere stato eliminato — l'audit trail non permette comunque di modificarlo, solo di non trovarlo più." />
+}
+else if (_run is null)
+{
+    <Skeleton Height="120px" />
+    <div class="geco-detail-spaced">
+        <Skeleton Height="80px" />
+        <Skeleton Height="80px" />
+    </div>
+}
+else
+{
+    <header class="geco-detail-header">
+        <div class="geco-detail-heading">
+            <h2 class="text-h2">@_run.RunType — @_run.Role</h2>
+            <span class="text-small text-muted-geco">
+                @(_run.VerticalId is not null && _verticalName is not null ? _verticalName : "Nessun verticale") ·
+                playbook @_run.PlaybookVersion · avviato da @_run.TriggeredBy
+            </span>
+            <div class="geco-detail-chips">
+                <StatusChip Spec="StatusMaps.ForRunStatus(_run.Status)" />
+            </div>
+        </div>
+    </header>
+
+    <div class="geco-kpi-row">
+        <KpiTile Label="Decisioni" Value="@_run.DecisionsCount.ToString()" />
+        <KpiTile Label="Escalation" Value="@_run.EscalationsCount.ToString()" Variant="@(_run.EscalationsCount > 0 ? "danger" : "accent")" />
+        <KpiTile Label="Costo stimato" Value="@_run.EstimatedCostUnits.ToString("0.##")" />
+        <KpiTile Label="Durata" Value="@DurationLabel" />
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(_run.SummaryText))
+    {
+        <div class="geco-callout geco-callout-info geco-detail-spaced">
+            <Icon Name="check" Size="16" />
+            <span>@_run.SummaryText</span>
+        </div>
+    }
+    @if (!string.IsNullOrWhiteSpace(_run.Error))
+    {
+        <div class="geco-callout geco-callout-warning geco-detail-spaced">
+            <Icon Name="mail-x" Size="16" />
+            <span>@_run.Error</span>
+        </div>
+    }
+
+    <div class="text-h3 geco-detail-spaced">Decisioni (@_decisions.Count)</div>
+
+    @if (_decisions.Count == 0)
+    {
+        <EmptyState IconName="message-square" Title="Nessuna decisione registrata" Description="Il run è aperto ma non ha ancora registrato nulla, oppure non ha mai preso decisioni (es. un digest)." />
+    }
+    else
+    {
+        @foreach (var decision in _decisions)
+        {
+            <div class="geco-card geco-detail-spaced" id="decision-@decision.Id">
+                <div class="geco-card-body geco-audit-decision-row" @onclick="() => ToggleExpand(decision.Id)">
+                    <span class="mono text-xs text-muted-geco">#@decision.SequenceNumber</span>
+                    <span class="text-small"><strong>@decision.DecisionType</strong></span>
+                    <span class="mono text-small">@decision.Target</span>
+                    <span class="text-small">→ @decision.Chosen</span>
+                    <StatusChip Spec="StatusMaps.ForDecisionOutcome(decision.Outcome)" />
+                    <div class="geco-audit-conf" title="Confidenza @decision.Confidence.ToString("P0")">
+                        <div class="geco-audit-conf-track">
+                            <div class="geco-audit-conf-fill" style="width:@((decision.Confidence * 100).ToString("0"))%"></div>
+                        </div>
+                        <span class="text-xs mono">@decision.Confidence.ToString("P0")</span>
+                    </div>
+                    <span class="text-xs text-muted-geco" title="@RelativeTime.Absolute(decision.Timestamp)">@RelativeTime.Format(decision.Timestamp)</span>
+                    <Icon Name="@(_expanded.Contains(decision.Id) ? "chevron-down" : "chevron-right")" Size="16" />
+                </div>
+
+                @if (_expanded.Contains(decision.Id))
+                {
+                    <div class="geco-card-body geco-audit-decision-body">
+                        <div class="geco-field">
+                            <label class="geco-label">Perché</label>
+                            <p class="text-small">@decision.Reasoning</p>
+                        </div>
+
+                        @if (!string.IsNullOrWhiteSpace(decision.Assumptions))
+                        {
+                            <div class="geco-field">
+                                <label class="geco-label">Assunzioni</label>
+                                <p class="text-small">@decision.Assumptions</p>
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrWhiteSpace(decision.AlternativesJson))
+                        {
+                            <div class="geco-field">
+                                <label class="geco-label">Alternative scartate</label>
+                                <p class="text-small mono" style="white-space:pre-wrap;word-break:break-word">@decision.AlternativesJson</p>
+                            </div>
+                        }
+
+                        @if (!string.IsNullOrWhiteSpace(decision.SourcesJson))
+                        {
+                            <div class="geco-field">
+                                <label class="geco-label">Fonti</label>
+                                <ul class="geco-audit-sources">
+                                    @foreach (var source in ParseSources(decision.SourcesJson))
+                                    {
+                                        <li class="text-small">
+                                            @if (source.StartsWith("http://") || source.StartsWith("https://"))
+                                            {
+                                                <a href="@source" target="_blank" rel="noopener">@source <Icon Name="external-link" Size="12" /></a>
+                                            }
+                                            else
+                                            {
+                                                @source
+                                            }
+                                        </li>
+                                    }
+                                </ul>
+                            </div>
+                        }
+
+                        @if (decision.SupersedesDecisionId is not null)
+                        {
+                            <div class="geco-field">
+                                <label class="geco-label">Corregge</label>
+                                @if (_supersedesRunIds.TryGetValue(decision.SupersedesDecisionId.Value, out var otherRunId))
+                                {
+                                    <a href="/audit/@otherRunId#decision-@decision.SupersedesDecisionId" class="geco-inline-link">decisione #@decision.SupersedesDecisionId</a>
+                                }
+                                else
+                                {
+                                    <span class="text-small mono">decisione @decision.SupersedesDecisionId (non trovata)</span>
+                                }
+                            </div>
+                        }
+
+                        @if (_predictions.TryGetValue(decision.Id, out var preds) && preds.Count > 0)
+                        {
+                            <div class="geco-field">
+                                <label class="geco-label">Predizioni</label>
+                                @foreach (var prediction in preds)
+                                {
+                                    <div class="geco-list-row">
+                                        <span class="text-small">
+                                            @prediction.PredictionType: @prediction.PredictedValue.ToString("P0")
+                                            @if (!string.IsNullOrWhiteSpace(prediction.PredictedOutcome))
+                                            {
+                                                <text> (@prediction.PredictedOutcome)</text>
+                                            }
+                                        </span>
+                                        <span class="text-xs text-muted-geco">
+                                            orizzonte @RelativeTime.Absolute(prediction.HorizonAt)
+                                            @if (prediction.ResolvedAt is not null)
+                                            {
+                                                <text> — risolta: reale @(prediction.ActualOutcome == true ? "sì" : "no"), Brier @prediction.BrierScore?.ToString("0.###")</text>
+                                            }
+                                            else
+                                            {
+                                                <text> — non ancora risolta</text>
+                                            }
+                                        </span>
+                                    </div>
+                                }
+                            </div>
+                        }
+
+                        <div class="geco-field">
+                            <label class="geco-label">Integrità</label>
+                            <p class="text-xs mono text-muted-geco">
+                                hash @Short(decision.Hash) · prev @Short(decision.PrevHash)
+                                @if (!string.IsNullOrWhiteSpace(decision.ModelId))
+                                {
+                                    <text> · modello @decision.ModelId</text>
+                                }
+                            </p>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    }
+}
+
+@code {
+    [Parameter] public Guid RunId { get; set; }
+
+    private AgentRun? _run;
+    private string? _verticalName;
+    private List<AgentDecision> _decisions = [];
+    private Dictionary<Guid, IReadOnlyList<Prediction>> _predictions = [];
+    private Dictionary<Guid, Guid> _supersedesRunIds = [];
+    private HashSet<Guid> _expanded = [];
+    private bool _notFound;
+
+    protected override async Task OnParametersSetAsync() => await LoadAsync();
+
+    private async Task LoadAsync()
+    {
+        _run = await AgentRunRepository.GetByIdAsync(RunId);
+        if (_run is null)
+        {
+            _notFound = true;
+            return;
+        }
+
+        _verticalName = _run.VerticalId is null ? null : (await VerticalRepository.GetByIdAsync(_run.VerticalId.Value))?.Name;
+        _decisions = (await AgentDecisionRepository.GetByRunAsync(RunId)).OrderBy(d => d.SequenceNumber).ToList();
+
+        var predictions = new Dictionary<Guid, IReadOnlyList<Prediction>>();
+        var supersedesRunIds = new Dictionary<Guid, Guid>();
+        foreach (var decision in _decisions)
+        {
+            var forDecision = await PredictionRepository.GetByDecisionIdAsync(decision.Id);
+            if (forDecision.Count > 0)
+            {
+                predictions[decision.Id] = forDecision;
+            }
+
+            if (decision.SupersedesDecisionId is Guid correctedId && !supersedesRunIds.ContainsKey(correctedId))
+            {
+                var corrected = await AgentDecisionRepository.GetByIdAsync(correctedId);
+                if (corrected is not null)
+                {
+                    supersedesRunIds[correctedId] = corrected.RunId;
+                }
+            }
+        }
+        _predictions = predictions;
+        _supersedesRunIds = supersedesRunIds;
+    }
+
+    private string DurationLabel
+    {
+        get
+        {
+            if (_run is null)
+            {
+                return "—";
+            }
+            var end = _run.CompletedAt ?? DateTime.UtcNow;
+            var span = end - _run.StartedAt;
+            return span.TotalHours >= 1 ? $"{span.TotalHours:0.#} h" : $"{span.TotalMinutes:0} min";
+        }
+    }
+
+    private void ToggleExpand(Guid decisionId)
+    {
+        if (!_expanded.Add(decisionId))
+        {
+            _expanded.Remove(decisionId);
+        }
+    }
+
+    /// <summary>SourcesJson non ha uno schema imposto dal dominio (solo string?): qui si prova a leggerlo come array JSON di stringhe; se non lo è, si mostra il contenuto grezzo com'è — nessun formato è "sbagliato".</summary>
+    private static List<string> ParseSources(string sourcesJson)
+    {
+        try
+        {
+            var parsed = JsonSerializer.Deserialize<List<string>>(sourcesJson);
+            if (parsed is not null)
+            {
+                return parsed;
+            }
+        }
+        catch (JsonException)
+        {
+        }
+        return [sourcesJson];
+    }
+
+    private static string Short(string hash) => hash.Length <= 10 ? hash : hash[..10];
+}

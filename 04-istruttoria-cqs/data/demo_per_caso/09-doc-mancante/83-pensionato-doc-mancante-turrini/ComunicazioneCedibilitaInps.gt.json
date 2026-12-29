@@ -1,0 +1,17 @@
+{
+  "CodiceFiscale": "TRRVGL49S66G273G",
+  "NumeroPensione": "39427327",
+  "CategoriaPensione": "IN - Assegno ordinario di invalidità",
+  "Decorrenza": "2012-03-01",
+  "ImportoLordoMensile": 1690.0,
+  "NettoMensile": 1390.74,
+  "Tredicesima": null,
+  "RitenuteIrpef": null,
+  "Addizionali": null,
+  "Detrazioni": null,
+  "QuotaCedibile": 278.15,
+  "QuotaPignorabile": null,
+  "CessioniODelegheInCorso": 0.0,
+  "DataEmissioneComunicazione": "2026-01-01",
+  "ValiditaGiorniComunicazione": 60
+}

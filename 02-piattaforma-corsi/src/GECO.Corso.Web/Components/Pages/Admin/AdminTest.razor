@@ -1,0 +1,104 @@
+@page "/admin/test"
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = "Admin")]
+@layout AdminLayout
+@inject AdminService Admin
+
+<PageTitle>Test · Admin</PageTitle>
+
+@if (ProvaId is not null)
+{
+    <p class="small"><a href="/admin/test" data-enhance-nav="false">← Test</a></p>
+    @if (_prova is null) { <h1>Test non trovato</h1> }
+    else
+    {
+        <h1>@_riga?.Studente: lezione @_riga?.Numero</h1>
+        <p>@_prova.Giuste risposte giuste su @_prova.Totale, @Fmt.Data(_prova.SvoltaIl)</p>
+        <Correzione Risposte="_prova.Risposte" />
+    }
+}
+else
+{
+    <h1>Test</h1>
+
+    <h2>Consegnati</h2>
+    <div class="field"><label for="t-cerca">Cerca</label><input id="t-cerca" type="text" @bind="_cerca" @bind:event="oninput" placeholder="studente o lezione" /></div>
+    <div class="table-scroll">
+        <table class="data" data-prove>
+            <thead><tr><th>Quando</th><th>Studente</th><th>Lezione</th><th>Risultato</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var p in _prove.Where(Corrisponde))
+            {
+                <tr>
+                    <td>@Fmt.Data(p.SvoltaIl)</td>
+                    <td><a href="/admin/studenti/@p.StudenteId" data-enhance-nav="false">@p.Studente</a></td>
+                    <td>@p.Numero · @p.Titolo</td>
+                    <td>@p.Giuste / @p.Totale</td>
+                    <td><a href="/admin/test?prova=@p.Id" data-enhance-nav="false">Vedi risposte</a></td>
+                </tr>
+            }
+            @if (_prove.Count == 0) { <tr><td colspan="5" class="muted">Nessun test consegnato.</td></tr> }
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Domande delle lezioni</h2>
+    <div class="field">
+        <label for="t-lez">Lezione</label>
+        <select id="t-lez" @bind="_lezione" @bind:after="ApriAsync">
+            <option value="">Scegli…</option>
+            @foreach (var l in _lezioni) { <option value="@l.Id.ToString()">@l.Numero · @l.Titolo (@l.Domande domande)</option> }
+        </select>
+    </div>
+    @if (_lezione.Length > 0)
+    {
+        <div class="card" data-editor>
+            <p class="muted small" style="margin-top:0">Una domanda inizia con <code>?</code>, la risposta giusta con <code>+</code>, le sbagliate con <code>-</code>, la spiegazione con <code>&gt;</code>. Lasciando vuoto, la lezione non ha il test.</p>
+            <div class="field"><label for="t-dom">Domande</label><textarea id="t-dom" rows="22" @bind="_domande"></textarea></div>
+            <div class="field"><label for="t-comp">Competenze scritte sull'attestato, una per riga</label><textarea id="t-comp" rows="4" @bind="_competenze"></textarea></div>
+            <button class="btn" type="button" @onclick="SalvaAsync">Salva</button>
+            @if (_esito is not null) { <div class="alert @(_errore ? "error" : "ok")" role="status">@_esito</div> }
+        </div>
+    }
+}
+
+@code {
+    [SupplyParameterFromQuery(Name = "prova")] private Guid? ProvaId { get; set; }
+
+    private List<ProvaRiga> _prove = new();
+    private List<LezioneTestRiga> _lezioni = new();
+    private ProvaTest? _prova;
+    private ProvaRiga? _riga;
+    private string _cerca = "", _lezione = "", _domande = "", _competenze = "";
+    private string? _esito;
+    private bool _errore;
+
+    protected override async Task OnParametersSetAsync()
+    {
+        _prove = await Admin.ProveAsync(quante: 500);
+        _lezioni = await Admin.LezioniTestAsync();
+        if (ProvaId is { } id)
+        {
+            _prova = await Admin.ProvaAsync(id);
+            _riga = _prova is null ? null : (await Admin.ProveAsync(_prova.StudenteId, 1000)).FirstOrDefault(p => p.Id == id);
+        }
+    }
+
+    private bool Corrisponde(ProvaRiga p)
+        => _cerca.Length == 0 || $"{p.Studente} {p.Numero} {p.Titolo}".Contains(_cerca, StringComparison.OrdinalIgnoreCase);
+
+    private async Task ApriAsync()
+    {
+        _esito = null;
+        if (Guid.TryParse(_lezione, out var id)) (_domande, _competenze) = await Admin.TestDiLezioneAsync(id);
+    }
+
+    private async Task SalvaAsync()
+    {
+        if (!Guid.TryParse(_lezione, out var id)) return;
+        var err = await Admin.SalvaTestAsync(id, _domande, _competenze);
+        _errore = err is not null;
+        _esito = err ?? "Salvato.";
+        if (err is null) _lezioni = await Admin.LezioniTestAsync();
+    }
+}

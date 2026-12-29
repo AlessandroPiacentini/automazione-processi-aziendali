@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+
+    <PackageId>GECO.Omni.Mcp.Transport.Stdio</PackageId>
+    <Authors>Alessandro Piacentini, Alessio Greco</Authors>
+    <Company>GECO</Company>
+    <Description>Stdio JSON-RPC transport for GECO.Omni MCP. Server mode reads from stdin / writes to stdout (logs to stderr). Client mode spawns a child process and pipes its stdio. Windows kill-tree via Job Objects for atomic cleanup.</Description>
+    <PackageTags>geco;omni;mcp;transport;stdio</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Mcp.Transport.Stdio-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Mcp.Abstractions\GECO.Omni.Mcp.Abstractions.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Mcp.Core\GECO.Omni.Mcp.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+</Project>

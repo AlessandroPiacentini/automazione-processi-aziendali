@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="coverlet.collector">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="GECO.Omni.Istruttoria.Abstractions" />
+    <PackageReference Include="GECO.Omni.Istruttoria.Tools" />
+    <PackageReference Include="GECO.Omni.Abstractions" />
+    <!-- D1.3: CorpusRealeDeterministicoTests carica la
+         definizione cqs.yaml reale (DefinizioneLoader/CatalogoLoader) per il test di regressione
+         corpus-wide sulle nuove regole bloccanti — l'unico motivo per cui questo progetto tocca Core.
+         Cqs.Core serve solo perché V11 risolve 'calcoli[0].riferimento' per riflessione a tempo di
+         caricamento (QuotaCedibileCalcoloDominio) — nessun calcolo viene eseguito da questo test,
+         stesso motivo per cui Istruttoria.Parity.Tests referenzia Cqs.Core. -->
+    <PackageReference Include="GECO.Omni.Istruttoria.Core" />
+    <ProjectReference Include="..\..\src\GECO.Omni.Cqs.Core\GECO.Omni.Cqs.Core.csproj" />
+  </ItemGroup>
+
+</Project>

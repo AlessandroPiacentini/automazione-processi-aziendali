@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!-- NuGet metadata -->
+    <PackageId>GECO.Omni.Memory.Abstractions</PackageId>
+    <Authors>Alessandro Piacentini</Authors>
+    <Company>GECO</Company>
+    <Description>Public stable contracts for the GECO.Omni Memory subsystem. Zero NuGet dependencies.</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;memory;ai;agent</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Memory.Abstractions-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <!-- No NuGet dependencies — only BCL + System.Text.Json (included in net10.0) -->
+
+  <ItemGroup>
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+</Project>

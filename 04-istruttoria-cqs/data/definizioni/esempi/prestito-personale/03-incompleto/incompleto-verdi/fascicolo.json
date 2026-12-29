@@ -1,0 +1,24 @@
+{
+  "id": "incompleto-verdi",
+  "variante": "dipendente",
+  "titolare": "Paolo Verdi",
+  "documenti": [
+    {
+      "documento_id": "documento-identita",
+      "degrada_forte": false
+    },
+    {
+      "documento_id": "codice-fiscale",
+      "degrada_forte": false
+    },
+    {
+      "documento_id": "busta-paga",
+      "degrada_forte": false
+    },
+    {
+      "documento_id": "estratto-conto",
+      "degrada_forte": false
+    }
+  ],
+  "data_istruttoria": "2026-08-31"
+}

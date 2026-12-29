@@ -1,0 +1,12 @@
+**/bin/
+**/obj/
+**/data/
+**/logs/
+**/data-protection-keys/
+tests/
+docs/
+deploy/
+.git/
+.env
+*.db
+CorsoHLS/

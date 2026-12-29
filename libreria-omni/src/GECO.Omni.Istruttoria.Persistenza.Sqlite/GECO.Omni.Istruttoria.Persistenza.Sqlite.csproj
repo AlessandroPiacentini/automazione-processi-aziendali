@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS8981</NoWarn>
+
+    <PackageId>GECO.Omni.Istruttoria.Persistenza.Sqlite</PackageId>
+    <Authors>Alessandro Piacentini</Authors>
+    <Company>GECO</Company>
+    <Description>SQLite provider (EF Core) of the GECO.Omni dossier-instruction persistence: the SQLite DbContext, its migrations and AddIstruttoriaPersistenzaSqlite. The POC provider (ADR-04).</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;istruttoria;persistence;sqlite;efcore</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Istruttoria.Persistenza.Sqlite-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Istruttoria.Persistenza\GECO.Omni.Istruttoria.Persistenza.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <!-- Pin di sicurezza (CVE-2025-6965, SQLite nativo < 3.50.2): lo stesso bundle degli altri pacchetti SQLite -->
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Solo per il design-time tooling (dotnet ef migrations add) — non e' una dipendenza runtime del consumatore. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="All" />
+  </ItemGroup>
+
+</Project>

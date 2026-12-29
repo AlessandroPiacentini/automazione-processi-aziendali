@@ -1,0 +1,78 @@
+@page "/profilo"
+@using System.ComponentModel.DataAnnotations
+@inject AuthenticationStateProvider Auth
+@inject UserManager<Studente> Users
+@inject SignInManager<Studente> SignIn
+
+<PageTitle>Profilo · Italian AI Specialist</PageTitle>
+
+<div class="profile">
+    <h1>Il tuo profilo</h1>
+
+    @if (_utente is not null)
+    {
+        <div class="profile-grid">
+            <div class="card profile-card">
+                <span class="avatar" aria-hidden="true">@Iniziali(_utente.Nome)</span>
+                <div class="profile-name">@_utente.Nome</div>
+                <div class="profile-mail">@_utente.Email</div>
+                <span class="chip info">@(_utente.SoloModuli ? "Moduli scelti" : $"Piano {_utente.Piano}")</span>
+                @if (!_utente.SoloModuli && _utente.Piano >= Piano.Base)
+                {
+                    <p style="margin:14px 0 0"><a href="/attestato" data-enhance-nav="false">Attestato di completamento</a></p>
+                }
+            </div>
+
+            <div class="card">
+                <h2 style="margin-bottom:16px">Cambia la password</h2>
+                @if (_ok) { <div class="alert ok" role="status">Password aggiornata.</div> }
+                @if (_errori.Count > 0) { <div class="alert error" role="alert">@foreach (var e in _errori) { <div>@e</div> }</div> }
+                <EditForm Model="Input" FormName="cambia-password" OnValidSubmit="CambiaAsync" method="post">
+                    <DataAnnotationsValidator />
+                    <div class="field"><label for="a">Password attuale</label><InputText id="a" type="password" @bind-Value="Input.Attuale" autocomplete="current-password" /></div>
+                    <div class="field"><label for="n">Nuova password (almeno 10 caratteri)</label><InputText id="n" type="password" @bind-Value="Input.Nuova" autocomplete="new-password" /></div>
+                    <div class="field"><label for="c">Ripeti la nuova password</label><InputText id="c" type="password" @bind-Value="Input.Conferma" autocomplete="new-password" /></div>
+                    <ValidationSummary />
+                    <button class="btn" type="submit">Salva la password</button>
+                </EditForm>
+            </div>
+        </div>
+    }
+</div>
+
+@code {
+    [SupplyParameterFromForm] private CambioInput Input { get; set; } = new();
+    private Studente? _utente;
+    private bool _ok;
+    private readonly List<string> _errori = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        var u = (await Auth.GetAuthenticationStateAsync()).User;
+        _utente = await Users.GetUserAsync(u);
+    }
+
+    private static string Iniziali(string nome)
+        => string.Concat(nome.Split(' ', StringSplitOptions.RemoveEmptyEntries).Take(2).Select(p => char.ToUpperInvariant(p[0])));
+
+    private async Task CambiaAsync()
+    {
+        _errori.Clear();
+        if (_utente is null) return;
+        var esito = await Users.ChangePasswordAsync(_utente, Input.Attuale, Input.Nuova);
+        if (esito.Succeeded)
+        {
+            await SignIn.RefreshSignInAsync(_utente);
+            _ok = true;
+            Input = new();
+        }
+        else _errori.AddRange(esito.Errors.Select(e => e.Code == "PasswordMismatch" ? "La password attuale non è corretta." : e.Description));
+    }
+
+    private class CambioInput
+    {
+        [Required(ErrorMessage = "Inserisci la password attuale.")] public string Attuale { get; set; } = "";
+        [Required(ErrorMessage = "Inserisci la nuova password.")] [MinLength(10, ErrorMessage = "Almeno 10 caratteri.")] public string Nuova { get; set; } = "";
+        [Required(ErrorMessage = "Ripeti la nuova password.")] [Compare(nameof(Nuova), ErrorMessage = "Le password non coincidono.")] public string Conferma { get; set; } = "";
+    }
+}

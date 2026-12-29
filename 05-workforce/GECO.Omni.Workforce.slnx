@@ -1,0 +1,38 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GECO.Omni.Workforce.Abstractions/GECO.Omni.Workforce.Abstractions.csproj" />
+    <Project Path="src/GECO.Omni.Workforce.Audit.Sqlite/GECO.Omni.Workforce.Audit.Sqlite.csproj" />
+    <Project Path="src/GECO.Omni.Workforce.ControlPlane/GECO.Omni.Workforce.ControlPlane.csproj" />
+    <Project Path="src/GECO.Omni.Workforce.Domain/GECO.Omni.Workforce.Domain.csproj" />
+    <Project Path="src/GECO.Omni.Workforce.Gateway.Telegram/GECO.Omni.Workforce.Gateway.Telegram.csproj" />
+    <Project Path="src/GECO.Omni.Workforce.HookRelay/GECO.Omni.Workforce.HookRelay.csproj" />
+    <Project Path="src/GECO.Omni.Workforce.Mcp.Bus/GECO.Omni.Workforce.Mcp.Bus.csproj" />
+    <Project Path="src/GECO.Omni.Workforce.NodeAgent/GECO.Omni.Workforce.NodeAgent.csproj" />
+    <Project Path="src/GECO.Omni.Workforce.NodeHost/GECO.Omni.Workforce.NodeHost.csproj" />
+    <Project Path="src/GECO.Omni.Workforce.Orchestration/GECO.Omni.Workforce.Orchestration.csproj" />
+    <Project Path="src/GECO.Omni.Workforce.Policy/GECO.Omni.Workforce.Policy.csproj" />
+    <Project Path="src/GECO.Omni.Workforce.Provisioning/GECO.Omni.Workforce.Provisioning.csproj" />
+    <Project Path="src/GECO.Omni.Workforce.Registry/GECO.Omni.Workforce.Registry.csproj" />
+    <Project Path="src/GECO.Omni.Workforce.Runtime.ClaudeCode/GECO.Omni.Workforce.Runtime.ClaudeCode.csproj" />
+    <Project Path="src/GECO.Omni.Workforce.Scheduling/GECO.Omni.Workforce.Scheduling.csproj" />
+    <Project Path="src/GECO.Omni.Workforce.Storage.Sqlite/GECO.Omni.Workforce.Storage.Sqlite.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GECO.Omni.Workforce.Audit.Sqlite.Tests/GECO.Omni.Workforce.Audit.Sqlite.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Workforce.ControlPlane.Tests/GECO.Omni.Workforce.ControlPlane.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Workforce.Domain.Tests/GECO.Omni.Workforce.Domain.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Workforce.FakeCalendar/GECO.Omni.Workforce.FakeCalendar.csproj" />
+    <Project Path="tests/GECO.Omni.Workforce.Gateway.Telegram.Tests/GECO.Omni.Workforce.Gateway.Telegram.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Workforce.HookRelay.Tests/GECO.Omni.Workforce.HookRelay.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Workforce.Mcp.Bus.Tests/GECO.Omni.Workforce.Mcp.Bus.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Workforce.NodeAgent.Tests/GECO.Omni.Workforce.NodeAgent.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Workforce.NodeHost.Tests/GECO.Omni.Workforce.NodeHost.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Workforce.Orchestration.Tests/GECO.Omni.Workforce.Orchestration.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Workforce.Policy.Tests/GECO.Omni.Workforce.Policy.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Workforce.Provisioning.Tests/GECO.Omni.Workforce.Provisioning.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Workforce.Registry.Tests/GECO.Omni.Workforce.Registry.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Workforce.Runtime.ClaudeCode.Tests/GECO.Omni.Workforce.Runtime.ClaudeCode.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Workforce.Scheduling.Tests/GECO.Omni.Workforce.Scheduling.Tests.csproj" />
+    <Project Path="tests/GECO.Omni.Workforce.Storage.Sqlite.Tests/GECO.Omni.Workforce.Storage.Sqlite.Tests.csproj" />
+  </Folder>
+</Solution>

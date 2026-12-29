@@ -1,0 +1,448 @@
+@page "/admin/pagamenti"
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = "Admin")]
+@layout AdminLayout
+@using GECO.Corso.Web.Billing
+@inject AdminService Admin
+@inject Microsoft.Extensions.Options.IOptions<GECO.Corso.Infrastructure.CorsoOptions> Opzioni
+@inject Microsoft.Extensions.Options.IOptions<ConsulenzaOptions> Consulenza
+@inject LinkFirmatoService Firmati
+
+<PageTitle>Pagamenti · Admin</PageTitle>
+<h1>Pagamenti</h1>
+
+@if (!Admin.PagamentiAbilitati)
+{
+    <div class="alert info">I pagamenti non sono abilitati su questo server (mancano le chiavi Stripe). Gli accessi si possono creare lo stesso da «Studenti».</div>
+}
+
+<div class="card builder" data-link-vendita>
+    <h2 style="margin-top:0">Link da mandare dopo la call</h2>
+    <p class="muted small">Scegli cosa vendi: il corso, ore di consulenza con te, o tutti e due. Vedi il totale, aggiungi se vuoi uno sconto in euro e genera il link. Se nel link ci sono <strong>solo ore di consulenza</strong>, il cliente non riceve nessun accesso al corso. A pagamento riuscito il cliente riceve la conferma dell'ordine e tu un avviso.</p>
+
+    <div class="b-step"><span class="b-n">1</span> Cosa vendi</div>
+    <div class="filters">
+        <div class="field">
+            <label for="b-piano">Corso</label>
+            <select id="b-piano" @bind="_pianoTesto" style="min-width:260px">
+                <option value="">Nessun corso</option>
+                @foreach (var p in Enum.GetValues<Piano>()) { <option value="@p">@EtichettaPiano(p)</option> }
+            </select>
+        </div>
+        @if (!_aRate)
+        {
+        <div class="field">
+            <label for="b-ore">Ore di consulenza con te</label>
+            <input id="b-ore" type="text" inputmode="decimal" autocomplete="off" @bind="_oreTesto" @bind:event="oninput" placeholder="0" style="max-width:170px" />
+        </div>
+        <p class="muted small b-hint">@OrdineCalcolo.Euro(Consulenza.Value.PrezzoOraCentesimi, Consulenza.Value.Valuta) all'ora, a mezz'ore (1, 1,5, 2…). Lascia vuoto se non serve.</p>
+        }
+    </div>
+
+    <div class="filters">
+        <button type="button" id="b-membership" class="btn" @onclick="ImpostaMembership">Membership: 12 × 49 € (Base, sblocco a moduli)</button>
+        <p class="muted small b-hint">Compila per te piano Base, 12 rate da 49 €, sblocco progressivo. Dopo la 12ª rata il Base resta suo; se smette prima perde l'accesso. Se passa all'Avanzato le rate già pagate si scalano dal prezzo.</p>
+    </div>
+
+    <div class="filters b-rate">
+        <div class="field b-check"><label for="b-arate"><input id="b-arate" type="checkbox" @bind="_aRate" /> Pagamento a rate mensili (abbonamento)</label></div>
+        @if (_aRate)
+        {
+            <div class="field"><label for="b-rate">Numero di rate</label>
+                <select id="b-rate" @bind="_rateTesto" style="max-width:120px">@for (var n = OrdineCalcolo.RateMin; n <= OrdineCalcolo.RateMax; n++) { <option value="@n">@n</option> }</select></div>
+            <div class="field"><label for="b-rata">Importo di ogni rata (€)</label><input id="b-rata" type="text" inputmode="decimal" autocomplete="off" @bind="_rataTesto" @bind:event="oninput" placeholder="es. 125" style="max-width:190px" /></div>
+            <div class="field"><label for="b-anticipo">Anticipo, pagato subito (€, facoltativo)</label><input id="b-anticipo" type="text" inputmode="decimal" autocomplete="off" @bind="_anticipoTesto" @bind:event="oninput" placeholder="es. 300" style="max-width:210px" /></div>
+            <p class="muted small b-hint">Una rata al mese, addebitata da Stripe in automatico. Dopo l'ultima l'abbonamento finisce da solo. Se una rata non passa, l'accesso viene sospeso.</p>
+            <div class="field b-check" style="flex-basis:100%"><label for="b-prog"><input id="b-prog" type="checkbox" @bind="_progressivo" /> Sblocca le lezioni man mano che paga le rate (consigliato)</label></div>
+        }
+    </div>
+
+    <div class="b-sum" aria-live="polite" data-riepilogo>
+        @if (_errore is not null)
+        {
+            <div class="link-err" role="alert">@_errore</div>
+        }
+        else if (_riep is null)
+        {
+            <p class="muted" style="margin:0">Scegli il corso, le ore di consulenza o tutti e due: qui compare il totale.</p>
+        }
+        else
+        {
+            <table class="b-lines">
+                @if (_riep.Rate > 0)
+                {
+                    @if (_riep.Anticipo > 0) { <tr><td>Anticipo, pagato subito con la prima rata</td><td>@OrdineCalcolo.Euro(_riep.Anticipo, _riep.Valuta)</td></tr> }
+                    <tr><td>Piano @_pianoTesto, @_riep.Rate rate mensili da @OrdineCalcolo.Euro(_riep.Rata, _riep.Valuta)</td><td>@OrdineCalcolo.Euro(_riep.Rata * _riep.Rate, _riep.Valuta)</td></tr>
+                    @if (_riep.Listino > 0) { <tr class="b-sconto"><td>Prezzo di listino del piano</td><td>@OrdineCalcolo.Euro(_riep.Listino, _riep.Valuta)</td></tr> }
+                    <tr class="b-totale"><td>Totale di tutte le rate</td><td>@OrdineCalcolo.Euro(_riep.Totale, _riep.Valuta)</td></tr>
+                }
+                else
+                {
+                    @if (_riep.Corso > 0) { <tr><td>Corso, piano @_pianoTesto</td><td>@OrdineCalcolo.Euro(_riep.Corso, _riep.Valuta)</td></tr> }
+                    @if (_riep.Consulenza > 0) { <tr><td>Consulenza, @OrdineCalcolo.Ore(_ore!.Value) a @OrdineCalcolo.Euro(Consulenza.Value.PrezzoOraCentesimi, Consulenza.Value.Valuta)/ora</td><td>@OrdineCalcolo.Euro(_riep.Consulenza, _riep.Valuta)</td></tr> }
+                    @if (_riep.Sconto > 0)
+                    {
+                        <tr><td>Totale di listino</td><td>@OrdineCalcolo.Euro(_riep.Listino, _riep.Valuta)</td></tr>
+                        <tr class="b-sconto"><td>Sconto</td><td>-@OrdineCalcolo.Euro(_riep.Sconto, _riep.Valuta)</td></tr>
+                    }
+                    <tr class="b-totale"><td>Totale da pagare</td><td>@OrdineCalcolo.Euro(_riep.Totale, _riep.Valuta)</td></tr>
+                }
+            </table>
+            @if (_riep.Rate == 0 && _riep.Sconto * 2 > _riep.Listino) { <p class="small b-warn">Lo sconto supera il 50% del prezzo: controlla l'importo.</p> }
+        }
+    </div>
+
+    @if (!_aRate)
+    {
+    <div class="b-step"><span class="b-n">2</span> Sconto (facoltativo)</div>
+    <div class="filters">
+        <div class="field"><label for="b-sconto">Sconto in euro</label><input id="b-sconto" type="text" inputmode="decimal" autocomplete="off" @bind="_scontoTesto" @bind:event="oninput" placeholder="es. 100 oppure 49,50" style="max-width:190px" /></div>
+        <div class="field" style="flex:1;min-width:220px"><label for="b-nota">Motivo dello sconto (nota interna)</label><input id="b-nota" type="text" maxlength="200" autocomplete="off" @bind="_notaSconto" @bind:event="oninput" placeholder="es. segnalato da un cliente" /></div>
+    </div>
+
+    }
+
+    <div class="b-step"><span class="b-n">@(_aRate ? 2 : 3)</span> Cliente e durata del link</div>
+    <div class="filters">
+        <div class="field" style="flex:1;min-width:240px"><label for="b-email">Email del cliente (consigliata)</label><input id="b-email" type="email" autocomplete="off" @bind="_emailLink" @bind:event="oninput" placeholder="nome@azienda.it" /></div>
+        <div class="field"><label for="b-nome">Nome per il messaggio (facoltativo)</label><input id="b-nome" type="text" autocomplete="off" @bind="_nomeLink" @bind:event="oninput" /></div>
+        <div class="field"><label for="b-giorni">Il link vale</label>
+            <select id="b-giorni" @bind="_giorni"><option value="1">1 giorno</option><option value="7">7 giorni</option><option value="30">30 giorni</option></select></div>
+    </div>
+    @if (!string.IsNullOrWhiteSpace(_emailLink) && !EmailValida(_emailLink)) { <div class="alert error" role="alert">Questa email non sembra valida: il link verrà creato senza.</div> }
+    @if (!Admin.PagamentiAbilitati) { <div class="alert info">I pagamenti non sono ancora attivi su questo server: il link porterà a una pagina che spiega di scrivervi.</div> }
+
+    <div class="b-actions">
+        <button class="btn" type="button" @onclick="Genera" disabled="@(_riep is null)">Genera link</button>
+        @if (_riep is null && _errore is null) { <span class="muted small">Scegli prima cosa vendere.</span> }
+    </div>
+
+    @if (_generato is not null)
+    {
+        @if (_generato.Firma == Firma())
+        {
+            <div class="b-result" data-link-generato>
+                <div class="b-result-top"><strong>Link pronto</strong><span class="muted small">valido fino al @Fmt.Giorno(_generato.Scade)</span></div>
+                <input type="text" readonly value="@_generato.Url" aria-label="Link da mandare al cliente" />
+                <div class="row-actions">
+                    <button class="btn small" type="button" data-copia="@_generato.Url" data-copia-ok="Link copiato.">Copia link</button>
+                    <button class="btn small secondary" type="button" data-copia="@_generato.Messaggio" data-copia-ok="Messaggio copiato.">Copia messaggio</button>
+                </div>
+                <p class="muted small" style="margin:10px 0 0">@_generato.Nota</p>
+            </div>
+        }
+        else
+        {
+            <div class="alert info" role="status">Hai cambiato qualcosa dopo aver generato il link: premi «Genera link» per avere quello aggiornato.</div>
+        }
+    }
+    <p class="small" role="status" aria-live="polite" data-copia-esito style="min-height:1.4em;margin:8px 0 0"></p>
+</div>
+
+<h2>Elenco</h2>
+<p class="small"><a class="btn small secondary" href="/admin/api/pagamenti.csv" data-enhance-nav="false" download>Scarica tutti i pagamenti (CSV per il commercialista)</a></p>
+<div class="table-scroll">
+    <table class="data">
+        <thead><tr><th>Quando</th><th>Email</th><th>Cosa</th><th>Listino</th><th>Sconto</th><th>Incassato</th><th>Metodo</th><th>Stato</th><th>Fattura</th><th>Note</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var p in _righe)
+        {
+            <tr>
+                <td>@Fmt.Data(p.PagatoIl ?? p.CreatoIl)</td>
+                <td>@p.Email</td>
+                <td>@p.Cosa</td>
+                <td>@(p.ListinoCentesimi > 0 ? OrdineCalcolo.Euro(p.ListinoCentesimi, p.Valuta) : "—")</td>
+                <td>@if (p.ScontoCentesimi > 0) { <span>-@OrdineCalcolo.Euro(p.ScontoCentesimi, p.Valuta)</span>@if (!string.IsNullOrWhiteSpace(p.NotaSconto)) { <div class="muted small">@p.NotaSconto</div> } } else { <span class="muted">—</span> }</td>
+                <td>@Importo(p)</td>
+                <td>@Metodo(p.Metodo)</td>
+                <td>
+                    @switch (p.Stato)
+                    {
+                        case StatoPagamento.Pagato: <span class="chip ok">Pagato</span> break;
+                        case StatoPagamento.InAttesa: <span class="chip warn">In attesa</span> break;
+                        case StatoPagamento.Rimborsato: <span class="chip warn">Rimborsato</span> break;
+                        case StatoPagamento.Contestato: <span class="chip off">Contestato</span> break;
+                        default: <span class="chip off">Fallito</span> break;
+                    }
+                </td>
+                <td class="small">@if (!string.IsNullOrEmpty(p.FatturaNumero)) { <span>@p.FatturaNumero</span> } else if (!string.IsNullOrEmpty(p.FatturaErrore)) { <span class="chip warn" title="@p.FatturaErrore">Non emessa</span> } else { <span class="muted">—</span> }</td>
+                <td class="small">@if (p.DaRivedere) { <span class="chip warn">Da rivedere</span> } @p.Nota</td>
+                <td>@if (p.DaRivedere) { <button class="btn small secondary" type="button" @onclick="() => RivistoAsync(p.Id)">Visto</button> }</td>
+            </tr>
+        }
+        @if (_righe.Count == 0) { <tr><td colspan="11" class="muted">Nessun pagamento.</td></tr> }
+        </tbody>
+    </table>
+</div>
+
+<h2>Non andati a buon fine</h2>
+<p class="muted small">Pagamenti aperti e mai completati, carte rifiutate e rate non incassate, da Stripe. Qui li vedi soltanto: non cambiano l'accesso di nessuno. «Da recuperare» = hanno lasciato l'email e non hanno poi pagato.</p>
+<div class="filters">
+    <div class="field b-check"><label for="t-recupero"><input id="t-recupero" type="checkbox" @bind="_soloRecupero" /> Mostra solo «da recuperare»</label></div>
+    <span class="muted small" data-tentativi-conteggio>@DaRecuperare().Count da recuperare · @_tentativi.Count(t => t.Email is null) senza email (visite anonime) · @_tentativi.Count(t => t.RisoltoIl is not null) poi pagati</span>
+</div>
+<div class="table-scroll">
+    <table class="data" data-tentativi>
+        <thead><tr><th>Quando</th><th>Email</th><th>Piano</th><th>Importo</th><th>Cosa è successo</th><th>Stato</th><th></th></tr></thead>
+        <tbody>
+        @foreach (var t in TentativiVisibili())
+        {
+            <tr>
+                <td>@Fmt.Data(t.AvvenutoIl)</td>
+                <td>@(t.Email ?? "—")</td>
+                <td>@(t.Piano?.ToString() ?? "—")</td>
+                <td>@(t.ImportoCentesimi > 0 ? OrdineCalcolo.Euro(t.ImportoCentesimi, t.Valuta) : "—")</td>
+                <td class="small"><strong>@EtichettaTentativo(t.Tipo)</strong>@if (!string.IsNullOrEmpty(t.Motivo)) { <span>: @t.Motivo</span> }@if (!string.IsNullOrEmpty(t.Metodo)) { <span class="muted"> (@Metodo(t.Metodo))</span> }</td>
+                <td>
+                    @if (t.RisoltoIl is not null) { <span class="chip ok">Poi ha pagato</span> }
+                    else if (t.Gestito) { <span class="chip info">Visto</span> }
+                    else { <span class="chip warn">Aperto</span> }
+                </td>
+                <td class="small">
+                    @if (t.RisoltoIl is null && !t.Gestito)
+                    {
+                        @if (t.Email is not null && t.Piano is not null && t.Tipo != TipoTentativo.RataRifiutata)
+                        {
+                            <button class="btn small" type="button" @onclick="() => NuovoLinkAsync(t)">Nuovo link</button>
+                        }
+                        <button class="btn small secondary" type="button" @onclick="() => TentativoGestitoAsync(t.Id)">Visto</button>
+                    }
+                </td>
+            </tr>
+        }
+        @if (!TentativiVisibili().Any()) { <tr><td colspan="7" class="muted">Nessun pagamento non riuscito da mostrare.</td></tr> }
+        </tbody>
+    </table>
+</div>
+@if (_esitoTentativo is not null) { <div class="alert" role="status" data-tentativo-esito>@_esitoTentativo</div> }
+@if (_linkTentativo is { } lt)
+{
+    <div class="card" data-tentativo-link>
+        <p class="small">Link per <strong>@lt.Email</strong>, valido fino al @Fmt.Data(lt.Scade). Mandaglielo tu, se vuoi riprendere il discorso.</p>
+        <div class="link-box"><code>@lt.Url</code> <button class="btn small" type="button" data-copia="@lt.Url" data-copia-ok="Link copiato.">Copia link</button></div>
+    </div>
+}
+
+@if (_abbonamenti.Count > 0)
+{
+    <h2>Pagamenti a rate</h2>
+    <div class="table-scroll">
+        <table class="data">
+            <thead><tr><th>Cliente</th><th>Piano</th><th>Rata</th><th>Rate pagate</th><th>Residuo</th><th>Ultima rata</th><th>Stato</th><th>Note</th><th>Azioni</th></tr></thead>
+            <tbody>
+            @foreach (var a in _abbonamenti)
+            {
+                <tr>
+                    <td>@a.Email</td>
+                    <td>@a.Piano</td>
+                    <td>@OrdineCalcolo.Euro(a.RataCentesimi, a.Valuta)</td>
+                    <td>@a.RatePagate di @a.RateTotali</td>
+                    <td>@(a.Stato == StatoAbbonamento.InCorso ? OrdineCalcolo.Euro(a.RataCentesimi * Math.Max(a.RateTotali - a.RatePagate, 0), a.Valuta) : "—")</td>
+                    <td>@(a.UltimoPagamentoIl is null ? "—" : Fmt.Data(a.UltimoPagamentoIl))</td>
+                    <td>
+                        @switch (a.Stato)
+                        {
+                            case StatoAbbonamento.InCorso: <span class="chip info">In corso</span> break;
+                            case StatoAbbonamento.Completato: <span class="chip ok">Completato</span> break;
+                            case StatoAbbonamento.Sostituito: <span class="chip ok">Sostituito</span> break;
+                            default: <span class="chip off">Interrotto</span> break;
+                        }
+                    </td>
+                    <td class="small">@if (a.DaRivedere) { <span class="chip warn">Da rivedere</span> } @a.Nota</td>
+                    <td class="small">
+                        @if (a.Stato == StatoAbbonamento.InCorso)
+                        {
+                            <button class="btn small" type="button" data-saldo-link @onclick="() => CreaLinkSaldo(a)">Link per saldare</button>
+                            <button class="btn small" type="button" data-saldo-fatto @onclick="() => SegnaSaldato(a.Id)">@(_confermaSaldo == a.Id ? "Confermi? Ha pagato il residuo" : "Segna saldato (bonifico)")</button>
+                        }
+                    </td>
+                </tr>
+            }
+            </tbody>
+        </table>
+    </div>
+    @if (_esitoSaldo is not null) { <div class="alert" role="status" data-saldo-esito>@_esitoSaldo</div> }
+    @if (_linkSaldo is { } ls)
+    {
+        <div class="card" data-saldo-generato>
+            <p class="small">Link per saldare il residuo di <strong>@ls.Email</strong> (valido fino al @Fmt.Data(ls.Scade)). Il cliente paga le rate che mancano in una volta e le altre non vengono più addebitate.</p>
+            <div class="link-box"><code>@ls.Url</code> <button class="btn small" type="button" data-copia="@ls.Url" data-copia-ok="Link copiato.">Copia link</button></div>
+        </div>
+    }
+}
+
+@code {
+    private List<TentativoRiga> _tentativi = new();
+    private bool _soloRecupero = true;
+    private string? _esitoTentativo;
+    private (string Email, string Url, DateTime Scade)? _linkTentativo;
+
+    private List<TentativoRiga> DaRecuperare() => _tentativi.Where(t => t.Email is not null && t.RisoltoIl is null && !t.Gestito).ToList();
+    private IEnumerable<TentativoRiga> TentativiVisibili() => _soloRecupero ? DaRecuperare() : _tentativi;
+
+    private static string EtichettaTentativo(TipoTentativo t) => t switch
+    {
+        TipoTentativo.Abbandonato => "Abbandonato",
+        TipoTentativo.Rifiutato => "Rifiutato",
+        _ => "Rata non incassata",
+    };
+
+    private async Task TentativoGestitoAsync(Guid id)
+    {
+        await Admin.SegnaTentativoGestitoAsync(id);
+        _tentativi = await Admin.ListaTentativiAsync();
+    }
+
+    private async Task NuovoLinkAsync(TentativoRiga t)
+    {
+        _esitoTentativo = null; _linkTentativo = null;
+        var (link, errore) = await Admin.CreaLinkPagamentoAsync(t.Email!, t.Piano!.Value);
+        if (link is null) { _esitoTentativo = errore; return; }
+        _linkTentativo = (t.Email!, link.Url, link.ScadeIl);
+    }
+
+    private (string Email, string Url, DateTime Scade)? _linkSaldo;
+    private Guid? _confermaSaldo;
+    private string? _esitoSaldo;
+
+    private void CreaLinkSaldo(AbbonamentoRiga a)
+    {
+        if (string.IsNullOrEmpty(a.StripeSubscriptionId)) return;
+        var scade = TimeSpan.FromDays(14);
+        var codice = Firmati.Crea(new OrdineLink(TipoOrdine.Saldo, a.Piano, null, 0, a.Email, a.StripeSubscriptionId), scade);
+        _linkSaldo = (a.Email, Opzioni.Value.BaseUrl.TrimEnd('/') + "/ordine/" + codice, DateTime.UtcNow.Add(scade));
+        _esitoSaldo = null;
+    }
+
+    private async Task SegnaSaldato(Guid id)
+    {
+        if (_confermaSaldo != id) { _confermaSaldo = id; return; }       // secondo clic: conferma
+        _confermaSaldo = null;
+        var r = await Admin.SegnaSaldatoAsync(id);
+        _esitoSaldo = r.Messaggio;
+        _righe = await Admin.ListaPagamentiAsync();
+        _abbonamenti = await Admin.ListaAbbonamentiAsync();
+    }
+
+    private sealed record Generato(string Url, string Messaggio, string Nota, DateTime Scade, string Firma);
+
+    private List<PagamentoRiga> _righe = new();
+    private List<AbbonamentoRiga> _abbonamenti = new();
+    private Listino? _listino;
+    private string _anticipoTesto = "";
+    private bool _progressivo = true;
+    private string _pianoTesto = "", _oreTesto = "", _scontoTesto = "", _notaSconto = "", _emailLink = "", _nomeLink = "", _rateTesto = "12", _rataTesto = "";
+    private bool _aRate;
+    private int _giorni = 7;
+    private Generato? _generato;
+
+    private static bool EmailValida(string e) => e.Trim() is { Length: > 0 and <= 254 } t && System.Net.Mail.MailAddress.TryCreate(t, out var m) && m.Address == t;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _righe = await Admin.ListaPagamentiAsync();
+        _abbonamenti = await Admin.ListaAbbonamentiAsync();
+        _tentativi = await Admin.ListaTentativiAsync();
+        _listino = await Admin.ListinoAsync();
+    }
+
+    private void ImpostaMembership()
+    {
+        _aRate = true; _pianoTesto = nameof(Piano.Base); _rateTesto = "12"; _rataTesto = "49"; _anticipoTesto = ""; _progressivo = true; _generato = null;
+    }
+
+    private string EtichettaPiano(Piano p)
+        => _listino?.Prezzo(p) is { } prezzo ? $"{p}, {Listino.Formatta(prezzo)}" : p.ToString();
+
+    private Piano? PianoScelto => Enum.TryParse<Piano>(_pianoTesto, out var p) && Enum.IsDefined(p) ? p : null;
+    private decimal? _ore => string.IsNullOrWhiteSpace(_oreTesto) ? null : OrdineCalcolo.ParseOre(_oreTesto);
+
+    /// <summary>Quello che c'è nell'ordine adesso, oppure l'errore da mostrare. Le regole di prezzo sono quelle del pagamento vero.</summary>
+    private (OrdineLink? Ordine, RiepilogoOrdine? Riepilogo, string? Errore) Valuta()
+    {
+        var piano = PianoScelto;
+        if (_aRate)
+        {
+            if (piano is null) return (null, null, "Scegli il piano da pagare a rate.");
+            if (string.IsNullOrWhiteSpace(_rataTesto)) return (null, null, null);              // aspetta che scriva l'importo
+            var rata = OrdineCalcolo.ParseEuro(_rataTesto);
+            if (rata is null or 0) return (null, null, "Scrivi l'importo di ogni rata, per esempio 125 oppure 99,50.");
+            if (!int.TryParse(_rateTesto, out var nRate)) nRate = 0;
+            var anticipo = OrdineCalcolo.ParseEuro(_anticipoTesto);
+            if (anticipo is null) return (null, null, "L'anticipo deve essere un importo in euro, per esempio 300, oppure vuoto.");
+            var ordineRate = new OrdineLink(TipoOrdine.Rate, piano, null, 0, EmailValida(_emailLink) ? _emailLink.Trim() : null, null, nRate, rata,
+                anticipo == 0 ? null : anticipo, _progressivo);
+            var rr = OrdineCalcolo.Calcola(ordineRate, _listino, Consulenza.Value);
+            return rr.Ok ? (ordineRate, rr, null) : (null, null, rr.Errore);
+        }
+        var oreTesto = !string.IsNullOrWhiteSpace(_oreTesto);
+        var ore = _ore;
+        if (oreTesto && ore is null) return (null, null, "Le ore vanno scritte come numero, per esempio 1 oppure 1,5.");
+        if (ore is 0) { ore = null; oreTesto = false; }
+        if (piano is null && ore is null) return (null, null, null);
+        var sconto = OrdineCalcolo.ParseEuro(_scontoTesto);
+        if (sconto is null) return (null, null, "Lo sconto deve essere un importo in euro, per esempio 100 oppure 49,50.");
+        var tipo = piano is not null && ore is not null ? TipoOrdine.Misto : piano is not null ? TipoOrdine.Corso : TipoOrdine.Consulenza;
+        var ordine = new OrdineLink(tipo, piano, ore, sconto.Value, EmailValida(_emailLink) ? _emailLink.Trim() : null, string.IsNullOrWhiteSpace(_notaSconto) ? null : _notaSconto.Trim());
+        var r = OrdineCalcolo.Calcola(ordine, _listino, Consulenza.Value);
+        return r.Ok ? (ordine, r, null) : (null, null, r.Errore);
+    }
+
+    private OrdineLink? _ordine => Valuta().Ordine;
+    private RiepilogoOrdine? _riep => Valuta().Riepilogo;
+    private string? _errore => Valuta().Errore;
+
+    /// <summary>Impronta di tutto quello che conta nel link: se cambia dopo la generazione, il link mostrato non è più quello giusto.</summary>
+    private string Firma() => string.Join("|", _aRate, _anticipoTesto.Trim(), _progressivo, _rateTesto, _rataTesto.Trim(), _pianoTesto, _oreTesto.Trim(), _scontoTesto.Trim(), _notaSconto.Trim(), _emailLink.Trim(), _giorni);
+
+    private void Genera()
+    {
+        var (ordine, r, errore) = Valuta();
+        if (ordine is null || r is null) { _generato = null; return; }
+
+        var token = Firmati.Crea(ordine, TimeSpan.FromDays(_giorni));
+        var url = Opzioni.Value.BaseUrl.TrimEnd('/') + "/ordine/" + token;
+        var scade = DateTime.UtcNow.AddDays(_giorni);
+        var nota = ordine.Tipo switch
+        {
+            TipoOrdine.Rate => "A rate: dopo la prima rata il cliente riceve l'invito per l'accesso" + (ordine.Progressivo ? ", ma le lezioni si aprono man mano che paga le rate" : "") + ". Le altre rate si addebitano ogni mese in automatico e l'abbonamento finisce da solo dopo l'ultima. Se una rata non viene pagata, l'accesso viene sospeso.",
+            TipoOrdine.Consulenza => "Solo consulenza: il cliente non riceve nessun accesso al corso.",
+            TipoOrdine.Misto => "Corso e consulenza: dopo il pagamento il cliente riceve l'invito per scegliere la password (o il piano si aggiorna, se ha già un account) e tu l'avviso per fissare la consulenza.",
+            _ => "Dopo il pagamento il cliente riceve l'invito per scegliere la password (o il piano si aggiorna, se ha già un account).",
+        };
+        _generato = new Generato(url, Messaggio(ordine, r, url, scade), nota, scade, Firma());
+    }
+
+    private string Messaggio(OrdineLink o, RiepilogoOrdine r, string url, DateTime scade)
+    {
+        var saluto = string.IsNullOrWhiteSpace(_nomeLink) ? "Ciao" : "Ciao " + _nomeLink.Trim();
+        if (o.Tipo == TipoOrdine.Rate)
+            return $"{saluto}, ecco il link per attivare il piano {o.Piano} di Italian AI Specialist pagando a rate: {(r.Anticipo > 0 ? $"un anticipo di {OrdineCalcolo.Euro(r.Anticipo, r.Valuta)} subito, poi " : "")}{r.Rate} rate mensili da {OrdineCalcolo.Euro(r.Rata, r.Valuta)} (totale {OrdineCalcolo.Euro(r.Totale, r.Valuta)}).\n{url}\nIl link vale fino al {Fmt.Giorno(scade)}.\n\nLa prima rata{(r.Anticipo > 0 ? " (con l'anticipo)" : "")} si paga subito, le altre {r.Rate - 1} vengono addebitate ogni mese in automatico sul metodo di pagamento che scegli.{(o.Progressivo ? " Le lezioni si sbloccano man mano che le rate vengono pagate." : "")} Appena la prima rata è confermata ti arriva la conferma dell'ordine e un'email per scegliere la password e iniziare (se non la vedi, guarda nello spam).";
+        var cosa = new List<string>();
+        if (r.Corso > 0) cosa.Add($"il piano {o.Piano} di Italian AI Specialist");
+        if (r.Consulenza > 0) cosa.Add($"la consulenza con me ({OrdineCalcolo.Ore(o.Ore!.Value)})");
+        var prezzo = r.Sconto > 0
+            ? $"Prezzo di listino {OrdineCalcolo.Euro(r.Listino, r.Valuta)}, sconto {OrdineCalcolo.Euro(r.Sconto, r.Valuta)}: totale {OrdineCalcolo.Euro(r.Totale, r.Valuta)}."
+            : $"Totale {OrdineCalcolo.Euro(r.Totale, r.Valuta)}.";
+        var dopo = new List<string> { "ti arriva la conferma dell'ordine" };
+        if (r.Corso > 0) dopo.Add("un'email per scegliere la password e iniziare (se non la vedi, guarda nello spam)");
+        if (r.Consulenza > 0) dopo.Add("ti scrivo io per fissare l'appuntamento");
+        return $"{saluto}, ecco il link per pagare {string.Join(" e ", cosa)}.\n{prezzo}\n{url}\nIl link vale fino al {Fmt.Giorno(scade)}.\n\nPaghi in modo sicuro con Stripe (carta, Apple Pay, Google Pay o Klarna per dividere in rate). Appena il pagamento è confermato {string.Join(", ", dopo)}.";
+    }
+
+    private async Task RivistoAsync(Guid id)
+    {
+        await Admin.SegnaPagamentoRivistoAsync(id);
+        _righe = await Admin.ListaPagamentiAsync();
+    }
+
+    private static string Importo(PagamentoRiga p) => OrdineCalcolo.Euro(p.ImportoCentesimi, p.Valuta);
+
+    private static string Metodo(string? m) => m switch
+    {
+        "klarna" => "Klarna",
+        "card" => "Carta",
+        null or "" => "—",
+        _ => m,
+    };
+}

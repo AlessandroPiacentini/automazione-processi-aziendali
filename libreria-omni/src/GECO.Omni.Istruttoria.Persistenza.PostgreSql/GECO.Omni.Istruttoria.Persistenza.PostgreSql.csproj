@@ -1,0 +1,34 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS8981</NoWarn>
+
+    <PackageId>GECO.Omni.Istruttoria.Persistenza.PostgreSql</PackageId>
+    <Authors>Alessandro Piacentini</Authors>
+    <Company>GECO</Company>
+    <Description>PostgreSQL provider (EF Core) of the GECO.Omni dossier-instruction persistence: the PostgreSQL DbContext, its migrations and AddIstruttoriaPersistenzaPostgreSql. The production provider (D-05).</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;istruttoria;persistence;postgresql;efcore</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Istruttoria.Persistenza.PostgreSql-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Istruttoria.Persistenza\GECO.Omni.Istruttoria.Persistenza.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Solo per il design-time tooling (dotnet ef migrations add) — non e' una dipendenza runtime del consumatore. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="All" />
+  </ItemGroup>
+
+</Project>

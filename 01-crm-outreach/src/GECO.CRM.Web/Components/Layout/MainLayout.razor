@@ -1,0 +1,49 @@
+@inherits LayoutComponentBase
+@inject NavigationManager Nav
+
+<div class="app-shell">
+    <AppSidebar />
+
+    <div class="app-main">
+        <AppTopbar Title="@CurrentTitle" />
+
+        @* @key: ogni cambio di URL ricrea la pagina (rilegge parametri di route e query string). *@
+        <main class="app-content" @key="Nav.Uri">
+            @Body
+        </main>
+    </div>
+</div>
+
+<ToastHost />
+
+<div id="blazor-error-ui" data-nosnippet>
+    An unhandled error has occurred.
+    <a href="." class="reload">Reload</a>
+    <span class="dismiss">🗙</span>
+</div>
+
+@code {
+    private static readonly Dictionary<string, string> TitleMap = new()
+    {
+        [""] = "Dashboard",
+        ["contacts"] = "Contatti",
+        ["pipeline"] = "Pipeline",
+        ["analytics"] = "Analytics",
+        ["promemoria"] = "Promemoria",
+        ["calls"] = "Call (storico esiti)",
+        ["outreach"] = "Outreach",
+        ["sendjobs"] = "Coda invii (legacy)",
+        ["templates"] = "Template",
+        ["impostazioni"] = "Impostazioni",
+        ["verticali"] = "Verticali",
+        ["aziende"] = "Aziende",
+    };
+
+    private string CurrentTitle => ResolveTitle(Nav.ToBaseRelativePath(Nav.Uri));
+
+    private static string ResolveTitle(string relativePath)
+    {
+        var firstSegment = relativePath.Split('?', '#')[0].Split('/', StringSplitOptions.RemoveEmptyEntries).FirstOrDefault() ?? string.Empty;
+        return TitleMap.GetValueOrDefault(firstSegment, "GECO.CRM");
+    }
+}

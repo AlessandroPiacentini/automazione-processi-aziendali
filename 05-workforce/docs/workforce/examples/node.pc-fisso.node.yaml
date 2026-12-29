@@ -1,0 +1,21 @@
+# Esempio del disegno iniziale, con valori segnaposto. Il nodo in uso è workforce/nodes/node.pc-fisso.node.yaml.
+apiVersion: workforce.geco/v1
+kind: Node
+id: node.pc-fisso
+tipo: workstation
+os: windows
+sempre_acceso: false
+wake_on_lan: { mac: "00:00:00:00:00:00", via: node.vps, broadcast: "192.168.1.255" }
+capacita:
+  - claude-code
+  - chrome:profilo-personale
+  - gpu:gtx1660ti
+  - ffmpeg
+  - storage:video-raw
+  - mcp:geco-calendar
+  - repo:progetti-personali
+  - repo:cliente-beta
+limiti: { sessioni_parallele: 3, sessioni_browser_parallele: 1 }
+finestre: { disponibile: "always", non_disturbare: ["00:00-07:00"] }
+tenant_ammessi: [personale, cliente-beta]
+stato: attivo

@@ -1,0 +1,28 @@
+{
+  "rubricId": "cqs-coerenza-documentale",
+  "version": "1.1.0",
+  "title": "Coerenza documentale di una pratica di Cessione del Quinto (CQS) — segnali consultivi",
+  "description": "D1.3 (ORDINE-LAVORO-PRODOTTO-CQS.md, 2026-08-30): il giudice non decide più l'esito. Cinque dei sette criteri di 1.0.0 sono migrati ai controlli deterministici (confronti[] in prodotti/cqs.yaml, verificati sul corpus reale) perché erano aritmetica travestita da giudizio — un LLM che fa conti in prosa sbaglia in modo non riproducibile, venti righe di codice no. Restano solo i due criteri che sono un vero giudizio di plausibilità, non un calcolo: qualifica-importo-incoerente e assenza-segnali-alterazione (quest'ultima riscritta per escludere esplicitamente ciò che ora è codice). Entrambi gating:false — un Fail qui è una segnalazione (giudice.gravita in cqs.yaml), mai un blocco.",
+  "systemGuidance": "Valuta esclusivamente sulla base dei campi estratti forniti come evidenze, ciascuno con la propria provenienza documentale e confidence. Non presumere frode da una sola discrepanza minima o da bassa confidence isolata. I controlli aritmetici (scostamento reddito, plausibilità TFR, coerenza delle date di assunzione/periodo di competenza) sono già fatti dal motore prima che tu veda il fascicolo — non rifarli, non citarli come motivazione: se un'incoerenza aritmetica esistesse davvero, il fascicolo sarebbe già bloccato deterministicamente e non arriverebbe a te con quella spiegazione. Il tuo giudizio è residuale e qualitativo: cose che un calcolo non può stabilire da solo.",
+  "defaultEvidence": {
+    "kinds": ["cqs.campo-estratto"]
+  },
+  "criteria": [
+    {
+      "criterionId": "qualifica-importo-incoerente",
+      "title": "Qualifica/livello/CCNL coerenti con la retribuzione dichiarata",
+      "guidance": "L'importo (NettoMensile, RetribuzioneLorda) deve essere plausibile per la qualifica/livello/CCNL dichiarati, tenendo conto anche dell'anzianità quando disponibile. Fail su un disallineamento grande e non spiegato: es. una qualifica di ingresso/apprendista con un netto mensile da dirigente (un multiplo, non una differenza di poche centinaia di euro), oppure una qualifica dirigenziale con un netto molto basso rispetto al TFR accumulato. Non serve una tabella retributiva precisa: usa un giudizio di plausibilità ampio — un ordine di grandezza fuori scala è un segnale, una differenza contenuta non lo è. Pass: l'importo è in un range ragionevole per l'inquadramento dichiarato, o lo scostamento ha una spiegazione esplicita nelle evidenze.",
+      "scale": "Binary",
+      "weight": 1.5,
+      "gating": false
+    },
+    {
+      "criterionId": "assenza-segnali-alterazione",
+      "title": "Assenza di segnali di alterazione documentale non aritmetici",
+      "guidance": "Rete di sicurezza generica per segnali di alterazione NON già coperti da un criterio dedicato e NON riducibili a un calcolo: qualifica/importo (criterio sopra), identità del datore, coerenza anagrafica (CF/nome/cognome), scostamento reddito, plausibilità TFR, coerenza fra data di assunzione e periodo di competenza — tutti questi sono già controlli deterministici del motore, non rivalutarli e non usarli come motivazione qui. Esempi di ciò che resta di tua competenza: campi mancanti in punti dove un documento genuino li avrebbe sempre, formattazioni/terminologie che un documento reale di quel tipo non userebbe mai, o qualunque altro valore palesemente incoerente col resto del fascicolo che non sia riconducibile a una data o a un importo confrontabile. Pass: nessun segnale residuo. Fail: almeno un segnale concreto, non aritmetico, non già coperto altrove.",
+      "scale": "Binary",
+      "weight": 1.0,
+      "gating": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Poste Vita S.p.A.",
+  "Contraente": "IBL Banca S.p.A.",
+  "Assicurato": "Crespi Gaetano (CRSGTN90T12E506K)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 20892.19,
+  "DurataCoperturaMesi": 96,
+  "Premio": 835.69,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "IBL Banca S.p.A."
+}

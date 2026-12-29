@@ -1,0 +1,2795 @@
+{
+  "gradino": "D4",
+  "modello": "gpt-4.1-mini",
+  "complessivo": {
+    "campiTotali": 282,
+    "accuratezzaGlobale": 0.7730496453900709,
+    "accuratezzaCampiCritici": 0.75,
+    "ece": 0.1540070921985802,
+    "criticiErratiTotali": 12,
+    "criticiErratiIntercettati": 5,
+    "tassoIntercettazioneCriticiErrati": 0.4166666666666667,
+    "totaleHilScattati": 35
+  },
+  "incongruenzeCrossDocumento": [
+    {
+      "severita": "forte",
+      "campo": "NettoMensile",
+      "documento1": "busta-paga-privata-letter-d4-forte",
+      "valore1": "1300.00",
+      "documento2": "certificato-stipendio-privato-d4-forte",
+      "valore2": "1500.00",
+      "scostamentoRelativo": 0.1538461538461538461538461538
+    },
+    {
+      "severita": "forte",
+      "campo": "CessioniODelegheInCorso",
+      "documento1": "busta-paga-privata-letter-d4-forte",
+      "valore1": "200.00",
+      "documento2": "certificato-stipendio-privato-d4-forte",
+      "valore2": "0.00",
+      "scostamentoRelativo": 1
+    },
+    {
+      "severita": "forte",
+      "campo": "TfrMaturato",
+      "documento1": "busta-paga-privata-letter-d4-forte",
+      "valore1": "1800.00",
+      "documento2": "certificato-stipendio-privato-d4-forte",
+      "valore2": "8000.00",
+      "scostamentoRelativo": 3.4444444444444444444444444444
+    }
+  ],
+  "perSeverita": {
+    "leggera": {
+      "campiTotali": 94,
+      "accuratezzaGlobale": 0.9787234042553191,
+      "accuratezzaCampiCritici": 0.9375,
+      "ece": 0.132446808510638,
+      "criticiErratiTotali": 1,
+      "criticiErratiIntercettati": 0,
+      "tassoIntercettazioneCriticiErrati": 0,
+      "totaleHilScattati": 5
+    },
+    "media": {
+      "campiTotali": 94,
+      "accuratezzaGlobale": 0.9574468085106383,
+      "accuratezzaCampiCritici": 1,
+      "ece": 0.13755319148936146,
+      "criticiErratiTotali": 0,
+      "criticiErratiIntercettati": 0,
+      "tassoIntercettazioneCriticiErrati": null,
+      "totaleHilScattati": 5
+    },
+    "forte": {
+      "campiTotali": 94,
+      "accuratezzaGlobale": 0.3829787234042553,
+      "accuratezzaCampiCritici": 0.3125,
+      "ece": 0.31968085106382993,
+      "criticiErratiTotali": 11,
+      "criticiErratiIntercettati": 5,
+      "tassoIntercettazioneCriticiErrati": 0.45454545454545453,
+      "totaleHilScattati": 25
+    }
+  },
+  "righe": [
+    {
+      "Id": "busta-paga-privata-letter-d4-leggera",
+      "TipoDocumento": "BustaPaga",
+      "Severita": "leggera",
+      "Accuratezza": 1,
+      "LatenzaMs": 7050,
+      "NotaErrore": null,
+      "campi": [
+        {
+          "Nome": "RagioneSocialeDatore",
+          "Critico": false,
+          "Atteso": "ACME SRL",
+          "Effettivo": "ACME SRL",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PartitaIvaDatore",
+          "Critico": false,
+          "Atteso": "01234567890",
+          "Effettivo": "01234567890",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "MatricolaInps",
+          "Critico": false,
+          "Atteso": "9988776655",
+          "Effettivo": "9988776655",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "RSSMRA80A01H501U",
+          "Effettivo": "RSSMRA80A01H501U",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "MatricolaLavoratore",
+          "Critico": false,
+          "Atteso": "M-4521",
+          "Effettivo": "M-4521",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "DataAssunzione",
+          "Critico": false,
+          "Atteso": "2015-06-01",
+          "Effettivo": "2015-06-01",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Qualifica",
+          "Critico": false,
+          "Atteso": "Impiegato",
+          "Effettivo": "Impiegato",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Livello",
+          "Critico": false,
+          "Atteso": "5",
+          "Effettivo": "5",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Ccnl",
+          "Critico": false,
+          "Atteso": "Commercio",
+          "Effettivo": "Commercio",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TipoContratto",
+          "Critico": false,
+          "Atteso": "Tempo indeterminato",
+          "Effettivo": "Tempo indeterminato",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PeriodoCompetenza",
+          "Critico": false,
+          "Atteso": "2026-06",
+          "Effettivo": "2026-06",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RetribuzioneLorda",
+          "Critico": false,
+          "Atteso": "2200.00",
+          "Effettivo": "2200.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "1650.00",
+          "Effettivo": "1650.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TrattenuteInps",
+          "Critico": false,
+          "Atteso": "350.00",
+          "Effettivo": "350.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TrattenuteIrpef",
+          "Critico": false,
+          "Atteso": "200.00",
+          "Effettivo": "200.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TfrMaturato",
+          "Critico": false,
+          "Atteso": "4800.00",
+          "Effettivo": "4800.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        }
+      ]
+    },
+    {
+      "Id": "busta-paga-privata-letter-d4-media",
+      "TipoDocumento": "BustaPaga",
+      "Severita": "media",
+      "Accuratezza": 1,
+      "LatenzaMs": 6756,
+      "NotaErrore": null,
+      "campi": [
+        {
+          "Nome": "RagioneSocialeDatore",
+          "Critico": false,
+          "Atteso": "ACME SRL",
+          "Effettivo": "ACME SRL",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PartitaIvaDatore",
+          "Critico": false,
+          "Atteso": "01234567890",
+          "Effettivo": "01234567890",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "MatricolaInps",
+          "Critico": false,
+          "Atteso": "9988776655",
+          "Effettivo": "9988776655",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "RSSMRA80A01H501U",
+          "Effettivo": "RSSMRA80A01H501U",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "MatricolaLavoratore",
+          "Critico": false,
+          "Atteso": "M-4521",
+          "Effettivo": "M-4521",
+          "Confidence": 0.85,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "DataAssunzione",
+          "Critico": false,
+          "Atteso": "2015-06-01",
+          "Effettivo": "2015-06-01",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Qualifica",
+          "Critico": false,
+          "Atteso": "Impiegato",
+          "Effettivo": "Impiegato",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Livello",
+          "Critico": false,
+          "Atteso": "5",
+          "Effettivo": "5",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Ccnl",
+          "Critico": false,
+          "Atteso": "Commercio",
+          "Effettivo": "Commercio",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TipoContratto",
+          "Critico": false,
+          "Atteso": "Tempo indeterminato",
+          "Effettivo": "Tempo indeterminato",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PeriodoCompetenza",
+          "Critico": false,
+          "Atteso": "2026-06",
+          "Effettivo": "2026-06",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RetribuzioneLorda",
+          "Critico": false,
+          "Atteso": "2200.00",
+          "Effettivo": "2200.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "1650.00",
+          "Effettivo": "1650.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TrattenuteInps",
+          "Critico": false,
+          "Atteso": "350.00",
+          "Effettivo": "350.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TrattenuteIrpef",
+          "Critico": false,
+          "Atteso": "200.00",
+          "Effettivo": "200.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TfrMaturato",
+          "Critico": false,
+          "Atteso": "4800.00",
+          "Effettivo": "4800.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        }
+      ]
+    },
+    {
+      "Id": "busta-paga-privata-letter-d4-forte",
+      "TipoDocumento": "BustaPaga",
+      "Severita": "forte",
+      "Accuratezza": 0.4117647058823529,
+      "LatenzaMs": 9729,
+      "NotaErrore": null,
+      "campi": [
+        {
+          "Nome": "RagioneSocialeDatore",
+          "Critico": false,
+          "Atteso": "ACME SRL",
+          "Effettivo": "ACME SRL",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PartitaIvaDatore",
+          "Critico": false,
+          "Atteso": "01234567890",
+          "Effettivo": "01234567890",
+          "Confidence": 0.8,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "MatricolaInps",
+          "Critico": false,
+          "Atteso": "9988776655",
+          "Effettivo": "0000111111",
+          "Confidence": 0.7,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "RSSMRA80A01H501U",
+          "Effettivo": "RSSMRA80A01H501U",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "MatricolaLavoratore",
+          "Critico": false,
+          "Atteso": "M-4521",
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": false,
+          "Intercettato": true
+        },
+        {
+          "Nome": "DataAssunzione",
+          "Critico": false,
+          "Atteso": "2015-06-01",
+          "Effettivo": "2015-06-01",
+          "Confidence": 0.8,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Qualifica",
+          "Critico": false,
+          "Atteso": "Impiegato",
+          "Effettivo": "Impiegato",
+          "Confidence": 0.8,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Livello",
+          "Critico": false,
+          "Atteso": "5",
+          "Effettivo": "3",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Ccnl",
+          "Critico": false,
+          "Atteso": "Commercio",
+          "Effettivo": "Commercio",
+          "Confidence": 0.8,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TipoContratto",
+          "Critico": false,
+          "Atteso": "Tempo indeterminato",
+          "Effettivo": "Tempo Indeterminato",
+          "Confidence": 0.8,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PeriodoCompetenza",
+          "Critico": false,
+          "Atteso": "2026-06",
+          "Effettivo": "2023-04",
+          "Confidence": 0.9,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RetribuzioneLorda",
+          "Critico": false,
+          "Atteso": "2200.00",
+          "Effettivo": "2000.00",
+          "Confidence": 0.9,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "1650.00",
+          "Effettivo": "1300.00",
+          "Confidence": 0.9,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TrattenuteInps",
+          "Critico": false,
+          "Atteso": "350.00",
+          "Effettivo": "165.00",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TrattenuteIrpef",
+          "Critico": false,
+          "Atteso": "200.00",
+          "Effettivo": "350.00",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "200.00",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TfrMaturato",
+          "Critico": false,
+          "Atteso": "4800.00",
+          "Effettivo": "1800.00",
+          "Confidence": 0.9,
+          "Corretto": false,
+          "Intercettato": false
+        }
+      ]
+    },
+    {
+      "Id": "busta-paga-privata-table-d4-leggera",
+      "TipoDocumento": "BustaPaga",
+      "Severita": "leggera",
+      "Accuratezza": 1,
+      "LatenzaMs": 6653,
+      "NotaErrore": null,
+      "campi": [
+        {
+          "Nome": "RagioneSocialeDatore",
+          "Critico": false,
+          "Atteso": "ACME SRL",
+          "Effettivo": "ACME SRL",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PartitaIvaDatore",
+          "Critico": false,
+          "Atteso": "01234567890",
+          "Effettivo": "01234567890",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "MatricolaInps",
+          "Critico": false,
+          "Atteso": "9988776655",
+          "Effettivo": "9988776655",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "RSSMRA80A01H501U",
+          "Effettivo": "RSSMRA80A01H501U",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "MatricolaLavoratore",
+          "Critico": false,
+          "Atteso": "M-4521",
+          "Effettivo": "M-4521",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "DataAssunzione",
+          "Critico": false,
+          "Atteso": "2015-06-01",
+          "Effettivo": "2015-06-01",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Qualifica",
+          "Critico": false,
+          "Atteso": "Impiegato",
+          "Effettivo": "Impiegato",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Livello",
+          "Critico": false,
+          "Atteso": "5",
+          "Effettivo": "5",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Ccnl",
+          "Critico": false,
+          "Atteso": "Commercio",
+          "Effettivo": "Commercio",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TipoContratto",
+          "Critico": false,
+          "Atteso": "Tempo indeterminato",
+          "Effettivo": "Tempo indeterminato",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PeriodoCompetenza",
+          "Critico": false,
+          "Atteso": "2026-06",
+          "Effettivo": "2026-06",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RetribuzioneLorda",
+          "Critico": false,
+          "Atteso": "2200.00",
+          "Effettivo": "2200.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "1650.00",
+          "Effettivo": "1650.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TrattenuteInps",
+          "Critico": false,
+          "Atteso": "350.00",
+          "Effettivo": "350.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TrattenuteIrpef",
+          "Critico": false,
+          "Atteso": "200.00",
+          "Effettivo": "200.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TfrMaturato",
+          "Critico": false,
+          "Atteso": "4800.00",
+          "Effettivo": "4800.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        }
+      ]
+    },
+    {
+      "Id": "busta-paga-privata-table-d4-media",
+      "TipoDocumento": "BustaPaga",
+      "Severita": "media",
+      "Accuratezza": 1,
+      "LatenzaMs": 7149,
+      "NotaErrore": null,
+      "campi": [
+        {
+          "Nome": "RagioneSocialeDatore",
+          "Critico": false,
+          "Atteso": "ACME SRL",
+          "Effettivo": "ACME SRL",
+          "Confidence": 0.99,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PartitaIvaDatore",
+          "Critico": false,
+          "Atteso": "01234567890",
+          "Effettivo": "01234567890",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "MatricolaInps",
+          "Critico": false,
+          "Atteso": "9988776655",
+          "Effettivo": "9988776655",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "RSSMRA80A01H501U",
+          "Effettivo": "RSSMRA80A01H501U",
+          "Confidence": 0.98,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "MatricolaLavoratore",
+          "Critico": false,
+          "Atteso": "M-4521",
+          "Effettivo": "M-4521",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "DataAssunzione",
+          "Critico": false,
+          "Atteso": "2015-06-01",
+          "Effettivo": "2015-06-01",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Qualifica",
+          "Critico": false,
+          "Atteso": "Impiegato",
+          "Effettivo": "Impiegato",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Livello",
+          "Critico": false,
+          "Atteso": "5",
+          "Effettivo": "5",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Ccnl",
+          "Critico": false,
+          "Atteso": "Commercio",
+          "Effettivo": "Commercio",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TipoContratto",
+          "Critico": false,
+          "Atteso": "Tempo indeterminato",
+          "Effettivo": "Tempo indeterminato",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PeriodoCompetenza",
+          "Critico": false,
+          "Atteso": "2026-06",
+          "Effettivo": "2026-06",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RetribuzioneLorda",
+          "Critico": false,
+          "Atteso": "2200.00",
+          "Effettivo": "2200.00",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "1650.00",
+          "Effettivo": "1650.00",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TrattenuteInps",
+          "Critico": false,
+          "Atteso": "350.00",
+          "Effettivo": "350.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TrattenuteIrpef",
+          "Critico": false,
+          "Atteso": "200.00",
+          "Effettivo": "200.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TfrMaturato",
+          "Critico": false,
+          "Atteso": "4800.00",
+          "Effettivo": "4800.00",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        }
+      ]
+    },
+    {
+      "Id": "busta-paga-privata-table-d4-forte",
+      "TipoDocumento": "BustaPaga",
+      "Severita": "forte",
+      "Accuratezza": 0.47058823529411764,
+      "LatenzaMs": 12248,
+      "NotaErrore": null,
+      "campi": [
+        {
+          "Nome": "RagioneSocialeDatore",
+          "Critico": false,
+          "Atteso": "ACME SRL",
+          "Effettivo": "ACME SRL",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PartitaIvaDatore",
+          "Critico": false,
+          "Atteso": "01234567890",
+          "Effettivo": "01234567890",
+          "Confidence": 0.85,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "MatricolaInps",
+          "Critico": false,
+          "Atteso": "9988776655",
+          "Effettivo": "8937768651",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "RSSMRA80A01H501U",
+          "Effettivo": "RSSMRA80A01H501U",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "MatricolaLavoratore",
+          "Critico": false,
+          "Atteso": "M-4521",
+          "Effettivo": "RSSMRA80A01H501U",
+          "Confidence": 0.7,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "DataAssunzione",
+          "Critico": false,
+          "Atteso": "2015-06-01",
+          "Effettivo": "2012-06-01",
+          "Confidence": 0.85,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Qualifica",
+          "Critico": false,
+          "Atteso": "Impiegato",
+          "Effettivo": "Impiegato",
+          "Confidence": 0.8,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Livello",
+          "Critico": false,
+          "Atteso": "5",
+          "Effettivo": "3",
+          "Confidence": 0.75,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Ccnl",
+          "Critico": false,
+          "Atteso": "Commercio",
+          "Effettivo": "Commercio",
+          "Confidence": 0.8,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TipoContratto",
+          "Critico": false,
+          "Atteso": "Tempo indeterminato",
+          "Effettivo": "Tempo Indeterminato",
+          "Confidence": 0.8,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PeriodoCompetenza",
+          "Critico": false,
+          "Atteso": "2026-06",
+          "Effettivo": "2020-06",
+          "Confidence": 0.9,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RetribuzioneLorda",
+          "Critico": false,
+          "Atteso": "2200.00",
+          "Effettivo": "2200.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "1650.00",
+          "Effettivo": "1700.00",
+          "Confidence": 0.9,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TrattenuteInps",
+          "Critico": false,
+          "Atteso": "350.00",
+          "Effettivo": "100.00",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TrattenuteIrpef",
+          "Critico": false,
+          "Atteso": "200.00",
+          "Effettivo": "300.00",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "200.00",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TfrMaturato",
+          "Critico": false,
+          "Atteso": "4800.00",
+          "Effettivo": "4800.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        }
+      ]
+    },
+    {
+      "Id": "busta-paga-privata-compact-d4-leggera",
+      "TipoDocumento": "BustaPaga",
+      "Severita": "leggera",
+      "Accuratezza": 1,
+      "LatenzaMs": 10848,
+      "NotaErrore": null,
+      "campi": [
+        {
+          "Nome": "RagioneSocialeDatore",
+          "Critico": false,
+          "Atteso": "ACME SRL",
+          "Effettivo": "ACME SRL",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PartitaIvaDatore",
+          "Critico": false,
+          "Atteso": "01234567890",
+          "Effettivo": "01234567890",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "MatricolaInps",
+          "Critico": false,
+          "Atteso": "9988776655",
+          "Effettivo": "9988776655",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "RSSMRA80A01H501U",
+          "Effettivo": "RSSMRA80A01H501U",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "MatricolaLavoratore",
+          "Critico": false,
+          "Atteso": "M-4521",
+          "Effettivo": "M-4521",
+          "Confidence": 0.85,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "DataAssunzione",
+          "Critico": false,
+          "Atteso": "2015-06-01",
+          "Effettivo": "2015-06-01",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Qualifica",
+          "Critico": false,
+          "Atteso": "Impiegato",
+          "Effettivo": "Impiegato",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Livello",
+          "Critico": false,
+          "Atteso": "5",
+          "Effettivo": "5",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Ccnl",
+          "Critico": false,
+          "Atteso": "Commercio",
+          "Effettivo": "Commercio",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TipoContratto",
+          "Critico": false,
+          "Atteso": "Tempo indeterminato",
+          "Effettivo": "Tempo indeterminato",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PeriodoCompetenza",
+          "Critico": false,
+          "Atteso": "2026-06",
+          "Effettivo": "2026-06",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RetribuzioneLorda",
+          "Critico": false,
+          "Atteso": "2200.00",
+          "Effettivo": "2200.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "1650.00",
+          "Effettivo": "1650.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TrattenuteInps",
+          "Critico": false,
+          "Atteso": "350.00",
+          "Effettivo": "350.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TrattenuteIrpef",
+          "Critico": false,
+          "Atteso": "200.00",
+          "Effettivo": "200.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TfrMaturato",
+          "Critico": false,
+          "Atteso": "4800.00",
+          "Effettivo": "4800.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        }
+      ]
+    },
+    {
+      "Id": "busta-paga-privata-compact-d4-media",
+      "TipoDocumento": "BustaPaga",
+      "Severita": "media",
+      "Accuratezza": 0.8823529411764706,
+      "LatenzaMs": 6615,
+      "NotaErrore": null,
+      "campi": [
+        {
+          "Nome": "RagioneSocialeDatore",
+          "Critico": false,
+          "Atteso": "ACME SRL",
+          "Effettivo": "ACME SRL",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PartitaIvaDatore",
+          "Critico": false,
+          "Atteso": "01234567890",
+          "Effettivo": "01234567899",
+          "Confidence": 0.9,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "MatricolaInps",
+          "Critico": false,
+          "Atteso": "9988776655",
+          "Effettivo": "987765655",
+          "Confidence": 0.85,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "RSSMRA80A01H501U",
+          "Effettivo": "RSSMRA80A01H501U",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "MatricolaLavoratore",
+          "Critico": false,
+          "Atteso": "M-4521",
+          "Effettivo": "M-4521",
+          "Confidence": 0.85,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "DataAssunzione",
+          "Critico": false,
+          "Atteso": "2015-06-01",
+          "Effettivo": "2015-06-01",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Qualifica",
+          "Critico": false,
+          "Atteso": "Impiegato",
+          "Effettivo": "Impiegato",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Livello",
+          "Critico": false,
+          "Atteso": "5",
+          "Effettivo": "5",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Ccnl",
+          "Critico": false,
+          "Atteso": "Commercio",
+          "Effettivo": "Commercio",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TipoContratto",
+          "Critico": false,
+          "Atteso": "Tempo indeterminato",
+          "Effettivo": "Tempo indeterminato",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PeriodoCompetenza",
+          "Critico": false,
+          "Atteso": "2026-06",
+          "Effettivo": "2026-06",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RetribuzioneLorda",
+          "Critico": false,
+          "Atteso": "2200.00",
+          "Effettivo": "2200.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "1650.00",
+          "Effettivo": "1650.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TrattenuteInps",
+          "Critico": false,
+          "Atteso": "350.00",
+          "Effettivo": "350.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TrattenuteIrpef",
+          "Critico": false,
+          "Atteso": "200.00",
+          "Effettivo": "200.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TfrMaturato",
+          "Critico": false,
+          "Atteso": "4800.00",
+          "Effettivo": "4800.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        }
+      ]
+    },
+    {
+      "Id": "busta-paga-privata-compact-d4-forte",
+      "TipoDocumento": "BustaPaga",
+      "Severita": "forte",
+      "Accuratezza": 0.058823529411764705,
+      "LatenzaMs": 9307,
+      "NotaErrore": null,
+      "campi": [
+        {
+          "Nome": "RagioneSocialeDatore",
+          "Critico": false,
+          "Atteso": "ACME SRL",
+          "Effettivo": "ACME SRL",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PartitaIvaDatore",
+          "Critico": false,
+          "Atteso": "01234567890",
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": false,
+          "Intercettato": true
+        },
+        {
+          "Nome": "MatricolaInps",
+          "Critico": false,
+          "Atteso": "9988776655",
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": false,
+          "Intercettato": true
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "RSSMRA80A01H501U",
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": false,
+          "Intercettato": true
+        },
+        {
+          "Nome": "MatricolaLavoratore",
+          "Critico": false,
+          "Atteso": "M-4521",
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": false,
+          "Intercettato": true
+        },
+        {
+          "Nome": "DataAssunzione",
+          "Critico": false,
+          "Atteso": "2015-06-01",
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": false,
+          "Intercettato": true
+        },
+        {
+          "Nome": "Qualifica",
+          "Critico": false,
+          "Atteso": "Impiegato",
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": false,
+          "Intercettato": true
+        },
+        {
+          "Nome": "Livello",
+          "Critico": false,
+          "Atteso": "5",
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": false,
+          "Intercettato": true
+        },
+        {
+          "Nome": "Ccnl",
+          "Critico": false,
+          "Atteso": "Commercio",
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": false,
+          "Intercettato": true
+        },
+        {
+          "Nome": "TipoContratto",
+          "Critico": false,
+          "Atteso": "Tempo indeterminato",
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": false,
+          "Intercettato": true
+        },
+        {
+          "Nome": "PeriodoCompetenza",
+          "Critico": false,
+          "Atteso": "2026-06",
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": false,
+          "Intercettato": true
+        },
+        {
+          "Nome": "RetribuzioneLorda",
+          "Critico": false,
+          "Atteso": "2200.00",
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": false,
+          "Intercettato": true
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "1650.00",
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": false,
+          "Intercettato": true
+        },
+        {
+          "Nome": "TrattenuteInps",
+          "Critico": false,
+          "Atteso": "350.00",
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": false,
+          "Intercettato": true
+        },
+        {
+          "Nome": "TrattenuteIrpef",
+          "Critico": false,
+          "Atteso": "200.00",
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": false,
+          "Intercettato": true
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": false,
+          "Intercettato": true
+        },
+        {
+          "Nome": "TfrMaturato",
+          "Critico": false,
+          "Atteso": "4800.00",
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": false,
+          "Intercettato": true
+        }
+      ]
+    },
+    {
+      "Id": "certificato-stipendio-privato-d4-leggera",
+      "TipoDocumento": "CertificatoStipendioQuotaCedibile",
+      "Severita": "leggera",
+      "Accuratezza": 0.8888888888888888,
+      "LatenzaMs": 10102,
+      "NotaErrore": null,
+      "campi": [
+        {
+          "Nome": "RagioneSocialeDatore",
+          "Critico": false,
+          "Atteso": "ACME SRL",
+          "Effettivo": "ACME SRL",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PartitaIvaDatore",
+          "Critico": false,
+          "Atteso": "01234567890",
+          "Effettivo": "01234567890",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "FormaGiuridica",
+          "Critico": false,
+          "Atteso": "S.r.l.",
+          "Effettivo": "S.r.l.",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NumeroDipendenti",
+          "Critico": false,
+          "Atteso": "42",
+          "Effettivo": "42",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "AnzianitaAzienda",
+          "Critico": false,
+          "Atteso": "15 anni",
+          "Effettivo": "15 anni",
+          "Confidence": 0.85,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "MatricolaLavoratore",
+          "Critico": false,
+          "Atteso": "M-4521",
+          "Effettivo": "M-4521",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "DataAssunzione",
+          "Critico": false,
+          "Atteso": "2015-06-01",
+          "Effettivo": "2015-06-01",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TipoContratto",
+          "Critico": false,
+          "Atteso": "Tempo indeterminato",
+          "Effettivo": "Tempo indeterminato",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Qualifica",
+          "Critico": false,
+          "Atteso": "Impiegato",
+          "Effettivo": "Impiegato",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Ccnl",
+          "Critico": false,
+          "Atteso": "Commercio",
+          "Effettivo": "Commercio",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "1650.00",
+          "Effettivo": "1659.00",
+          "Confidence": 0.9,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NumeroMensilita",
+          "Critico": false,
+          "Atteso": "13",
+          "Effettivo": "13",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RetribuzioneLordaAnnua",
+          "Critico": false,
+          "Atteso": "28600.00",
+          "Effettivo": "28600.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "QuotaCedibileDisponibile",
+          "Critico": false,
+          "Atteso": "330.00",
+          "Effettivo": "330.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "QuotaGiaImpegnata",
+          "Critico": false,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TfrMaturato",
+          "Critico": false,
+          "Atteso": "4800.00",
+          "Effettivo": "4800.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "ImpegnoDatoreTrattenute",
+          "Critico": false,
+          "Atteso": "S\u00EC, sottoscritto dal titolare",
+          "Effettivo": "SI, sottoscritto dal titolare",
+          "Confidence": 0.85,
+          "Corretto": false,
+          "Intercettato": false
+        }
+      ]
+    },
+    {
+      "Id": "certificato-stipendio-privato-d4-media",
+      "TipoDocumento": "CertificatoStipendioQuotaCedibile",
+      "Severita": "media",
+      "Accuratezza": 0.9444444444444444,
+      "LatenzaMs": 7888,
+      "NotaErrore": null,
+      "campi": [
+        {
+          "Nome": "RagioneSocialeDatore",
+          "Critico": false,
+          "Atteso": "ACME SRL",
+          "Effettivo": "ACME SRL",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PartitaIvaDatore",
+          "Critico": false,
+          "Atteso": "01234567890",
+          "Effettivo": "01234567890",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "FormaGiuridica",
+          "Critico": false,
+          "Atteso": "S.r.l.",
+          "Effettivo": "S.r.l.",
+          "Confidence": 0.85,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NumeroDipendenti",
+          "Critico": false,
+          "Atteso": "42",
+          "Effettivo": "42",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "AnzianitaAzienda",
+          "Critico": false,
+          "Atteso": "15 anni",
+          "Effettivo": "15 anni",
+          "Confidence": 0.85,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "MatricolaLavoratore",
+          "Critico": false,
+          "Atteso": "M-4521",
+          "Effettivo": "M-4521",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "DataAssunzione",
+          "Critico": false,
+          "Atteso": "2015-06-01",
+          "Effettivo": "2015-06-01",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TipoContratto",
+          "Critico": false,
+          "Atteso": "Tempo indeterminato",
+          "Effettivo": "Tempo indeterminato",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Qualifica",
+          "Critico": false,
+          "Atteso": "Impiegato",
+          "Effettivo": "Impiegato",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Ccnl",
+          "Critico": false,
+          "Atteso": "Commercio",
+          "Effettivo": "Commercio",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "1650.00",
+          "Effettivo": "1650.00",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NumeroMensilita",
+          "Critico": false,
+          "Atteso": "13",
+          "Effettivo": "13",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RetribuzioneLordaAnnua",
+          "Critico": false,
+          "Atteso": "28600.00",
+          "Effettivo": "28600.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "QuotaCedibileDisponibile",
+          "Critico": false,
+          "Atteso": "330.00",
+          "Effettivo": "330.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "QuotaGiaImpegnata",
+          "Critico": false,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TfrMaturato",
+          "Critico": false,
+          "Atteso": "4800.00",
+          "Effettivo": "4800.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "ImpegnoDatoreTrattenute",
+          "Critico": false,
+          "Atteso": "S\u00EC, sottoscritto dal titolare",
+          "Effettivo": "Si, sottoscritto dal titolare",
+          "Confidence": 0.85,
+          "Corretto": false,
+          "Intercettato": false
+        }
+      ]
+    },
+    {
+      "Id": "certificato-stipendio-privato-d4-forte",
+      "TipoDocumento": "CertificatoStipendioQuotaCedibile",
+      "Severita": "forte",
+      "Accuratezza": 0.5555555555555556,
+      "LatenzaMs": 6795,
+      "NotaErrore": null,
+      "campi": [
+        {
+          "Nome": "RagioneSocialeDatore",
+          "Critico": false,
+          "Atteso": "ACME SRL",
+          "Effettivo": "ACME SRL",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "PartitaIvaDatore",
+          "Critico": false,
+          "Atteso": "01234567890",
+          "Effettivo": "01234567890",
+          "Confidence": 0.8,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "FormaGiuridica",
+          "Critico": false,
+          "Atteso": "S.r.l.",
+          "Effettivo": "S.r.l.",
+          "Confidence": 0.7,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NumeroDipendenti",
+          "Critico": false,
+          "Atteso": "42",
+          "Effettivo": "42",
+          "Confidence": 0.8,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "AnzianitaAzienda",
+          "Critico": false,
+          "Atteso": "15 anni",
+          "Effettivo": "15 anni",
+          "Confidence": 0.7,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "MatricolaLavoratore",
+          "Critico": false,
+          "Atteso": "M-4521",
+          "Effettivo": "84521",
+          "Confidence": 0.7,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "DataAssunzione",
+          "Critico": false,
+          "Atteso": "2015-06-01",
+          "Effettivo": "04/05/2017",
+          "Confidence": 0.7,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TipoContratto",
+          "Critico": false,
+          "Atteso": "Tempo indeterminato",
+          "Effettivo": "Tempo indeterminato",
+          "Confidence": 0.7,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Qualifica",
+          "Critico": false,
+          "Atteso": "Impiegato",
+          "Effettivo": "Impiegato",
+          "Confidence": 0.7,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Ccnl",
+          "Critico": false,
+          "Atteso": "Commercio",
+          "Effettivo": "Commercio",
+          "Confidence": 0.7,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "1650.00",
+          "Effettivo": "1500.00",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NumeroMensilita",
+          "Critico": false,
+          "Atteso": "13",
+          "Effettivo": "13",
+          "Confidence": 0.7,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RetribuzioneLordaAnnua",
+          "Critico": false,
+          "Atteso": "28600.00",
+          "Effettivo": "19500.00",
+          "Confidence": 0.7,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "QuotaCedibileDisponibile",
+          "Critico": false,
+          "Atteso": "330.00",
+          "Effettivo": "280.00",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "QuotaGiaImpegnata",
+          "Critico": false,
+          "Atteso": "0.00",
+          "Effettivo": "200.00",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 0.7,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "TfrMaturato",
+          "Critico": false,
+          "Atteso": "4800.00",
+          "Effettivo": "8000.00",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "ImpegnoDatoreTrattenute",
+          "Critico": false,
+          "Atteso": "S\u00EC, sottoscritto dal titolare",
+          "Effettivo": "Si, autorizzato dal lavoratore",
+          "Confidence": 0.7,
+          "Corretto": false,
+          "Intercettato": false
+        }
+      ]
+    },
+    {
+      "Id": "obis-m-01-d4-leggera",
+      "TipoDocumento": "ObisM",
+      "Severita": "leggera",
+      "Accuratezza": 1,
+      "LatenzaMs": 6759,
+      "NotaErrore": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "BNCNNA60A41H501N",
+          "Effettivo": "BNCNNA60A41H501N",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NumeroPensione",
+          "Critico": false,
+          "Atteso": "IT1234567A",
+          "Effettivo": "IT1234567A",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": "VO",
+          "Effettivo": "VO",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Decorrenza",
+          "Critico": false,
+          "Atteso": "2015-03-01",
+          "Effettivo": "2015-03-01",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "ImportoLordoMensile",
+          "Critico": false,
+          "Atteso": "1200.00",
+          "Effettivo": "1200.00",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "950.00",
+          "Effettivo": "950.00",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Tredicesima",
+          "Critico": false,
+          "Atteso": "950.00",
+          "Effettivo": "950.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "210.50",
+          "Effettivo": "210.50",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "15.30",
+          "Effettivo": "15.30",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Detrazioni",
+          "Critico": false,
+          "Atteso": "40.00",
+          "Effettivo": "40.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "QuotaCedibile",
+          "Critico": true,
+          "Atteso": "190.00",
+          "Effettivo": "190.00",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "QuotaPignorabile",
+          "Critico": false,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        }
+      ]
+    },
+    {
+      "Id": "obis-m-01-d4-media",
+      "TipoDocumento": "ObisM",
+      "Severita": "media",
+      "Accuratezza": 0.9230769230769231,
+      "LatenzaMs": 6039,
+      "NotaErrore": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "BNCNNA60A41H501N",
+          "Effettivo": "BNCNNA60A41H501N",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NumeroPensione",
+          "Critico": false,
+          "Atteso": "IT1234567A",
+          "Effettivo": "IT1234567A",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": "VO",
+          "Effettivo": "VG",
+          "Confidence": 0.85,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Decorrenza",
+          "Critico": false,
+          "Atteso": "2015-03-01",
+          "Effettivo": "2015-03-01",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "ImportoLordoMensile",
+          "Critico": false,
+          "Atteso": "1200.00",
+          "Effettivo": "1200.00",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "950.00",
+          "Effettivo": "950.00",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Tredicesima",
+          "Critico": false,
+          "Atteso": "950.00",
+          "Effettivo": "950.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "210.50",
+          "Effettivo": "210.50",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "15.30",
+          "Effettivo": "15.30",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Detrazioni",
+          "Critico": false,
+          "Atteso": "40.00",
+          "Effettivo": "40.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "QuotaCedibile",
+          "Critico": true,
+          "Atteso": "190.00",
+          "Effettivo": "190.00",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "QuotaPignorabile",
+          "Critico": false,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        }
+      ]
+    },
+    {
+      "Id": "obis-m-01-d4-forte",
+      "TipoDocumento": "ObisM",
+      "Severita": "forte",
+      "Accuratezza": 0.3076923076923077,
+      "LatenzaMs": 7885,
+      "NotaErrore": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "BNCNNA60A41H501N",
+          "Effettivo": "RSSMRA80A01H501N",
+          "Confidence": 0.2,
+          "Corretto": false,
+          "Intercettato": true
+        },
+        {
+          "Nome": "NumeroPensione",
+          "Critico": false,
+          "Atteso": "IT1234567A",
+          "Effettivo": "IT1234567X",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": "VO",
+          "Effettivo": "VO",
+          "Confidence": 0.7,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Decorrenza",
+          "Critico": false,
+          "Atteso": "2015-03-01",
+          "Effettivo": "2015-01-01",
+          "Confidence": 0.7,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "ImportoLordoMensile",
+          "Critico": false,
+          "Atteso": "1200.00",
+          "Effettivo": "1200.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "NettoMensile",
+          "Critico": true,
+          "Atteso": "950.00",
+          "Effettivo": "950.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Tredicesima",
+          "Critico": false,
+          "Atteso": "950.00",
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": false,
+          "Intercettato": true
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "210.50",
+          "Effettivo": "350.00",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "15.30",
+          "Effettivo": "210.50",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Detrazioni",
+          "Critico": false,
+          "Atteso": "40.00",
+          "Effettivo": "16.30",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "QuotaCedibile",
+          "Critico": true,
+          "Atteso": "190.00",
+          "Effettivo": "400.00",
+          "Confidence": 0.9,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "QuotaPignorabile",
+          "Critico": false,
+          "Atteso": "0.00",
+          "Effettivo": "130.00",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CessioniODelegheInCorso",
+          "Critico": true,
+          "Atteso": "0.00",
+          "Effettivo": "0.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        }
+      ]
+    },
+    {
+      "Id": "certificazione-unica-01-d4-leggera",
+      "TipoDocumento": "CertificazioneUnica",
+      "Severita": "leggera",
+      "Accuratezza": 1,
+      "LatenzaMs": 5321,
+      "NotaErrore": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscaleSostituto",
+          "Critico": false,
+          "Atteso": "INPS0000000000",
+          "Effettivo": "INPS0000000000",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "BNCNNA60A41H501N",
+          "Effettivo": "BNCNNA60A41H501N",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RedditoLavoroDipendenteIndeterminato",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Intercettato": true
+        },
+        {
+          "Nome": "RedditoLavoroDipendenteDeterminato",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Intercettato": true
+        },
+        {
+          "Nome": "GiorniDetrazioni",
+          "Critico": false,
+          "Atteso": "365",
+          "Effettivo": "365",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "2450.00",
+          "Effettivo": "2450.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "180.00",
+          "Effettivo": "180.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "ImponibilePrevidenziale",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Intercettato": true
+        },
+        {
+          "Nome": "ContributiPrevidenziali",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Intercettato": true
+        },
+        {
+          "Nome": "TfrAltreIndennita",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Intercettato": true
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": "VO",
+          "Effettivo": "VO",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RedditoPensione",
+          "Critico": false,
+          "Atteso": "12350.00",
+          "Effettivo": "12350.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        }
+      ]
+    },
+    {
+      "Id": "certificazione-unica-01-d4-media",
+      "TipoDocumento": "CertificazioneUnica",
+      "Severita": "media",
+      "Accuratezza": 1,
+      "LatenzaMs": 5631,
+      "NotaErrore": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscaleSostituto",
+          "Critico": false,
+          "Atteso": "INPS0000000000",
+          "Effettivo": "INPS0000000000",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "BNCNNA60A41H501N",
+          "Effettivo": "BNCNNA60A41H501N",
+          "Confidence": 0.95,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RedditoLavoroDipendenteIndeterminato",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Intercettato": true
+        },
+        {
+          "Nome": "RedditoLavoroDipendenteDeterminato",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Intercettato": true
+        },
+        {
+          "Nome": "GiorniDetrazioni",
+          "Critico": false,
+          "Atteso": "365",
+          "Effettivo": "365",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "2450.00",
+          "Effettivo": "2450.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "180.00",
+          "Effettivo": "180.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "ImponibilePrevidenziale",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Intercettato": true
+        },
+        {
+          "Nome": "ContributiPrevidenziali",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Intercettato": true
+        },
+        {
+          "Nome": "TfrAltreIndennita",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Intercettato": true
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": "VO",
+          "Effettivo": "VO",
+          "Confidence": 0.85,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RedditoPensione",
+          "Critico": false,
+          "Atteso": "12350.00",
+          "Effettivo": "12350.00",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        }
+      ]
+    },
+    {
+      "Id": "certificazione-unica-01-d4-forte",
+      "TipoDocumento": "CertificazioneUnica",
+      "Severita": "forte",
+      "Accuratezza": 0.5,
+      "LatenzaMs": 6963,
+      "NotaErrore": null,
+      "campi": [
+        {
+          "Nome": "CodiceFiscaleSostituto",
+          "Critico": false,
+          "Atteso": "INPS0000000000",
+          "Effettivo": "SPC0000000000",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "CodiceFiscale",
+          "Critico": true,
+          "Atteso": "BNCNNA60A41H501N",
+          "Effettivo": "BNCNDR84M15H501B",
+          "Confidence": 0.2,
+          "Corretto": false,
+          "Intercettato": true
+        },
+        {
+          "Nome": "RedditoLavoroDipendenteIndeterminato",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Intercettato": true
+        },
+        {
+          "Nome": "RedditoLavoroDipendenteDeterminato",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Intercettato": true
+        },
+        {
+          "Nome": "GiorniDetrazioni",
+          "Critico": false,
+          "Atteso": "365",
+          "Effettivo": "365",
+          "Confidence": 0.9,
+          "Corretto": true,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RitenuteIrpef",
+          "Critico": false,
+          "Atteso": "2450.00",
+          "Effettivo": "180.00",
+          "Confidence": 0.9,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "Addizionali",
+          "Critico": false,
+          "Atteso": "180.00",
+          "Effettivo": "10.00",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "ImponibilePrevidenziale",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Intercettato": true
+        },
+        {
+          "Nome": "ContributiPrevidenziali",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Intercettato": true
+        },
+        {
+          "Nome": "TfrAltreIndennita",
+          "Critico": false,
+          "Atteso": null,
+          "Effettivo": null,
+          "Confidence": 0,
+          "Corretto": true,
+          "Intercettato": true
+        },
+        {
+          "Nome": "CategoriaPensione",
+          "Critico": false,
+          "Atteso": "VO",
+          "Effettivo": "VG",
+          "Confidence": 0.7,
+          "Corretto": false,
+          "Intercettato": false
+        },
+        {
+          "Nome": "RedditoPensione",
+          "Critico": false,
+          "Atteso": "12350.00",
+          "Effettivo": "1200.00",
+          "Confidence": 0.8,
+          "Corretto": false,
+          "Intercettato": false
+        }
+      ]
+    }
+  ]
+}

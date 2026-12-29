@@ -1,0 +1,12 @@
+apiVersion: workforce.geco/v1
+kind: Node
+id: node.vps
+tipo: server
+os: linux
+sempre_acceso: true
+# Segnaposto: il VPS non esiste ancora. Finché è sospeso non riceve task e non può inviare Wake-on-LAN.
+capacita:
+  - claude-code
+limiti: { sessioni_parallele: 4, sessioni_browser_parallele: 0 }
+tenant_ammessi: [personale]
+stato: sospeso

@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>GECO.Omni.Cqs.Server</AssemblyName>
+    <RootNamespace>GECO.Omni.Cqs.Server</RootNamespace>
+    <IsPackable>false</IsPackable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <UserSecretsId>d4a1f9c2-6e3b-4a8d-9f21-7b0c5e2a1d94</UserSecretsId>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Motore di istruttoria generico + persistenza (F3.1) -->
+    <PackageReference Include="GECO.Omni.Istruttoria.Abstractions" />
+    <PackageReference Include="GECO.Omni.Istruttoria.Core" />
+    <PackageReference Include="GECO.Omni.Istruttoria.Persistenza" />
+    <PackageReference Include="GECO.Omni.Istruttoria.Persistenza.Sqlite" />
+    <PackageReference Include="GECO.Omni.Istruttoria.Persistenza.PostgreSql" />
+    <!-- Adattatore ICalcoloDominio per la quota cedibile CQS -->
+    <ProjectReference Include="..\GECO.Omni.Cqs.Core\GECO.Omni.Cqs.Core.csproj" />
+    <!-- Provider LLM + parsing documenti (estrazione reale, non da ground truth) -->
+    <PackageReference Include="GECO.Omni.Providers.OpenAi" />
+    <PackageReference Include="GECO.Omni.Providers.OpenRouter" />
+    <PackageReference Include="GECO.Omni.Memory.Documents.Parsers" />
+    <!-- OpenAPI (snapshot versionato, ADR-10) -->
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <!-- Autenticazione POC (ADR-09): utenti nominativi con password con hash + emissione JWT -->
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <!-- SQLite per il registro degli eventi SSE per-esecuzione (Last-Event-ID) — stesso pacchetto e
+         stesso pin di sicurezza già in uso da GECO.Omni.Audit/Istruttoria.Persistenza. -->
+    <PackageReference Include="Microsoft.Data.Sqlite" />
+    <PackageReference Include="SQLitePCLRaw.bundle_e_sqlite3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GECO.Omni.Cqs.Server.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="appsettings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

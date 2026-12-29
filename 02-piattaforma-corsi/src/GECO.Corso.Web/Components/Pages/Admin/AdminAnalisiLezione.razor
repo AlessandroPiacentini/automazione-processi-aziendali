@@ -1,0 +1,142 @@
+@page "/admin/analisi/{Numero}"
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = "Admin")]
+@layout AdminLayout
+@using GECO.Corso.Infrastructure.Services
+@using System.Globalization
+@inject AnalisiService Servizio
+
+<PageTitle>@(_d is null ? "Lezione" : $"Lezione {_d.Numero}") · Analisi</PageTitle>
+<a class="crumb" href="/admin/analisi" data-enhance-nav="false"><Icon Name="arrow-left" /> Analisi</a>
+
+@if (_caricato && _d is null)
+{
+    <h1>Lezione non trovata</h1>
+}
+else if (_d is not null)
+{
+    var r = _d.Riga;
+    <div class="page-head">
+        <h1><span class="mono">@_d.Numero</span> @_d.Titolo</h1>
+        <div class="an-controls">
+            <label class="check"><input type="checkbox" checked="@_interni" @onchange="e => ImpostaAsync((bool)(e.Value ?? false))" /> Includi account di prova e admin</label>
+            <a class="btn small secondary" href="@($"/admin/api/analisi/csv/{_d.Numero}{(_interni ? "?interni=1" : "")}")" data-enhance-nav="false" download>Scarica i dati (CSV)</a>
+        </div>
+    </div>
+
+    <div class="kpis">
+        <div class="kpi"><div class="label-geco">Spettatori</div><div class="v">@r.Spettatori</div></div>
+        <div class="kpi"><div class="label-geco">La completa</div><div class="v">@(r.Spettatori == 0 ? "-" : r.Completamento.ToString("0") + "%")</div></div>
+        <div class="kpi"><div class="label-geco">Guardato (media)</div><div class="v">@(r.Spettatori == 0 ? "-" : r.PercGuardata.ToString("0") + "%")</div></div>
+        <div class="kpi"><div class="label-geco">Rivisto</div><div class="v">@(r.Spettatori == 0 ? "-" : r.Riviste.ToString("0.00") + "x")</div></div>
+        <div class="kpi"><div class="label-geco">Ore guardate</div><div class="v">@r.Ore.ToString("0.#")</div></div>
+        <div class="kpi"><div class="label-geco">Durata</div><div class="v">@(r.Durata is { } du ? AnalisiService.Tempo(du) : "-")</div></div>
+    </div>
+
+    <section class="an-sec" aria-labelledby="i-h">
+        <h2 id="i-h">Cosa dicono i dati</h2>
+        <ul class="insights">
+            @foreach (var i in _d.Insight) { <li class="insight @i.Gravita"><strong>@i.Titolo</strong><span>@i.Testo</span></li> }
+        </ul>
+    </section>
+
+    <section class="panel" aria-labelledby="m-h">
+        <h2 id="m-h">Mappa del video</h2>
+        <p class="muted small">L'area blu è la quota di spettatori che c'è ancora a ogni istante: dove scende, se ne vanno. Sotto, in giallo, i punti rivisti più volte. I triangoli sono i salti: ▼ da dove si parte, ▲ dove si arriva.</p>
+        @Grafico(_d.Mappa)
+        <div class="legend inline">
+            <span><i class="dot ret"></i> Spettatori presenti</span><span><i class="dot riv"></i> Rivisto</span><span><i class="dot sal"></i> Salti</span>
+        </div>
+    </section>
+
+    <div class="an-grid">
+        <section class="panel" aria-labelledby="dv-h">
+            <h2 id="dv-h">Chi guarda e come</h2>
+            <ul class="plain">
+                <li>Dispositivi: @(_d.Dispositivi.Count == 0 ? "-" : string.Join(", ", _d.Dispositivi.OrderByDescending(x => x.Value).Select(x => $"{Nome(x.Key)} {x.Value}")))</li>
+                <li>Qualità: @(_d.Qualita.Count == 0 ? "-" : string.Join(", ", _d.Qualita.Select(x => $"{x.Key}p {x.Value}")))</li>
+                <li>Velocità media: <strong>@_d.VelocitaMedia.ToString("0.0")x</strong></li>
+                <li>Visioni con blocchi: <strong>@r.PercStalli.ToString("0")%</strong></li>
+            </ul>
+        </section>
+    </div>
+
+    <section class="an-sec" aria-labelledby="sp-h">
+        <h2 id="sp-h">Chi l'ha guardata</h2>
+        <div class="table-scroll">
+            <table class="data an-table">
+                <thead><tr><th>Studente</th><th>Guardato</th><th>Completata</th><th>Visioni</th><th>Ore</th><th>Ultima volta</th></tr></thead>
+                <tbody>
+                @foreach (var s in _d.Spettatori)
+                {
+                    <tr>
+                        <td><a href="/admin/studenti/@s.Id" data-enhance-nav="false">@s.Nome</a><div class="muted small">@s.Email</div></td>
+                        <td><div class="minibar" title="@s.PercGuardata.ToString("0")%"><span style="width:@s.PercGuardata.ToString("0", CultureInfo.InvariantCulture)%"></span></div> @s.PercGuardata.ToString("0")%</td>
+                        <td>@(s.Completata ? "Sì" : "No")</td><td>@s.Sessioni</td><td>@s.Ore.ToString("0.0")</td><td>@Fmt.Data(s.Ultimo)</td>
+                    </tr>
+                }
+                @if (_d.Spettatori.Count == 0) { <tr><td colspan="6" class="muted">Nessuno l'ha ancora guardata.</td></tr> }
+                </tbody>
+            </table>
+        </div>
+    </section>
+}
+else { <p class="muted">Caricamento…</p> }
+
+@code {
+    [Parameter] public string Numero { get; set; } = "";
+    private DettaglioLezione? _d;
+    private bool _caricato, _interni;
+
+    protected override Task OnParametersSetAsync() => CaricaAsync();
+    private async Task ImpostaAsync(bool interni) { _interni = interni; await CaricaAsync(); }
+    private async Task CaricaAsync() { _d = await Servizio.DettaglioAsync(Numero, _interni); _caricato = true; }
+
+    private static string Nome(string d) => d switch { "mobile" => "Telefono", "tablet" => "Tablet", _ => "Computer" };
+    private static string F(double v) => v.ToString("0.##", CultureInfo.InvariantCulture);
+
+    /// <summary>Area degli spettatori presenti, strisce di rivisione e marcatori dei salti, tutto in un SVG che si adatta allo schermo.</summary>
+    private static RenderFragment Grafico(Heatmap m) => @<div class="heat">
+        @{
+            const double W = 1000, L = 44, R = 12, T = 12, H = 190;
+            var pw = W - L - R;
+            var n = Math.Max(1, m.NBin);
+            var dx = pw / n;
+            var tot = Math.Max(1, m.SpettatoriTotali);
+            var maxSalti = Math.Max(1, Math.Max(m.SaltiDa.DefaultIfEmpty(0).Max(), m.SaltiA.DefaultIfEmpty(0).Max()));
+            var area = new System.Text.StringBuilder();
+            area.Append($"M{F(L)} {F(T + H)}");
+            for (var b = 0; b < n; b++) { var y = T + H - Math.Min(1.0, m.Spettatori[b] / (double)tot) * H; area.Append($" L{F(L + b * dx)} {F(y)} L{F(L + (b + 1) * dx)} {F(y)}"); }
+            area.Append($" L{F(L + n * dx)} {F(T + H)} Z");
+        }
+        <svg viewBox="0 0 @F(W) 300" role="img" aria-label="Mappa del video: spettatori presenti, punti rivisti e salti">
+            @foreach (var p in new[] { 0, 25, 50, 75, 100 })
+            {
+                var y = T + H - p / 100.0 * H;
+                <line x1="@F(L)" x2="@F(W - R)" y1="@F(y)" y2="@F(y)" class="grid" />
+                @Svg(L - 8, y + 4, "end", $"{p}%")
+            }
+            <path d="@area" class="area" />
+            @for (var b = 0; b < n; b++)
+            {
+                var rw = m.Spettatori[b] == 0 ? 0 : m.Secondi[b] / (m.Spettatori[b] * (double)Analisi.SecondiPerBin);
+                var inten = Math.Clamp((rw - 0.9) / 1.1, 0, 1);
+                <rect x="@F(L + b * dx)" y="@F(T + H + 14)" width="@F(Math.Max(0.6, dx))" height="24" class="riv" style="opacity:@F(0.12 + inten * 0.88)" />
+                @if (m.SaltiDa[b] > 0) { <path d="@Tri(L + (b + .5) * dx, T + H + 62, 9, true)" class="sal" style="opacity:@F(0.35 + 0.65 * m.SaltiDa[b] / maxSalti)" /> }
+                @if (m.SaltiA[b] > 0) { <path d="@Tri(L + (b + .5) * dx, T + H + 84, 9, false)" class="sal2" style="opacity:@F(0.35 + 0.65 * m.SaltiA[b] / maxSalti)" /> }
+                <rect x="@F(L + b * dx)" y="@F(T)" width="@F(Math.Max(0.6, dx))" height="@F(H + 100)" fill="transparent"><title>@AnalisiService.Tempo(b * Analisi.SecondiPerBin): @m.Spettatori[b] spettatori (@(100 * m.Spettatori[b] / tot)%), rivisto @(rw.ToString("0.0"))x, salti da qui @m.SaltiDa[b], salti a qui @m.SaltiA[b]</title></rect>
+            }
+            @for (var k = 0; k <= 5; k++)
+            {
+                var sec = m.Durata * k / 5.0;
+                @Svg(L + pw * k / 5.0, T + H + 124, k == 0 ? "start" : k == 5 ? "end" : "middle", AnalisiService.Tempo(sec))
+            }
+        </svg>
+    </div>;
+
+    private static MarkupString Svg(double x, double y, string ancora, string testo)
+        => new($"<text x=\"{F(x)}\" y=\"{F(y)}\" text-anchor=\"{ancora}\" class=\"ax\">{System.Net.WebUtility.HtmlEncode(testo)}</text>");
+
+    private static string Tri(double cx, double cy, double r, bool giu)
+        => giu ? $"M{F(cx - r)} {F(cy - r)} L{F(cx + r)} {F(cy - r)} L{F(cx)} {F(cy + r)} Z" : $"M{F(cx - r)} {F(cy + r)} L{F(cx + r)} {F(cy + r)} L{F(cx)} {F(cy - r)} Z";
+}

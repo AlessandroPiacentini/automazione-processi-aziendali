@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- L'host del Node Agent (ADR-014): si installa su ogni macchina che esegue agenti, non è un pacchetto NuGet. -->
+    <IsPackable>false</IsPackable>
+    <Description>Host del Node Agent di GECO.Workforce: si registra presso il control plane, esegue i comandi (turni di Claude Code, worktree git, Wake-on-LAN come relay) e manda gli eventi dei turni. Configurazione con chiave del nodo da file o variabile d'ambiente, mai nel repository.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Configurazione (json, ambiente, riga di comando) e log arrivano dal framework condiviso: nessun pacchetto in più. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Workforce.Abstractions\GECO.Omni.Workforce.Abstractions.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Workforce.Domain\GECO.Omni.Workforce.Domain.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Workforce.NodeAgent\GECO.Omni.Workforce.NodeAgent.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Workforce.Runtime.ClaudeCode\GECO.Omni.Workforce.Runtime.ClaudeCode.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Workforce.Provisioning\GECO.Omni.Workforce.Provisioning.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Workforce.Scheduling\GECO.Omni.Workforce.Scheduling.csproj" />
+    <!-- Gli strumenti che il nodo avvia come processi: finiscono accanto all'host, nella cartella tools/. -->
+    <ProjectReference Include="..\GECO.Omni.Workforce.HookRelay\GECO.Omni.Workforce.HookRelay.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\GECO.Omni.Workforce.Mcp.Bus\GECO.Omni.Workforce.Mcp.Bus.csproj" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GECO.Omni.Workforce.NodeHost.Tests" />
+    <None Update="appsettings.json" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="install-node.ps1" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="geco-node.service" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+
+  <Target Name="CopyAgentTools" AfterTargets="Build">
+    <ItemGroup>
+      <_RelayFiles Include="..\GECO.Omni.Workforce.HookRelay\bin\$(Configuration)\net10.0\**\*.*" />
+      <_BusFiles Include="..\GECO.Omni.Workforce.Mcp.Bus\bin\$(Configuration)\net10.0\**\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(_RelayFiles)" DestinationFiles="@(_RelayFiles->'$(OutDir)tools\hookrelay\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+    <Copy SourceFiles="@(_BusFiles)" DestinationFiles="@(_BusFiles->'$(OutDir)tools\geco-bus\%(RecursiveDir)%(Filename)%(Extension)')" SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>

@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Poste Vita S.p.A.",
+  "Contraente": "Pitagora S.p.A.",
+  "Assicurato": "Accardo Morena (CCRMRN56L49G273R)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 14328.55,
+  "DurataCoperturaMesi": 96,
+  "Premio": 573.14,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Pitagora S.p.A."
+}

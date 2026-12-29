@@ -1,0 +1,89 @@
+{
+  "Descrizione": "D3 \u2014 scansioni pulite (buona qualit\u00E0): gradino 3 della scala di fedelt\u00E0, \u00A75.1. Dati interamente fittizi.",
+  "Varianti": [
+    {
+      "Id": "busta-paga-privata-letter-d3-pulita",
+      "TipoDocumento": "BustaPaga",
+      "Severita": "pulita",
+      "SkewGradi": 0.5,
+      "SkewXAffine": 0,
+      "BlurSigma": 0,
+      "OmbraIntensita": 0,
+      "RumoreIntensita": 0.002,
+      "JpegQuality": 92,
+      "SorgentePdf": "../D3/source/busta-paga-privata-letter.pdf",
+      "GroundTruthPath": "../D3/source/busta-paga-privata-letter.ground-truth.json",
+      "Immagine": "degradate/busta-paga-privata-letter-d3-pulita.jpg"
+    },
+    {
+      "Id": "busta-paga-privata-table-d3-pulita",
+      "TipoDocumento": "BustaPaga",
+      "Severita": "pulita",
+      "SkewGradi": 0.5,
+      "SkewXAffine": 0,
+      "BlurSigma": 0,
+      "OmbraIntensita": 0,
+      "RumoreIntensita": 0.002,
+      "JpegQuality": 92,
+      "SorgentePdf": "../D3/source/busta-paga-privata-table.pdf",
+      "GroundTruthPath": "../D3/source/busta-paga-privata-table.ground-truth.json",
+      "Immagine": "degradate/busta-paga-privata-table-d3-pulita.jpg"
+    },
+    {
+      "Id": "busta-paga-privata-compact-d3-pulita",
+      "TipoDocumento": "BustaPaga",
+      "Severita": "pulita",
+      "SkewGradi": 0.5,
+      "SkewXAffine": 0,
+      "BlurSigma": 0,
+      "OmbraIntensita": 0,
+      "RumoreIntensita": 0.002,
+      "JpegQuality": 92,
+      "SorgentePdf": "../D3/source/busta-paga-privata-compact.pdf",
+      "GroundTruthPath": "../D3/source/busta-paga-privata-compact.ground-truth.json",
+      "Immagine": "degradate/busta-paga-privata-compact-d3-pulita.jpg"
+    },
+    {
+      "Id": "certificato-stipendio-privato-d3-pulita",
+      "TipoDocumento": "CertificatoStipendioQuotaCedibile",
+      "Severita": "pulita",
+      "SkewGradi": 0.5,
+      "SkewXAffine": 0,
+      "BlurSigma": 0,
+      "OmbraIntensita": 0,
+      "RumoreIntensita": 0.002,
+      "JpegQuality": 92,
+      "SorgentePdf": "../D3/source/certificato-stipendio-privato.pdf",
+      "GroundTruthPath": "../D3/source/certificato-stipendio-privato.ground-truth.json",
+      "Immagine": "degradate/certificato-stipendio-privato-d3-pulita.jpg"
+    },
+    {
+      "Id": "obis-m-01-d3-pulita",
+      "TipoDocumento": "ObisM",
+      "Severita": "pulita",
+      "SkewGradi": 0.5,
+      "SkewXAffine": 0,
+      "BlurSigma": 0,
+      "OmbraIntensita": 0,
+      "RumoreIntensita": 0.002,
+      "JpegQuality": 92,
+      "SorgentePdf": "../D1/obis-m/obis-m-01.pdf",
+      "GroundTruthPath": "../D1/obis-m/obis-m-01.ground-truth.json",
+      "Immagine": "degradate/obis-m-01-d3-pulita.jpg"
+    },
+    {
+      "Id": "certificazione-unica-01-d3-pulita",
+      "TipoDocumento": "CertificazioneUnica",
+      "Severita": "pulita",
+      "SkewGradi": 0.5,
+      "SkewXAffine": 0,
+      "BlurSigma": 0,
+      "OmbraIntensita": 0,
+      "RumoreIntensita": 0.002,
+      "JpegQuality": 92,
+      "SorgentePdf": "../D1/certificazione-unica/certificazione-unica-01.pdf",
+      "GroundTruthPath": "../D1/certificazione-unica/certificazione-unica-01.ground-truth.json",
+      "Immagine": "degradate/certificazione-unica-01-d3-pulita.jpg"
+    }
+  ]
+}

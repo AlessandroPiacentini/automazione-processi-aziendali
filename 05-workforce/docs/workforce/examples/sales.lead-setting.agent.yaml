@@ -1,0 +1,38 @@
+# Esempio del disegno iniziale: valido per lo schema, ma diverso dall'agente in uso (workforce/agents/personale/sales.lead-setting.agent.yaml).
+# Qui responsabile, template, permessi e server geco-crm non esistono nel sistema attuale.
+apiVersion: workforce.geco/v1
+kind: Agent
+id: sales.lead-setting
+versione: 1
+tenant: personale
+nome: "Setter Lead"
+livello: operativo
+riporta_a: mgr.sales
+ruolo_template: operativo-relazioni-esterne
+mansione: >
+  Riceve i nuovi lead rilevati dal CRM, prepara il primo contatto, conduce la conversazione
+  di setting e profilazione secondo lo script approvato e propone la call al lead qualificato.
+modello: { default: sonnet }
+runtime: { modo: task, max_turni_per_task: 25, timeout_task: 15m }
+trigger:
+  - event:lead.nuovo
+  - event:whatsapp.messaggio
+requisiti: [claude-code]
+se_offline: { azione: queue, sla: 1h }
+tool:
+  mcp: [geco-bus, geco-crm]
+  connettori_claude_ai: []
+  browser: false
+  web_search: false
+  bash: false
+permessi:
+  consentiti: [crm.read_lead, crm.update_lead_notes, whatsapp.draft]
+  approvazione: [whatsapp.send_first_contact, whatsapp.send, crm.update_lead_stage, calendar.propose_slot]
+  vietati: ["*"]
+input_esterni: true
+relazioni_laterali: [ops.calendario]
+budget: { token_giorno: 200000, priorita: normale }
+memoria: { scope: [sales, script-setting], lezioni: true }
+escalation: { timeout: 1h }
+kpi: [lead_contattati, lead_qualificati, call_fissate, approvazioni_primo_colpo]
+stato: bozza

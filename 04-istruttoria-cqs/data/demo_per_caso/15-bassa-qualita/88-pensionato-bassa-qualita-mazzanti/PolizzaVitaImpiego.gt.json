@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Generali Italia S.p.A.",
+  "Contraente": "Dynamica Retail S.p.A.",
+  "Assicurato": "Mazzanti Simone (MZZSMN57R17A662F)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 10089.34,
+  "DurataCoperturaMesi": 84,
+  "Premio": 403.57,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Dynamica Retail S.p.A."
+}

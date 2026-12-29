@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!-- NuGet metadata -->
+    <PackageId>GECO.Omni.Istruttoria.Abstractions</PackageId>
+    <Authors>Alessandro Piacentini</Authors>
+    <Company>GECO</Company>
+    <Description>Public stable contracts for the GECO.Omni generic dossier-instruction engine (definizione di fascicolo). Zero NuGet dependencies.</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;istruttoria;ai;agent</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Istruttoria.Abstractions-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- F2.3 (22/09), Passi/PassoCoerenza.cs: IJudgeService/Evidence/JudgmentRequest. Judge.Abstractions
+         è anch'esso un pacchetto di contratti neutro, "Zero NuGet dependencies" come questo (verificato
+         sul suo .csproj) — riferirlo da qui non introduce una dipendenza pesante e non inverte alcuna
+         direzione: è lo stesso principio già usato da Istruttoria.Tools per lo stesso pacchetto
+         (ValutaCoerenzaTool), esteso qui perché i servizi di passo (F2.3) devono restare raggiungibili
+         sia da Istruttoria.Tools (ports-only, mai una dipendenza da Istruttoria.Core) sia dal futuro
+         orchestratore deterministico in Istruttoria.Core (F2.5) — stesso motivo per cui
+         ConsolidamentoPratica vive qui e non in Core (F2.1, vedi sotto). -->
+    <ProjectReference Include="..\GECO.Omni.Judge.Abstractions\GECO.Omni.Judge.Abstractions.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,187 @@
+@page "/acquista"
+@attribute [AllowAnonymous]
+@layout VetrinaLayout
+@using GECO.Corso.Web.Billing
+@inject OffertaService Offerte
+@inject IBillingService Billing
+
+<PageTitle>Italian AI Specialist · Impara a costruire sistemi AI per le PMI</PageTitle>
+
+<section class="sale-hero aurora bleed" aria-labelledby="sale-h1">
+    <div class="container">
+        <h1 id="sale-h1">Impara a costruire sistemi AI per le PMI. E trova il tuo primo cliente.</h1>
+        <p class="sale-lead">Un corso di lezioni registrate, con appunti in PDF e allegati. Parti dai fondamenti, costruisci agenti che funzionano e impari a venderli, dall'outreach al preventivo.</p>
+        <div class="hero-actions">
+            <a class="btn on-night big" href="#piani">Scegli il tuo piano</a>
+            <a class="btn ghost big" href="/accedi" data-enhance-nav="false">Ho già un account</a>
+        </div>
+        <ul class="sale-facts">
+            <li><Icon Name="check" /> Pagamento una tantum</li>
+            <li><Icon Name="check" /> Accesso senza scadenza</li>
+            <li><Icon Name="check" /> Carta, Apple Pay, Google Pay o Klarna</li>
+        </ul>
+    </div>
+</section>
+
+@if (Esito is "errore" or "non-attivo" or "link-non-valido")
+{
+    <div class="container"><div class="alert error" role="alert" style="margin-top:24px">
+        @(Esito == "errore"
+            ? "Non siamo riusciti ad aprire il pagamento. Riprova tra poco, oppure scrivi a info@example.com."
+            : Esito == "link-non-valido"
+                ? "Questo link non è valido o è scaduto. Chiedi un nuovo link a chi te lo ha mandato, oppure scrivi a info@example.com."
+                : "I pagamenti online non sono ancora attivi. Scrivi a info@example.com.")
+    </div></div>
+}
+
+<section class="sale-sec container" aria-labelledby="percorso">
+    <h2 id="percorso">Dal primo agente al primo contratto</h2>
+    <ol class="steps four">
+        <li><span class="step-n" aria-hidden="true">1</span><div><h3>Fondamenta</h3><p>Come ragionano i modelli, come si scrive un prompt che funziona e il tuo primo progetto con Claude Code.</p></div></li>
+        <li><span class="step-n" aria-hidden="true">2</span><div><h3>Agenti</h3><p>Pipeline, tool calling e memoria: agenti che fanno cose vere, non demo.</p></div></li>
+        <li><span class="step-n" aria-hidden="true">3</span><div><h3>In produzione</h3><p>Integrazioni con email, Telegram e file, sicurezza e deploy con Docker, così quello che costruisci regge davanti a un cliente.</p></div></li>
+        <li><span class="step-n" aria-hidden="true">4</span><div><h3>Clienti</h3><p>Trovare la nicchia, scrivere il primo messaggio a freddo, fare la demo, poi preventivo, contratto e canone.</p></div></li>
+    </ol>
+</section>
+
+<section id="piani" class="sale-sec container" aria-labelledby="piani-h">
+    <h2 id="piani-h">Scegli da dove partire</h2>
+    <p class="sale-sub">Puoi cambiare idea dopo: dal tuo profilo passi a un piano superiore pagando solo la differenza.</p>
+    <div class="plans">
+        @foreach (var p in Piani)
+        {
+            var prezzo = _listino?.Prezzo(p.Piano);
+            <article class="plan @(p.Consigliato ? "featured" : "")" aria-labelledby="pl-@p.Slug">
+                @if (p.Consigliato) { <span class="plan-flag">Consigliato</span> }
+                <h3 id="pl-@p.Slug">@p.Nome</h3>
+                <p class="plan-for">@p.Per</p>
+                <p class="plan-price">
+                    @if (prezzo is not null) { <strong>@Listino.Formatta(prezzo)</strong><span>una tantum</span> }
+                    else { <strong>Su richiesta</strong> }
+                </p>
+                @if (p.Piano != Piano.Base && prezzo is not null && _listino?.Differenza(Piano.Base, p.Piano) is { } d)
+                {
+                    <p class="plan-delta">Se parti dal Base, passi a questo con @Listino.Formatta(d) in più.</p>
+                }
+                else
+                {
+                    <p class="plan-delta" aria-hidden="true">&nbsp;</p>
+                }
+                <ul class="plan-list">
+                    @foreach (var v in Voci(p.Piano)) { <li><Icon Name="check" /> @v</li> }
+                </ul>
+                @if (prezzo is not null && Billing.IsEnabled)
+                {
+                    <a class="btn @(p.Consigliato ? "" : "secondary") big" href="/acquista/@p.Slug" data-enhance-nav="false">Scegli @p.Nome</a>
+                }
+                else
+                {
+                    <a class="btn secondary big" href="mailto:info@example.com?subject=Piano%20@p.Nome">Scrivici per il piano @p.Nome</a>
+                }
+            </article>
+        }
+    </div>
+</section>
+
+@if (_offerta is { Moduli.Count: > 0 })
+{
+    <section class="sale-sec container" aria-labelledby="dentro">
+        <h2 id="dentro">Cosa c'è dentro, modulo per modulo</h2>
+        <div class="compare-wrap" role="region" aria-labelledby="dentro" tabindex="0">
+            <table class="compare">
+                <thead><tr><th scope="col">Modulo</th><th scope="col">Base</th><th scope="col">Avanzato</th><th scope="col">Pro</th></tr></thead>
+                <tbody>
+                    @foreach (var r in _offerta.Moduli)
+                    {
+                        <tr>
+                            <th scope="row"><span class="mono">@r.Codice</span> @r.Titolo</th>
+                            <td>@Celle(r.Base)</td><td>@Celle(r.Avanzato)</td><td>@Celle(r.Pro)</td>
+                        </tr>
+                    }
+                    <tr class="total"><th scope="row">Lezioni in tutto</th><td>@_offerta.Totale(Piano.Base)</td><td>@_offerta.Totale(Piano.Avanzato)</td><td>@_offerta.Totale(Piano.Pro)</td></tr>
+                    <tr><th scope="row">Community</th><td><Icon Name="check" /></td><td><Icon Name="check" /></td><td><Icon Name="check" /></td></tr>
+                    <tr><th scope="row">Call di gruppo</th><td>-</td><td><Icon Name="check" /></td><td><Icon Name="check" /></td></tr>
+                    <tr><th scope="row">Sessioni 1-to-1</th><td>-</td><td>-</td><td><Icon Name="check" /></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+}
+
+<section class="sale-sec container" aria-labelledby="come">
+    <h2 id="come">Come funziona</h2>
+    <ol class="steps">
+        <li><span class="step-n" aria-hidden="true">1</span><div><h3>Paghi in modo sicuro</h3><p>Il pagamento passa da Stripe: i dati della carta non arrivano a noi.</p></div></li>
+        <li><span class="step-n" aria-hidden="true">2</span><div><h3>Ricevi l'invito</h3><p>Ti arriva un'email con il link per scegliere la password. Se non la vedi, guarda nello spam.</p></div></li>
+        <li><span class="step-n" aria-hidden="true">3</span><div><h3>Inizi quando vuoi</h3><p>Guardi le lezioni al tuo ritmo e riprendi da dove avevi lasciato.</p></div></li>
+    </ol>
+</section>
+
+<section class="sale-sec container faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Domande frequenti</h2>
+    <details><summary>Quanto dura l'accesso?</summary><p>Non scade. Una volta pagato, il corso è tuo.</p></details>
+    <details><summary>Posso passare a un piano superiore dopo?</summary><p>Sì, quando vuoi. Dal tuo profilo scegli il piano e paghi solo la differenza di prezzo. Le nuove lezioni si aprono subito.</p></details>
+    <details><summary>Come posso pagare?</summary><p>Con carta, Apple Pay o Google Pay. Dove è disponibile puoi usare anche Klarna per dividere il pagamento in rate.</p></details>
+    <details><summary>Posso scaricare le lezioni?</summary><p>I video si guardano nel sito, da telefono, tablet o computer. Gli appunti in PDF e gli allegati si scaricano.</p></details>
+    <details><summary>Non mi arriva l'email di invito.</summary><p>Controlla lo spam. Se non c'è, scrivi a <a href="mailto:info@example.com">info@example.com</a> con l'email usata per pagare e ti rimandiamo il link.</p></details>
+</section>
+
+<section class="sale-end aurora bleed" aria-labelledby="fine">
+    <div class="container">
+        <h2 id="fine">Il primo cliente non arriva da solo.</h2>
+        <p>Parti dal piano che ti serve oggi. Se poi vuoi di più, paghi solo la differenza.</p>
+        <a class="btn on-night big" href="#piani">Scegli il tuo piano</a>
+    </div>
+</section>
+
+@code {
+    [SupplyParameterFromQuery(Name = "esito")] private string? Esito { get; set; }
+    private Offerta? _offerta;
+    private Listino? _listino;
+
+    private sealed record PianoInfo(Piano Piano, string Nome, string Slug, string Per, bool Consigliato);
+    private static readonly PianoInfo[] Piani =
+    [
+        new(Piano.Base, "Base", "base", "Dal primo agente al primo cliente.", false),
+        new(Piano.Avanzato, "Avanzato", "avanzato", "Per consegnare lavori da professionista.", true),
+        new(Piano.Pro, "Pro", "pro", "Per andare più veloce, con noi accanto.", false),
+    ];
+
+    protected override async Task OnInitializedAsync()
+    {
+        _offerta = await Offerte.LeggiAsync();
+        _listino = await Billing.GetListinoAsync();
+    }
+
+    private IEnumerable<string> Voci(Piano p)
+    {
+        var base_ = _offerta?.Totale(Piano.Base) ?? 0;
+        var avanz = _offerta?.Totale(Piano.Avanzato) ?? 0;
+        var pro = _offerta?.Totale(Piano.Pro) ?? 0;
+        switch (p)
+        {
+            case Piano.Base:
+                if (base_ > 0) yield return $"{base_} lezioni registrate";
+                yield return "Fondamenta, agenti, sicurezza e deploy";
+                yield return "Il primo cliente: nicchie, outreach, demo";
+                yield return "Appunti in PDF e allegati";
+                yield return "Community";
+                break;
+            case Piano.Avanzato:
+                yield return "Tutto il piano Base";
+                if (avanz > base_) yield return $"{avanz - base_} lezioni in più";
+                yield return "Integrazioni, MCP e tecnico avanzato";
+                yield return "Consulenza: requisiti, preventivo, contratto e canone";
+                yield return "Call di gruppo";
+                break;
+            default:
+                yield return "Tutto il piano Avanzato";
+                yield return "Sessioni 1-to-1 con noi";
+                yield return "Un confronto diretto sul tuo caso";
+                if (pro > avanz) yield return $"{pro - avanz} lezioni dedicate";
+                break;
+        }
+    }
+
+    private static RenderFragment Celle(int n) => n > 0 ? @<span>@n</span> : @<span class="muted">-</span>;
+}

@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>GECO.Omni Istruttoria CQS — Operatore</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<header class="top">
+  <div class="brand">GECO.Omni · Istruttoria CQS</div>
+  <div class="sessione" id="sessione"></div>
+</header>
+<main>
+
+  <!-- Login -->
+  <section id="vistaLogin" class="card nascosto" style="max-width:360px;margin:60px auto;">
+    <h1>Accesso operatore</h1>
+    <p class="muto">Autenticazione POC (ADR-09) — nome utente e password assegnati dall'amministratore.</p>
+    <div class="riga" style="flex-direction:column;align-items:stretch;">
+      <div><label for="loginUtente">Nome utente</label><input id="loginUtente" autocomplete="username" /></div>
+      <div><label for="loginPassword">Password</label><input id="loginPassword" type="password" autocomplete="current-password" /></div>
+      <button class="primario" id="btnLogin" style="margin-top:8px;">Accedi</button>
+      <div id="loginErrore" class="errore nascosto"></div>
+    </div>
+  </section>
+
+  <!-- Applicazione (dopo login) -->
+  <div id="vistaApp" class="nascosto">
+    <div class="tabs">
+      <button data-tab="pratiche" class="attivo">Pratiche</button>
+      <button data-tab="definizioni">Definizioni (sola lettura)</button>
+    </div>
+
+    <!-- Tab: elenco pratiche -->
+    <section id="tabPratiche">
+      <div class="card">
+        <h2 style="margin-top:0">Nuova pratica</h2>
+        <div class="riga">
+          <div><label for="nuovaDefinizioneId">Definizione</label><input id="nuovaDefinizioneId" value="cqs" style="width:100px" /></div>
+          <div><label for="nuovaVariante">Variante (vuoto = dedotta)</label><input id="nuovaVariante" placeholder="dipendente-privato" style="width:180px" /></div>
+          <div><label for="nuovaData">Data istruttoria</label><input id="nuovaData" type="date" /></div>
+          <div><label for="nuovoRiferimento">Riferimento esterno</label><input id="nuovoRiferimento" style="width:160px" /></div>
+          <button class="primario" id="btnCreaPratica" style="align-self:flex-end">Crea</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="riga" style="justify-content:space-between">
+          <h2 style="margin:0">Pratiche</h2>
+          <button class="secondario" id="btnRicaricaPratiche">Ricarica</button>
+        </div>
+        <table id="tabellaPratiche">
+          <thead><tr><th>Id</th><th>Riferimento</th><th>Variante</th><th>Stato</th><th>Data istruttoria</th><th>Creata il</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p class="muto" id="praticheVuoto">Nessuna pratica.</p>
+      </div>
+
+      <!-- Dettaglio pratica -->
+      <div class="card nascosto" id="cardDettaglioPratica">
+        <div class="riga" style="justify-content:space-between">
+          <h2 style="margin:0">Pratica <span id="dettaglioPraticaId" class="muto"></span></h2>
+          <span id="dettaglioPraticaStato" class="badge neutro"></span>
+        </div>
+
+        <div id="areaCaricamento">
+          <h2>Documenti</h2>
+          <div class="riga">
+            <div><label for="uploadTipo">Tipo documento (id catalogo)</label><input id="uploadTipo" placeholder="es. busta-paga" style="width:220px" /></div>
+            <div><label for="uploadFile">File</label><input id="uploadFile" type="file" /></div>
+            <button class="secondario" id="btnCarica">Carica</button>
+          </div>
+          <table id="tabellaDocumenti"><thead><tr><th>Id</th><th>Tipo</th><th>Nome file</th><th>Stato</th></tr></thead><tbody></tbody></table>
+          <button class="primario" id="btnAvviaIstruttoria">Avvia istruttoria</button>
+        </div>
+
+        <div id="areaAvanzamento">
+          <h2>Avanzamento</h2>
+          <div class="pipeline" id="pipelineNodi"></div>
+        </div>
+
+        <div id="areaEsito"></div>
+
+        <div id="areaRegistro">
+          <h2>Registro <span class="muto" id="registroIntegrita"></span></h2>
+          <button class="secondario" id="btnCaricaRegistro">Mostra registro</button>
+          <table id="tabellaRegistro" class="nascosto"><thead><tr><th>Data</th><th>Autore</th><th>Azione</th><th>Bersaglio</th><th>Esito</th></tr></thead><tbody></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tab: definizioni -->
+    <section id="tabDefinizioni" class="nascosto">
+      <div class="card">
+        <div class="riga">
+          <div><label for="definizioneId">Id definizione</label><input id="definizioneId" value="cqs" style="width:120px" /></div>
+          <button class="secondario" id="btnCaricaDefinizione">Carica</button>
+        </div>
+        <p class="muto">Vista in sola lettura della definizione risolta — struttura grezza: non ancora una resa dedicata per checklist/confronti/policy.</p>
+        <pre class="json" id="definizioneJson"></pre>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<!-- Modale correzione -->
+<dialog id="dialogoCorrezione">
+  <div class="intestazione"><strong>Correggi campo</strong><button class="secondario" id="btnChiudiCorrezione">Chiudi</button></div>
+  <div class="corpo">
+    <p><span id="correzioneDocumento" class="muto"></span> · <strong id="correzioneCampo"></strong></p>
+    <label for="correzioneValore">Nuovo valore</label>
+    <input id="correzioneValore" style="width:100%" />
+    <label for="correzioneMotivazione" style="margin-top:8px">Motivazione (obbligatoria, almeno 5 caratteri)</label>
+    <textarea id="correzioneMotivazione"></textarea>
+    <div id="correzioneErrore" class="errore nascosto"></div>
+    <button class="primario" id="btnInviaCorrezione" style="margin-top:8px">Invia correzione</button>
+  </div>
+</dialog>
+
+<!-- Modale documento (pdf.js + riquadro) -->
+<dialog id="dialogoDocumento">
+  <div class="intestazione"><strong id="documentoTitolo"></strong><button class="secondario" id="btnChiudiDocumento">Chiudi</button></div>
+  <div class="corpo">
+    <p class="muto" id="documentoNota"></p>
+    <div id="viewerCanvasWrap"></div>
+  </div>
+</dialog>
+
+<!-- Modale decisione -->
+<dialog id="dialogoDecisione">
+  <div class="intestazione"><strong>Decisione dell'operatore</strong><button class="secondario" id="btnChiudiDecisione">Chiudi</button></div>
+  <div class="corpo">
+    <label for="decisioneEsito">Esito</label>
+    <select id="decisioneEsito">
+      <option value="approvata">Approvata</option>
+      <option value="respinta">Respinta</option>
+      <option value="integrazione_richiesta">Integrazione richiesta</option>
+    </select>
+    <label for="decisioneMotivazione" style="margin-top:8px">Motivazione</label>
+    <textarea id="decisioneMotivazione"></textarea>
+    <div id="decisioneErrore" class="errore nascosto"></div>
+    <button class="primario" id="btnInviaDecisione" style="margin-top:8px">Registra decisione</button>
+  </div>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

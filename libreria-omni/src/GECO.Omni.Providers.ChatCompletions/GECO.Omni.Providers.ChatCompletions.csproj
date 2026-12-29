@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <PackageId>GECO.Omni.Providers.ChatCompletions</PackageId>
+    <Authors>Alessandro Piacentini, Alessio Greco</Authors>
+    <Company>GECO</Company>
+    <Description>Shared OpenAI-compatible Chat Completions adapter for GECO.Omni. Provides ChatCompletionsClient implementing IAiResponsesClient against any /v1/chat/completions endpoint (OpenRouter, Azure OpenAI, LM Studio, …).</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;ai;chat-completions;provider</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Providers.ChatCompletions-v</MinVerTagPrefix>
+    <!-- Chiusura Fase 0 (crawl-api-fase0): F0.1: token in cache (comportamento, nessuna rottura). Minore rispetto all'ultimo tag: le build di sviluppo escono come 1.2.0-alpha.*
+         e il tag di rilascio, quando lo si decide, e' GECO.Omni.Providers.ChatCompletions-v1.2.0. -->
+    <MinVerMinimumMajorMinor>1.2</MinVerMinimumMajorMinor>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="OpenAI" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Abstractions\GECO.Omni.Abstractions.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Providers.OpenAi.Catalog\GECO.Omni.Providers.OpenAi.Catalog.csproj" />
+  </ItemGroup>
+
+</Project>

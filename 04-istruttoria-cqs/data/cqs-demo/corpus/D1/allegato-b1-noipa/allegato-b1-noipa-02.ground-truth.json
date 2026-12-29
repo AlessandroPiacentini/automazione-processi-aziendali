@@ -1,0 +1,20 @@
+{
+  "TipoDocumento": "AllegatoB1Noipa",
+  "Variante": "allegato-b1-noipa-02",
+  "NomeFile": "allegato-b1-noipa-02.pdf",
+  "Layout": "table",
+  "Persona": "Luca Moretti",
+  "CampiAttesi": {
+    "RagioneSocialeFinanziaria": "Prestito Facile SpA",
+    "ImportoFinanziamento": "15000.00",
+    "DurataMesi": "84",
+    "ImportoRata": "200.00",
+    "CodiceFiscale": "MRTLCU75B15F205O",
+    "StatoGiuridico": "Ruolo",
+    "Anzianita": "8 anni",
+    "Inquadramento": "Area Seconda F3",
+    "CessioniODelegheInCorso": "0.00",
+    "QuotaCedibileAttestata": "260.00",
+    "ValiditaGiorni": "60"
+  }
+}

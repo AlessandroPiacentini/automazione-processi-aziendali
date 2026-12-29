@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Cardif Assurance Vie",
+  "Contraente": "Dynamica Retail S.p.A.",
+  "Assicurato": "Canali Dino (CNLDNI48M13A662S)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 17319.88,
+  "DurataCoperturaMesi": 96,
+  "Premio": 692.8,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Dynamica Retail S.p.A."
+}

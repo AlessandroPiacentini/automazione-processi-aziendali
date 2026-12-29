@@ -1,0 +1,118 @@
+# Definizione di fascicolo — Mutuo ipotecario
+#
+# Fase D — vedi delega-pagamento.yaml per le
+# semplificazioni deliberate comuni a tutti i 10 prodotti nuovi. Prodotto con la base di fonti pubbliche
+# più solida della libreria (guida Banca d'Italia sul mutuo, normativa PIES).
+
+schema: 1
+id: mutuo-ipotecario
+nome: "Mutuo ipotecario"
+descrizione: "Finanziamento a lungo termine garantito da ipoteca su immobile, tipicamente per l'acquisto della casa."
+icona: home
+
+attendibilita:
+  livello: plausibile
+  fonti:
+    - "Banca d'Italia — Il mutuo per la casa in parole semplici — https://www.bancaditalia.it/pubblicazioni/guide-bi/guida-mutuo/index.html (consultato 2026-08-27)"
+    - "idealista.it — Documenti per il mutuo prima casa: ecco quali servono alla banca (giugno 2026) — https://www.idealista.it/news/finanza/mutui/2026/06/08/381429-documenti-per-il-mutuo-prima-casa-ecco-quali-servono-alla-banca (consultato 2026-08-27)"
+    - "Banca Valsabbina — Guida alla lettura del PIES — https://www.bancavalsabbina.com/v4ls4bB/uploads/2024/09/PIES.pdf (consultato 2026-08-27)"
+  note: >
+    Confermato: il PIES (Prospetto Informativo Europeo Standardizzato) sostituisce il SECCI per il
+    credito immobiliare dal 1° novembre 2016 (DLgs 72/2016, attuazione direttiva 2014/17/UE) — da cui il
+    documento dedicato invece di riusare 'secci'. La checklist immobiliare (atto di provenienza, visura
+    catastale, perizia, APE) è confermata da più fonti indipendenti, ma il PDF ufficiale della guida
+    Banca d'Italia non è stato letto integralmente (solo la pagina indice) — i nomi campo dei documenti
+    immobiliari sono dedotti per analogia con la prassi catastale italiana, non da uno schema ufficiale.
+    Non rivisto da un umano.
+
+varianti:
+  - {id: dipendente, nome: "Lavoratore dipendente", predefinita: true}
+  - {id: autonomo, nome: "Lavoratore autonomo / libero professionista"}
+  - {id: pensionato, nome: "Pensionato"}
+
+documenti:
+  - usa: documento-identita
+    solo_campi: [Nome, Cognome, DataNascita, NumeroDocumento, DataScadenza, CodiceFiscale]
+  - usa: codice-fiscale
+    solo_campi: [Nome, Cognome, CodiceFiscale]
+  - usa: busta-paga
+    solo_campi: [RagioneSocialeDatore, CodiceFiscale, DataAssunzione, NettoMensile]
+  - usa: certificazione-unica
+    solo_campi: [CodiceFiscale, RitenuteIrpef]
+  - usa: cedolino-pensione
+    solo_campi: [CodiceFiscale, NettoMensile]
+  - usa: dichiarazione-redditi-pf
+  - usa: estratto-conto
+    solo_campi: [Intestatario, Iban, AccreditoRicorrente, NettoMensile]
+  - usa: visura-sic-crif
+  - usa: atto-provenienza-immobile
+  - usa: visura-catastale
+  - usa: perizia-immobiliare
+  - usa: attestato-prestazione-energetica
+  - usa: pies-mutuo
+
+checklist:
+  comuni: [documento-identita, codice-fiscale, estratto-conto, atto-provenienza-immobile, visura-catastale, perizia-immobiliare, attestato-prestazione-energetica, pies-mutuo]
+  per_variante:
+    dipendente: [busta-paga, certificazione-unica]
+    autonomo: [dichiarazione-redditi-pf]
+    pensionato: [cedolino-pensione]
+
+deduzione_variante:
+  regole:
+    - {se_presente: cedolino-pensione, allora: pensionato}
+    - {se_presente: dichiarazione-redditi-pf, allora: autonomo}
+  predefinita: dipendente
+
+validatori:
+  - {campo: CodiceFiscale, tipo: codice-fiscale-it, gravita: bloccante}
+  - {campo: Iban, tipo: iban, gravita: bloccante}
+
+confronti:
+  - id: netto-coerente
+    nome: "Il netto torna fra i documenti"
+    tipo: tolleranza
+    campo: NettoMensile
+    tolleranza_relativa: 0.05
+    gravita: bloccante
+
+  - id: indirizzo-immobile-coerente
+    nome: "L'indirizzo dell'immobile torna fra atto e perizia"
+    tipo: uguaglianza
+    campo: IndirizzoImmobile
+    normalizza: [maiuscolo, senza_spazi]
+    gravita: bloccante
+
+  - id: foglio-coerente
+    nome: "Il foglio catastale torna fra atto e visura"
+    tipo: uguaglianza
+    campo: Foglio
+    normalizza: [maiuscolo, senza_spazi]
+    gravita: bloccante
+
+  - id: particella-coerente
+    nome: "La particella catastale torna fra atto e visura"
+    tipo: uguaglianza
+    campo: Particella
+    normalizza: [maiuscolo, senza_spazi]
+    gravita: bloccante
+
+esclusi_da_confronto_automatico: []
+
+aml: {attivo: false}
+
+calcoli: []
+
+fermate: []
+
+pipeline:
+  - {id: ingresso, nome: "Ingresso & qualità", capacita: ingresso}
+  - {id: lettura, nome: "Lettura documenti", capacita: estrazione}
+  - {id: formali, nome: "Controlli formali", capacita: validatori}
+  - {id: crossdoc, nome: "Riscontro cross-documento", capacita: confronti}
+  - {id: calcoli, nome: "Completezza", capacita: calcoli-completezza}
+  - {id: esito, nome: "Esito → umano", capacita: decisione}
+
+giudice: {attivo: false}
+
+stima_manuale: {minuti_per_pratica: 60, fonte: "stima per la complessità documentale immobiliare, non misurata"}

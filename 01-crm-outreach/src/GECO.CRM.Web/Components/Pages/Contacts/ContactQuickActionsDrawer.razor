@@ -1,0 +1,382 @@
+@* Drawer condiviso di azioni rapide sul contatto — menu riga e barra
+   azioni. Un solo componente, una sola serie di form: evita di duplicare 6 form diversi tra
+   Contatti e Dettaglio contatto. Aperto imperativamente via @@ref e Open(mode, contact). *@
+@inject IContactRepository ContactRepository
+@inject ITemplateRepository TemplateRepository
+@inject ISendJobQueue Queue
+@inject IReminderRepository ReminderRepository
+@inject IUnitOfWork UnitOfWork
+@inject ToastService Toast
+@inject NavigationManager Nav
+
+<Drawer Open="_open" OpenChanged="OnOpenChanged" Title="@DrawerTitle">
+    @if (_mode == QuickActionMode.Create)
+    {
+        <div class="geco-field">
+            <label class="geco-label">Nome completo *</label>
+            <input class="geco-input" @bind="_newContact.FullName" />
+        </div>
+        <div class="geco-field">
+            <label class="geco-label">Azienda</label>
+            <input class="geco-input" @bind="_newContact.Company" />
+        </div>
+        <div class="geco-field">
+            <label class="geco-label">Ruolo</label>
+            <input class="geco-input" @bind="_newContact.Role" />
+        </div>
+        <div class="geco-field">
+            <label class="geco-label">Email</label>
+            <input class="geco-input" @bind="_newContact.Email" />
+        </div>
+        <div class="geco-field">
+            <label class="geco-label">Segmento</label>
+            <input class="geco-input" @bind="_newContact.Segment" placeholder="vertici / operations" />
+        </div>
+        <div class="geco-field">
+            <label class="geco-label">Fonte</label>
+            <select class="geco-select" @bind="_newContact.Source">
+                @foreach (var s in Enum.GetValues<ContactSource>())
+                {
+                    <option value="@s">@s</option>
+                }
+            </select>
+        </div>
+        @if (!string.IsNullOrEmpty(_error))
+        {
+            <p class="text-small geco-drawer-error">@_error</p>
+        }
+        <div class="geco-drawer-actions">
+            <Button Variant="primary" OnClick="SubmitCreateAsync">Crea contatto</Button>
+        </div>
+    }
+    else if (_contact is not null)
+    {
+        @if (_mode == QuickActionMode.Edit)
+        {
+            <div class="geco-field">
+                <label class="geco-label">Nome completo</label>
+                <input class="geco-input" @bind="_contact.FullName" />
+            </div>
+            <div class="geco-field">
+                <label class="geco-label">Azienda</label>
+                <input class="geco-input" @bind="_contact.Company" />
+            </div>
+            <div class="geco-field">
+                <label class="geco-label">Ruolo</label>
+                <input class="geco-input" @bind="_contact.Role" />
+            </div>
+            <div class="geco-field">
+                <label class="geco-label">Telefono</label>
+                <input class="geco-input" @bind="_contact.Phone" />
+            </div>
+            <div class="geco-field">
+                <label class="geco-label">Segmento</label>
+                <input class="geco-input" @bind="_contact.Segment" />
+            </div>
+            <div class="geco-field">
+                <label class="geco-label">LinkedIn URL</label>
+                <input class="geco-input" @bind="_contact.LinkedInUrl" />
+            </div>
+            <div class="geco-field">
+                <label class="geco-label">Owner</label>
+                <input class="geco-input" @bind="_contact.Owner" />
+            </div>
+            <div class="geco-check">
+                <input type="checkbox" @bind="_contact.Consent" id="qa-consent" />
+                <label for="qa-consent">Consenso GDPR</label>
+            </div>
+            <div class="geco-drawer-actions">
+                <Button Variant="primary" OnClick="SubmitEditAsync">Salva</Button>
+            </div>
+        }
+        else if (_mode == QuickActionMode.SendEmail)
+        {
+            <div class="geco-field">
+                <label class="geco-label">Template</label>
+                <select class="geco-select" @bind="_templateKey">
+                    <option value="">Scegli template…</option>
+                    @foreach (var t in _templates)
+                    {
+                        <option value="@t.Key">@t.Key</option>
+                    }
+                </select>
+            </div>
+            <div class="geco-drawer-actions">
+                <Button Variant="primary" Disabled="@string.IsNullOrWhiteSpace(_templateKey)" OnClick="SubmitSendEmailAsync">Accoda invio</Button>
+            </div>
+        }
+        else if (_mode == QuickActionMode.RegisterReply)
+        {
+            <div class="geco-field">
+                <label class="geco-label">Canale</label>
+                <select class="geco-select" @bind="_replyChannel">
+                    <option value="@ActivityChannel.Email">Email</option>
+                    <option value="@ActivityChannel.LinkedIn">LinkedIn (DM)</option>
+                </select>
+            </div>
+            <div class="geco-field">
+                <label class="geco-label">Sentiment</label>
+                <select class="geco-select" @bind="_replyOutcome">
+                    @foreach (var o in Enum.GetValues<ActivityOutcome>())
+                    {
+                        <option value="@o">@StatusMaps.ForSentiment(o).Label</option>
+                    }
+                </select>
+            </div>
+            <div class="geco-field">
+                <label class="geco-label">Testo risposta</label>
+                <textarea class="geco-textarea" rows="4" @bind="_replyText"></textarea>
+            </div>
+            <div class="geco-drawer-actions">
+                <Button Variant="primary" Disabled="@string.IsNullOrWhiteSpace(_replyText)" OnClick="SubmitReplyAsync">Registra risposta</Button>
+            </div>
+        }
+        else if (_mode == QuickActionMode.ScheduleCall)
+        {
+            <div class="geco-field">
+                <label class="geco-label">Data e ora</label>
+                <input type="datetime-local" class="geco-input" @bind="_callScheduledAt" @bind:format="yyyy-MM-ddTHH:mm" />
+            </div>
+            <div class="geco-field">
+                <label class="geco-label">Nota (opzionale)</label>
+                <textarea class="geco-textarea" rows="3" @bind="_callNote"></textarea>
+            </div>
+            <div class="geco-drawer-actions">
+                <Button Variant="primary" OnClick="SubmitScheduleCallAsync">Fissa call</Button>
+            </div>
+        }
+        else if (_mode == QuickActionMode.RecordCallOutcome)
+        {
+            <div class="geco-field">
+                <label class="geco-label">Esito</label>
+                <select class="geco-select" @bind="_callEsito">
+                    @foreach (var e in Enum.GetValues<CallEsito>())
+                    {
+                        <option value="@e">@StatusMaps.ForCallEsito(e).Label</option>
+                    }
+                </select>
+            </div>
+            <div class="geco-field">
+                <label class="geco-label">Nota</label>
+                <textarea class="geco-textarea" rows="3" @bind="_callNote"></textarea>
+            </div>
+            <div class="geco-drawer-actions">
+                <Button Variant="primary" OnClick="SubmitCallOutcomeAsync">Registra esito</Button>
+            </div>
+        }
+        else if (_mode == QuickActionMode.NewReminder)
+        {
+            <div class="geco-field">
+                <label class="geco-label">Scadenza</label>
+                <input type="date" class="geco-input" @bind="_reminderDate" @bind:format="yyyy-MM-dd" />
+            </div>
+            <div class="geco-field">
+                <label class="geco-label">Testo</label>
+                <textarea class="geco-textarea" rows="3" @bind="_reminderText"></textarea>
+            </div>
+            <div class="geco-drawer-actions">
+                <Button Variant="primary" Disabled="@string.IsNullOrWhiteSpace(_reminderText)" OnClick="SubmitReminderAsync">Crea promemoria</Button>
+            </div>
+        }
+        else if (_mode == QuickActionMode.ChangeStage)
+        {
+            <div class="geco-field">
+                <label class="geco-label">Stage</label>
+                <select class="geco-select" @bind="_newStage">
+                    @foreach (var s in Enum.GetValues<Stage>())
+                    {
+                        <option value="@s">@StatusMaps.ForStage(s).Label</option>
+                    }
+                </select>
+            </div>
+            <div class="geco-drawer-actions">
+                <Button Variant="primary" OnClick="SubmitChangeStageAsync">Cambia stage</Button>
+            </div>
+        }
+    }
+</Drawer>
+
+@code {
+    [Parameter] public EventCallback OnCompleted { get; set; }
+
+    private bool _open;
+    private QuickActionMode _mode;
+    private Contact? _contact;
+    private string? _error;
+
+    private NewContactModel _newContact = new();
+    private IReadOnlyList<EmailTemplate> _templates = [];
+    private string _templateKey = string.Empty;
+    private ActivityChannel _replyChannel = ActivityChannel.Email;
+    private ActivityOutcome _replyOutcome = ActivityOutcome.Neutra;
+    private string _replyText = string.Empty;
+    private DateTime _callScheduledAt = DateTime.Today.AddDays(1).AddHours(10);
+    private string? _callNote;
+    private DateTime _reminderDate = DateTime.Today.AddDays(3);
+    private string _reminderText = string.Empty;
+    private Stage _newStage;
+    private CallEsito _callEsito;
+
+    private string DrawerTitle => _mode switch
+    {
+        QuickActionMode.Create => "Nuovo contatto",
+        QuickActionMode.Edit => $"Modifica — {_contact?.FullName}",
+        QuickActionMode.SendEmail => $"Accoda email — {_contact?.FullName}",
+        QuickActionMode.RegisterReply => $"Registra risposta — {_contact?.FullName}",
+        QuickActionMode.ScheduleCall => $"Fissa call — {_contact?.FullName}",
+        QuickActionMode.RecordCallOutcome => $"Registra esito call — {_contact?.FullName}",
+        QuickActionMode.NewReminder => $"Nuovo promemoria — {_contact?.FullName}",
+        QuickActionMode.ChangeStage => $"Cambia stage — {_contact?.FullName}",
+        _ => string.Empty
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        _templates = await TemplateRepository.GetAllAsync();
+    }
+
+    public void Open(QuickActionMode mode, Contact? contact = null)
+    {
+        _mode = mode;
+        _contact = contact;
+        _error = null;
+
+        if (mode == QuickActionMode.Create)
+        {
+            _newContact = new NewContactModel();
+        }
+        else if (contact is not null)
+        {
+            _templateKey = string.Empty;
+            _replyChannel = ActivityChannel.Email;
+            _replyOutcome = ActivityOutcome.Neutra;
+            _replyText = string.Empty;
+            _callScheduledAt = DateTime.Today.AddDays(1).AddHours(10);
+            _callNote = null;
+            _callEsito = CallEsito.Vinta;
+            _reminderDate = DateTime.Today.AddDays(3);
+            _reminderText = string.Empty;
+            _newStage = contact.Stage;
+        }
+
+        _open = true;
+        StateHasChanged();
+    }
+
+    private void OnOpenChanged(bool open) => _open = open;
+
+    private async Task CompleteAsync(string toastMessage)
+    {
+        await UnitOfWork.SaveChangesAsync();
+        _open = false;
+        Toast.Success(toastMessage);
+        await OnCompleted.InvokeAsync();
+    }
+
+    private async Task SubmitCreateAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_newContact.FullName))
+        {
+            _error = "Il nome completo è obbligatorio.";
+            return;
+        }
+
+        var contact = Contact.Create(_newContact.Company, _newContact.FullName, _newContact.Role, _newContact.Segment, _newContact.Source);
+        if (!string.IsNullOrWhiteSpace(_newContact.Email))
+        {
+            contact.UpdateEmail(_newContact.Email, EmailSource.Manuale);
+        }
+
+        await ContactRepository.AddAsync(contact);
+        await CompleteAsync("Contatto creato.");
+        Nav.NavigateTo($"/contacts/{contact.Id}");
+    }
+
+    private Task SubmitEditAsync() => CompleteAsync("Contatto aggiornato.");
+
+    private async Task SubmitSendEmailAsync()
+    {
+        if (_contact is null || string.IsNullOrWhiteSpace(_templateKey))
+        {
+            return;
+        }
+
+        var job = SendJob.Create(_contact.Id, _templateKey);
+        await Queue.EnqueueAsync(job);
+        await CompleteAsync($"Invio accodato (template {_templateKey}).");
+    }
+
+    private Task SubmitReplyAsync()
+    {
+        if (_contact is null || string.IsNullOrWhiteSpace(_replyText))
+        {
+            return Task.CompletedTask;
+        }
+
+        if (_replyChannel == ActivityChannel.LinkedIn)
+        {
+            _contact.RegisterDmReply(_replyText, _replyOutcome);
+        }
+        else
+        {
+            _contact.RecordReply(_replyText, _replyOutcome);
+        }
+
+        return CompleteAsync("Risposta registrata.");
+    }
+
+    private Task SubmitScheduleCallAsync()
+    {
+        if (_contact is null)
+        {
+            return Task.CompletedTask;
+        }
+
+        _contact.ScheduleCall(_callScheduledAt, _callNote);
+        return CompleteAsync("Call fissata.");
+    }
+
+    private Task SubmitCallOutcomeAsync()
+    {
+        if (_contact is null)
+        {
+            return Task.CompletedTask;
+        }
+
+        _contact.RecordCallEsito(_callEsito, _callNote);
+        return CompleteAsync("Esito call registrato.");
+    }
+
+    private async Task SubmitReminderAsync()
+    {
+        if (_contact is null || string.IsNullOrWhiteSpace(_reminderText))
+        {
+            return;
+        }
+
+        var reminder = Reminder.Create(_contact.Id, _reminderDate, _reminderText, "Alessandro");
+        await ReminderRepository.AddAsync(reminder);
+        await CompleteAsync("Promemoria creato.");
+    }
+
+    private Task SubmitChangeStageAsync()
+    {
+        if (_contact is null)
+        {
+            return Task.CompletedTask;
+        }
+
+        _contact.SetStage(_newStage);
+        return CompleteAsync("Stage aggiornato.");
+    }
+
+    private sealed class NewContactModel
+    {
+        public string FullName { get; set; } = string.Empty;
+        public string? Company { get; set; }
+        public string? Role { get; set; }
+        public string? Email { get; set; }
+        public string? Segment { get; set; }
+        public ContactSource Source { get; set; } = ContactSource.RicercaMail;
+    }
+}

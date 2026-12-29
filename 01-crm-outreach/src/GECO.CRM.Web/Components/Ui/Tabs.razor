@@ -1,0 +1,18 @@
+@* Striscia tab. Il contenuto della tab attiva resta a carico della pagina chiamante. *@
+
+<div class="geco-tabs">
+    @foreach (var tab in TabNames)
+    {
+        <button type="button" class="geco-tab @(tab == Active ? "is-active" : "")" @onclick="() => Select(tab)">
+            @tab
+        </button>
+    }
+</div>
+
+@code {
+    [Parameter, EditorRequired] public List<string> TabNames { get; set; } = [];
+    [Parameter] public string Active { get; set; } = string.Empty;
+    [Parameter] public EventCallback<string> ActiveChanged { get; set; }
+
+    private async Task Select(string tab) => await ActiveChanged.InvokeAsync(tab);
+}

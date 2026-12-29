@@ -1,0 +1,49 @@
+## .NET
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.swp
+*.DS_Store
+
+## Logs
+logs/
+*.log
+
+## Secrets & local config
+appsettings.*.json
+!appsettings.json
+!appsettings.Production.json
+secrets.json
+*.pfx
+*.p12
+
+## Data protection keys
+data-protection-keys/
+
+## SQLite runtime databases (dati, non codice)
+data/
+
+## Seed di import: contiene dati personali reali (nomi, email dei contatti) — mai nel repo
+seed/
+
+## Segreti docker compose (OIDC client secret, token MCP, password SMTP/IMAP)
+docker/.env
+
+## NuGet
+.nuget/
+*.nupkg
+packages/
+
+## Rider / VS
+.idea/
+*.DotSettings.user
+
+## Build artifacts
+publish/
+artifacts/
+
+## Test results
+TestResults/
+coverage/

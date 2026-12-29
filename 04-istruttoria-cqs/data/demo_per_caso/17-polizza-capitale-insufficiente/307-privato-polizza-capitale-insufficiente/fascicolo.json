@@ -1,0 +1,66 @@
+{
+  "id": "307-privato-polizza-capitale-insufficiente",
+  "platea": "privato",
+  "variante": "pulito",
+  "titolare": "Rossana Zanichelli",
+  "codice_fiscale": "ZNCRSN81R62D612Q",
+  "idoneo_atteso": false,
+  "note": "",
+  "documenti": [
+    {
+      "tipo": "DocumentoIdentita",
+      "html": "DocumentoIdentita.html",
+      "ground_truth": "DocumentoIdentita.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "CodiceFiscale",
+      "html": "CodiceFiscale.html",
+      "ground_truth": "CodiceFiscale.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "BustaPaga",
+      "html": "BustaPaga.html",
+      "ground_truth": "BustaPaga.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "CertificatoStipendioQuotaCedibile",
+      "html": "CertificatoStipendioQuotaCedibile.html",
+      "ground_truth": "CertificatoStipendioQuotaCedibile.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "CertificazioneUnica",
+      "html": "CertificazioneUnica.html",
+      "ground_truth": "CertificazioneUnica.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "EstrattoConto",
+      "html": "EstrattoConto.html",
+      "ground_truth": "EstrattoConto.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "Secci",
+      "html": "Secci.html",
+      "ground_truth": "Secci.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "AttoCessioneBenestare",
+      "html": "AttoCessioneBenestare.html",
+      "ground_truth": "AttoCessioneBenestare.gt.json",
+      "degrada_forte": false
+    },
+    {
+      "tipo": "PolizzaVitaImpiego",
+      "html": "PolizzaVitaImpiego.html",
+      "ground_truth": "PolizzaVitaImpiego.gt.json",
+      "degrada_forte": false
+    }
+  ],
+  "data_istruttoria": "2025-09-20"
+}

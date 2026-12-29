@@ -1,0 +1,125 @@
+# Definizione di fascicolo — Delega di pagamento (secondo quinto)
+#
+# Fase D: ricerca reale (WebSearch/WebFetch, un
+# agente dedicato) su documenti/normativa italiani per questo prodotto — sintesi in `attendibilita`
+# sotto. Semplificazioni deliberate rispetto alla ricerca completa (per mantenere la libreria uniforme
+# e testabile in questa sessione, non un limite del motore):
+# - `aml.attivo: false` / `giudice.attivo: false` — la ricerca indicava AML "sì" per prassi, ma nessuno
+#   dei 10 prodotti nuovi è stato provato con una run reale in questa sessione (a differenza di
+#   cqs.yaml); attivarlo senza una verifica end-to-end rischierebbe un nodo di pipeline mai raggiungibile
+#   nella pratica, esattamente il tipo di gap che P3 (chiusura-limiti.md) aveva già corretto una volta.
+# - `calcoli: []` — le formule proposte dalla ricerca (rata massima come % del reddito residuo) non sono
+#   state implementate: richiedono verifiche aggiuntive sul vocabolario delle funzioni ammesse dal
+#   motore `espressione` che non c'è stato tempo di validare per tutti e 10 i prodotti in questa sessione.
+# - I confronti incrociati usano solo coppie di campi con lo **stesso nome esatto** (ConfrontoEngine
+#   confronta per nome, non per significato) — alcune coppie concettualmente comparabili proposte dalla
+#   ricerca (es. ImportoRataDelegata vs ImportoRata del piano di ammortamento) hanno nomi diversi e non
+#   sono quindi confrontabili senza un `confronto` di tipo `espressione` dedicato, non aggiunto qui.
+
+schema: 1
+id: delega-pagamento
+nome: "Delega di pagamento (secondo quinto)"
+descrizione: "Finanziamento aggiuntivo alla cessione del quinto già in corso, rimborsato con una seconda trattenuta in busta paga accettata dal datore di lavoro."
+icona: check
+
+attendibilita:
+  livello: plausibile
+  fonti:
+    - "IBL Banca — Delega di pagamento (c.d. doppio quinto): requisiti, documenti e procedura — https://magazine.iblbanca.it/delega-di-pagamento-c-d-doppio-quinto-requisiti-documenti-e-procedura-per-richiederlo/ (consultato 2026-08-27)"
+    - "Globalfin — Cessione del quinto o delega di pagamento: differenze pratiche — https://globalfin.it/blog/cessioni-del-quinto/cessione-del-quinto-o-delega-di-pagamento/ (consultato 2026-08-27)"
+    - "D.P.R. 5 gennaio 1950, n. 180 (testo ufficiale RGS-MEF) — https://www.rgs.mef.gov.it/_Documenti/VERSIONE-I/Selezione_normativa/D-P-R-/DPR05-01-1950_180.pdf"
+  note: >
+    La delega di pagamento segue lo schema civilistico della delegazione di pagamento (artt. 1268-1269
+    c.c.), non il DPR 180/1950 (che riguarda solo la cessione): per questo i pensionati sono esclusi
+    (gli enti pensionistici non prestano l'accettazione volontaria richiesta) — riscontrato coerente su
+    più fonti indipendenti, ma nessuna cita una norma esplicita che lo sancisca come divieto di legge.
+    Nessun modello SECCI specifico per la delega risulta da fonte pubblica: si assume il SECCI generico
+    da Codice del Consumo, per analogia. Non rivisto da un umano (rivisto_da assente).
+
+varianti:
+  - {id: dipendente-privato, nome: "Dipendente privato", predefinita: true}
+  - {id: dipendente-pubblico, nome: "Dipendente pubblico"}
+
+documenti:
+  - usa: documento-identita
+    solo_campi: [Nome, Cognome, DataNascita, NumeroDocumento, DataScadenza, CodiceFiscale]
+
+  - usa: codice-fiscale
+    solo_campi: [Nome, Cognome, CodiceFiscale]
+
+  - usa: busta-paga
+    solo_campi: [RagioneSocialeDatore, CodiceFiscale, DataAssunzione, TipoContratto, NettoMensile, CessioniODelegheInCorso]
+
+  # Tappa 2, Decisione 1: NettoMensile qui rinominato in
+  # NettoMensileCertificato — non è la stessa grandezza del NettoMensile su BustaPaga (vedi
+  # data/definizioni/comune/documenti.yaml e prodotti/cqs.yaml per la verifica completa).
+  - usa: certificato-stipendio-quota-cedibile
+    solo_campi: [RagioneSocialeDatore, NettoMensileCertificato, QuotaCedibileDisponibile, QuotaGiaImpegnata, CessioniODelegheInCorso]
+
+  - usa: certificazione-unica
+    solo_campi: [CodiceFiscale, RitenuteIrpef]
+
+  - usa: allegato-b1-noipa
+    solo_campi: [RagioneSocialeFinanziaria, ImportoFinanziamento, CessioniODelegheInCorso, QuotaCedibileAttestata, ValiditaGiorniAllegatoB1]
+
+  - usa: secci
+  - usa: contratto-piano-ammortamento
+
+  - usa: polizza-vita-impiego
+    solo_campi: [Compagnia, Assicurato, CapitaleAssicurato, Premio]
+
+  - usa: estratto-conto
+    solo_campi: [Intestatario, Iban, AccreditoRicorrente, NettoMensile]
+
+  - usa: richiesta-prestito
+  - usa: atto-delega-benestare
+
+checklist:
+  comuni: [documento-identita, codice-fiscale, busta-paga, certificato-stipendio-quota-cedibile, certificazione-unica, atto-delega-benestare, secci, contratto-piano-ammortamento, richiesta-prestito]
+  per_variante:
+    dipendente-pubblico: [allegato-b1-noipa]
+
+deduzione_variante:
+  regole:
+    - {se_presente: allegato-b1-noipa, allora: dipendente-pubblico}
+  predefinita: dipendente-privato
+
+validatori:
+  - {campo: CodiceFiscale, tipo: codice-fiscale-it, gravita: bloccante}
+  - {campo: Iban, tipo: iban, gravita: bloccante}
+
+confronti:
+  - id: netto-coerente
+    nome: "Il netto torna fra i documenti"
+    tipo: tolleranza
+    campo: NettoMensile
+    tolleranza_relativa: 0.05
+    gravita: bloccante
+
+  - id: cessioni-in-corso-coerenti
+    nome: "Le cessioni/deleghe in corso tornano fra i documenti"
+    tipo: tolleranza
+    campo: CessioniODelegheInCorso
+    tolleranza_relativa: 0.05
+    gravita: bloccante
+    spiegazione: "Cuore del controllo 'secondo quinto': la cessione già in corso deve risultare coerente su tutti i documenti che la riportano."
+
+esclusi_da_confronto_automatico: []
+
+aml: {attivo: false}
+
+calcoli: []
+
+fermate: []
+
+pipeline:
+  - {id: ingresso, nome: "Ingresso & qualità", capacita: ingresso}
+  - {id: lettura, nome: "Lettura documenti", capacita: estrazione}
+  - {id: formali, nome: "Controlli formali", capacita: validatori}
+  - {id: crossdoc, nome: "Riscontro cross-documento", capacita: confronti}
+  - {id: calcoli, nome: "Completezza", capacita: calcoli-completezza}
+  - {id: esito, nome: "Esito → umano", capacita: decisione}
+
+giudice: {attivo: false}
+
+stima_manuale: {minuti_per_pratica: 30, fonte: "stima per analogia con la cessione del quinto, non misurata"}

@@ -1,0 +1,60 @@
+{
+  "Descrizione": "Spike immagini (dopo R2) \u2014 segnale grezzo sul percorso immagine (D3/D4), non una certificazione. Rendering PDF-\u003EPNG (PDFtoImage/SkiaSharp) \u002B skew \u002B rumore \u002B ri-encoding JPEG per simulare una foto da telefono. Dati interamente fittizi.",
+  "Varianti": [
+    {
+      "Id": "busta-paga-privata-leggera",
+      "TipoDocumento": "BustaPaga",
+      "Severita": "leggera",
+      "SkewGradi": 2,
+      "RumoreIntensita": 0.01,
+      "JpegQuality": 75,
+      "SorgentePdf": "source/busta-paga-privata.pdf",
+      "GroundTruthPath": "source/busta-paga-privata.ground-truth.json",
+      "Immagine": "degradate/busta-paga-privata-leggera.jpg"
+    },
+    {
+      "Id": "busta-paga-privata-media",
+      "TipoDocumento": "BustaPaga",
+      "Severita": "media",
+      "SkewGradi": 5,
+      "RumoreIntensita": 0.03,
+      "JpegQuality": 50,
+      "SorgentePdf": "source/busta-paga-privata.pdf",
+      "GroundTruthPath": "source/busta-paga-privata.ground-truth.json",
+      "Immagine": "degradate/busta-paga-privata-media.jpg"
+    },
+    {
+      "Id": "busta-paga-privata-forte",
+      "TipoDocumento": "BustaPaga",
+      "Severita": "forte",
+      "SkewGradi": 9,
+      "RumoreIntensita": 0.06,
+      "JpegQuality": 30,
+      "SorgentePdf": "source/busta-paga-privata.pdf",
+      "GroundTruthPath": "source/busta-paga-privata.ground-truth.json",
+      "Immagine": "degradate/busta-paga-privata-forte.jpg"
+    },
+    {
+      "Id": "obis-m-leggera",
+      "TipoDocumento": "ObisM",
+      "Severita": "leggera",
+      "SkewGradi": 2,
+      "RumoreIntensita": 0.01,
+      "JpegQuality": 75,
+      "SorgentePdf": "../D1/obis-m/obis-m-01.pdf",
+      "GroundTruthPath": "../D1/obis-m/obis-m-01.ground-truth.json",
+      "Immagine": "degradate/obis-m-leggera.jpg"
+    },
+    {
+      "Id": "obis-m-forte",
+      "TipoDocumento": "ObisM",
+      "Severita": "forte",
+      "SkewGradi": 9,
+      "RumoreIntensita": 0.06,
+      "JpegQuality": 30,
+      "SorgentePdf": "../D1/obis-m/obis-m-01.pdf",
+      "GroundTruthPath": "../D1/obis-m/obis-m-01.ground-truth.json",
+      "Immagine": "degradate/obis-m-forte.jpg"
+    }
+  ]
+}

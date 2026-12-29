@@ -1,0 +1,38 @@
+# Esempio del disegno iniziale: valido per lo schema, ma non caricabile oggi. Permessi, responsabile e template indicati non esistono,
+# e il codice rifiuta i reparti cliente. Per manifest reali vedi workforce/agents/personale/.
+apiVersion: workforce.geco/v1
+kind: Agent
+id: cons.cliente-beta.developer-1
+versione: 1
+tenant: cliente-beta
+nome: "Developer 1 — Cliente Beta"
+livello: operativo
+riporta_a: cons.cliente-beta.tech-lead
+ruolo_template: developer
+mansione: >
+  Implementa i task assegnati dal Tech Lead in un worktree dedicato, scrive unit test,
+  mantiene la build verde e apre la PR draft per la verifica QA.
+modello: { default: sonnet, escalation: opus }
+runtime: { modo: task, max_turni_per_task: 60, timeout_task: 2h }
+trigger: [bus:task]
+requisiti: [claude-code, repo:cliente-beta]
+preferenze_nodo: [node.pc-fisso]
+se_offline: { azione: wake_or_queue, sla: 6h }
+tool:
+  mcp: [geco-bus]
+  connettori_claude_ai: []
+  browser: false
+  web_search: true
+  bash:
+    consentiti: ["dotnet build*", "dotnet test*", "git status", "git diff*", "git add*", "git commit*", "git checkout -b feature/*", "git worktree*"]
+  skill: [dotnet-conventions]
+permessi:
+  consentiti: [repo.read, repo.branch_feature, repo.commit_feature, build.run, test.run_local, pr.open_draft]
+  approvazione: [dependency.add]
+  vietati: ["*"]
+input_esterni: false
+budget: { token_giorno: 400000, priorita: alta }
+memoria: { scope: [cliente-beta.contesto, cliente-beta.lezioni], lezioni: true }
+escalation: { timeout: 4h }
+kpi: [task_completati, iterazioni_qa, bug_sfuggiti]
+stato: bozza

@@ -1,0 +1,24 @@
+@* La correzione di un test consegnato: per ogni domanda la risposta data, quella giusta e perché. *@
+@for (var n = 0; n < Risposte.Count; n++)
+{
+    var r = Risposte[n];
+    <div class="card" style="margin-bottom:14px" data-correzione="@(r.Giusta ? "giusta" : "sbagliata")">
+        <span class="chip @(r.Giusta ? "ok" : "off")">@(r.Giusta ? "Giusta" : r.Scelta is null ? "Non risposta" : "Sbagliata")</span>
+        <p style="margin:10px 0 6px"><strong>@(n + 1). @r.Domanda</strong></p>
+        <ul style="margin:0;padding-left:20px">
+            @for (var i = 0; i < r.Opzioni.Count; i++)
+            {
+                <li style="@(i == r.Corretta ? "font-weight:600" : "")">
+                    @r.Opzioni[i]
+                    @if (i == r.Corretta) { <span class="small muted" style="margin-left:6px">(risposta giusta)</span> }
+                    @if (i == r.Scelta && i != r.Corretta) { <span class="small muted" style="margin-left:6px">(la tua risposta)</span> }
+                </li>
+            }
+        </ul>
+        @if (!string.IsNullOrWhiteSpace(r.Spiegazione)) { <p class="muted small" style="margin:10px 0 0">@r.Spiegazione</p> }
+    </div>
+}
+
+@code {
+    [Parameter, EditorRequired] public List<GECO.Corso.Domain.Entities.RispostaData> Risposte { get; set; } = [];
+}

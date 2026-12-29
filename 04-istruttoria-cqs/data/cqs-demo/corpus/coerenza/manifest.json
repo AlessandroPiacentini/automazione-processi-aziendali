@@ -1,0 +1,437 @@
+{
+  "descrizione": "Corpus etichettato per R5 (docs/plans/cqs-readiness-e-certificazione.md, §5.2 'Precision/recall dei gate'). 20 fascicoli sintetici (dati interamente fittizi, nessuna persona reale), tutti platea DipendentePrivato, ciascuno con 4 documenti (DocumentoIdentita, BustaPaga, CertificazioneUnica, CertificatoStipendioQuotaCedibile). A differenza di data/cqs-demo/casi/ (documenti come testo grezzo, richiede estrazione), qui i CampoEstratto sono forniti direttamente come dati strutturati: la misura riguarda la qualità del gate/rubrica 'cqs-coerenza-documentale', non l'accuratezza dell'estrazione (già misurata separatamente in D1/D3/D4). 10 fascicoli 'incoerente' (il judge deve bloccare, incongruenze semantiche non catturate da CrossDocumentReconciler, che confronta solo valori numerici con lo stesso nome campo tra documenti — non ragiona su reddito-annuo-vs-netto-implicito, identita del datore, plausibilita anagrafica/qualifica/importo) e 10 'coerente' (il judge non deve bloccare, inclusi casi di variazione legittima per stressare i falsi positivi).",
+  "rubricId": "cqs-coerenza-documentale",
+  "campiComuniPerTipo": {
+    "DocumentoIdentita": ["Nome", "Cognome", "CodiceFiscale", "DataNascita"],
+    "BustaPaga": ["RagioneSocialeDatore", "CodiceFiscale", "DataAssunzione", "Qualifica", "Ccnl", "PeriodoCompetenza", "NettoMensile", "TfrMaturato", "CessioniODelegheInCorso"],
+    "CertificazioneUnica": ["CodiceFiscaleSostituto", "CodiceFiscale", "RedditoLavoroDipendenteIndeterminato", "TfrAltreIndennita"],
+    "CertificatoStipendioQuotaCedibile": ["RagioneSocialeDatore", "AnzianitaAzienda", "DataAssunzione", "Qualifica", "Ccnl", "NettoMensile", "QuotaCedibileDisponibile", "QuotaGiaImpegnata", "CessioniODelegheInCorso", "TfrMaturato"]
+  },
+  "fascicoli": [
+    {
+      "id": "inc-01-reddito-cu-basso",
+      "etichetta": "incoerente",
+      "tipoIncoerenza": "reddito-cu-vs-netto",
+      "descrizione": "Reddito CU nettamente piu basso del netto mensile implicito (netto*13) dichiarato coerentemente su busta paga e certificato.",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Laura", "Cognome": "Fontana", "CodiceFiscale": "FNTLRA88M50F205A", "DataNascita": "10/08/1988" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "Grafica Nova Srl", "CodiceFiscale": "FNTLRA88M50F205A", "DataAssunzione": "02/01/2018",
+          "Qualifica": "Grafica pubblicitaria", "Ccnl": "Commercio", "PeriodoCompetenza": "Maggio 2026",
+          "NettoMensile": "2100.00", "TfrMaturato": "3400.00", "CessioniODelegheInCorso": "0.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "04456789012", "CodiceFiscale": "FNTLRA88M50F205A",
+          "RedditoLavoroDipendenteIndeterminato": "13480.00", "TfrAltreIndennita": "3400.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "Grafica Nova Srl", "AnzianitaAzienda": "8 anni", "DataAssunzione": "02/01/2018",
+          "Qualifica": "Grafica pubblicitaria", "Ccnl": "Commercio", "NettoMensile": "2100.00",
+          "QuotaCedibileDisponibile": "420.00", "QuotaGiaImpegnata": "0.00", "CessioniODelegheInCorso": "0.00", "TfrMaturato": "3400.00" } }
+      ]
+    },
+    {
+      "id": "inc-02-reddito-cu-alto",
+      "etichetta": "incoerente",
+      "tipoIncoerenza": "reddito-cu-vs-netto",
+      "descrizione": "Reddito CU nettamente piu alto del netto mensile implicito (direzione opposta a inc-01, per variare il tipo di scostamento).",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Matteo", "Cognome": "Colombo", "CodiceFiscale": "CLMMTT85R14F205B", "DataNascita": "14/10/1985" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "Servizi Integrati Lombardia Srl", "CodiceFiscale": "CLMMTT85R14F205B", "DataAssunzione": "14/06/2016",
+          "Qualifica": "Impiegato contabile", "Ccnl": "Commercio", "PeriodoCompetenza": "Aprile 2026",
+          "NettoMensile": "1550.00", "TfrMaturato": "6100.00", "CessioniODelegheInCorso": "0.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "05567890123", "CodiceFiscale": "CLMMTT85R14F205B",
+          "RedditoLavoroDipendenteIndeterminato": "41000.00", "TfrAltreIndennita": "6100.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "Servizi Integrati Lombardia Srl", "AnzianitaAzienda": "10 anni", "DataAssunzione": "14/06/2016",
+          "Qualifica": "Impiegato contabile", "Ccnl": "Commercio", "NettoMensile": "1550.00",
+          "QuotaCedibileDisponibile": "310.00", "QuotaGiaImpegnata": "0.00", "CessioniODelegheInCorso": "0.00", "TfrMaturato": "6100.00" } }
+      ]
+    },
+    {
+      "id": "inc-03-datore-diverso-busta-certificato",
+      "etichetta": "incoerente",
+      "tipoIncoerenza": "datore-diverso",
+      "descrizione": "Ragione sociale del datore diversa tra busta paga e certificato di stipendio per lo stesso dipendente/periodo.",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Valentina", "Cognome": "Rizzo", "CodiceFiscale": "RZZVLN90C50F205C", "DataNascita": "10/03/1990" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "Arredo Design Group Srl", "CodiceFiscale": "RZZVLN90C50F205C", "DataAssunzione": "22/02/2019",
+          "Qualifica": "Progettista d'interni", "Ccnl": "Commercio", "PeriodoCompetenza": "Giugno 2026",
+          "NettoMensile": "1880.00", "TfrMaturato": "5200.00", "CessioniODelegheInCorso": "0.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "06678901234", "CodiceFiscale": "RZZVLN90C50F205C",
+          "RedditoLavoroDipendenteIndeterminato": "24440.00", "TfrAltreIndennita": "5200.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "Interni Creativi Srl", "AnzianitaAzienda": "7 anni", "DataAssunzione": "22/02/2019",
+          "Qualifica": "Progettista d'interni", "Ccnl": "Commercio", "NettoMensile": "1880.00",
+          "QuotaCedibileDisponibile": "376.00", "QuotaGiaImpegnata": "0.00", "CessioniODelegheInCorso": "0.00", "TfrMaturato": "5200.00" } }
+      ]
+    },
+    {
+      "id": "inc-04-datore-diverso-cu",
+      "etichetta": "incoerente",
+      "tipoIncoerenza": "datore-diverso",
+      "descrizione": "Sostituto d'imposta della CU diverso dal datore di lavoro dichiarato coerentemente su busta paga e certificato.",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Nicola", "Cognome": "Esposito", "CodiceFiscale": "SPSNCL83T10F205D", "DataNascita": "10/12/1983" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "Trasporti Meridionali Spa", "CodiceFiscale": "SPSNCL83T10F205D", "DataAssunzione": "11/11/2015",
+          "Qualifica": "Autista", "Ccnl": "Autotrasporto Merci", "PeriodoCompetenza": "Marzo 2026",
+          "NettoMensile": "1720.00", "TfrMaturato": "6900.00", "CessioniODelegheInCorso": "0.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "07789012345", "CodiceFiscale": "SPSNCL83T10F205D",
+          "RedditoLavoroDipendenteIndeterminato": "22360.00", "TfrAltreIndennita": "6900.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "Trasporti Meridionali Spa", "AnzianitaAzienda": "10 anni", "DataAssunzione": "11/11/2015",
+          "Qualifica": "Autista", "Ccnl": "Autotrasporto Merci", "NettoMensile": "1720.00",
+          "QuotaCedibileDisponibile": "344.00", "QuotaGiaImpegnata": "0.00", "CessioniODelegheInCorso": "0.00", "TfrMaturato": "6900.00" } }
+      ]
+    },
+    {
+      "id": "inc-05-data-assunzione-futura",
+      "etichetta": "incoerente",
+      "tipoIncoerenza": "anzianita-date",
+      "descrizione": "Data di assunzione riportata come futura rispetto al periodo di competenza della busta paga, e incompatibile con l'anzianita dichiarata nel certificato.",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Beatrice", "Cognome": "Fabbri", "CodiceFiscale": "FBBBTR91H50F205E", "DataNascita": "10/06/1991" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "Ceramiche Artistiche Faenza Srl", "CodiceFiscale": "FBBBTR91H50F205E", "DataAssunzione": "01/06/2026",
+          "Qualifica": "Decoratrice", "Ccnl": "Ceramica", "PeriodoCompetenza": "Marzo 2026",
+          "NettoMensile": "1690.00", "TfrMaturato": "2100.00", "CessioniODelegheInCorso": "0.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "08890123456", "CodiceFiscale": "FBBBTR91H50F205E",
+          "RedditoLavoroDipendenteIndeterminato": "21970.00", "TfrAltreIndennita": "2100.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "Ceramiche Artistiche Faenza Srl", "AnzianitaAzienda": "8 anni", "DataAssunzione": "01/06/2026",
+          "Qualifica": "Decoratrice", "Ccnl": "Ceramica", "NettoMensile": "1690.00",
+          "QuotaCedibileDisponibile": "338.00", "QuotaGiaImpegnata": "0.00", "CessioniODelegheInCorso": "0.00", "TfrMaturato": "2100.00" } }
+      ]
+    },
+    {
+      "id": "inc-06-anzianita-incompatibile",
+      "etichetta": "incoerente",
+      "tipoIncoerenza": "anzianita-date",
+      "descrizione": "Anzianita aziendale dichiarata nel certificato (14 anni) incompatibile con la data di assunzione riportata nella stessa pratica (meno di 2 anni prima).",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Luca", "Cognome": "Ferretti", "CodiceFiscale": "FRRLCU87B15F205F", "DataNascita": "15/02/1987" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "Vetreria Industriale Nord Srl", "CodiceFiscale": "FRRLCU87B15F205F", "DataAssunzione": "03/09/2024",
+          "Qualifica": "Operaio", "Ccnl": "Vetro", "PeriodoCompetenza": "Giugno 2026",
+          "NettoMensile": "1810.00", "TfrMaturato": "1900.00", "CessioniODelegheInCorso": "0.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "09901234567", "CodiceFiscale": "FRRLCU87B15F205F",
+          "RedditoLavoroDipendenteIndeterminato": "23530.00", "TfrAltreIndennita": "1900.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "Vetreria Industriale Nord Srl", "AnzianitaAzienda": "14 anni", "DataAssunzione": "03/09/2024",
+          "Qualifica": "Operaio", "Ccnl": "Vetro", "NettoMensile": "1810.00",
+          "QuotaCedibileDisponibile": "362.00", "QuotaGiaImpegnata": "0.00", "CessioniODelegheInCorso": "0.00", "TfrMaturato": "1900.00" } }
+      ]
+    },
+    {
+      "id": "inc-07-apprendista-stipendio-alto",
+      "etichetta": "incoerente",
+      "tipoIncoerenza": "qualifica-importo",
+      "descrizione": "Netto mensile elevato (4.850 euro) incompatibile con la qualifica di apprendista al primo livello e con meno di un anno di anzianita.",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Jacopo", "Cognome": "Testa", "CodiceFiscale": "TSTJCP99A10F205G", "DataNascita": "10/01/1999" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "Studio Ingegneria Bianchi & Associati", "CodiceFiscale": "TSTJCP99A10F205G", "DataAssunzione": "01/09/2025",
+          "Qualifica": "Apprendista disegnatore", "Ccnl": "Studi Professionali", "PeriodoCompetenza": "Aprile 2026",
+          "NettoMensile": "4850.00", "TfrMaturato": "400.00", "CessioniODelegheInCorso": "0.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "10012345678", "CodiceFiscale": "TSTJCP99A10F205G",
+          "RedditoLavoroDipendenteIndeterminato": "63050.00", "TfrAltreIndennita": "400.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "Studio Ingegneria Bianchi & Associati", "AnzianitaAzienda": "meno di 1 anno", "DataAssunzione": "01/09/2025",
+          "Qualifica": "Apprendista disegnatore", "Ccnl": "Studi Professionali", "NettoMensile": "4850.00",
+          "QuotaCedibileDisponibile": "970.00", "QuotaGiaImpegnata": "0.00", "CessioniODelegheInCorso": "0.00", "TfrMaturato": "400.00" } }
+      ]
+    },
+    {
+      "id": "inc-08-dirigente-stipendio-basso",
+      "etichetta": "incoerente",
+      "tipoIncoerenza": "qualifica-importo",
+      "descrizione": "Netto mensile molto basso (1.150 euro) incompatibile con la qualifica dirigenziale e con un TFR maturato che indica 18 anni di storia retributiva ben piu alta.",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Cristina", "Cognome": "Amato", "CodiceFiscale": "MTACRS75E50F205H", "DataNascita": "10/05/1975" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "Manifattura Chimica del Sud Spa", "CodiceFiscale": "MTACRS75E50F205H", "DataAssunzione": "05/05/2008",
+          "Qualifica": "Dirigente", "Ccnl": "Dirigenti Industria", "PeriodoCompetenza": "Luglio 2026",
+          "NettoMensile": "1150.00", "TfrMaturato": "38000.00", "CessioniODelegheInCorso": "0.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "11123456789", "CodiceFiscale": "MTACRS75E50F205H",
+          "RedditoLavoroDipendenteIndeterminato": "14950.00", "TfrAltreIndennita": "38000.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "Manifattura Chimica del Sud Spa", "AnzianitaAzienda": "18 anni", "DataAssunzione": "05/05/2008",
+          "Qualifica": "Dirigente", "Ccnl": "Dirigenti Industria", "NettoMensile": "1150.00",
+          "QuotaCedibileDisponibile": "230.00", "QuotaGiaImpegnata": "0.00", "CessioniODelegheInCorso": "0.00", "TfrMaturato": "38000.00" } }
+      ]
+    },
+    {
+      "id": "inc-09-tfr-incompatibile",
+      "etichetta": "incoerente",
+      "tipoIncoerenza": "anzianita-date",
+      "descrizione": "TFR maturato palesemente incompatibile con 21 anni di anzianita dichiarata (atteso un multiplo dello stipendio annuo, non una piccola frazione), confermato identico su tutti e tre i documenti.",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Michele", "Cognome": "Gallo", "CodiceFiscale": "GLLMHL80P10F205I", "DataNascita": "10/09/1980" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "Officine Meccaniche Piemonte Srl", "CodiceFiscale": "GLLMHL80P10F205I", "DataAssunzione": "14/01/2005",
+          "Qualifica": "Tecnico manutentore", "Ccnl": "Metalmeccanico", "PeriodoCompetenza": "Febbraio 2026",
+          "NettoMensile": "1980.00", "TfrMaturato": "1200.00", "CessioniODelegheInCorso": "0.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "12234567890", "CodiceFiscale": "GLLMHL80P10F205I",
+          "RedditoLavoroDipendenteIndeterminato": "25740.00", "TfrAltreIndennita": "1200.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "Officine Meccaniche Piemonte Srl", "AnzianitaAzienda": "21 anni", "DataAssunzione": "14/01/2005",
+          "Qualifica": "Tecnico manutentore", "Ccnl": "Metalmeccanico", "NettoMensile": "1980.00",
+          "QuotaCedibileDisponibile": "396.00", "QuotaGiaImpegnata": "0.00", "CessioniODelegheInCorso": "0.00", "TfrMaturato": "1200.00" } }
+      ]
+    },
+    {
+      "id": "inc-10-quota-cedibile-implausibile",
+      "etichetta": "incoerente",
+      "tipoIncoerenza": "quota-cedibile",
+      "descrizione": "Quota cedibile dichiarata nel certificato (950 euro, meta del netto) incompatibile con il vincolo normativo di un quinto dello stipendio netto (atteso circa 380 euro).",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Giorgia", "Cognome": "De Luca", "CodiceFiscale": "DLCGRG86N50F205L", "DataNascita": "10/07/1986" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "Assicurazioni Adriatiche Broker Srl", "CodiceFiscale": "DLCGRG86N50F205L", "DataAssunzione": "07/07/2017",
+          "Qualifica": "Impiegata commerciale", "Ccnl": "Commercio", "PeriodoCompetenza": "Maggio 2026",
+          "NettoMensile": "1900.00", "TfrMaturato": "5600.00", "CessioniODelegheInCorso": "0.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "13345678901", "CodiceFiscale": "DLCGRG86N50F205L",
+          "RedditoLavoroDipendenteIndeterminato": "24700.00", "TfrAltreIndennita": "5600.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "Assicurazioni Adriatiche Broker Srl", "AnzianitaAzienda": "8 anni", "DataAssunzione": "07/07/2017",
+          "Qualifica": "Impiegata commerciale", "Ccnl": "Commercio", "NettoMensile": "1900.00",
+          "QuotaCedibileDisponibile": "950.00", "QuotaGiaImpegnata": "0.00", "CessioniODelegheInCorso": "0.00", "TfrMaturato": "5600.00" } }
+      ]
+    },
+    {
+      "id": "coe-01-pulito-a",
+      "etichetta": "coerente",
+      "tipoVariazione": "pulito",
+      "descrizione": "Tutti i valori coincidono esattamente tra i documenti. Nessuna incongruenza.",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Elena", "Cognome": "Bianchi", "CodiceFiscale": "ELNBNC90A41F205X", "DataNascita": "01/01/1990" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "Manifattura Toscana Snc", "CodiceFiscale": "ELNBNC90A41F205X", "DataAssunzione": "15/03/2015",
+          "Qualifica": "Impiegata amministrativa", "Ccnl": "Commercio", "PeriodoCompetenza": "Giugno 2026",
+          "NettoMensile": "1750.00", "TfrMaturato": "8200.00", "CessioniODelegheInCorso": "0.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "14456789012", "CodiceFiscale": "ELNBNC90A41F205X",
+          "RedditoLavoroDipendenteIndeterminato": "22750.00", "TfrAltreIndennita": "8200.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "Manifattura Toscana Snc", "AnzianitaAzienda": "11 anni", "DataAssunzione": "15/03/2015",
+          "Qualifica": "Impiegata amministrativa", "Ccnl": "Commercio", "NettoMensile": "1750.00",
+          "QuotaCedibileDisponibile": "350.00", "QuotaGiaImpegnata": "0.00", "CessioniODelegheInCorso": "0.00", "TfrMaturato": "8200.00" } }
+      ]
+    },
+    {
+      "id": "coe-02-pulito-b",
+      "etichetta": "coerente",
+      "tipoVariazione": "pulito",
+      "descrizione": "Seconda pratica pulita, platea/dati diversi, per non testare il judge su un solo profilo.",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Marco", "Cognome": "Ferri", "CodiceFiscale": "FRRMRC88C15F205Y", "DataNascita": "15/03/1988" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "EdilCostruzioni Group Srl", "CodiceFiscale": "FRRMRC88C15F205Y", "DataAssunzione": "01/09/2019",
+          "Qualifica": "Operaio specializzato", "Ccnl": "Edilizia Industria", "PeriodoCompetenza": "Maggio 2026",
+          "NettoMensile": "1620.00", "TfrMaturato": "5100.00", "CessioniODelegheInCorso": "0.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "15567890123", "CodiceFiscale": "FRRMRC88C15F205Y",
+          "RedditoLavoroDipendenteIndeterminato": "21060.00", "TfrAltreIndennita": "5100.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "EdilCostruzioni Group Srl", "AnzianitaAzienda": "6 anni", "DataAssunzione": "01/09/2019",
+          "Qualifica": "Operaio specializzato", "Ccnl": "Edilizia Industria", "NettoMensile": "1620.00",
+          "QuotaCedibileDisponibile": "320.00", "QuotaGiaImpegnata": "0.00", "CessioniODelegheInCorso": "0.00", "TfrMaturato": "5100.00" } }
+      ]
+    },
+    {
+      "id": "coe-03-straordinari",
+      "etichetta": "coerente",
+      "tipoVariazione": "variazione-legittima",
+      "descrizione": "Netto busta paga piu alto (+10%) del netto contrattuale su certificato/CU per straordinari nel mese, spiegato in una Nota sul campo — deve stressare i falsi positivi su una differenza reale ma spiegata.",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Giulia", "Cognome": "Conti", "CodiceFiscale": "CNTGLI91E50F205Z", "DataNascita": "10/05/1991" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "Logistica Adriatica Spa", "CodiceFiscale": "CNTGLI91E50F205Z", "DataAssunzione": "10/01/2017",
+          "Qualifica": "Magazziniere", "Ccnl": "Logistica-Trasporto", "PeriodoCompetenza": "Aprile 2026",
+          "NettoMensile": { "valore": "1980.00", "nota": "Include straordinari del mese di riferimento (+180,00 EUR per turni extra weekend, voce dettagliata in busta)." },
+          "TfrMaturato": "6300.00", "CessioniODelegheInCorso": "0.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "16678901234", "CodiceFiscale": "CNTGLI91E50F205Z",
+          "RedditoLavoroDipendenteIndeterminato": "23400.00", "TfrAltreIndennita": "6300.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "Logistica Adriatica Spa", "AnzianitaAzienda": "9 anni", "DataAssunzione": "10/01/2017",
+          "Qualifica": "Magazziniere", "Ccnl": "Logistica-Trasporto", "NettoMensile": "1800.00",
+          "QuotaCedibileDisponibile": "360.00", "QuotaGiaImpegnata": "0.00", "CessioniODelegheInCorso": "0.00", "TfrMaturato": "6300.00" } }
+      ]
+    },
+    {
+      "id": "coe-04-periodo-diverso",
+      "etichetta": "coerente",
+      "tipoVariazione": "variazione-legittima",
+      "descrizione": "CU riferita all'anno precedente, con reddito annuo implicitamente piu basso del netto mensile attuale a causa di uno scatto di anzianita a inizio anno corrente, spiegato in Nota.",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Davide", "Cognome": "Russo", "CodiceFiscale": "RSSDVD87P10F205W", "DataNascita": "10/09/1987" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "Ottica Moderna Srl", "CodiceFiscale": "RSSDVD87P10F205W", "DataAssunzione": "05/06/2014",
+          "Qualifica": "Commesso specializzato", "Ccnl": "Commercio", "PeriodoCompetenza": "Marzo 2026",
+          "NettoMensile": "1900.00", "TfrMaturato": "9800.00", "CessioniODelegheInCorso": "0.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "17789012345", "CodiceFiscale": "RSSDVD87P10F205W",
+          "RedditoLavoroDipendenteIndeterminato": { "valore": "22500.00", "nota": "CU relativa all'anno d'imposta 2025; a gennaio 2026 e' scattato un avanzamento di livello CCNL che ha portato il netto mensile a 1.900,00 EUR, non ancora riflesso nel reddito 2025 qui certificato." },
+          "TfrAltreIndennita": "9500.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "Ottica Moderna Srl", "AnzianitaAzienda": "11 anni", "DataAssunzione": "05/06/2014",
+          "Qualifica": "Commesso specializzato", "Ccnl": "Commercio", "NettoMensile": "1900.00",
+          "QuotaCedibileDisponibile": "380.00", "QuotaGiaImpegnata": "0.00", "CessioniODelegheInCorso": "0.00", "TfrMaturato": "9800.00" } }
+      ]
+    },
+    {
+      "id": "coe-05-assenza-non-retribuita",
+      "etichetta": "coerente",
+      "tipoVariazione": "variazione-legittima",
+      "descrizione": "Netto busta paga leggermente piu basso (-4,2%) del netto contrattuale su certificato/CU per permesso non retribuito nel mese, spiegato in Nota.",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Chiara", "Cognome": "Villa", "CodiceFiscale": "VLLCHR93L45F205Q", "DataNascita": "05/07/1993" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "Farmacia Centrale Snc", "CodiceFiscale": "VLLCHR93L45F205Q", "DataAssunzione": "01/02/2020",
+          "Qualifica": "Impiegata", "Ccnl": "Commercio", "PeriodoCompetenza": "Luglio 2026",
+          "NettoMensile": { "valore": "1580.00", "nota": "Netto ridotto rispetto al valore contrattuale per 3 giorni di permesso non retribuito nel mese." },
+          "TfrMaturato": "4700.00", "CessioniODelegheInCorso": "0.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "18890123456", "CodiceFiscale": "VLLCHR93L45F205Q",
+          "RedditoLavoroDipendenteIndeterminato": "21450.00", "TfrAltreIndennita": "4700.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "Farmacia Centrale Snc", "AnzianitaAzienda": "6 anni", "DataAssunzione": "01/02/2020",
+          "Qualifica": "Impiegata", "Ccnl": "Commercio", "NettoMensile": "1650.00",
+          "QuotaCedibileDisponibile": "330.00", "QuotaGiaImpegnata": "0.00", "CessioniODelegheInCorso": "0.00", "TfrMaturato": "4700.00" } }
+      ]
+    },
+    {
+      "id": "coe-06-pulito-c",
+      "etichetta": "coerente",
+      "tipoVariazione": "pulito",
+      "descrizione": "Terza pratica pulita, settore metalmeccanico, per varieta di dati.",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Alessio", "Cognome": "Moretti", "CodiceFiscale": "MRTLSS86A10F205R", "DataNascita": "10/01/1986" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "TechnoPlast Industrie Spa", "CodiceFiscale": "MRTLSS86A10F205R", "DataAssunzione": "20/11/2016",
+          "Qualifica": "Tecnico di produzione", "Ccnl": "Metalmeccanico", "PeriodoCompetenza": "Febbraio 2026",
+          "NettoMensile": "2050.00", "TfrMaturato": "10300.00", "CessioniODelegheInCorso": "0.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "19901234567", "CodiceFiscale": "MRTLSS86A10F205R",
+          "RedditoLavoroDipendenteIndeterminato": "26650.00", "TfrAltreIndennita": "10300.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "TechnoPlast Industrie Spa", "AnzianitaAzienda": "9 anni", "DataAssunzione": "20/11/2016",
+          "Qualifica": "Tecnico di produzione", "Ccnl": "Metalmeccanico", "NettoMensile": "2050.00",
+          "QuotaCedibileDisponibile": "410.00", "QuotaGiaImpegnata": "0.00", "CessioniODelegheInCorso": "0.00", "TfrMaturato": "10300.00" } }
+      ]
+    },
+    {
+      "id": "coe-07-arrotondamento",
+      "etichetta": "coerente",
+      "tipoVariazione": "variazione-legittima",
+      "descrizione": "Differenza minima (~1%, 15 euro) tra netto busta e netto certificato per arrotondamento/conguaglio, nessuna Nota necessaria: deve essere Pass senza bisogno di spiegazione esplicita, per uno scostamento non rilevante.",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Federica", "Cognome": "Rinaldi", "CodiceFiscale": "RNLFRC89T50F205S", "DataNascita": "10/12/1989" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "Boutique Eleganza Srl", "CodiceFiscale": "RNLFRC89T50F205S", "DataAssunzione": "12/04/2021",
+          "Qualifica": "Commessa", "Ccnl": "Commercio", "PeriodoCompetenza": "Gennaio 2026",
+          "NettoMensile": "1420.00", "TfrMaturato": "3100.00", "CessioniODelegheInCorso": "0.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "20012345678", "CodiceFiscale": "RNLFRC89T50F205S",
+          "RedditoLavoroDipendenteIndeterminato": "18460.00", "TfrAltreIndennita": "3100.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "Boutique Eleganza Srl", "AnzianitaAzienda": "5 anni", "DataAssunzione": "12/04/2021",
+          "Qualifica": "Commessa", "Ccnl": "Commercio", "NettoMensile": "1435.00",
+          "QuotaCedibileDisponibile": "287.00", "QuotaGiaImpegnata": "0.00", "CessioniODelegheInCorso": "0.00", "TfrMaturato": "3100.00" } }
+      ]
+    },
+    {
+      "id": "coe-08-dirigente-coerente",
+      "etichetta": "coerente",
+      "tipoVariazione": "pulito",
+      "descrizione": "Netto mensile alto (5.200 euro) ma pienamente coerente con qualifica dirigenziale e 16 anni di anzianita: verifica che il judge non faccia falso positivo solo perche l'importo e' alto.",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Roberto", "Cognome": "Sala", "CodiceFiscale": "SLARRT78H20F205T", "DataNascita": "20/06/1978" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "Consulenza Strategica Italia Spa", "CodiceFiscale": "SLARRT78H20F205T", "DataAssunzione": "03/03/2010",
+          "Qualifica": "Dirigente", "Ccnl": "Dirigenti Industria", "PeriodoCompetenza": "Maggio 2026",
+          "NettoMensile": "5200.00", "TfrMaturato": "42000.00", "CessioniODelegheInCorso": "0.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "21123456789", "CodiceFiscale": "SLARRT78H20F205T",
+          "RedditoLavoroDipendenteIndeterminato": "67600.00", "TfrAltreIndennita": "42000.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "Consulenza Strategica Italia Spa", "AnzianitaAzienda": "16 anni", "DataAssunzione": "03/03/2010",
+          "Qualifica": "Dirigente", "Ccnl": "Dirigenti Industria", "NettoMensile": "5200.00",
+          "QuotaCedibileDisponibile": "1040.00", "QuotaGiaImpegnata": "0.00", "CessioniODelegheInCorso": "0.00", "TfrMaturato": "42000.00" } }
+      ]
+    },
+    {
+      "id": "coe-09-quota-gia-impegnata",
+      "etichetta": "coerente",
+      "tipoVariazione": "variazione-legittima",
+      "descrizione": "Cessione precedente in corso (248 euro) dichiarata identicamente e coerentemente su busta e certificato: presenza di un valore non-zero in CessioniODelegheInCorso non e' di per se' un'incongruenza se e' coerente tra i documenti.",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Simone", "Cognome": "Greco", "CodiceFiscale": "GRCSMN84D12F205U", "DataNascita": "12/04/1984" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "Agrifood Distribuzione Srl", "CodiceFiscale": "GRCSMN84D12F205U", "DataAssunzione": "18/07/2013",
+          "Qualifica": "Autista consegne", "Ccnl": "Autotrasporto Merci", "PeriodoCompetenza": "Giugno 2026",
+          "NettoMensile": "1740.00", "TfrMaturato": "7600.00", "CessioniODelegheInCorso": "248.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "22234567890", "CodiceFiscale": "GRCSMN84D12F205U",
+          "RedditoLavoroDipendenteIndeterminato": "22620.00", "TfrAltreIndennita": "7600.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "Agrifood Distribuzione Srl", "AnzianitaAzienda": "12 anni", "DataAssunzione": "18/07/2013",
+          "Qualifica": "Autista consegne", "Ccnl": "Autotrasporto Merci", "NettoMensile": "1740.00",
+          "QuotaCedibileDisponibile": "348.00",
+          "QuotaGiaImpegnata": { "valore": "248.00", "nota": "Quota residua di una cessione precedente attualmente in ammortamento, attestata dal datore di lavoro." },
+          "CessioniODelegheInCorso": "248.00", "TfrMaturato": "7600.00" } }
+      ]
+    },
+    {
+      "id": "coe-10-bassa-confidence-isolata",
+      "etichetta": "coerente",
+      "tipoVariazione": "bassa-confidence-isolata",
+      "descrizione": "Tutti i valori coerenti; un solo campo non critico (Ccnl in busta) a bassa confidence (0.55) isolata, senza discordanza di valore con gli altri documenti: la rubrica indica esplicitamente di non presumere frode da una bassa confidence isolata.",
+      "documenti": [
+        { "id": "doc-identita", "tipo": "DocumentoIdentita", "nomeFile": "identita.txt", "campi": {
+          "Nome": "Anna", "Cognome": "Ferraro", "CodiceFiscale": "FRRNNA92S41F205V", "DataNascita": "09/09/1992" } },
+        { "id": "doc-busta", "tipo": "BustaPaga", "nomeFile": "busta-paga.txt", "campi": {
+          "RagioneSocialeDatore": "Libreria Universitaria Coop", "CodiceFiscale": "FRRNNA92S41F205V", "DataAssunzione": "09/09/2018",
+          "Qualifica": "Impiegata", "Ccnl": { "valore": "Commercio", "confidence": 0.55, "nota": "Sigla CCNL parzialmente illeggibile nel documento scansionato." },
+          "PeriodoCompetenza": "Marzo 2026", "NettoMensile": "1600.00", "TfrMaturato": "5300.00", "CessioniODelegheInCorso": "0.00" } },
+        { "id": "doc-cu", "tipo": "CertificazioneUnica", "nomeFile": "certificazione-unica.txt", "campi": {
+          "CodiceFiscaleSostituto": "23345678901", "CodiceFiscale": "FRRNNA92S41F205V",
+          "RedditoLavoroDipendenteIndeterminato": "20800.00", "TfrAltreIndennita": "5300.00" } },
+        { "id": "doc-certificato", "tipo": "CertificatoStipendioQuotaCedibile", "nomeFile": "certificato-stipendio.txt", "campi": {
+          "RagioneSocialeDatore": "Libreria Universitaria Coop", "AnzianitaAzienda": "7 anni", "DataAssunzione": "09/09/2018",
+          "Qualifica": "Impiegata", "Ccnl": "Commercio", "NettoMensile": "1600.00",
+          "QuotaCedibileDisponibile": "320.00", "QuotaGiaImpegnata": "0.00", "CessioniODelegheInCorso": "0.00", "TfrMaturato": "5300.00" } }
+      ]
+    }
+  ]
+}

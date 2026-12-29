@@ -1,0 +1,98 @@
+/* Design token del corso Italian AI Specialist.
+   Base: blu GECO (#1E4E8C) su carta fredda; un solo colore caldo (zafferano) riservato a ciò che avanza
+   (progresso, lezione corrente). Il verde indica solo "fatto". Tema chiaro di default, scuro con la preferenza del sistema. */
+
+:root {
+  /* superfici */
+  --paper: #F3F5F9;
+  --surface: #FFFFFF;
+  --surface-2: #EBEFF5;
+  --line: #DCE2EC;
+  --line-strong: #C3CCDA;
+
+  /* testo (contrasto AA su --paper e --surface) */
+  --ink: #0E1A2E;
+  --ink-soft: #33435C;
+  --muted: #5A6A82;
+
+  /* marchio */
+  --brand: #1E4E8C;
+  --brand-hover: #183F73;
+  --brand-soft: #E6EEF9;
+  --brand-ink: #1B4A86;
+  --on-brand: #FFFFFF;
+
+  /* pannello "continua": blu notte */
+  --night: #0B1F3F;
+  --night-2: #12305F;
+  --on-night: #F2F6FC;
+  --on-night-muted: #AFC0DA;
+
+  /* avanzamento */
+  --saffron: #F2B632;
+  --saffron-soft: #FCF1D2;
+  --saffron-ink: #6B4A00;
+  --done: #1B8A5A;
+  --done-soft: #E2F4EB;
+  --done-ink: #0E6B42;
+
+  /* stati */
+  --danger: #C23B3B;
+  --danger-soft: #FBE8E8;
+  --danger-ink: #A12D2D;
+  --warning-soft: #FCF1D2;
+  --warning-ink: #6B4A00;
+  --info-soft: #E6EEF9;
+  --info-ink: #1B4A86;
+
+  /* Gradiente del logo GECO (verde → azzurro): si usa solo dove deve "fare luce" (banner, accesso). */
+  --logo-green: #2ECC71;
+  --logo-blue: #3498DB;
+  --logo-steel: #4C93C9;
+  --grad-logo: linear-gradient(135deg, var(--logo-green), var(--logo-blue));
+
+  /* Scala tipografica (1.25) e spazi (base 4) */
+  --fs-xs: .8125rem; --fs-sm: .875rem; --fs-md: 1rem; --fs-lg: 1.25rem; --fs-xl: 1.6rem; --fs-2xl: 2.2rem; --fs-3xl: 3.2rem; --fs-hero: clamp(2.4rem, 1.2rem + 4.2vw, 4.6rem);
+  --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px; --sp-6: 32px; --sp-7: 48px; --sp-8: 72px;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-sm: 0 1px 2px rgba(14, 26, 46, .06);
+  --shadow-md: 0 6px 24px rgba(14, 26, 46, .08);
+  --shadow-lg: 0 18px 48px rgba(11, 31, 63, .22);
+  --focus: #2E6FD6;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0A1220;
+    --surface: #111C30;
+    --surface-2: #17243B;
+    --line: #22314A;
+    --line-strong: #2F4262;
+    --ink: #EAF0FA;
+    --ink-soft: #C3CFE2;
+    --muted: #93A3BA;
+    --brand: #2E6FB6;
+    --brand-hover: #3A7FCB;
+    --brand-soft: #14284A;
+    --brand-ink: #8EB8F0;
+    --night: #0F2547;
+    --night-2: #17386C;
+    --saffron-soft: #2D2410;
+    --saffron-ink: #F0C65A;
+    --done: #2FB57E;
+    --done-soft: #0F2A20;
+    --done-ink: #62D9A6;
+    --danger-soft: #2C1515;
+    --danger-ink: #F29A9A;
+    --warning-soft: #2D2410;
+    --warning-ink: #F0C65A;
+    --info-soft: #14284A;
+    --info-ink: #8EB8F0;
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, .35);
+    --shadow-md: 0 8px 28px rgba(0, 0, 0, .4);
+    --focus: #6CA3F2;
+  }
+}

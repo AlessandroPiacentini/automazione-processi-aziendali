@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/GECO.CRM.Domain/GECO.CRM.Domain.csproj" />
+    <Project Path="src/GECO.CRM.Infrastructure/GECO.CRM.Infrastructure.csproj" />
+    <Project Path="src/GECO.CRM.Web/GECO.CRM.Web.csproj" />
+    <Project Path="src/GECO.CRM.Worker/GECO.CRM.Worker.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/GECO.CRM.UnitTests/GECO.CRM.UnitTests.csproj" />
+    <Project Path="tests/GECO.CRM.IntegrationTests/GECO.CRM.IntegrationTests.csproj" />
+  </Folder>
+</Solution>

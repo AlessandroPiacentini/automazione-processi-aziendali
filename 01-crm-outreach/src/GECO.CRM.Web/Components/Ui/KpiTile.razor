@@ -1,0 +1,46 @@
+@* KPI tile: striscia colorata a
+   sinistra (Variant), valore grande con suffisso opzionale piccolo (es. "9%"), subtitle libero.
+   Con Href impostato diventa un link (stessa resa visiva, solo cursor/hover diversi) — usato dai KPI
+   che aprono la lista Contatti sul saved filter corrispondente. *@
+
+@if (Href is not null)
+{
+    <a href="@Href" class="geco-kpi-tile geco-kpi-@Variant geco-kpi-clickable">@TileContent</a>
+}
+else
+{
+    <div class="geco-kpi-tile geco-kpi-@Variant">@TileContent</div>
+}
+
+@code {
+    [Parameter] public string Label { get; set; } = string.Empty;
+    [Parameter] public string Value { get; set; } = string.Empty;
+    [Parameter] public string? ValueSuffix { get; set; }
+    [Parameter] public string? Subtitle { get; set; }
+    [Parameter] public RenderFragment? SubtitleContent { get; set; }
+
+    /// <summary>Colore della striscia laterale: accent (default) | brand | success | warning | danger.</summary>
+    [Parameter] public string Variant { get; set; } = "accent";
+
+    /// <summary>Se impostato, la tile diventa un link cliccabile verso questa destinazione (es. Contatti con un saved filter applicato).</summary>
+    [Parameter] public string? Href { get; set; }
+
+    private RenderFragment TileContent => @<text>
+        <div class="label-geco">@Label</div>
+        <div class="geco-kpi-value">
+            @Value
+            @if (!string.IsNullOrWhiteSpace(ValueSuffix))
+            {
+                <small>@ValueSuffix</small>
+            }
+        </div>
+        @if (SubtitleContent is not null)
+        {
+            <div class="geco-kpi-sub">@SubtitleContent</div>
+        }
+        else if (!string.IsNullOrWhiteSpace(Subtitle))
+        {
+            <div class="geco-kpi-sub">@Subtitle</div>
+        }
+    </text>;
+}

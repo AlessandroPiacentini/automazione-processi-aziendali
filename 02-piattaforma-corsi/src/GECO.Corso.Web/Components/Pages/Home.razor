@@ -1,0 +1,152 @@
+@page "/"
+@using GECO.Corso.Web.Billing
+@inject AuthenticationStateProvider Auth
+@inject CatalogService Catalogo
+@inject IBillingService Billing
+@inject CreditoRateService Credito
+
+<PageTitle>Il tuo corso · Italian AI Specialist</PageTitle>
+
+@if (_moduli.Count == 0)
+{
+    <div class="empty">
+        <h1>Le prime lezioni arrivano a breve</h1>
+        <p>Appena vengono pubblicate le trovi qui. Ti scriviamo noi per avvisarti.</p>
+    </div>
+}
+else
+{
+    @* Banner "Riprendi da qui": a sinistra il testo, a destra la copertina della lezione come scheda cliccabile. *@
+    <section class="hero hero2 bleed @(_riprendi?.Poster is null ? "aurora" : "")" aria-labelledby="hero-titolo">
+        @if (_riprendi?.Poster is { } sfondo)
+        {
+            <img class="hero2-bg" src="@sfondo" alt="" aria-hidden="true" />
+        }
+        <div class="container hero2-grid">
+            <div class="hero2-text">
+                @if (_riprendi is not null)
+                {
+                    <p class="hero-kicker">Riprendi da qui</p>
+                    <h1 id="hero-titolo">@_riprendi.Titolo</h1>
+                    <p class="hero-meta">Modulo @_moduloRiprendi.Codice, @_moduloRiprendi.Titolo. @Tempo(_riprendi)</p>
+                    <div class="hero-actions">
+                        <a class="btn on-night big" href="/lezione/@_riprendi.Numero" data-enhance-nav="false"><Icon Name="play" /> @(_riprendi.InCorso ? "Continua la lezione" : "Inizia la lezione")</a>
+                        <a class="btn ghost big" href="/modulo/@_moduloRiprendi.Codice" data-enhance-nav="false">Vai al modulo</a>
+                    </div>
+                }
+                else if (_accessibili == 0)
+                {
+                    <p class="hero-kicker">Benvenuto</p>
+                    <h1 id="hero-titolo">Le prime lezioni del tuo piano arrivano a breve.</h1>
+                    <p class="hero-meta">Appena le pubblichiamo le trovi qui. Intanto puoi vedere cosa comprende il corso.</p>
+                }
+                else
+                {
+                    <p class="hero-kicker">Corso completato</p>
+                    <h1 id="hero-titolo">Hai finito tutte le lezioni del tuo piano.</h1>
+                    <p class="hero-meta">Puoi rivedere qualsiasi lezione quando vuoi.</p>
+                    @if (_attuale >= Piano.Base)
+                    {
+                        <div class="hero-actions"><a class="btn on-night big" href="/attestato" data-enhance-nav="false">Il tuo attestato</a></div>
+                    }
+                }
+                @if (_accessibili > 0) { <p class="hero-total"><strong>@_completate</strong> di @_accessibili lezioni completate</p> }
+            </div>
+            @if (_riprendi?.Poster is { } copertina)
+            {
+                <a class="hero2-card" href="/lezione/@_riprendi.Numero" data-enhance-nav="false" aria-label="Apri la lezione @_riprendi.Titolo">
+                    <img src="@copertina" alt="" fetchpriority="high" />
+                    <span class="hero2-play" aria-hidden="true"><Icon Name="play" /></span>
+                    @if (_riprendi is { InCorso: true, DurataSecondi: > 0 })
+                    {
+                        <span class="edge" style="--p:@(Math.Min(100, _riprendi.SecondiVisti * 100 / _riprendi.DurataSecondi.Value))%" aria-hidden="true"></span>
+                    }
+                </a>
+            }
+        </div>
+    </section>
+
+    @* I moduli, ognuno con la sua copertina. Le lezioni si aprono dentro il modulo. *@
+    <section class="mgrid-wrap" aria-labelledby="moduli-h">
+        <h2 id="moduli-h" class="mgrid-title">I moduli del corso</h2>
+        <ul class="mgrid">
+            @foreach (var m in _moduli)
+            {
+                var minPiano = m.Lezioni.Min(l => l.PianoMinimo);
+                var bloccato = m.Accessibili == 0;
+                var arrivo = !bloccato && m.Lezioni.All(l => l.InArrivo || l.Lucchetto);
+                <li>
+                    <a class="mcard @(bloccato ? "locked" : arrivo ? "soon" : "") @(m.Copertina is not null ? "has-cover" : "")" href="/modulo/@m.Codice" data-enhance-nav="false">
+                        @if (m.Copertina is { } cop) { <img class="mcard-img" src="@cop" alt="" loading="lazy" /> }
+                        else { <span class="mcard-ph aurora" aria-hidden="true"></span> }
+                        <span class="mcard-shade" aria-hidden="true"></span>
+                        @if (bloccato) { <span class="mcard-lock"><Icon Name="lock" /> Piano @minPiano</span> }
+                        else if (m.Percentuale == 100) { <span class="badge done"><Icon Name="check" /></span> }
+                        <span class="mcard-body">
+                            <span class="mcard-num" aria-hidden="true">@m.Codice</span>
+                            <span class="mcard-title">@m.Titolo</span>
+                            <span class="mcard-meta">@Meta(m, bloccato, arrivo, minPiano)</span>
+                        </span>
+                        @if (!bloccato && m.Percentuale > 0) { <span class="edge" style="--p:@m.Percentuale%" aria-hidden="true"></span> }
+                    </a>
+                </li>
+            }
+        </ul>
+    </section>
+
+    @if (_sblocco is not null && _attuale is { } att)
+    {
+        <UpgradeCard Attuale="att" Sblocco="_sblocco" Listino="_listino" Origine="home" />
+    }
+}
+
+@code {
+    private List<ModuloVista> _moduli = new();
+    private LezioneRiga? _riprendi;
+    private ModuloVista _moduloRiprendi = new("", "", []);
+    private int _accessibili, _completate;
+    private Piano? _attuale;
+    private Sblocco? _sblocco;
+    private Listino? _listino;
+
+    protected override async Task OnInitializedAsync()
+    {
+        var u = (await Auth.GetAuthenticationStateAsync()).User;
+        if (LessonAccessService.UserId(u) is not { } id) return;
+        var admin = u.IsInRole("Admin");
+        _moduli = await Catalogo.CatalogoAsync(id, admin);
+        _riprendi = CatalogService.Riprendi(_moduli);
+        // contano solo le lezioni pronte: quelle "in arrivo" non si possono ancora guardare
+        var pronte = _moduli.SelectMany(m => m.Lezioni).Where(l => l.Stato == StatoAccesso.Accessibile && !l.InArrivo).ToList();
+        _accessibili = pronte.Count;
+        _completate = pronte.Count(l => l.Completata);
+        if (_riprendi is not null) _moduloRiprendi = _moduli.First(x => x.Lezioni.Any(l => l.Id == _riprendi.Id));
+
+        if (!admin)
+        {
+            _attuale = await Catalogo.PianoAsync(id);
+            if (_attuale is { } p)
+            {
+                _sblocco = CatalogService.CalcolaSblocco(_moduli, p);
+                if (_sblocco is not null) _listino = await Credito.ListinoAsync(await Billing.GetListinoAsync(), id, p);
+            }
+        }
+    }
+
+    private static string Tempo(LezioneRiga l)
+        => l.InCorso && l.DurataSecondi is > 0
+            ? $"Sei a {CatalogService.Durata(l.SecondiVisti)} su {CatalogService.Durata(l.DurataSecondi)}."
+            : l.DurataSecondi is > 0 ? $"Dura {Math.Max(1, (int)Math.Round(l.DurataSecondi.Value / 60.0))} minuti." : "";
+
+    private static string Meta(ModuloVista m, bool bloccato, bool arrivo, Piano minPiano)
+    {
+        if (bloccato && m.Lezioni.All(l => l.Stato == StatoAccesso.InAttesaRate)) return "Si sblocca con le prossime rate";
+        if (bloccato) return $"{m.Lezioni.Count} {(m.Lezioni.Count == 1 ? "lezione" : "lezioni")} nel piano {minPiano}";
+        if (arrivo) return "In arrivo";
+        var fuori = m.Lezioni.Count(l => l.Stato == StatoAccesso.Bloccata);
+        var s = $"{m.Completate} di {m.Accessibili} completate";
+        var inAttesa = m.Lezioni.Count(l => l.Stato == StatoAccesso.InAttesaRate);
+        if (inAttesa > 0) s += $", altre {inAttesa} con le prossime rate";
+        return fuori > 0 ? $"{s}, altre {fuori} nel piano superiore" : s;
+    }
+}

@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Generali Italia S.p.A.",
+  "Contraente": "Dynamica Retail S.p.A.",
+  "Assicurato": "Travaglio Alfredo (TRVLRD80E08L781Q)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 27013.33,
+  "DurataCoperturaMesi": 84,
+  "Premio": 1080.53,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Dynamica Retail S.p.A."
+}

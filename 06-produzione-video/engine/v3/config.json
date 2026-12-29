@@ -1,0 +1,85 @@
+{
+  "_nota": "Tutte le soglie del motore v3. Tempi in secondi, livelli in dB. 'verticali' e 'lezioni' sovrascrivono 'comune'.",
+  "comune": {
+    "sr": 16000,
+    "passo_s": 0.01,
+    "finestra_rms_s": 0.025,
+    "rumore_percentile": 10,
+    "whisper": {
+      "modello": "large-v3",
+      "compute_type": "int8_float16",
+      "lingua": "it",
+      "prompt": "Ehm, allora… taglia questa parte. Blocco 2. Rifacciamo, ok?",
+      "vad_filter": false,
+      "condition_on_previous_text": false,
+      "beam_size": 5
+    },
+    "allineamento": {
+      "python": "python",
+      "modello": "jonatasgrosman/wav2vec2-large-xlsr-53-italian",
+      "margine_s": 0.5,
+      "margini_riprova_s": [3.0, 10.0],
+      "conf_minima_segmento": 0.35,
+      "conf_minima_parola": 0.30
+    },
+    "tratti": {
+      "voce_sopra_rumore_db": 6.0,
+      "voce_non_trascritta_min_s": 0.12,
+      "recupero_min_s": 0.40,
+      "respiro_min_s": 0.15,
+      "respiro_max_s": 0.90,
+      "voiced_autocorr": 0.45,
+      "voiced_quota_voce": 0.30,
+      "coda_parola_max_s": 0.40,
+      "testa_parola_s": 0.06
+    },
+    "bordi": {
+      "fine_sopra_rumore_db": 6.0,
+      "fine_stop_s": 0.06,
+      "fine_estensione_max_s": 0.40,
+      "fine_coda_s": 0.04,
+      "inizio_indietro_max_s": 0.15,
+      "inizio_anticipo_s": 0.02,
+      "minimo_energia_s": 0.06,
+      "zero_crossing_s": 0.005,
+      "fps_griglia": 30
+    },
+    "audio": {
+      "fade_s": 0.010,
+      "room_tone": true,
+      "room_tone_finestra_s": 1.5
+    },
+    "qc": {
+      "taglio_finestra_s": 0.03,
+      "taglio_sotto_voce_db": 28.0,
+      "tolleranza_taglio_db": 1.0,
+      "vietate": ["taglia", "tagliala", "blocco", "rifacciamo", "rifaccio", "scusate", "idea"],
+      "conf_bassa_parola": 0.5,
+      "vicinanza_taglio_s": 0.10,
+      "lufs_tolleranza": 2.0,
+      "durata_tolleranza_frame": 1.0
+    }
+  },
+  "verticali": {
+    "pausa_soglia_s": 0.18,
+    "pausa_target_s": 0.13,
+    "pausa_max_qc_s": 0.25,
+    "lufs": -14
+  },
+  "lezioni": {
+    "whisper": {
+      "pezzi": true,
+      "verifica_vietate": true,
+      "recupero_senza_prompt": true
+    },
+    "bordi": {
+      "cerca_taglio_quieto": true,
+      "inizio_indietro_max_voce_s": 0.8,
+      "inizio_silenzio_min_s": 0.04
+    },
+    "pausa_soglia_s": 0.45,
+    "pausa_target_s": 0.30,
+    "pausa_max_qc_s": 0.80,
+    "lufs": -16
+  }
+}

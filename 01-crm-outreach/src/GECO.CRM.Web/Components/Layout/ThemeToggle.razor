@@ -1,0 +1,32 @@
+@rendermode InteractiveServer
+@inject IJSRuntime JS
+
+<button type="button" class="app-theme-toggle" title="@(_isDark ? "Passa al tema chiaro" : "Passa al tema scuro")" @onclick="Toggle">
+    <Icon Name="@(_isDark ? "moon" : "sun")" Size="15" />
+    @if (ShowLabel)
+    {
+        <span>Tema</span>
+    }
+</button>
+
+@code {
+    [Parameter] public bool ShowLabel { get; set; } = true;
+
+    private bool _isDark;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            var current = await JS.InvokeAsync<string>("gecoTheme.current");
+            _isDark = current == "dark";
+            StateHasChanged();
+        }
+    }
+
+    private async Task Toggle()
+    {
+        var next = await JS.InvokeAsync<string>("gecoTheme.toggle");
+        _isDark = next == "dark";
+    }
+}

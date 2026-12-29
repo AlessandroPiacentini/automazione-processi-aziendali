@@ -1,0 +1,542 @@
+@page "/contacts/{Id:guid}"
+@rendermode InteractiveServer
+@using GECO.CRM.Infrastructure.Mailing
+@inject IContactRepository ContactRepository
+@inject IActivityService ActivityService
+@inject IReminderRepository ReminderRepository
+@inject ITemplateRepository TemplateRepository
+@inject IAgentDecisionRepository AgentDecisionRepository
+@inject ISendJobQueue Queue
+@inject IUnitOfWork UnitOfWork
+@inject IConfiguration Configuration
+@using GECO.CRM.Domain.Verification
+@inject IEmailVerifier EmailVerifier
+@inject ISequenceRepository SequenceRepository
+@inject IDossierRepository DossierRepository
+@inject ToastService Toast
+@inject IJSRuntime JS
+@inject NavigationManager Nav
+
+<PageTitle>@(_contact?.FullName ?? "Contatto") — GECO.CRM</PageTitle>
+
+<ContactQuickActionsDrawer @ref="_quickActions" OnCompleted="ReloadAsync" />
+
+<a href="/contacts" class="geco-back-link">« Torna alla lista</a>
+
+@if (_notFound)
+{
+    <EmptyState IconName="users" Title="Contatto non trovato" Description="Potrebbe essere stato eliminato o l'indirizzo non è corretto.">
+        <Cta>
+            <Button Variant="secondary" OnClick='() => Nav.NavigateTo("/contacts")'>Torna ai contatti</Button>
+        </Cta>
+    </EmptyState>
+}
+else if (_contact is null)
+{
+    <Skeleton Height="80px" />
+    <div class="geco-detail-grid" style="margin-top:16px">
+        <Skeleton Height="320px" />
+        <Skeleton Height="480px" />
+    </div>
+}
+else
+{
+    <header class="geco-detail-header">
+        <Avatar Name="@_contact.FullName" Size="48" />
+        <div class="geco-detail-heading">
+            <h2 class="text-h2">@_contact.FullName</h2>
+            <span class="text-small text-muted-geco">@_contact.Company · @_contact.Role</span>
+            <div class="geco-detail-chips">
+                <StatusChip Spec="StatusMaps.ForSegmento(_contact.Segment)" />
+                <StatusChip Spec="StatusMaps.ForStage(_contact.Stage)" />
+                <StatusChip Spec="StatusMaps.ForLinkedInStatus(_contact.LinkedInStatus)" />
+                <StatusChip Spec="StatusMaps.ForEmailStatus(_contact.EmailStatus)" />
+            </div>
+        </div>
+    </header>
+
+    <div class="geco-detail-actions">
+        <Button Variant="primary" IconName="mail" OnClick="FocusComposer">Invia email</Button>
+        <Button Variant="secondary" IconName="reply" OnClick="() => _quickActions?.Open(QuickActionMode.RegisterReply, _contact)">Registra risposta</Button>
+        <Button Variant="secondary" IconName="calendar-clock" OnClick="() => _quickActions?.Open(QuickActionMode.ScheduleCall, _contact)">Fissa call</Button>
+        <Button Variant="secondary" IconName="bell" OnClick="() => _quickActions?.Open(QuickActionMode.NewReminder, _contact)">Nuovo promemoria</Button>
+        <Button Variant="secondary" IconName="columns-3" OnClick="() => _quickActions?.Open(QuickActionMode.ChangeStage, _contact)">Cambia stage</Button>
+        <Button Variant="ghost" IconName="pencil" OnClick="() => _quickActions?.Open(QuickActionMode.Edit, _contact)">Modifica</Button>
+    </div>
+
+    <div class="geco-detail-grid">
+        <div class="geco-detail-left">
+            <div class="geco-card">
+                <div class="geco-card-header">Scheda contatto</div>
+                <div class="geco-card-body geco-field-list">
+                    <div class="geco-detail-row">
+                        <span class="geco-label">Email</span>
+                        <div class="geco-detail-value-line">
+                            <span class="mono text-small">@(_contact.Email ?? "—")</span>
+                            @if (!string.IsNullOrWhiteSpace(_contact.Email))
+                            {
+                                <Button Variant="ghost" Size="sm" IconName="copy" IconOnly="true" Title="Copia" OnClick="() => CopyAsync(_contact.Email!)" />
+                            }
+                        </div>
+                        <div class="geco-detail-value-line">
+                            <StatusChip Spec="StatusMaps.ForEmailStatus(_contact.EmailStatus)" />
+                            @if (_contact.EmailSource is not null)
+                            {
+                                <span class="text-xs text-muted-geco">via @_contact.EmailSource</span>
+                            }
+                            @if (_contact.EmailStatus != EmailStatus.Verificata)
+                            {
+                                <button type="button" class="geco-inline-link" @onclick="MarkEmailVerifiedAsync">Marca come Verificata</button>
+                            }
+                            @if (!string.IsNullOrWhiteSpace(_contact.Email))
+                            {
+                                <button type="button" class="geco-inline-link" disabled="@_verifyingEmail" @onclick="VerifyEmailAsync">@(_verifyingEmail ? "Verifica…" : "Verifica")</button>
+                            }
+                        </div>
+                        @if (_lastVerificationResult is not null)
+                        {
+                            <span class="text-xs text-muted-geco">
+                                Ultima verifica: @_lastVerificationResult.Status (@_lastVerificationResult.Provider)
+                                @if (!string.IsNullOrWhiteSpace(_lastVerificationResult.Detail))
+                                {
+                                    <text> — @_lastVerificationResult.Detail</text>
+                                }
+                            </span>
+                        }
+                    </div>
+
+                    <div class="geco-detail-row">
+                        <span class="geco-label">Telefono</span>
+                        <div class="geco-detail-value-line">
+                            <span class="mono text-small">@(_contact.Phone ?? "—")</span>
+                            @if (!string.IsNullOrWhiteSpace(_contact.Phone))
+                            {
+                                <Button Variant="ghost" Size="sm" IconName="copy" IconOnly="true" Title="Copia" OnClick="() => CopyAsync(_contact.Phone!)" />
+                            }
+                        </div>
+                    </div>
+
+                    <div class="geco-detail-row">
+                        <span class="geco-label">LinkedIn</span>
+                        <div class="geco-detail-value-line">
+                            @if (!string.IsNullOrWhiteSpace(_contact.LinkedInUrl))
+                            {
+                                <a href="@_contact.LinkedInUrl" target="_blank" rel="noopener" class="geco-inline-link">
+                                    Apri profilo <Icon Name="external-link" Size="12" />
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="text-small text-muted-geco">—</span>
+                            }
+                        </div>
+                    </div>
+
+                    <div class="geco-detail-row">
+                        <span class="geco-label">Azienda</span>
+                        <span class="text-small">@(_contact.Company ?? "—")</span>
+                    </div>
+                    <div class="geco-detail-row">
+                        <span class="geco-label">Ruolo</span>
+                        <span class="text-small">@(_contact.Role ?? "—")</span>
+                    </div>
+                    <div class="geco-detail-row">
+                        <span class="geco-label">Segmento</span>
+                        <span class="text-small">@(string.IsNullOrWhiteSpace(_contact.Segment) ? "—" : _contact.Segment)</span>
+                    </div>
+                    <div class="geco-detail-row">
+                        <span class="geco-label">Variante template</span>
+                        <span class="text-small">@(_contact.TemplateVariant ?? "—")</span>
+                    </div>
+                    <div class="geco-detail-row">
+                        <span class="geco-label">Consenso / Unsub</span>
+                        <span class="text-small">
+                            Consenso: @(_contact.Consent ? "sì" : "no") ·
+                            @(_contact.Unsubscribed ? "Disiscritto" : "Iscritto")
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="geco-card geco-detail-spaced">
+                <div class="geco-card-header">Promemoria attivi</div>
+                <div class="geco-card-body">
+                    @if (_reminders.Count(r => r.Status == ReminderStatus.Aperto) == 0)
+                    {
+                        <p class="text-small text-muted-geco">Nessun promemoria attivo.</p>
+                    }
+                    else
+                    {
+                        @foreach (var reminder in _reminders.Where(r => r.Status == ReminderStatus.Aperto).OrderBy(r => r.DueDate))
+                        {
+                            <div class="geco-reminder-row">
+                                <div>
+                                    <div class="text-small">@reminder.Text</div>
+                                    <div class="text-xs text-muted-geco">@reminder.DueDate.ToLocalTime().ToString("d")</div>
+                                </div>
+                                <button type="button" class="geco-inline-link" @onclick="() => CompleteReminderAsync(reminder.Id)">✓ Completa</button>
+                            </div>
+                        }
+                    }
+                    <div class="geco-detail-spaced">
+                        <Button Variant="secondary" Size="sm" IconName="plus" OnClick="() => _quickActions?.Open(QuickActionMode.NewReminder, _contact)">Promemoria</Button>
+                    </div>
+                </div>
+            </div>
+
+            @if (_nextCall is not null)
+            {
+                <div class="geco-card geco-detail-spaced">
+                    <div class="geco-card-header">Prossima call</div>
+                    <div class="geco-card-body">
+                        <div class="text-h3">@_nextCall.ScheduledAt?.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</div>
+                        @if (_lastCallOutcome is not null)
+                        {
+                            <div class="geco-detail-spaced">
+                                <StatusChip Spec="StatusMaps.ForCallEsito(_lastCallOutcome.CallEsito!.Value)" />
+                            </div>
+                        }
+                        <div class="geco-detail-spaced">
+                            <Button Variant="secondary" Size="sm" OnClick="() => _quickActions?.Open(QuickActionMode.RecordCallOutcome, _contact)">Registra esito</Button>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (_activeEnrollment is not null)
+            {
+                <div class="geco-card geco-detail-spaced">
+                    <div class="geco-card-header">Sequenza</div>
+                    <div class="geco-card-body">
+                        <p class="text-small">@(_enrollmentSequenceName ?? "—") — passo <strong>@_activeEnrollment.CurrentStep</strong></p>
+                        <p class="text-xs text-muted-geco">
+                            Prossimo invio: @(_activeEnrollment.NextStepDueAt is not null ? RelativeTime.Absolute(_activeEnrollment.NextStepDueAt.Value) : "—")
+                        </p>
+                        <div class="geco-detail-spaced">
+                            <Button Variant="ghost" Size="sm" OnClick="StopEnrollmentAsync">Interrompi</Button>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            @if (_contactDossier is not null)
+            {
+                <div class="geco-card geco-detail-spaced">
+                    <div class="geco-card-header">Dossier</div>
+                    <div class="geco-card-body">
+                        <div class="geco-meta-row">
+                            <StatusChip Spec='new ChipSpec($"v{_contactDossier.Version} — {_contactDossier.Depth}", "info")' />
+                            <span class="text-small">Confidenza: <strong>@(_contactDossier.Confidence.ToString("P0"))</strong></span>
+                            @if (_contactDossier.ExpiresAt is not null && _contactDossier.ExpiresAt <= DateTime.UtcNow.AddDays(30))
+                            {
+                                <StatusChip Spec='new ChipSpec("In scadenza", "warning")' />
+                            }
+                        </div>
+                        <p class="text-xs text-muted-geco">Creato @RelativeTime.Format(_contactDossier.CreatedAt)</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="geco-detail-right">
+            <div class="geco-card" id="composer">
+                <div class="geco-card-header">Accoda email</div>
+                <div class="geco-card-body">
+                    <div class="geco-field-row">
+                        <div class="geco-field">
+                            <label class="geco-label">Template</label>
+                            <select class="geco-select" @bind="_composerTemplateKey" @bind:after="RefreshPreviewAsync">
+                                <option value="">Scegli template…</option>
+                                @foreach (var t in _templates)
+                                {
+                                    <option value="@t.Key">@t.Key</option>
+                                }
+                            </select>
+                        </div>
+                    </div>
+                    @if (_preview is not null)
+                    {
+                        <div class="geco-preview">
+                            <div class="text-small geco-preview-subject"><strong>Oggetto:</strong> @_preview.Subject</div>
+                            <iframe class="geco-preview-frame" srcdoc="@_preview.HtmlBody" title="Anteprima email"></iframe>
+                        </div>
+                    }
+                    <div class="geco-drawer-actions">
+                        <Button Variant="primary" Disabled="@string.IsNullOrWhiteSpace(_composerTemplateKey)" OnClick="QueueFromComposerAsync">Accoda invio</Button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="geco-card geco-detail-spaced">
+                <div class="geco-card-header geco-timeline-header-bar">
+                    <Tabs TabNames="@(new List<string> { "Timeline", "Perché" })" Active="_rightTab" ActiveChanged="t => _rightTab = t" />
+                    @if (_rightTab == "Timeline")
+                    {
+                        <div class="geco-timeline-filters">
+                            @foreach (var f in TimelineFilters)
+                            {
+                                <button type="button" class="geco-timeline-filter-chip @(_timelineFilter == f.Key ? "is-active" : "")"
+                                        @onclick="() => _timelineFilter = f.Key">
+                                    @f.Label
+                                </button>
+                            }
+                        </div>
+                    }
+                </div>
+                <div class="geco-card-body">
+                    @if (_rightTab == "Timeline")
+                    {
+                        @if (FilteredTimeline.Count == 0)
+                        {
+                            <EmptyState IconName="sticky-note" Title="Nessuna attività" Description="La timeline di questo contatto è vuota." />
+                        }
+                        else
+                        {
+                            @foreach (var activity in FilteredTimeline)
+                            {
+                                var (icon, variant) = ActivityMaps.ForType(activity.Type);
+                                <TimelineItem IconName="@icon" Variant="@variant" Title="@ActivityMaps.Title(activity.Type)"
+                                              Channel="@ActivityMaps.ChannelLabel(activity.Channel)" Actor="@ActivityMaps.ActorLabel(activity.Actor)"
+                                              TimestampUtc="activity.Timestamp" Body="@activity.Text">
+                                    <Chips>
+                                        @if (activity.Outcome is not null)
+                                        {
+                                            <StatusChip Spec="StatusMaps.ForSentiment(activity.Outcome.Value)" />
+                                        }
+                                        @if (!string.IsNullOrWhiteSpace(activity.TemplateKey))
+                                        {
+                                            <span class="geco-timeline-tag mono">@activity.TemplateKey</span>
+                                        }
+                                        @if (activity.DecisionId is Guid decisionId)
+                                        {
+                                            <button type="button" class="geco-inline-link" title="Perché? Salta alla decisione" @onclick="() => JumpToDecisionAsync(decisionId)">
+                                                <Icon Name="message-square" Size="12" /> Perché
+                                            </button>
+                                        }
+                                    </Chips>
+                                </TimelineItem>
+                            }
+                        }
+                    }
+                    else if (_decisionChain.Count == 0)
+                    {
+                        <EmptyState IconName="message-square" Title="Nessuna decisione registrata" Description="Nessun agente ha ancora preso una decisione tracciata su questo contatto (o è tutto lavoro umano)." />
+                    }
+                    else
+                    {
+                        @foreach (var decision in _decisionChain)
+                        {
+                            <div id="decision-@decision.Id" class="geco-decision-chain-row">
+                                <div class="geco-decision-chain-header">
+                                    <span class="text-small"><strong>@decision.DecisionType</strong> — @decision.Chosen</span>
+                                    <StatusChip Spec="StatusMaps.ForDecisionOutcome(decision.Outcome)" />
+                                    <span class="text-xs text-muted-geco" title="@RelativeTime.Absolute(decision.Timestamp)">@RelativeTime.Format(decision.Timestamp)</span>
+                                </div>
+                                <p class="text-small">@decision.Reasoning</p>
+                                <a href="/audit/@decision.RunId" class="geco-inline-link">
+                                    Vedi il run completo <Icon Name="external-link" Size="12" />
+                                </a>
+                            </div>
+                        }
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code {
+    [Parameter] public Guid Id { get; set; }
+
+    private ContactQuickActionsDrawer? _quickActions;
+
+    private Contact? _contact;
+    private List<Activity> _timeline = [];
+    private IReadOnlyList<Reminder> _reminders = [];
+    private bool _notFound;
+
+    private IReadOnlyList<EmailTemplate> _templates = [];
+    private string _composerTemplateKey = string.Empty;
+    private TemplateRenderer.RenderedEmail? _preview;
+
+    private string _timelineFilter = "Tutti";
+    private string _rightTab = "Timeline";
+    private List<AgentDecision> _decisionChain = [];
+
+    private static readonly (string Key, string Label)[] TimelineFilters =
+    [
+        ("Tutti", "Tutti"), ("Email", "Email"), ("LinkedIn", "LinkedIn"), ("Call", "Call"), ("Note", "Note")
+    ];
+
+    private Activity? _nextCall;
+    private Activity? _lastCallOutcome;
+
+    private List<Activity> FilteredTimeline => _timelineFilter switch
+    {
+        "Email" => _timeline.Where(a => a.Type is ActivityType.EmailInviata or ActivityType.EmailBounce or ActivityType.EmailRisposta).ToList(),
+        "LinkedIn" => _timeline.Where(a => a.Type is ActivityType.RichiestaLinkedIn or ActivityType.LinkedInAccettato or ActivityType.DmInviato or ActivityType.DmRisposta).ToList(),
+        "Call" => _timeline.Where(a => a.Type is ActivityType.CallFissata or ActivityType.EsitoCall).ToList(),
+        "Note" => _timeline.Where(a => a.Type == ActivityType.Nota).ToList(),
+        _ => _timeline
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        _templates = await TemplateRepository.GetAllAsync();
+        await LoadAsync();
+    }
+
+    private async Task LoadAsync()
+    {
+        _contact = await ContactRepository.GetByIdAsync(Id, includeActivities: false);
+        if (_contact is null)
+        {
+            _notFound = true;
+            return;
+        }
+
+        _timeline = (await ActivityService.GetTimelineAsync(Id)).OrderByDescending(a => a.Timestamp).ToList();
+        _reminders = await ReminderRepository.GetByContactAsync(Id);
+        _decisionChain = (await AgentDecisionRepository.GetDecisionChainForContactAsync(Id)).OrderByDescending(d => d.Timestamp).ToList();
+
+        _nextCall = _contact.Stage == Stage.CallFissata
+            ? _timeline.Where(a => a.Type == ActivityType.CallFissata).MaxBy(a => a.Timestamp)
+            : null;
+        _lastCallOutcome = _timeline.Where(a => a.Type == ActivityType.EsitoCall).MaxBy(a => a.Timestamp);
+
+        _activeEnrollment = await SequenceRepository.GetActiveEnrollmentForContactAsync(Id);
+        _enrollmentSequenceName = _activeEnrollment is null
+            ? null
+            : (await SequenceRepository.GetByIdAsync(_activeEnrollment.SequenceId))?.Name;
+
+        _contactDossier = _contact.AziendaId is { } aziendaId
+            ? await DossierRepository.GetActiveAsync(aziendaId, Id)
+            : null;
+    }
+
+    private async Task ReloadAsync() => await LoadAsync();
+
+    private async Task MarkEmailVerifiedAsync()
+    {
+        if (_contact is null)
+        {
+            return;
+        }
+
+        _contact.SetEmailStatus(EmailStatus.Verificata);
+        await UnitOfWork.SaveChangesAsync();
+        Toast.Success("Email marcata come Verificata.");
+    }
+
+    private bool _verifyingEmail;
+    private EmailVerificationResult? _lastVerificationResult;
+
+    private async Task VerifyEmailAsync()
+    {
+        if (_contact is null || string.IsNullOrWhiteSpace(_contact.Email))
+        {
+            return;
+        }
+
+        _verifyingEmail = true;
+        StateHasChanged();
+
+        _lastVerificationResult = await EmailVerifier.VerifyAsync(_contact.Email);
+        _contact.SetEmailStatus(EmailVerificationStatusMapper.ToEmailStatus(_lastVerificationResult.Status, _contact.EmailStatus));
+        await UnitOfWork.SaveChangesAsync();
+
+        _verifyingEmail = false;
+        Toast.Success($"Verifica completata: {_lastVerificationResult.Status}.");
+    }
+
+    private SequenceEnrollment? _activeEnrollment;
+    private string? _enrollmentSequenceName;
+    private Dossier? _contactDossier;
+
+    private async Task StopEnrollmentAsync()
+    {
+        if (_activeEnrollment is null)
+        {
+            return;
+        }
+
+        _activeEnrollment.Stop("Interrotta manualmente dalla scheda contatto");
+        await UnitOfWork.SaveChangesAsync();
+        Toast.Success("Iscrizione interrotta.");
+        await LoadAsync();
+    }
+
+    private async Task CompleteReminderAsync(Guid reminderId)
+    {
+        var reminder = await ReminderRepository.GetByIdAsync(reminderId);
+        if (reminder is null)
+        {
+            return;
+        }
+
+        reminder.Close(ReminderStatus.Fatto);
+        await UnitOfWork.SaveChangesAsync();
+        Toast.Success("Promemoria completato.");
+        _reminders = await ReminderRepository.GetByContactAsync(Id);
+    }
+
+    private async Task RefreshPreviewAsync()
+    {
+        if (_contact is null || string.IsNullOrWhiteSpace(_composerTemplateKey))
+        {
+            _preview = null;
+            return;
+        }
+
+        var template = await TemplateRepository.GetByKeyAsync(_composerTemplateKey);
+        if (template is null)
+        {
+            _preview = null;
+            return;
+        }
+
+        var publicBaseUrl = (Configuration["Outreach:Worker:PublicBaseUrl"] ?? "https://crm.example.com").TrimEnd('/');
+        var unsubscribeUrl = $"{publicBaseUrl}/unsubscribe/{_contact.Id}";
+        _preview = TemplateRenderer.Render(template, _contact, unsubscribeUrl);
+    }
+
+    private async Task QueueFromComposerAsync()
+    {
+        if (_contact is null || string.IsNullOrWhiteSpace(_composerTemplateKey))
+        {
+            return;
+        }
+
+        var job = SendJob.Create(_contact.Id, _composerTemplateKey);
+        await Queue.EnqueueAsync(job);
+        await UnitOfWork.SaveChangesAsync();
+
+        Toast.Success($"Invio accodato (template {_composerTemplateKey}).");
+        _composerTemplateKey = string.Empty;
+        _preview = null;
+        await LoadAsync();
+    }
+
+    private async Task FocusComposer()
+    {
+        await JS.InvokeVoidAsync("gecoScroll.toElement", "composer");
+    }
+
+    /// <summary>"Perché": passa al tab decisioni e ci scorre sopra. Il breve
+    /// delay lascia flushare il render del cambio tab prima dello scroll — stesso limite pragmatico
+    /// di ogni altro scroll-to-anchor in questo repo (nessuna garanzia hard, solo la finestra tipica
+    /// di un render Blazor Server sulla stessa richiesta).</summary>
+    private async Task JumpToDecisionAsync(Guid decisionId)
+    {
+        _rightTab = "Perché";
+        StateHasChanged();
+        await Task.Delay(50);
+        await JS.InvokeVoidAsync("gecoScroll.toElement", $"decision-{decisionId}");
+    }
+
+    private async Task CopyAsync(string text)
+    {
+        await JS.InvokeVoidAsync("gecoClipboard.copy", text);
+        Toast.Success("Copiato negli appunti.");
+    }
+}

@@ -1,0 +1,83 @@
+.geco-dt-wrap {
+    width: 100%;
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+}
+
+.geco-dt {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .875rem;
+    color: var(--text);
+}
+
+.geco-dt thead th {
+    position: sticky;
+    top: 0;
+    background: var(--surface-2);
+    text-align: left;
+    font-size: .75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: .02em;
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+    user-select: none;
+}
+
+.geco-dt-sortable {
+    cursor: pointer;
+}
+
+.geco-dt-sortable:hover {
+    color: var(--text-strong);
+}
+
+.geco-dt-sort-arrow {
+    margin-left: 4px;
+    font-size: .625rem;
+    color: var(--accent);
+}
+
+.geco-dt tbody td {
+    padding: var(--space-2) var(--space-3);
+    border-bottom: 1px solid var(--border);
+    vertical-align: middle;
+}
+
+.geco-dt-comfortable tbody td {
+    padding: var(--space-3);
+}
+
+.geco-dt tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.geco-dt-row-clickable {
+    cursor: pointer;
+}
+
+.geco-dt-row-clickable:hover td {
+    background: var(--surface-2);
+}
+
+.geco-dt-check {
+    width: 32px;
+}
+
+.geco-dt-actions-col {
+    width: 40px;
+    text-align: right;
+}
+
+.geco-dt-empty-cell {
+    padding: 0;
+}
+
+.geco-dt-skeleton-row td {
+    padding: var(--space-3);
+}

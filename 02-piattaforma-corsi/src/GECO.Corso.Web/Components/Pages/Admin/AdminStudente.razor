@@ -1,0 +1,160 @@
+@page "/admin/studenti/{Id:guid}"
+@rendermode InteractiveServer
+@attribute [Authorize(Policy = "Admin")]
+@layout AdminLayout
+@inject AdminService Admin
+
+<PageTitle>Studente · Admin</PageTitle>
+
+@if (_d is null)
+{
+    <h1>Studente non trovato</h1>
+    <p><a href="/admin/studenti" data-enhance-nav="false">← Studenti</a></p>
+}
+else
+{
+    <p class="small"><a href="/admin/studenti" data-enhance-nav="false">← Studenti</a></p>
+    <h1>@_d.Studente.Nome</h1>
+    <div class="card">
+        <div>@_d.Studente.Email</div>
+        <div style="margin-top:6px">
+            @if (_d.Studente.SoloModuli) { <span class="chip info">Moduli scelti</span> }
+            else { <text>Piano</text> <span class="chip info">@_d.Studente.Piano</span> }
+            @if (_d.Studente.Stato == StatoStudente.Sospeso) { <span class="chip off">Sospeso</span> }
+            else if (_d.Studente.InvitoAccettatoIl is null) { <span class="chip warn">Invito non accettato</span> }
+            else { <span class="chip ok">Attivo</span> }
+        </div>
+        <div class="small muted" style="margin-top:6px">
+            Creato il @Fmt.Data(_d.Studente.CreatoIl) · Ultimo accesso @Fmt.Data(_d.Studente.UltimoAccesso)
+        </div>
+    </div>
+
+    <h2>Accesso per moduli</h2>
+    <div class="card" data-moduli>
+        <p class="muted small" style="margin-top:0">
+            @(_d.Studente.SoloModuli
+                ? "Vede solo i moduli segnati, con tutte le loro lezioni pubblicate. Per tornare a un piano sceglilo nell'elenco studenti."
+                : $"Ora segue il piano {_d.Studente.Piano}. Salvando qui il piano viene tolto e vede solo i moduli segnati.")
+        </p>
+        @foreach (var m in _moduli)
+        {
+            <label style="display:block;margin-top:6px">
+                <input type="checkbox" checked="@_scelti.Contains(m.Id)" @onchange="e => Scegli(m.Id, e.Value is true)" /> @m.Codice · @m.Titolo
+            </label>
+        }
+        <button class="btn secondary" type="button" style="margin-top:12px" @onclick="SalvaModuliAsync">Salva i moduli</button>
+        @if (_esitoModuli is not null) { <div class="alert @(_erroreModuli ? "error" : "ok")" role="status">@_esitoModuli</div> }
+    </div>
+
+    <h2>Note</h2>
+    <div class="field"><textarea rows="3" @bind="_note" aria-label="Note admin"></textarea></div>
+    <button class="btn secondary" type="button" @onclick="SalvaNoteAsync">Salva note</button>
+    @if (_salvato) { <span class="chip ok" style="margin-left:8px">Salvate</span> }
+
+    <h2>Attestati</h2>
+    @if (_attestati.Count == 0) { <p class="muted">Nessun attestato emesso.</p> }
+    else
+    {
+        <ul>
+            @foreach (var a in _attestati)
+            {
+                <li>Percorso @a.Piano, intestato a @a.Nome, @Fmt.Data(a.EmessoIl) · <a href="/attestato/@(a.Codice).pdf" data-enhance-nav="false" download>PDF @a.Codice</a></li>
+            }
+        </ul>
+    }
+
+    <h2>Test</h2>
+    <div class="table-scroll">
+        <table class="data">
+            <thead><tr><th>Quando</th><th>Lezione</th><th>Risultato</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var p in _prove)
+            {
+                <tr><td>@Fmt.Data(p.SvoltaIl)</td><td>@p.Numero · @p.Titolo</td><td>@p.Giuste / @p.Totale</td>
+                    <td><a href="/admin/test?prova=@p.Id" data-enhance-nav="false">Vedi risposte</a></td></tr>
+            }
+            @if (_prove.Count == 0) { <tr><td colspan="4" class="muted">Nessun test fatto.</td></tr> }
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Avanzamento</h2>
+    <div class="table-scroll">
+        <table class="data">
+            <thead><tr><th>Lezione</th><th>Visti</th><th>Stato</th><th>Ultimo aggiornamento</th></tr></thead>
+            <tbody>
+            @foreach (var l in _d.Lezioni)
+            {
+                <tr>
+                    <td>@l.Numero · @l.Titolo</td>
+                    <td>@Fmt.Minuti(l.SecondiVisti)</td>
+                    <td>@if (l.Completata) { <span class="chip ok">Fatta</span> } else { <span class="chip info">In corso</span> }</td>
+                    <td>@Fmt.Data(l.Aggiornato)</td>
+                </tr>
+            }
+            @if (_d.Lezioni.Count == 0) { <tr><td colspan="4" class="muted">Nessuna lezione iniziata.</td></tr> }
+            </tbody>
+        </table>
+    </div>
+
+    <h2>Ultimi eventi</h2>
+    <div class="table-scroll">
+        <table class="data">
+            <thead><tr><th>Quando</th><th>Evento</th><th>Dettaglio</th></tr></thead>
+            <tbody>
+            @foreach (var e in _d.Eventi)
+            {
+                <tr><td>@Fmt.Data(e.Quando)</td><td>@e.Tipo</td><td>@e.Dettaglio</td></tr>
+            }
+            </tbody>
+        </table>
+    </div>
+}
+
+@code {
+    [Parameter] public Guid Id { get; set; }
+    private StudenteDettaglio? _d;
+    private string? _note;
+    private bool _salvato;
+
+    private List<ModuloScelta> _moduli = new();
+    private HashSet<Guid> _scelti = new();
+    private string? _esitoModuli;
+    private bool _erroreModuli;
+    private List<ProvaRiga> _prove = new();
+    private List<Attestato> _attestati = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        _moduli = await Admin.ElencoModuliAsync();
+        _prove = await Admin.ProveAsync(Id);
+        _attestati = await Admin.AttestatiAsync(Id);
+        await CaricaAsync();
+        _note = _d?.Studente.NoteAdmin;
+    }
+
+    private async Task CaricaAsync()
+    {
+        _d = await Admin.DettaglioStudenteAsync(Id);
+        _scelti = _d?.Studente.Moduli.Select(m => m.ModuloId).ToHashSet() ?? new();
+    }
+
+    private void Scegli(Guid id, bool si)
+    {
+        if (si) _scelti.Add(id); else _scelti.Remove(id);
+    }
+
+    private async Task SalvaModuliAsync()
+    {
+        var err = await Admin.ImpostaModuliAsync(Id, _scelti.ToList());
+        _erroreModuli = err is not null;
+        _esitoModuli = err ?? "Moduli salvati: valgono subito.";
+        if (err is null) await CaricaAsync();
+    }
+
+    private async Task SalvaNoteAsync()
+    {
+        await Admin.SalvaNoteAsync(Id, _note);
+        _salvato = true;
+    }
+}

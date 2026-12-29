@@ -1,0 +1,17 @@
+{
+  "Finanziatore": "Compass Banca S.p.A.",
+  "Intermediario": "Mediazione Creditizia GE.CO. S.r.l.",
+  "NumeroIscrizioneOam": "M842",
+  "ImportoTotaleCredito": 14398.69,
+  "ImportoTotaleDovuto": 17535.84,
+  "Tan": 5.77,
+  "TaegIsc": 7.08,
+  "NumeroRate": 84,
+  "ImportoRata": 208.76,
+  "DurataMesi": 84,
+  "Decorrenza": "2026-08-01",
+  "Scadenza": null,
+  "Spese": 352.27,
+  "CondizioniEstinzioneAnticipata": "Art. 125-sexies TUB, quote non maturate rimborsabili",
+  "IbanErogazione": "IT14X6594034036014161546950"
+}

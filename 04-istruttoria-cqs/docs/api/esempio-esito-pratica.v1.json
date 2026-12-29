@@ -1,0 +1,115 @@
+{
+  "versione_schema": "1.0",
+  "pratica_id": "prt_1",
+  "riferimento_esterno": "PRT-2026-004512",
+  "tenant": "istituto-demo",
+  "definizione": {
+    "id": "cqs",
+    "versione": "1",
+    "impronta_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  "policy": {
+    "versione": "2026-08-31 rev.6",
+    "impronta_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  "modello": {
+    "provider": "azure-openai",
+    "nome": "x",
+    "residenza_dichiarata": "UE"
+  },
+  "variante": {
+    "id": "dipendente-privato",
+    "origine": "dedotta"
+  },
+  "data_istruttoria": "2026-09-21",
+  "esecuzione": {
+    "id": "e",
+    "numero": 2,
+    "tipo": "ricalcolo",
+    "avviata_il": "2026-09-21T10:00:00+02:00",
+    "conclusa_il": "2026-09-21T10:00:12+02:00",
+    "versione_prodotto": "0.3.0"
+  },
+  "documenti": [
+    {
+      "id": "d",
+      "tipo": "busta-paga",
+      "nome_file": "BustaPaga.pdf",
+      "pagine": 1,
+      "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "stato_lettura": "letto",
+      "campi": [
+        {
+          "nome": "NettoMensile",
+          "valore": "1528.50",
+          "testo_originale": "1.528,50",
+          "confidenza": 0.95,
+          "stato": "presente",
+          "tipo_fonte": "documento",
+          "pagina": 1,
+          "riquadro": {
+            "x": 0.62,
+            "y": 0.71,
+            "w": 0.08,
+            "h": 0.02
+          },
+          "metodo_localizzazione": "testo-originale-pagina",
+          "nota": null
+        }
+      ]
+    }
+  ],
+  "controlli": [
+    {
+      "id": "netto-coerente",
+      "nome": "Il netto torna fra i documenti",
+      "esito": "rispettato",
+      "gravita": "bloccante",
+      "famiglia": "disaccordo",
+      "dettaglio": null
+    }
+  ],
+  "passi": [
+    {
+      "passo": "aml",
+      "stato": "non_eseguito",
+      "motivo": "nessun provider AML configurato"
+    }
+  ],
+  "calcoli": [
+    {
+      "id": "quota-cedibile",
+      "passaggi": [
+        {
+          "nome": "Rata massima (1/5 del netto)",
+          "descrizione": "…",
+          "valore": "305.70"
+        }
+      ],
+      "uscite": {
+        "RataMassima": "305.70"
+      },
+      "motivo": null
+    }
+  ],
+  "esito": {
+    "classe": "proposta_di_delibera",
+    "titolo": "t",
+    "motivazione": "m",
+    "cause": [],
+    "segnalazioni": [],
+    "informazioni": []
+  },
+  "correzioni": [
+    {
+      "documento_id": "d",
+      "campo": "NettoMensile",
+      "valore_originale": "1528.50",
+      "valore_corretto": "1582.50",
+      "autore": "m.rossi",
+      "data": "2026-09-21T10:05:00+02:00",
+      "motivazione": "letto male il migliaio"
+    }
+  ],
+  "decisione": null
+}

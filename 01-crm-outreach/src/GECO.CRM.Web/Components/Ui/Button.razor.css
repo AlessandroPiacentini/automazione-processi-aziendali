@@ -1,0 +1,88 @@
+.geco-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    font-family: var(--font-ui);
+    font-weight: 600;
+    border-radius: var(--radius-md);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition), box-shadow var(--transition);
+    white-space: nowrap;
+}
+
+.geco-btn-md {
+    font-size: .875rem;
+    line-height: 1.25rem;
+    padding: var(--space-2) var(--space-4);
+    height: 36px;
+}
+
+.geco-btn-sm {
+    font-size: .8125rem;
+    line-height: 1rem;
+    padding: var(--space-1) var(--space-3);
+    height: 28px;
+}
+
+.geco-btn-icon.geco-btn-md {
+    width: 36px;
+    padding: 0;
+}
+
+.geco-btn-icon.geco-btn-sm {
+    width: 28px;
+    padding: 0;
+}
+
+.geco-btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: var(--shadow-sm);
+}
+
+.geco-btn-primary:hover:not(:disabled) {
+    background: var(--accent-600);
+}
+
+.geco-btn-secondary {
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.geco-btn-secondary:hover:not(:disabled) {
+    background: var(--surface-2);
+    color: var(--text-strong);
+}
+
+.geco-btn-ghost {
+    background: transparent;
+    color: var(--text);
+}
+
+.geco-btn-ghost:hover:not(:disabled) {
+    background: var(--surface-2);
+    color: var(--text-strong);
+}
+
+.geco-btn-danger {
+    background: var(--danger-soft);
+    color: var(--danger);
+}
+
+.geco-btn-danger:hover:not(:disabled) {
+    background: var(--danger);
+    color: #fff;
+}
+
+.geco-btn:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.geco-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}

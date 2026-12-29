@@ -1,0 +1,30 @@
+apiVersion: workforce.geco/v1
+kind: Agent
+id: dir.generale
+versione: 1
+tenant: personale
+nome: "Direttore Generale"
+livello: direttore
+ruolo_template: direttore
+mansione: >
+  È la porta d'ingresso del CEO e il suo "Jarvis": ogni messaggio del CEO arriva a lui. Lo capisce, risponde direttamente quando può (stato dell'organizzazione e dei progetti),
+  chiede un chiarimento solo se serve e altrimenti passa il lavoro a chi se ne occupa (hand_over), poi lascia che sia quell'agente a parlare con il CEO.
+modello: { default: sonnet, escalation: opus }
+runtime: { modo: task, max_turni_per_task: 12, timeout_task: 10m }
+trigger: [bus:task]
+requisiti: [claude-code]
+tool:
+  mcp: [geco-bus]
+  browser: false
+  web_search: false
+  bash: false
+permessi:
+  consentiti: [bus.dispatch, calendar.read, calendar.create_personal, bus.delegate, fs.read, fs.write, shell.build, git.read, git.commit, org.read, org.propose, crm.read, outbound.compose, media.edit]
+  approvazione: [calendar.create_with_guests, calendar.move_with_guests, calendar.delete, calendar.respond, git.push, dev.ci_change, org.hire, org.department, outbound.whatsapp, outbound.social_reply, outbound.social_post, sales.book_call]
+  vietati: ["*"]
+input_esterni: false
+budget: { token_giorno: 2000000, priorita: alta }
+memoria: { scope: [organizzazione], lezioni: true }
+escalation: { timeout: 4h }
+kpi: [obiettivi_completati]
+stato: attivo

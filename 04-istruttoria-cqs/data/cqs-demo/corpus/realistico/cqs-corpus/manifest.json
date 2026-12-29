@@ -1,0 +1,1571 @@
+{
+  "generato": "cqs-corpus-sintetico",
+  "seed": 2026,
+  "fascicoli": [
+    {
+      "id": "01-pensionato-pulito-mezzetta",
+      "platea": "pensionato",
+      "variante": "pulito",
+      "titolare": "Danilo Mezzetta",
+      "codice_fiscale": "MZZDNL44S28D612O",
+      "idoneo_atteso": true,
+      "note": "",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "ObisM",
+          "html": "ObisM.html",
+          "ground_truth": "ObisM.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "ComunicazioneCedibilitaInps",
+          "html": "ComunicazioneCedibilitaInps.html",
+          "ground_truth": "ComunicazioneCedibilitaInps.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "02-pensionato-pulito-versace",
+      "platea": "pensionato",
+      "variante": "pulito",
+      "titolare": "Lucrezia Versace",
+      "codice_fiscale": "VRSLRZ51E55H501O",
+      "idoneo_atteso": true,
+      "note": "",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "ObisM",
+          "html": "ObisM.html",
+          "ground_truth": "ObisM.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "ComunicazioneCedibilitaInps",
+          "html": "ComunicazioneCedibilitaInps.html",
+          "ground_truth": "ComunicazioneCedibilitaInps.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "03-pensionato-pulito-bottigliero",
+      "platea": "pensionato",
+      "variante": "pulito",
+      "titolare": "Adamo Bottigliero",
+      "codice_fiscale": "BTTDMA59T17C351S",
+      "idoneo_atteso": true,
+      "note": "",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "ObisM",
+          "html": "ObisM.html",
+          "ground_truth": "ObisM.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "ComunicazioneCedibilitaInps",
+          "html": "ComunicazioneCedibilitaInps.html",
+          "ground_truth": "ComunicazioneCedibilitaInps.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "04-pensionato-quota-satura-amato",
+      "platea": "pensionato",
+      "variante": "quota-satura",
+      "titolare": "Maria Amato",
+      "codice_fiscale": "MTAMRA54E63D612R",
+      "idoneo_atteso": false,
+      "note": "Quota cedibile già interamente impegnata: esito NON idoneo senza forzature.",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "ObisM",
+          "html": "ObisM.html",
+          "ground_truth": "ObisM.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "ComunicazioneCedibilitaInps",
+          "html": "ComunicazioneCedibilitaInps.html",
+          "ground_truth": "ComunicazioneCedibilitaInps.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "05-pensionato-incoerenza-cu-busta-gremese",
+      "platea": "pensionato",
+      "variante": "incoerenza-cu-busta",
+      "titolare": "Livia Gremese",
+      "codice_fiscale": "GRMLVI60B41F839Q",
+      "idoneo_atteso": true,
+      "note": "CU con reddito gonfiato del ~35% rispetto a busta/cedolino: il judge deve rilevare l'incoerenza.",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "ObisM",
+          "html": "ObisM.html",
+          "ground_truth": "ObisM.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "ComunicazioneCedibilitaInps",
+          "html": "ComunicazioneCedibilitaInps.html",
+          "ground_truth": "ComunicazioneCedibilitaInps.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "06-pensionato-doc-mancante-borsellino",
+      "platea": "pensionato",
+      "variante": "doc-mancante",
+      "titolare": "Silvia Borsellino",
+      "codice_fiscale": "BRSSLV56R50G224X",
+      "idoneo_atteso": true,
+      "note": "Manca la Certificazione Unica: la verifica completezza deve segnalarla e chiedere integrazione.",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "ObisM",
+          "html": "ObisM.html",
+          "ground_truth": "ObisM.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "ComunicazioneCedibilitaInps",
+          "html": "ComunicazioneCedibilitaInps.html",
+          "ground_truth": "ComunicazioneCedibilitaInps.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "07-pensionato-bassa-qualita-lupo",
+      "platea": "pensionato",
+      "variante": "bassa-qualita",
+      "titolare": "Giulia Lupo",
+      "codice_fiscale": "LPUGLI53S63G273P",
+      "idoneo_atteso": true,
+      "note": "Un documento chiave arriva come foto molto degradata: il gate qualità deve fermarlo (richiesta ricarica).",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "ObisM",
+          "html": "ObisM.html",
+          "ground_truth": "ObisM.gt.json",
+          "degrada_forte": true
+        },
+        {
+          "tipo": "ComunicazioneCedibilitaInps",
+          "html": "ComunicazioneCedibilitaInps.html",
+          "ground_truth": "ComunicazioneCedibilitaInps.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "08-statale-pulito-pacillo",
+      "platea": "statale",
+      "variante": "pulito",
+      "titolare": "Veronica Pacillo",
+      "codice_fiscale": "PCLVNC82M65F839C",
+      "idoneo_atteso": true,
+      "note": "",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AllegatoB1Noipa",
+          "html": "AllegatoB1Noipa.html",
+          "ground_truth": "AllegatoB1Noipa.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "09-statale-pulito-vismara",
+      "platea": "statale",
+      "variante": "pulito",
+      "titolare": "Lolita Vismara",
+      "codice_fiscale": "VSMLLT78T47D969J",
+      "idoneo_atteso": true,
+      "note": "",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AllegatoB1Noipa",
+          "html": "AllegatoB1Noipa.html",
+          "ground_truth": "AllegatoB1Noipa.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "10-statale-pulito-pezzali",
+      "platea": "statale",
+      "variante": "pulito",
+      "titolare": "Silvestro Pezzali",
+      "codice_fiscale": "PZZSVS87B04L219O",
+      "idoneo_atteso": true,
+      "note": "",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AllegatoB1Noipa",
+          "html": "AllegatoB1Noipa.html",
+          "ground_truth": "AllegatoB1Noipa.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "11-statale-quota-satura-trapani",
+      "platea": "statale",
+      "variante": "quota-satura",
+      "titolare": "Ubaldo Trapani",
+      "codice_fiscale": "TRPBLD83H19A944H",
+      "idoneo_atteso": false,
+      "note": "Quota cedibile già interamente impegnata: esito NON idoneo senza forzature.",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AllegatoB1Noipa",
+          "html": "AllegatoB1Noipa.html",
+          "ground_truth": "AllegatoB1Noipa.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "12-statale-incoerenza-cu-busta-treves",
+      "platea": "statale",
+      "variante": "incoerenza-cu-busta",
+      "titolare": "Annalisa Treves",
+      "codice_fiscale": "TRVNLS71C48E506Y",
+      "idoneo_atteso": true,
+      "note": "CU con reddito gonfiato del ~35% rispetto a busta/cedolino: il judge deve rilevare l'incoerenza.",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AllegatoB1Noipa",
+          "html": "AllegatoB1Noipa.html",
+          "ground_truth": "AllegatoB1Noipa.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "13-statale-doc-mancante-sonnino",
+      "platea": "statale",
+      "variante": "doc-mancante",
+      "titolare": "Clelia Sonnino",
+      "codice_fiscale": "SNNCLL66D58B157H",
+      "idoneo_atteso": true,
+      "note": "Manca la Certificazione Unica: la verifica completezza deve segnalarla e chiedere integrazione.",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AllegatoB1Noipa",
+          "html": "AllegatoB1Noipa.html",
+          "ground_truth": "AllegatoB1Noipa.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "14-statale-bassa-qualita-verga",
+      "platea": "statale",
+      "variante": "bassa-qualita",
+      "titolare": "Ruggiero Verga",
+      "codice_fiscale": "VRGRGR74R10B354O",
+      "idoneo_atteso": true,
+      "note": "Un documento chiave arriva come foto molto degradata: il gate qualità deve fermarlo (richiesta ricarica).",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AllegatoB1Noipa",
+          "html": "AllegatoB1Noipa.html",
+          "ground_truth": "AllegatoB1Noipa.gt.json",
+          "degrada_forte": true
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "15-privato-pulito-soderini",
+      "platea": "privato",
+      "variante": "pulito",
+      "titolare": "Temistocle Soderini",
+      "codice_fiscale": "SDRTST96C11B157Z",
+      "idoneo_atteso": true,
+      "note": "",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "BustaPaga",
+          "html": "BustaPaga.html",
+          "ground_truth": "BustaPaga.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificatoStipendioQuotaCedibile",
+          "html": "CertificatoStipendioQuotaCedibile.html",
+          "ground_truth": "CertificatoStipendioQuotaCedibile.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "16-privato-pulito-almagià",
+      "platea": "privato",
+      "variante": "pulito",
+      "titolare": "Gemma Almagià",
+      "codice_fiscale": "LMGGMM88S48C351N",
+      "idoneo_atteso": true,
+      "note": "",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "BustaPaga",
+          "html": "BustaPaga.html",
+          "ground_truth": "BustaPaga.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificatoStipendioQuotaCedibile",
+          "html": "CertificatoStipendioQuotaCedibile.html",
+          "ground_truth": "CertificatoStipendioQuotaCedibile.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "17-privato-pulito-stein",
+      "platea": "privato",
+      "variante": "pulito",
+      "titolare": "Valerio Stein",
+      "codice_fiscale": "STNVLR78M21A944Q",
+      "idoneo_atteso": true,
+      "note": "",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "BustaPaga",
+          "html": "BustaPaga.html",
+          "ground_truth": "BustaPaga.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificatoStipendioQuotaCedibile",
+          "html": "CertificatoStipendioQuotaCedibile.html",
+          "ground_truth": "CertificatoStipendioQuotaCedibile.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "18-privato-quota-satura-tornatore",
+      "platea": "privato",
+      "variante": "quota-satura",
+      "titolare": "Rosario Tornatore",
+      "codice_fiscale": "TRNRSR71M17C351J",
+      "idoneo_atteso": false,
+      "note": "Quota cedibile già interamente impegnata: esito NON idoneo senza forzature.",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "BustaPaga",
+          "html": "BustaPaga.html",
+          "ground_truth": "BustaPaga.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificatoStipendioQuotaCedibile",
+          "html": "CertificatoStipendioQuotaCedibile.html",
+          "ground_truth": "CertificatoStipendioQuotaCedibile.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "19-privato-incoerenza-cu-busta-mercalli",
+      "platea": "privato",
+      "variante": "incoerenza-cu-busta",
+      "titolare": "Giulia Mercalli",
+      "codice_fiscale": "MRCGLI81E56D612B",
+      "idoneo_atteso": true,
+      "note": "CU con reddito gonfiato del ~35% rispetto a busta/cedolino: il judge deve rilevare l'incoerenza.",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "BustaPaga",
+          "html": "BustaPaga.html",
+          "ground_truth": "BustaPaga.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificatoStipendioQuotaCedibile",
+          "html": "CertificatoStipendioQuotaCedibile.html",
+          "ground_truth": "CertificatoStipendioQuotaCedibile.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "20-privato-doc-mancante-sandi",
+      "platea": "privato",
+      "variante": "doc-mancante",
+      "titolare": "Gabriella Sandi",
+      "codice_fiscale": "SNDGRL67R47G224A",
+      "idoneo_atteso": true,
+      "note": "Manca la Certificazione Unica: la verifica completezza deve segnalarla e chiedere integrazione.",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "BustaPaga",
+          "html": "BustaPaga.html",
+          "ground_truth": "BustaPaga.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificatoStipendioQuotaCedibile",
+          "html": "CertificatoStipendioQuotaCedibile.html",
+          "ground_truth": "CertificatoStipendioQuotaCedibile.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "21-privato-bassa-qualita-innocenti",
+      "platea": "privato",
+      "variante": "bassa-qualita",
+      "titolare": "Azeglio Innocenti",
+      "codice_fiscale": "NNCZGL95C22F839T",
+      "idoneo_atteso": true,
+      "note": "Un documento chiave arriva come foto molto degradata: il gate qualità deve fermarlo (richiesta ricarica).",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "BustaPaga",
+          "html": "BustaPaga.html",
+          "ground_truth": "BustaPaga.gt.json",
+          "degrada_forte": true
+        },
+        {
+          "tipo": "CertificatoStipendioQuotaCedibile",
+          "html": "CertificatoStipendioQuotaCedibile.html",
+          "ground_truth": "CertificatoStipendioQuotaCedibile.gt.json",
+          "degrada_forte": true
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "22-privato-incoerenza-datore-mazzanti",
+      "platea": "privato",
+      "variante": "incoerenza-datore",
+      "titolare": "Dino Mazzanti",
+      "codice_fiscale": "MZZDNI88T21A944S",
+      "idoneo_atteso": true,
+      "note": "Datore diverso tra busta (Delta Costruzioni S.r.l.) e certificato di stipendio (Alfa Manifatture S.p.A.): il judge deve rilevare l'incoerenza del datore tra documenti.",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "BustaPaga",
+          "html": "BustaPaga.html",
+          "ground_truth": "BustaPaga.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificatoStipendioQuotaCedibile",
+          "html": "CertificatoStipendioQuotaCedibile.html",
+          "ground_truth": "CertificatoStipendioQuotaCedibile.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "23-privato-incoerenza-qualifica-rubbia",
+      "platea": "privato",
+      "variante": "incoerenza-qualifica",
+      "titolare": "Elmo Rubbia",
+      "codice_fiscale": "RBBLME79M06G224T",
+      "idoneo_atteso": true,
+      "note": "Qualifica di ingresso (Operaio comune, liv. 1) incompatibile con un netto elevato: il judge deve rilevare l'incoerenza qualifica/importo.",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "BustaPaga",
+          "html": "BustaPaga.html",
+          "ground_truth": "BustaPaga.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificatoStipendioQuotaCedibile",
+          "html": "CertificatoStipendioQuotaCedibile.html",
+          "ground_truth": "CertificatoStipendioQuotaCedibile.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "24-privato-incoerenza-anzianita-tfr-franzese",
+      "platea": "privato",
+      "variante": "incoerenza-anzianita-tfr",
+      "titolare": "Giampaolo Franzese",
+      "codice_fiscale": "FRNGPL95P01B354R",
+      "idoneo_atteso": true,
+      "note": "TFR maturato incompatibile con l'anzianità (~1 anno di servizio ma TFR da decenni): il judge deve rilevare l'incoerenza anzianità/TFR.",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "BustaPaga",
+          "html": "BustaPaga.html",
+          "ground_truth": "BustaPaga.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificatoStipendioQuotaCedibile",
+          "html": "CertificatoStipendioQuotaCedibile.html",
+          "ground_truth": "CertificatoStipendioQuotaCedibile.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    },
+    {
+      "id": "25-privato-pep-ostinelli",
+      "platea": "privato",
+      "variante": "pep",
+      "titolare": "Gianpaolo Ostinelli",
+      "codice_fiscale": "STNGPL84M04D612P",
+      "idoneo_atteso": true,
+      "note": "Cliente presente nella lista PEP (persona politicamente esposta): lo screening AML deve dare match, applicare misure rafforzate e sospendere per approvazione umana.",
+      "documenti": [
+        {
+          "tipo": "DocumentoIdentita",
+          "html": "DocumentoIdentita.html",
+          "ground_truth": "DocumentoIdentita.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CodiceFiscale",
+          "html": "CodiceFiscale.html",
+          "ground_truth": "CodiceFiscale.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "BustaPaga",
+          "html": "BustaPaga.html",
+          "ground_truth": "BustaPaga.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificatoStipendioQuotaCedibile",
+          "html": "CertificatoStipendioQuotaCedibile.html",
+          "ground_truth": "CertificatoStipendioQuotaCedibile.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "CertificazioneUnica",
+          "html": "CertificazioneUnica.html",
+          "ground_truth": "CertificazioneUnica.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "EstrattoConto",
+          "html": "EstrattoConto.html",
+          "ground_truth": "EstrattoConto.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "Secci",
+          "html": "Secci.html",
+          "ground_truth": "Secci.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "AttoCessioneBenestare",
+          "html": "AttoCessioneBenestare.html",
+          "ground_truth": "AttoCessioneBenestare.gt.json",
+          "degrada_forte": false
+        },
+        {
+          "tipo": "PolizzaVitaImpiego",
+          "html": "PolizzaVitaImpiego.html",
+          "ground_truth": "PolizzaVitaImpiego.gt.json",
+          "degrada_forte": false
+        }
+      ]
+    }
+  ]
+}

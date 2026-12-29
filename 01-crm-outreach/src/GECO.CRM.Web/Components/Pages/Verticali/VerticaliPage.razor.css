@@ -1,0 +1,34 @@
+.geco-validation-ok {
+    color: var(--success);
+    margin: var(--space-2) 0 0;
+}
+
+.geco-validation-missing {
+    margin: var(--space-2) 0 0;
+    padding-left: var(--space-5);
+    color: var(--danger);
+}
+
+.geco-diff-block {
+    margin-top: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface-2);
+    border-radius: var(--radius-md);
+    font-family: var(--font-mono);
+    font-size: .75rem;
+    max-height: 240px;
+    overflow-y: auto;
+}
+
+.geco-diff-line {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.geco-diff-removed {
+    color: var(--danger);
+}
+
+.geco-diff-added {
+    color: var(--success);
+}

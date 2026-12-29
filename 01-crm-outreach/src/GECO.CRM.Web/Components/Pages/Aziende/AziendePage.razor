@@ -1,0 +1,496 @@
+@page "/aziende"
+@rendermode InteractiveServer
+@implements IDisposable
+@inject IAziendaRepository AziendaRepository
+@inject IContactRepository ContactRepository
+@inject IVerticalRepository VerticalRepository
+@inject ISourceCandidateRepository CandidateRepository
+@inject IDossierRepository DossierRepository
+@using GECO.CRM.Infrastructure.Sourcing
+@inject CandidatePromotionService PromotionService
+@inject IUnitOfWork UnitOfWork
+@inject ToastService Toast
+@inject VerticalContext VerticalContext
+
+<PageTitle>Aziende — GECO.CRM</PageTitle>
+
+<div class="geco-page-header">
+    <h1 class="text-h1">Aziende</h1>
+</div>
+
+<Tabs TabNames="TabNames" Active="_activeTab" ActiveChanged="SelectTabAsync" />
+
+@if (_activeTab == "Candidati")
+{
+    @if (_selectedCandidates.Count > 0)
+    {
+        <div class="geco-bulk-bar">
+            <span class="text-small">@_selectedCandidates.Count selezionati</span>
+            <div class="geco-bulk-inline">
+                <Button Variant="primary" Size="sm" OnClick="PromoteSelectedAsync">Promuovi selezionati</Button>
+                <input class="geco-input" placeholder="Motivo scarto (obbligatorio per Scarta)" @bind="_bulkDiscardReason" />
+                <Button Variant="danger" Size="sm" Disabled="@string.IsNullOrWhiteSpace(_bulkDiscardReason)" OnClick="DiscardSelectedAsync">Scarta selezionati</Button>
+            </div>
+        </div>
+    }
+
+    <div class="geco-filters-bar">
+        <div class="geco-filters-row">
+            <select class="geco-select" @bind="_candidateStatusFilter" @bind:after="LoadCandidatesAsync">
+                <option value="">Stato — tutti</option>
+                @foreach (var status in Enum.GetValues<CandidateStatus>())
+                {
+                    <option value="@status">@status</option>
+                }
+            </select>
+        </div>
+    </div>
+
+    <DataTable TItem="SourceCandidate" Items="_candidates" Columns="CandidateColumns" Loading="_candidatesLoading"
+               Selectable="true" SelectedItems="_selectedCandidates" SelectedItemsChanged="s => _selectedCandidates = s">
+        <EmptyContent>
+            <EmptyState IconName="building-2" Title="Nessun candidato" Description="I candidati arrivano dal sourcing via MCP (outreach_add_candidates)." />
+        </EmptyContent>
+    </DataTable>
+}
+else
+{
+<div class="geco-filters-bar">
+    <div class="geco-filters-row">
+        <input class="geco-input geco-filters-search" placeholder="Cerca per nome…" @bind="_searchText" @bind:event="oninput"
+               @onkeyup="@(async e => { if (e.Key == "Enter") { await LoadAsync(); } })" />
+
+        <select class="geco-select" @bind="_statusFilter">
+            <option value="">Stato — tutti</option>
+            @foreach (var status in Enum.GetValues<AziendaStatus>())
+            {
+                <option value="@status">@StatusMaps.ForAziendaStatus(status).Label</option>
+            }
+        </select>
+
+        <input class="geco-input" type="number" min="0" max="100" placeholder="Fit minimo" @bind="_minFitScore" style="width:120px" />
+
+        <Button Variant="secondary" OnClick="LoadAsync">Filtra</Button>
+    </div>
+</div>
+
+<DataTable TItem="AziendaRow" Items="_rows" Columns="Columns" Loading="_loading" OnRowClick="row => OpenDetailDrawerAsync(row.Azienda.Id)">
+    <EmptyContent>
+        <EmptyState IconName="building-2" Title="Nessuna azienda" Description="Le aziende arrivano dalla ricerca contatti o si possono collegare a mano da un contatto esistente." />
+    </EmptyContent>
+</DataTable>
+
+@if (_result is not null && _result.TotalCount > _pageSize)
+{
+    <div class="geco-pagination">
+        <span class="text-small text-muted-geco">Pagina @_page</span>
+        <div class="geco-pagination-actions">
+            <Button Variant="secondary" Size="sm" Disabled="@(_page <= 1)" OnClick="() => ChangePageAsync(_page - 1)">« Precedente</Button>
+            <Button Variant="secondary" Size="sm" Disabled="@(_page * _pageSize >= _result.TotalCount)" OnClick="() => ChangePageAsync(_page + 1)">Successiva »</Button>
+        </div>
+    </div>
+}
+
+<Drawer Open="_drawerOpen" OpenChanged="OnDrawerOpenChanged" Title="@(_selectedAzienda?.Name ?? string.Empty)" Width="480px">
+    @if (_selectedAzienda is not null)
+    {
+        <div class="geco-meta-row">
+            <StatusChip Spec="StatusMaps.ForAziendaStatus(_selectedAzienda.Status)" />
+            @if (_selectedAzienda.FitScore > 0)
+            {
+                <span class="text-small">Fit score: <strong>@_selectedAzienda.FitScore</strong></span>
+            }
+        </div>
+
+        <div class="geco-field-list">
+            @if (!string.IsNullOrWhiteSpace(_selectedAzienda.PartitaIva))
+            {
+                <div class="geco-field"><label class="geco-label">Partita IVA</label><span class="mono text-small">@_selectedAzienda.PartitaIva</span></div>
+            }
+            @if (!string.IsNullOrWhiteSpace(_selectedAzienda.Website))
+            {
+                <div class="geco-field"><label class="geco-label">Sito</label><span class="text-small">@_selectedAzienda.Website</span></div>
+            }
+            @if (!string.IsNullOrWhiteSpace(_selectedAzienda.City))
+            {
+                <div class="geco-field"><label class="geco-label">Città</label><span class="text-small">@_selectedAzienda.City @_selectedAzienda.Province</span></div>
+            }
+            @if (_selectedAzienda.Employees is not null)
+            {
+                <div class="geco-field"><label class="geco-label">Dipendenti</label><span class="text-small">@_selectedAzienda.Employees</span></div>
+            }
+            @if (!string.IsNullOrWhiteSpace(_selectedAzienda.EmailDomain))
+            {
+                <div class="geco-field"><label class="geco-label">Dominio email</label><span class="mono text-small">@_selectedAzienda.EmailDomain</span></div>
+            }
+            @if (!string.IsNullOrWhiteSpace(_selectedAzienda.FitReason))
+            {
+                <div class="geco-field"><label class="geco-label">Motivo fit</label><span class="text-small">@_selectedAzienda.FitReason</span></div>
+            }
+            @if (!string.IsNullOrWhiteSpace(_selectedAzienda.DiscardReason))
+            {
+                <div class="geco-field"><label class="geco-label">Motivo scarto</label><span class="text-small">@_selectedAzienda.DiscardReason</span></div>
+            }
+            <div class="geco-field"><label class="geco-label">Fonte</label><span class="text-small">@_selectedAzienda.SourceName</span></div>
+        </div>
+
+        <hr class="geco-drawer-separator" />
+        <div class="text-h3">Contatti collegati (@_linkedContacts.Count)</div>
+        @if (_linkedContacts.Count == 0)
+        {
+            <p class="text-small text-muted-geco">Nessun contatto collegato ancora.</p>
+        }
+        else
+        {
+            @foreach (var contact in _linkedContacts)
+            {
+                <div class="geco-list-row">
+                    <span class="text-small">@contact.FullName — @contact.Role</span>
+                    <StatusChip Spec="StatusMaps.ForStage(contact.Stage)" />
+                </div>
+            }
+        }
+
+        <hr class="geco-drawer-separator" />
+        <div class="text-h3">Dossier</div>
+        @if (_activeDossier is null)
+        {
+            <p class="text-small text-muted-geco">Nessun dossier ancora — arriva dal sourcing/ricerca via MCP (outreach_save_dossier).</p>
+        }
+        else
+        {
+            <div class="geco-meta-row">
+                <StatusChip Spec='new ChipSpec($"v{_activeDossier.Version} — {_activeDossier.Depth}", "info")' />
+                <span class="text-small">Confidenza: <strong>@(_activeDossier.Confidence.ToString("P0"))</strong></span>
+                @if (_activeDossier.ExpiresAt is not null && _activeDossier.ExpiresAt <= DateTime.UtcNow.AddDays(30))
+                {
+                    <StatusChip Spec='new ChipSpec("In scadenza", "warning")' />
+                }
+            </div>
+            <p class="text-xs text-muted-geco">Creato @RelativeTime.Format(_activeDossier.CreatedAt) · scade @(_activeDossier.ExpiresAt?.ToLocalTime().ToString("d") ?? "—")</p>
+            @if (_dossierSources.Count > 0)
+            {
+                <div class="geco-field-list geco-detail-spaced">
+                    @foreach (var source in _dossierSources)
+                    {
+                        <div class="geco-detail-row">
+                            @if (!string.IsNullOrWhiteSpace(source.Url))
+                            {
+                                <a href="@source.Url" target="_blank" rel="noopener noreferrer" class="text-small">@(source.Titolo ?? source.Url)</a>
+                            }
+                            else
+                            {
+                                <span class="text-small">@(source.Titolo ?? "(fonte senza titolo)")</span>
+                            }
+                        </div>
+                    }
+                </div>
+            }
+        }
+
+        <hr class="geco-drawer-separator" />
+        <div class="geco-field">
+            <label class="geco-label">Qualifica — Fit score (0-100)</label>
+            <input class="geco-input" type="number" min="0" max="100" @bind="_qualifyScore" style="width:120px" />
+        </div>
+        <div class="geco-field">
+            <label class="geco-label">Motivo (obbligatorio per qualificare/scartare)</label>
+            <input class="geco-input" @bind="_actionReason" />
+        </div>
+        @if (!string.IsNullOrEmpty(_error))
+        {
+            <p class="text-small geco-drawer-error">@_error</p>
+        }
+        <div class="geco-drawer-actions">
+            <Button Variant="primary" Size="sm" OnClick="QualifyAsync">Qualifica</Button>
+            <Button Variant="danger" Size="sm" OnClick="DiscardAsync">Scarta</Button>
+            @if (_selectedAzienda.Status != AziendaStatus.Cliente)
+            {
+                <Button Variant="secondary" Size="sm" OnClick="MarkAsClientAsync">Segna come cliente</Button>
+            }
+        </div>
+    }
+</Drawer>
+}
+
+@code {
+    private static readonly List<string> TabNames = ["Aziende", "Candidati"];
+    private string _activeTab = "Aziende";
+
+    private async Task SelectTabAsync(string tab)
+    {
+        _activeTab = tab;
+        if (tab == "Candidati" && _candidates.Count == 0)
+        {
+            await LoadCandidatesAsync();
+        }
+    }
+
+    private IReadOnlyList<SourceCandidate> _candidates = [];
+    private bool _candidatesLoading = true;
+    private string _candidateStatusFilter = string.Empty;
+    private HashSet<SourceCandidate> _selectedCandidates = [];
+    private string _bulkDiscardReason = string.Empty;
+
+    private List<DataTableColumn<SourceCandidate>> CandidateColumns =>
+    [
+        new() { Header = "Nome", Cell = c => @<text>@c.RawName</text> },
+        new() { Header = "Fonte", Cell = c => @<text>@c.SourceName</text> },
+        new() { Header = "P.IVA", Cell = c => @<span class="mono text-small">@(c.PartitaIva ?? "—")</span> },
+        new() { Header = "Dominio email", Cell = c => @<span class="mono text-small">@(c.EmailDomain ?? "—")</span> },
+        new() { Header = "Stato", Cell = c => @<StatusChip Spec='new ChipSpec(c.Status.ToString(), c.Status == CandidateStatus.Nuovo ? "info" : c.Status == CandidateStatus.Promosso ? "success" : "neutral")' /> },
+        new() { Header = "Aggiunto", Cell = c => @<span title="@RelativeTime.Absolute(c.CreatedAt)">@RelativeTime.Format(c.CreatedAt)</span> },
+    ];
+
+    private async Task LoadCandidatesAsync()
+    {
+        _candidatesLoading = true;
+        StateHasChanged();
+
+        if (VerticalContext.SelectedVerticalId is null)
+        {
+            _candidates = [];
+            _candidatesLoading = false;
+            return;
+        }
+
+        CandidateStatus? status = Enum.TryParse<CandidateStatus>(_candidateStatusFilter, out var s) ? s : null;
+        var result = await CandidateRepository.SearchAsync(new SourceCandidateSearchQuery(VerticalContext.SelectedVerticalId.Value, status, PageSize: 200));
+        _candidates = result.Items;
+        _selectedCandidates = [];
+        _candidatesLoading = false;
+    }
+
+    private async Task PromoteSelectedAsync()
+    {
+        var count = 0;
+        foreach (var candidate in _selectedCandidates.Where(c => c.Status == CandidateStatus.Nuovo))
+        {
+            var tracked = await CandidateRepository.GetByIdAsync(candidate.Id);
+            if (tracked is null)
+            {
+                continue;
+            }
+            await PromotionService.PromoteAsync(tracked);
+            count++;
+        }
+
+        Toast.Success($"{count} candidati promossi.");
+        await LoadCandidatesAsync();
+    }
+
+    private async Task DiscardSelectedAsync()
+    {
+        if (string.IsNullOrWhiteSpace(_bulkDiscardReason))
+        {
+            return;
+        }
+
+        var count = 0;
+        foreach (var candidate in _selectedCandidates.Where(c => c.Status == CandidateStatus.Nuovo))
+        {
+            var tracked = await CandidateRepository.GetByIdAsync(candidate.Id);
+            if (tracked is null)
+            {
+                continue;
+            }
+            tracked.Discard(_bulkDiscardReason);
+            count++;
+        }
+        await UnitOfWork.SaveChangesAsync();
+
+        Toast.Success($"{count} candidati scartati.");
+        _bulkDiscardReason = string.Empty;
+        await LoadCandidatesAsync();
+    }
+
+    private sealed record AziendaRow(Azienda Azienda, int ContactCount);
+
+    private List<AziendaRow> _rows = [];
+    private AziendaSearchResult? _result;
+    private bool _loading = true;
+    private int _page = 1;
+    private const int _pageSize = 25;
+
+    private string _searchText = string.Empty;
+    private string _statusFilter = string.Empty;
+    private int? _minFitScore;
+
+    private bool _drawerOpen;
+    private Azienda? _selectedAzienda;
+    private IReadOnlyList<Contact> _linkedContacts = [];
+    private Dossier? _activeDossier;
+    private List<DossierSourceItem> _dossierSources = [];
+    private int? _qualifyScore;
+    private string _actionReason = string.Empty;
+    private string _error = string.Empty;
+
+    private List<DataTableColumn<AziendaRow>> Columns =>
+    [
+        new() { Header = "Nome", Cell = r => @<text>@r.Azienda.Name</text> },
+        new() { Header = "Città", Cell = r => @<text>@(r.Azienda.City ?? "—")</text> },
+        new() { Header = "Dipendenti", Cell = r => @<text>@(r.Azienda.Employees?.ToString() ?? "—")</text> },
+        new() { Header = "Fit score", Cell = r => @<text>@(r.Azienda.FitScore > 0 ? r.Azienda.FitScore.ToString() : "—")</text> },
+        new() { Header = "Stato", Cell = r => @<StatusChip Spec="StatusMaps.ForAziendaStatus(r.Azienda.Status)" /> },
+        new() { Header = "Contatti", Cell = r => @<text>@r.ContactCount</text> },
+        new()
+        {
+            Header = "Ultimo tocco",
+            Cell = r => @<span title="@RelativeTime.Absolute(r.Azienda.UpdatedAt)">@RelativeTime.Format(r.Azienda.UpdatedAt)</span>
+        },
+    ];
+
+    protected override async Task OnInitializedAsync()
+    {
+        VerticalContext.Changed += OnVerticalChanged;
+        await LoadAsync();
+    }
+
+    private async void OnVerticalChanged() => await InvokeAsync(async () =>
+    {
+        _page = 1;
+        await LoadAsync();
+        if (_activeTab == "Candidati")
+        {
+            await LoadCandidatesAsync();
+        }
+        StateHasChanged();
+    });
+
+    public void Dispose() => VerticalContext.Changed -= OnVerticalChanged;
+
+    private async Task LoadAsync()
+    {
+        _loading = true;
+        StateHasChanged();
+
+        AziendaStatus? status = Enum.TryParse<AziendaStatus>(_statusFilter, out var s) ? s : null;
+        var query = new AziendaSearchQuery(
+            VerticalContext.SelectedVerticalId, status, _minFitScore,
+            string.IsNullOrWhiteSpace(_searchText) ? null : _searchText, _page, _pageSize);
+
+        _result = await AziendaRepository.SearchAsync(query);
+
+        var rows = new List<AziendaRow>();
+        foreach (var azienda in _result.Items)
+        {
+            var contactCount = (await ContactRepository.SearchAsync(new ContactSearchQuery(AziendaId: azienda.Id, PageSize: 1))).TotalCount;
+            rows.Add(new AziendaRow(azienda, contactCount));
+        }
+        _rows = rows;
+        _loading = false;
+    }
+
+    private async Task ChangePageAsync(int page)
+    {
+        _page = page;
+        await LoadAsync();
+    }
+
+    private async Task OpenDetailDrawerAsync(Guid aziendaId)
+    {
+        _selectedAzienda = await AziendaRepository.GetByIdAsync(aziendaId);
+        if (_selectedAzienda is null)
+        {
+            return;
+        }
+
+        var contactsResult = await ContactRepository.SearchAsync(new ContactSearchQuery(AziendaId: aziendaId, PageSize: 200));
+        _linkedContacts = contactsResult.Items;
+        _qualifyScore = _selectedAzienda.FitScore > 0 ? _selectedAzienda.FitScore : null;
+        _actionReason = string.Empty;
+        _error = string.Empty;
+
+        _activeDossier = await DossierRepository.GetActiveAsync(aziendaId, null);
+        _dossierSources = ParseDossierSources(_activeDossier?.SourcesJson);
+
+        _drawerOpen = true;
+    }
+
+    private sealed record DossierSourceItem(string? Url, string? Titolo);
+
+    /// <summary>SourcesJson: [{url, titolo, data, estratto, affidabilità}] — qui servono solo url/titolo per il link cliccabile.</summary>
+    private static List<DossierSourceItem> ParseDossierSources(string? sourcesJson)
+    {
+        if (string.IsNullOrWhiteSpace(sourcesJson))
+        {
+            return [];
+        }
+
+        try
+        {
+            using var doc = System.Text.Json.JsonDocument.Parse(sourcesJson);
+            if (doc.RootElement.ValueKind != System.Text.Json.JsonValueKind.Array)
+            {
+                return [];
+            }
+
+            return doc.RootElement.EnumerateArray()
+                .Select(e => new DossierSourceItem(
+                    e.TryGetProperty("url", out var u) ? u.GetString() : null,
+                    e.TryGetProperty("titolo", out var t) ? t.GetString() : null))
+                .ToList();
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            return [];
+        }
+    }
+
+    private async Task OnDrawerOpenChanged(bool open)
+    {
+        _drawerOpen = open;
+        if (!open)
+        {
+            _selectedAzienda = null;
+            await LoadAsync();
+        }
+    }
+
+    private async Task QualifyAsync()
+    {
+        if (_selectedAzienda is null || _qualifyScore is null || string.IsNullOrWhiteSpace(_actionReason))
+        {
+            _error = "Fit score e motivo sono obbligatori per qualificare.";
+            return;
+        }
+
+        try
+        {
+            _selectedAzienda.Qualify(_qualifyScore.Value, _actionReason);
+            await UnitOfWork.SaveChangesAsync();
+            _error = string.Empty;
+            Toast.Success($"'{_selectedAzienda.Name}' qualificata (fit {_qualifyScore}).");
+        }
+        catch (ArgumentException ex)
+        {
+            _error = ex.Message;
+        }
+    }
+
+    private async Task DiscardAsync()
+    {
+        if (_selectedAzienda is null || string.IsNullOrWhiteSpace(_actionReason))
+        {
+            _error = "Il motivo è obbligatorio per scartare.";
+            return;
+        }
+
+        _selectedAzienda.Discard(_actionReason);
+        await UnitOfWork.SaveChangesAsync();
+        _error = string.Empty;
+        Toast.Success($"'{_selectedAzienda.Name}' scartata.");
+    }
+
+    private async Task MarkAsClientAsync()
+    {
+        if (_selectedAzienda is null)
+        {
+            return;
+        }
+
+        _selectedAzienda.MarkAsClient();
+        await UnitOfWork.SaveChangesAsync();
+        Toast.Success($"'{_selectedAzienda.Name}' segnata come cliente.");
+    }
+}

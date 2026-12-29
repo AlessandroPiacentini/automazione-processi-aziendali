@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!-- NuGet metadata -->
+    <PackageId>GECO.Omni.Cqs.Core</PackageId>
+    <Authors>Alessandro Piacentini</Authors>
+    <Company>GECO</Company>
+    <Description>Deterministic domain logic for the GECO.Omni Cessione del Quinto (CQS) demo: quota calculation, completeness rules, document extraction.</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;cqs;ai;agent</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Cqs.Abstractions\GECO.Omni.Cqs.Abstractions.csproj" />
+    <!-- Solo per QuotaCedibileCalcoloDominio (spec istruttoria-generica-spec.md §3.5): adatta
+         QuotaCedibileCalculator esistente a ICalcoloDominio, così la definizione generica cqs.yaml
+         può referenziarlo da Fase 3 in poi. Nessun'altra classe di questo pacchetto dipende da
+         Istruttoria.Abstractions. -->
+    <PackageReference Include="GECO.Omni.Istruttoria.Abstractions" />
+    <!-- Solo per l'estrazione documentale schema-guided (FASE 3): IAiResponsesClient (chiamata LLM
+         strutturata) e IDocumentParser (parsing PDF/DOCX/testo esistente, riuso da Memory.Documents.Parsers). -->
+    <PackageReference Include="GECO.Omni.Abstractions" />
+    <PackageReference Include="GECO.Omni.Memory.Abstractions" />
+    <!-- Solo per il gate di coerenza documentale (FASE 4): IJudgeService (AI-as-a-judge). -->
+    <PackageReference Include="GECO.Omni.Judge.Abstractions" />
+    <!-- Solo per l'audit trail (FASE 5.3): IAuditLog + HashChainedAuditLog. -->
+    <PackageReference Include="GECO.Omni.Audit" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <!-- CA1416: le API SkiaSharp usate dal gate di qualità immagine (SKBitmap.Decode/Resize/Pixels)
+         sono annotate piattaforma-specifiche — non rilevante qui, stesso NoWarn di
+         GECO.Omni.Documents.Forms e dei tool CqsImage*Generator. -->
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" />
+    <!-- Solo per il gate di qualità immagine (R4 punto 2, Validazione/QualitaImmagine.cs): decodifica
+         e analisi (varianza laplaciana, skew) di foto/scansioni prima di interrogare il modello. -->
+    <PackageReference Include="SkiaSharp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GECO.Omni.Cqs.Core.Tests" />
+  </ItemGroup>
+
+</Project>

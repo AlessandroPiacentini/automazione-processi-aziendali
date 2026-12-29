@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="SmtpServer" Version="11.1.0" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Molti test istanziano una WebApplicationFactory (host Kestrel completo) o un server SMTP
+         in-process; con le collection xUnit in parallelo (default) la contention di CPU/thread pool
+         sotto l'intera suite può far superare a un handshake SMTP realistico il timeout del singolo
+         test (osservato realmente come flake in OutboundMailWorkerTests). Le collection restano
+         parallele tra loro solo se esplicitamente raggruppate: disattivarne il parallelismo elimina
+         la contention alla radice. -->
+    <None Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\GECO.CRM.Web\GECO.CRM.Web.csproj" />
+    <ProjectReference Include="..\..\src\GECO.CRM.Domain\GECO.CRM.Domain.csproj" />
+    <ProjectReference Include="..\..\src\GECO.CRM.Infrastructure\GECO.CRM.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\GECO.CRM.Worker\GECO.CRM.Worker.csproj" />
+  </ItemGroup>
+
+</Project>

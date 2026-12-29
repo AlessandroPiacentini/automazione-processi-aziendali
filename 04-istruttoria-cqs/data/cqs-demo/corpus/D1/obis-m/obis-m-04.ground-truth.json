@@ -1,0 +1,22 @@
+{
+  "TipoDocumento": "ObisM",
+  "Variante": "obis-m-04",
+  "NomeFile": "obis-m-04.pdf",
+  "Layout": "letter",
+  "Persona": "Paolo Galli",
+  "CampiAttesi": {
+    "CodiceFiscale": "GLLPLA70A10L219D",
+    "NumeroPensione": "IT4567890D",
+    "CategoriaPensione": "VO",
+    "Decorrenza": "2012-09-01",
+    "ImportoLordoMensile": "1700.00",
+    "NettoMensile": "1330.00",
+    "Tredicesima": "1330.00",
+    "RitenuteIrpef": "310.00",
+    "Addizionali": "22.00",
+    "Detrazioni": "45.00",
+    "QuotaCedibile": "266.00",
+    "QuotaPignorabile": "0.00",
+    "CessioniODelegheInCorso": "50.00"
+  }
+}

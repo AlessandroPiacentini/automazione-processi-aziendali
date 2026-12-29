@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!-- NuGet metadata -->
+    <PackageId>GECO.Omni.Cqs.Tools</PackageId>
+    <Authors>Alessandro Piacentini</Authors>
+    <Company>GECO</Company>
+    <Description>IAgentTool exposure of the GECO.Omni Cessione del Quinto (CQS) demo domain to the agent.</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;cqs;ai;agent;tools</PackageTags>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Solo le porte (Cqs.Abstractions + GECO.Omni.Abstractions): nessuna dipendenza da
+         Cqs.Core, wiring a carico dell'host (stesso principio di Judge.Tools/Judge.Runtime). -->
+    <ProjectReference Include="..\GECO.Omni.Cqs.Abstractions\GECO.Omni.Cqs.Abstractions.csproj" />
+    <PackageReference Include="GECO.Omni.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GECO.Omni.Cqs.Tools.Tests" />
+  </ItemGroup>
+
+</Project>

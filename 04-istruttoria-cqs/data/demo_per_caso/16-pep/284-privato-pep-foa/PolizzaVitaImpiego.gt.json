@@ -1,0 +1,13 @@
+{
+  "Compagnia": "Poste Vita S.p.A.",
+  "Contraente": "Dynamica Retail S.p.A.",
+  "Assicurato": "Foa Adele (FOADLA93L68L219W)",
+  "Coperture": "Premorienza e Rischio impiego",
+  "CoperturaVita": true,
+  "CoperturaImpiego": true,
+  "CapitaleAssicurato": 28408.4,
+  "DurataCoperturaMesi": 120,
+  "Premio": 1136.34,
+  "RipartizionePremio": "Vita 60% - Impiego 40%",
+  "Beneficiario": "Dynamica Retail S.p.A."
+}

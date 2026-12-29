@@ -1,0 +1,9 @@
+.geco-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: #fff;
+    font-weight: 700;
+    flex: 0 0 auto;
+}

@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+
+    <!-- NuGet metadata -->
+    <PackageId>GECO.Omni.Istruttoria.Persistenza</PackageId>
+    <Authors>Alessandro Piacentini</Authors>
+    <Company>GECO</Company>
+    <Description>EF Core persistence core for the GECO.Omni generic dossier-instruction engine (ADR-04): the model (DbContext, entities), the pratica store and the file-system document archive. Provider-neutral: the database engine comes from GECO.Omni.Istruttoria.Persistenza.Sqlite or .PostgreSql.</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;istruttoria;ai;persistence;efcore</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Istruttoria.Persistenza-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Implementa le porte di Istruttoria.Abstractions (IPraticaGenericaStore, IArchivioDocumenti) —
+         stesso principio di FileSystemDefinizioneStore (Istruttoria.Core): un adattatore verso una
+         porta dichiarata più in basso nella gerarchia di dipendenza, mai il contrario. -->
+    <ProjectReference Include="..\GECO.Omni.Istruttoria.Abstractions\GECO.Omni.Istruttoria.Abstractions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Options" />
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GECO.Omni.Istruttoria.Persistenza.Tests" />
+  </ItemGroup>
+
+</Project>

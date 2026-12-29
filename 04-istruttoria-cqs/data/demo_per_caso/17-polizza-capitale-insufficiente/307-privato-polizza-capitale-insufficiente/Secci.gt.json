@@ -1,0 +1,17 @@
+{
+  "Finanziatore": "Pitagora S.p.A.",
+  "Intermediario": "CQS Broker Italia S.r.l.",
+  "NumeroIscrizioneOam": "M996",
+  "ImportoTotaleCredito": 31891.32,
+  "ImportoTotaleDovuto": 39868.2,
+  "Tan": 5.12,
+  "TaegIsc": 7.82,
+  "NumeroRate": 108,
+  "ImportoRata": 369.15,
+  "DurataMesi": 108,
+  "Decorrenza": "2026-02-01",
+  "Scadenza": null,
+  "Spese": 195.2,
+  "CondizioniEstinzioneAnticipata": "Art. 125-sexies TUB, quote non maturate rimborsabili",
+  "IbanErogazione": "IT77L3452948743239289967864"
+}

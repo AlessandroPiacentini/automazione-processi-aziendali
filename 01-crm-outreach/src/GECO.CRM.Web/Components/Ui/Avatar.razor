@@ -1,0 +1,42 @@
+@* Avatar iniziali, colore da hash nome. *@
+
+<div class="geco-avatar" style="width:@(Size)px;height:@(Size)px;font-size:@(Size * 0.4)px;background:@BackgroundColor">
+    @Initials
+</div>
+
+@code {
+    [Parameter] public string Name { get; set; } = string.Empty;
+    [Parameter] public int Size { get; set; } = 40;
+
+    private string Initials => ComputeInitials(Name);
+    private string BackgroundColor => ComputeColor(Name);
+
+    private static readonly string[] Palette =
+    [
+        "#2F80ED", "#1BA672", "#D9930A", "#D64545", "#7C5CFC", "#0EA5B7", "#C2437A", "#5B7FDB"
+    ];
+
+    private static string ComputeInitials(string name)
+    {
+        var parts = name.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length == 0)
+        {
+            return "?";
+        }
+        if (parts.Length == 1)
+        {
+            return parts[0][..Math.Min(2, parts[0].Length)].ToUpperInvariant();
+        }
+        return $"{parts[0][0]}{parts[^1][0]}".ToUpperInvariant();
+    }
+
+    private static string ComputeColor(string name)
+    {
+        var hash = 0;
+        foreach (var c in name)
+        {
+            hash = (hash * 31 + c) & 0x7FFFFFFF;
+        }
+        return Palette[hash % Palette.Length];
+    }
+}

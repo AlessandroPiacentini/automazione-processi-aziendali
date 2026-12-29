@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Un eseguibile che Claude Code avvia come server MCP stdio: non è un pacchetto NuGet. -->
+    <IsPackable>false</IsPackable>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <Description>Server MCP geco-bus di GECO.Workforce (stdio): i tool con cui un agente parla con l'organizzazione. Inoltra ogni chiamata al control plane con il token del turno, da cui si ricava l'identità.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Hosting" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Workforce.Abstractions\GECO.Omni.Workforce.Abstractions.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Workforce.Domain\GECO.Omni.Workforce.Domain.csproj" />
+    <ProjectReference Include="..\..\..\libreria-omni\src\GECO.Omni.Mcp.Abstractions\GECO.Omni.Mcp.Abstractions.csproj" />
+    <ProjectReference Include="..\..\..\libreria-omni\src\GECO.Omni.Mcp.Server\GECO.Omni.Mcp.Server.csproj" />
+    <ProjectReference Include="..\..\..\libreria-omni\src\GECO.Omni.Mcp.Transport.Stdio\GECO.Omni.Mcp.Transport.Stdio.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="GECO.Omni.Workforce.Mcp.Bus.Tests" />
+  </ItemGroup>
+
+</Project>

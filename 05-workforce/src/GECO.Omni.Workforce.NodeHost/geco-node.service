@@ -1,0 +1,31 @@
+# Unità systemd del Node Agent di GECO.Workforce (ADR-014), per i nodi Linux.
+# Installazione (come root):
+#   install -d /opt/geco-node && cp -r <cartella dell'host compilato>/* /opt/geco-node/
+#   useradd --system --create-home --shell /usr/sbin/nologin geco-node
+#   install -d -m 700 -o geco-node /etc/geco-node && install -m 600 -o geco-node /dev/null /etc/geco-node/node.key
+#   (scrivere la chiave del nodo in /etc/geco-node/node.key, mai nel repository)
+#   cp geco-node.service /etc/systemd/system/ && systemctl daemon-reload && systemctl enable --now geco-node
+#
+# Configurazione in /opt/geco-node/appsettings.Local.json (Node:ControlPlane, Node:NodeId, Node:KeyFile=/etc/geco-node/node.key, Node:Repositories).
+[Unit]
+Description=GECO.Workforce Node Agent
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=geco-node
+WorkingDirectory=/opt/geco-node
+ExecStart=/opt/geco-node/GECO.Omni.Workforce.NodeHost
+Restart=always
+RestartSec=10
+# L'agente non deve poter uscire dal suo perimetro: filesystem di sola lettura salvo i dati del nodo e i repository.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=/var/lib/geco-node
+Environment=Node__DataDirectory=/var/lib/geco-node
+
+[Install]
+WantedBy=multi-user.target

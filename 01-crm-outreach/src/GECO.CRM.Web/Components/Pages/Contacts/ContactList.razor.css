@@ -1,0 +1,157 @@
+.geco-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--space-4);
+}
+
+.geco-filters-bar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-3) var(--space-4);
+    margin-bottom: var(--space-4);
+    position: sticky;
+    top: 0;
+    z-index: 5;
+}
+
+.geco-filters-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.geco-filters-search {
+    flex: 1 1 220px;
+    min-width: 180px;
+}
+
+.geco-filters-row select {
+    width: auto;
+    min-width: 140px;
+}
+
+.geco-saved-filters {
+    display: flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+}
+
+.geco-saved-filter-chip {
+    height: 28px;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: .75rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.geco-saved-filter-chip:hover {
+    background: var(--surface-2);
+}
+
+.geco-saved-filter-chip.is-active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent-600);
+}
+
+.geco-filters-spacer {
+    flex: 1 1 auto;
+}
+
+.geco-density-toggle {
+    display: flex;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+}
+
+.geco-density-toggle button {
+    border: none;
+    background: var(--surface);
+    color: var(--text-muted);
+    font-size: .75rem;
+    padding: 4px var(--space-2);
+    cursor: pointer;
+}
+
+.geco-density-toggle button.is-active {
+    background: var(--surface-2);
+    color: var(--text-strong);
+    font-weight: 600;
+}
+
+.geco-bulk-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    background: var(--accent-soft);
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-md);
+    padding: var(--space-2) var(--space-3);
+    margin-bottom: var(--space-3);
+}
+
+.geco-bulk-inline {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    margin-left: var(--space-2);
+}
+
+.geco-dt-menu-trigger {
+    width: 28px;
+    height: 28px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.geco-dt-menu-trigger:hover {
+    background: var(--surface-2);
+    color: var(--text-strong);
+}
+
+.geco-dt-name {
+    font-weight: 600;
+    color: var(--text-strong);
+}
+
+.geco-dt-email {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.geco-dt-next-action {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text);
+}
+
+.geco-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: var(--space-4);
+}
+
+.geco-pagination-actions {
+    display: flex;
+    gap: var(--space-2);
+}

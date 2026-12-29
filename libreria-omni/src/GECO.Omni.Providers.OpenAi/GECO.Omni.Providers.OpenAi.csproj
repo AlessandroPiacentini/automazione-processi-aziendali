@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+
+    <PackageId>GECO.Omni.Providers.OpenAi</PackageId>
+    <Authors>Alessandro Piacentini, Alessio Greco</Authors>
+    <Company>GECO</Company>
+    <Description>OpenAI provider adapter for GECO.Omni. Implements IAiResponsesClient using the OpenAI Responses API.</Description>
+    <RepositoryUrl>https://github.com/geco/geco-omni</RepositoryUrl>
+    <PackageTags>geco;omni;ai;agent;openai;provider</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Providers.OpenAi-v</MinVerTagPrefix>
+    <!-- Chiusura Fase 0 (crawl-api-fase0): F0.1/F0.3: token in cache e prompt_cache_key (comportamento, nessuna rottura). Minore rispetto all'ultimo tag: le build di sviluppo escono come 1.2.0-alpha.*
+         e il tag di rilascio, quando lo si decide, e' GECO.Omni.Providers.OpenAi-v1.2.0. -->
+    <MinVerMinimumMajorMinor>1.2</MinVerMinimumMajorMinor>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="OpenAI" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" />
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Abstractions\GECO.Omni.Abstractions.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Providers.OpenAi.Catalog\GECO.Omni.Providers.OpenAi.Catalog.csproj" />
+    <ProjectReference Include="..\GECO.Omni.Providers.ChatCompletions\GECO.Omni.Providers.ChatCompletions.csproj" />
+  </ItemGroup>
+
+</Project>

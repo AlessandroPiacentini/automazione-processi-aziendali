@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1574</NoWarn>
+
+    <PackageId>GECO.Omni.Providers.OpenAi.Catalog</PackageId>
+    <Authors>Alessandro Piacentini, Alessio Greco</Authors>
+    <Company>GECO</Company>
+    <Description>OpenAI model catalog for GECO.Omni: model cards (context, modalities, reasoning levels, prices), lookup by name/alias/snapshot, selection by requirements, and the capability table (temperature, reasoning, verbosity) used by the OpenAI-compatible providers. Data and vendor rules live here, not in GECO.Omni.Abstractions.</Description>
+    <PackageTags>geco;omni;openai;models;catalog</PackageTags>
+    <MinVerTagPrefix>GECO.Omni.Providers.OpenAi.Catalog-v</MinVerTagPrefix>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GECO.Omni.Abstractions\GECO.Omni.Abstractions.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="MinVer" PrivateAssets="All" />
+  </ItemGroup>
+
+</Project>

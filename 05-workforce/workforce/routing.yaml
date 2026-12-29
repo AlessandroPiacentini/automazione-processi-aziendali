@@ -1,0 +1,14 @@
+# Regole di instradamento dei messaggi del CEO (livello 3 del Router, doc 07 §4): costano 0 token.
+# Se il messaggio contiene le parole (confronto senza maiuscole, per sottostringa), va a quell'agente. Vince chi ne ha di più;
+# a parità si passa al classificatore (livello 4) o si chiede al CEO. Un prefisso @agente decide sempre, prima di queste regole.
+rules:
+  - agente: mkt.social
+    parole: [commenti, commento, social, instagram, tiktok, post, follower]
+  - agente: mkt.content
+    parole: [montaggio, montare, video, script, registrazione, registrazioni, lezione, lezioni]
+  - agente: sales.lead-setting
+    parole: [lead, setting, prospect, contatti commerciali]
+  - agente: staff.hr
+    parole: [assumi, assumere, assunzione, nuovo agente, nuovo collaboratore, licenzia, organigramma, nuovo reparto, nuovo progetto, kickoff, repository]
+  - agente: ops.calendario
+    parole: [calendario, appuntament, riunion, call, agenda, meeting, spost, disponibilit, evento, eventi]

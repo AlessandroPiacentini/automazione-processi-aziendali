@@ -1,0 +1,119 @@
+@* Sidebar GECO. 248px espansa / 64px collassata (solo icone).
+   Isola InteractiveServer a sé (sorella di AppTopbar, non figlia): il collasso, comandato dal
+   pulsante nel Topbar, arriva qui via evento JS custom — vedi wwwroot/js/sidebar.js. *@
+@rendermode InteractiveServer
+@implements IDisposable
+@inject IReminderRepository ReminderRepository
+@inject IJSRuntime JS
+
+<aside class="app-sidebar @(_collapsed ? "is-collapsed" : "")">
+    <NavLink href="" Match="NavLinkMatch.All" class="app-sidebar-logo" title="GECO.CRM">
+        <img class="app-logo-mark" src="images/solo-logo.svg" alt="GECO" />
+        @if (!_collapsed)
+        {
+            <span class="app-logo-full">GECO.CRM<small>Outreach</small></span>
+        }
+    </NavLink>
+
+    <nav class="app-nav">
+        @foreach (var item in NavItems)
+        {
+            <NavLink class="app-nav-item" href="@item.Href" Match="@item.Match" title="@(_collapsed ? item.Label : null)">
+                <Icon Name="@item.Icon" Size="18" />
+                @if (!_collapsed)
+                {
+                    <span class="app-nav-label">@item.Label</span>
+                }
+                @if (item.Href == "promemoria" && _overdueReminders > 0)
+                {
+                    <span class="app-nav-badge">@_overdueReminders</span>
+                }
+            </NavLink>
+        }
+
+        @if (!_collapsed)
+        {
+            <div class="app-nav-section-label">Dati</div>
+        }
+        @foreach (var item in DataNavItems)
+        {
+            <NavLink class="app-nav-item" href="@item.Href" Match="@item.Match" title="@(_collapsed ? item.Label : null)">
+                <Icon Name="@item.Icon" Size="18" />
+                @if (!_collapsed)
+                {
+                    <span class="app-nav-label">@item.Label</span>
+                }
+            </NavLink>
+        }
+    </nav>
+
+    <div class="app-sidebar-spacer"></div>
+
+    <NavLink class="app-nav-item" href="impostazioni" title="@(_collapsed ? "Impostazioni" : null)">
+        <Icon Name="settings" Size="18" />
+        @if (!_collapsed)
+        {
+            <span class="app-nav-label">Impostazioni</span>
+        }
+    </NavLink>
+
+    <div class="app-sidebar-footer">
+        <ThemeToggle ShowLabel="@(!_collapsed)" />
+        @if (!_collapsed)
+        {
+            <span class="app-version text-xs">v1.0</span>
+        }
+    </div>
+</aside>
+
+@code {
+    private bool _collapsed;
+    private int _overdueReminders;
+    private DotNetObjectReference<AppSidebar>? _selfRef;
+
+    private sealed record NavItem(string Label, string Href, string Icon, NavLinkMatch Match);
+
+    private static readonly IReadOnlyList<NavItem> NavItems = new List<NavItem>
+    {
+        new("Dashboard", "", "layout-dashboard", NavLinkMatch.All),
+        new("Contatti", "contacts", "users", NavLinkMatch.Prefix),
+        new("Pipeline", "pipeline", "columns-3", NavLinkMatch.Prefix),
+        new("Outreach", "outreach", "send", NavLinkMatch.Prefix),
+        new("Promemoria", "promemoria", "bell", NavLinkMatch.Prefix),
+        new("Analytics", "analytics", "bar-chart-3", NavLinkMatch.Prefix),
+        new("Template", "templates", "file-text", NavLinkMatch.Prefix),
+    };
+
+    private static readonly IReadOnlyList<NavItem> DataNavItems = new List<NavItem>
+    {
+        new("Verticali", "verticali", "layers", NavLinkMatch.Prefix),
+        new("Aziende", "aziende", "building-2", NavLinkMatch.Prefix),
+        new("Audit", "audit", "calendar-clock", NavLinkMatch.Prefix),
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        var open = await ReminderRepository.GetOpenAsync(DateTime.UtcNow);
+        _overdueReminders = open.Count;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            _collapsed = await JS.InvokeAsync<bool>("gecoSidebar.get");
+            _selfRef = DotNetObjectReference.Create(this);
+            await JS.InvokeVoidAsync("gecoSidebar.subscribe", _selfRef);
+            StateHasChanged();
+        }
+    }
+
+    [JSInvokable]
+    public void OnSidebarToggled(bool collapsed)
+    {
+        _collapsed = collapsed;
+        StateHasChanged();
+    }
+
+    public void Dispose() => _selfRef?.Dispose();
+}

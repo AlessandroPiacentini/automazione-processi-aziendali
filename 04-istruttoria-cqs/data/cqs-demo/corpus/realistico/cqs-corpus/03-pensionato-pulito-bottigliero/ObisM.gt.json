@@ -1,0 +1,15 @@
+{
+  "CodiceFiscale": "BTTDMA59T17C351S",
+  "NumeroPensione": "83233523",
+  "CategoriaPensione": "IN - Assegno ordinario di invalidità",
+  "Decorrenza": "2021-09-01",
+  "ImportoLordoMensile": 1567.0,
+  "NettoMensile": 1304.64,
+  "Tredicesima": 1567.0,
+  "RitenuteIrpef": 262.36,
+  "Addizionali": 23.61,
+  "Detrazioni": 72.17,
+  "QuotaCedibile": 260.93,
+  "QuotaPignorabile": 260.93,
+  "CessioniODelegheInCorso": 0.0
+}
